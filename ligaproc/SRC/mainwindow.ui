@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1242</width>
+    <height>1010</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true"/>
+  </property>
+  <widget class="QWidget" name="centralWidget">
+   <layout class="QGridLayout" name="gridLayout" rowstretch="1,0">
+    <item row="0" column="0">
+     <widget class="QSplitter" name="splitter">
+      <property name="orientation">
+       <enum>Qt::Horizontal</enum>
+      </property>
+      <property name="handleWidth">
+       <number>15</number>
+      </property>
+      <widget class="QFrame" name="horizontalFrame">
+       <layout class="QHBoxLayout" name="horizontalLayout_8">
+        <item>
+         <layout class="QVBoxLayout" name="verticalLayout"/>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+    <item row="1" column="0">
+     <widget class="QLabel" name="lblTest1">
+      <property name="text">
+       <string>TextLabel</string>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menuBar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1242</width>
+     <height>18</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuDataBase">
+    <property name="title">
+     <string>База данных</string>
+    </property>
+    <addaction name="actionDB_Open"/>
+    <addaction name="actionDB_Close"/>
+    <addaction name="actionDB_Create"/>
+    <addaction name="actionExit"/>
+   </widget>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title">
+     <string>Помощь</string>
+    </property>
+    <addaction name="actionAbout_2"/>
+   </widget>
+   <widget class="QMenu" name="menu">
+    <property name="title">
+     <string>Дополнительно</string>
+    </property>
+    <addaction name="actionSettings"/>
+    <addaction name="actionDBStructureUpdate"/>
+    <addaction name="actionDBBackupMake"/>
+    <addaction name="actionDBCompareWithOther"/>
+    <addaction name="actionDBRestoreFromBackup"/>
+    <addaction name="actionReportTemplateEdit"/>
+   </widget>
+   <addaction name="menuDataBase"/>
+   <addaction name="menu"/>
+   <addaction name="menuHelp"/>
+  </widget>
+  <widget class="QToolBar" name="mainToolBar">
+   <property name="iconSize">
+    <size>
+     <width>40</width>
+     <height>40</height>
+    </size>
+   </property>
+   <attribute name="toolBarArea">
+    <enum>TopToolBarArea</enum>
+   </attribute>
+   <attribute name="toolBarBreak">
+    <bool>false</bool>
+   </attribute>
+   <addaction name="actionDB_Open"/>
+   <addaction name="actionDB_Close"/>
+   <addaction name="actionDB_Create"/>
+  </widget>
+  <widget class="QStatusBar" name="statusBar"/>
+  <action name="actionConnect">
+   <property name="icon">
+    <iconset resource="pics.qrc">
+     <normaloff>:/PICS/progressgeo.png</normaloff>:/PICS/progressgeo.png</iconset>
+   </property>
+   <property name="text">
+    <string>Connect</string>
+   </property>
+  </action>
+  <action name="actionDisconnect">
+   <property name="icon">
+    <iconset resource="pics.qrc">
+     <normaloff>:/PICS/Cancel_2.png</normaloff>:/PICS/Cancel_2.png</iconset>
+   </property>
+   <property name="text">
+    <string>Disconnect</string>
+   </property>
+  </action>
+  <action name="actionAbout">
+   <property name="text">
+    <string>About</string>
+   </property>
+  </action>
+  <action name="actionDB_Open">
+   <property name="icon">
+    <iconset resource="pics.qrc">
+     <normaloff>:/PICS/db_open_2.png</normaloff>:/PICS/db_open_2.png</iconset>
+   </property>
+   <property name="text">
+    <string>Открыть Базу Данных</string>
+   </property>
+  </action>
+  <action name="actionDB_Close">
+   <property name="icon">
+    <iconset resource="pics.qrc">
+     <normaloff>:/PICS/db_close_2a.png</normaloff>:/PICS/db_close_2a.png</iconset>
+   </property>
+   <property name="text">
+    <string>Закрыть Базу Данных</string>
+   </property>
+  </action>
+  <action name="actionDB_Open_Dialog">
+   <property name="text">
+    <string>DB Open with Plugin-Dialog</string>
+   </property>
+  </action>
+  <action name="actionExit">
+   <property name="text">
+    <string>Выход</string>
+   </property>
+  </action>
+  <action name="actionDB_Dialog_Objects">
+   <property name="text">
+    <string>DB Dialog Objects</string>
+   </property>
+  </action>
+  <action name="actionImport">
+   <property name="text">
+    <string>Import</string>
+   </property>
+  </action>
+  <action name="actionAbout_2">
+   <property name="text">
+    <string>О программе</string>
+   </property>
+  </action>
+  <action name="actionEnable_Processing">
+   <property name="text">
+    <string>Enable Processing</string>
+   </property>
+  </action>
+  <action name="actionDisable_Processing">
+   <property name="text">
+    <string>Disable Processing</string>
+   </property>
+  </action>
+  <action name="actionDB_Create">
+   <property name="icon">
+    <iconset resource="pics.qrc">
+     <normaloff>:/PICS/db_new_2b.png</normaloff>:/PICS/db_new_2b.png</iconset>
+   </property>
+   <property name="text">
+    <string>Создать Базу Данных</string>
+   </property>
+  </action>
+  <action name="actionSettings">
+   <property name="text">
+    <string>Настройки</string>
+   </property>
+  </action>
+  <action name="actionDBStructureUpdate">
+   <property name="text">
+    <string>Обновление структуры Базы данных</string>
+   </property>
+  </action>
+  <action name="actionDBBackupMake">
+   <property name="text">
+    <string>Создать резервную копию Базы данных</string>
+   </property>
+  </action>
+  <action name="actionDBCompareWithOther">
+   <property name="text">
+    <string>Сравнить с данными из другой базы</string>
+   </property>
+  </action>
+  <action name="actionDBRestoreFromBackup">
+   <property name="text">
+    <string>Восстановить базу данных из резервной копии</string>
+   </property>
+  </action>
+  <action name="actionReportTemplateEdit">
+   <property name="icon">
+    <iconset resource="pics.qrc">
+     <normaloff>:/PICS/Edit_m.png</normaloff>:/PICS/Edit_m.png</iconset>
+   </property>
+   <property name="text">
+    <string>Разметка файла шаблона отчёта</string>
+   </property>
+  </action>
+ </widget>
+ <layoutdefault spacing="6" margin="11"/>
+ <resources>
+  <include location="pics.qrc"/>
+ </resources>
+ <connections/>
+</ui>

@@ -1,0 +1,34 @@
+
+-- BEGIN -- FuncA
+   Step1
+   i=0
+   i=1
+   i=2
+   i=3
+   i=4
+   Step2
+   2^1 = 2
+   2^2 = 4
+   2^3 = 8
+   2^4 = 16
+-- END -- FuncA
+-- BEGIN -- FuncB
+   Step1
+   f=0.750000
+   Step2
+   -- BEGIN -- FuncA
+      Step1
+      i=0
+      i=1
+      i=2
+      i=3
+      i=4
+      Step2
+      2^1 = 2
+      2^2 = 4
+      2^3 = 8
+      2^4 = 16
+   -- END -- FuncA
+   Step3
+   f=7.500000
+-- END -- FuncB

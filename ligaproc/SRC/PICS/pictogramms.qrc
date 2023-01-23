@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/pictogramms">
+        <file>db_close.png</file>
+        <file>db_close_1.png</file>
+        <file>db_open.png</file>
+        <file>db_open_1.png</file>
+        <file>objects.png</file>
+    </qresource>
+</RCC>

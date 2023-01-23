@@ -1,0 +1,1790 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>TDialog_ReportParamsValueFormat</class>
+ <widget class="QDialog" name="TDialog_ReportParamsValueFormat">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>606</width>
+    <height>488</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Dialog</string>
+  </property>
+  <layout class="QGridLayout" name="gridLayout" rowstretch="0,0,0,0,0">
+   <item row="4" column="0" colspan="2">
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+     <property name="standardButtons">
+      <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
+     </property>
+    </widget>
+   </item>
+   <item row="0" column="0" colspan="2">
+    <widget class="QLabel" name="label">
+     <property name="text">
+      <string>Настройки  вывода величин и графиков в отчётах</string>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="0">
+    <widget class="QStackedWidget" name="stkWidget">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="pgVOID"/>
+     <widget class="QWidget" name="pgPRS3">
+      <layout class="QGridLayout" name="gridLayout_2">
+       <item row="0" column="0">
+        <widget class="QGroupBox" name="grpPrs3">
+         <property name="title">
+          <string>эксперименты трёхосного сжатия</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_6">
+          <item row="4" column="1">
+           <widget class="QComboBox" name="cmbPRS3_UnitName_Puasson">
+            <item>
+             <property name="text">
+              <string>д.e.</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>%</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="5" column="1">
+           <widget class="QComboBox" name="cmbPRS3_UnitName_Cu">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">МПа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">кПа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="12" column="1">
+           <widget class="QComboBox" name="cmbPRS3_Plot_Direction_Epsylon">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">вниз</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>вправо</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">вверх</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="6" column="1">
+           <widget class="QComboBox" name="cmbPRS3_UnitName_Dilatan">
+            <item>
+             <property name="text">
+              <string comment="град" extracomment="град">град</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="0" column="2">
+           <widget class="QLabel" name="label_40">
+            <property name="text">
+             <string>Число знаков после запятой</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="lblTitle_Fi">
+            <property name="text">
+             <string>φ (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="8" column="1">
+           <widget class="QComboBox" name="cmbPRS3_UnitName_ConsPressMpa_E50">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">МПа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">кПа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="9" column="0">
+           <widget class="QLabel" name="lblTitle_ExperimentData_Pressure">
+            <property name="text">
+             <string>Ϭ1, девиатор и U в данных эксперимента</string>
+            </property>
+           </widget>
+          </item>
+          <item row="9" column="2">
+           <widget class="QSpinBox" name="spnPRS3_Precision_ExperimentData_Pressure">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="12" column="2">
+           <widget class="QLabel" name="label_2">
+            <property name="text">
+             <string>(кроме расчёта ψ)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="11" column="0">
+           <widget class="QLabel" name="lblTitle_ExperimentData_Pressure_3">
+            <property name="text">
+             <string>Давлeние/напряжение на графиках</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="2">
+           <widget class="QSpinBox" name="spnPRS3_Precision_Puasson">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="2">
+           <widget class="QSpinBox" name="spnPRS3_Precision_Fi">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="11" column="2">
+           <widget class="QSpinBox" name="spnPRS3_Plot_Precision_Pressure">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="10" column="0" colspan="3">
+           <widget class="Line" name="line">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QComboBox" name="cmbPRS3_UnitName_Fi">
+            <item>
+             <property name="text">
+              <string comment="град" extracomment="град">град</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="2" column="2">
+           <widget class="QSpinBox" name="spnPRS3_Precision_C">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="0">
+           <widget class="QLabel" name="lblTitle_Cu">
+            <property name="text">
+             <string>Cu (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="lblTitle_E50">
+            <property name="text">
+             <string>E / E50 (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="6" column="2">
+           <widget class="QSpinBox" name="spnPRS3_Precision_Dilatan">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="lblTitle_C">
+            <property name="text">
+             <string>C (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="2">
+           <widget class="QSpinBox" name="spnPRS3_Precision_E50">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="12" column="0">
+           <widget class="QLabel" name="lblTitle_ExperimentData_Pressure_4">
+            <property name="text">
+             <string>Направление оси отн. деформации</string>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="2">
+           <widget class="QSpinBox" name="spnPRS3_Precision_Cu">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="0">
+           <widget class="QLabel" name="lblTitle_E50_2">
+            <property name="text">
+             <string>ν (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="6" column="0">
+           <widget class="QLabel" name="lblTitle_Fi_5">
+            <property name="text">
+             <string>Ψ (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="7" column="2">
+           <widget class="QSpinBox" name="spnPRS3_Precision_ConsPressMpa_FiC">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="7" column="0">
+           <widget class="QLabel" name="lblTitle_ConsPressMpa_FiC">
+            <property name="text">
+             <string>Всестороннее давление (страница φ, C)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="8" column="0">
+           <widget class="QLabel" name="lblTitle_ConsPressMpa_E50">
+            <property name="text">
+             <string>Всестороннее давление (страница E / E50)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="14" column="0" colspan="3">
+           <widget class="Line" name="line_3">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </widget>
+          </item>
+          <item row="11" column="1">
+           <widget class="QComboBox" name="cmbPRS3_Plot_UnitName_Pressure">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">МПа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">кПа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="8" column="2">
+           <widget class="QSpinBox" name="spnPRS3_Precision_ConsPressMpa_E50">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="9" column="1">
+           <widget class="QComboBox" name="cmbPRS3_UnitName_ExperimentData_Pressure">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">МПа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">кПа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QComboBox" name="cmbPRS3_UnitName_E50">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">МПа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">кПа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="7" column="1">
+           <widget class="QComboBox" name="cmbPRS3_UnitName_ConsPressMpa_FiC">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">МПа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">кПа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLabel" name="label_39">
+            <property name="text">
+             <string>Единицы измерения</string>
+            </property>
+           </widget>
+          </item>
+          <item row="15" column="0">
+           <widget class="QCheckBox" name="chkPRS3_NN_KN_KD_Full">
+            <property name="text">
+             <string>Текст НН  КН  КД выводить полностью</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QComboBox" name="cmbPRS3_UnitName_C">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">МПа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">кПа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="13" column="0">
+           <widget class="QCheckBox" name="chkPRS3_Plot_Legend">
+            <property name="text">
+             <string>Легенда на графиках</string>
+            </property>
+           </widget>
+          </item>
+          <item row="13" column="1">
+           <widget class="QComboBox" name="cmbPRS3_Plot_LegendPos">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">сверху слева</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>сверху справа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">снизу слева</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>снизу справа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="pgCMPRS">
+      <layout class="QGridLayout" name="gridLayout_3">
+       <item row="0" column="0">
+        <widget class="QGroupBox" name="grpCmprs">
+         <property name="title">
+          <string>эксперименты компрессионного сжатия</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_8">
+          <item row="19" column="0">
+           <widget class="QCheckBox" name="chkCMPRS_GraphPLogarithm">
+            <property name="text">
+             <string>Логарифмическая шкала напряжения на графиках</string>
+            </property>
+           </widget>
+          </item>
+          <item row="11" column="0">
+           <widget class="QLabel" name="lblTitle_E50_4">
+            <property name="text">
+             <string>m (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="2">
+           <widget class="QSpinBox" name="spnCMPRS_Precision_Epsylon">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="15" column="1">
+           <widget class="QComboBox" name="cmbCMPRS_Plot_Direction_Epsylon">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">вниз</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>вправо</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">вверх</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="5" column="2">
+           <widget class="QSpinBox" name="spnCMPRS_Precision_DeltaH">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="0">
+           <widget class="QLabel" name="lblTitle_Fi_4">
+            <property name="text">
+             <string>Абс. деформация</string>
+            </property>
+           </widget>
+          </item>
+          <item row="9" column="0">
+           <widget class="QLabel" name="lblTitle_E50_3">
+            <property name="text">
+             <string>Eoed, Ek (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="9" column="1">
+           <widget class="QComboBox" name="cmbCMPRS_UnitName_Eoed">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">МПа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">кПа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QComboBox" name="cmbCMPRS_UnitName_Epsylon">
+            <item>
+             <property name="text">
+              <string comment="д.е." extracomment="д.е.">д.е.</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="%" extracomment="%">%</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLabel" name="label_44">
+            <property name="text">
+             <string>Единицы измерения</string>
+            </property>
+           </widget>
+          </item>
+          <item row="14" column="0">
+           <widget class="QLabel" name="lblTitle_ExperimentData_Pressure_11">
+            <property name="text">
+             <string>Давлeние/напряжение на графиках</string>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="1">
+           <widget class="QComboBox" name="cmbCMPRS_UnitName_DeltaH">
+            <item>
+             <property name="text">
+              <string comment="мм" extracomment="мм">мм</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="м" extracomment="м">м</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="см" extracomment="см">см</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="18" column="0">
+           <widget class="QCheckBox" name="chkCMPRS_Plot_Legend">
+            <property name="text">
+             <string>Легенда на графиках</string>
+            </property>
+           </widget>
+          </item>
+          <item row="10" column="0">
+           <widget class="QLabel" name="lblTitle_m0">
+            <property name="text">
+             <string>m0 (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="16" column="0">
+           <widget class="QLabel" name="lblTitle_ExperimentData_Pressure_15">
+            <property name="text">
+             <string>Направление оси коэф. пористости</string>
+            </property>
+           </widget>
+          </item>
+          <item row="13" column="0" colspan="3">
+           <widget class="Line" name="line_4">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </widget>
+          </item>
+          <item row="6" column="2">
+           <widget class="QSpinBox" name="spnCMPRS_Precision_e_porist">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="6" column="0">
+           <widget class="QLabel" name="lblTitle_e_porist_2">
+            <property name="text">
+             <string>коэф. пористости</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="2">
+           <widget class="QSpinBox" name="spnCMPRS_Precision_P">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="2">
+           <widget class="QLabel" name="label_43">
+            <property name="text">
+             <string>Число знаков после запятой</string>
+            </property>
+           </widget>
+          </item>
+          <item row="9" column="2">
+           <widget class="QSpinBox" name="spnCMPRS_Precision_Eoed">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="14" column="1">
+           <widget class="QComboBox" name="cmbCMPRS_Plot_UnitName_Pressure">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">МПа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">кПа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="18" column="1">
+           <widget class="QComboBox" name="cmbCMPRS_Plot_LegendPos">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">сверху слева</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>сверху справа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">снизу слева</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>снизу справа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="lblTitle_C_3">
+            <property name="text">
+             <string>ε (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="10" column="2">
+           <widget class="QSpinBox" name="spnCMPRS_Precision_m0">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="16" column="1">
+           <widget class="QComboBox" name="cmbCMPRS_Plot_Direction_e_porist">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">вниз</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>вправо</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">вверх</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="6" column="1">
+           <widget class="QComboBox" name="cmbCMPRS_UnitName_e_porist">
+            <item>
+             <property name="text">
+              <string comment="д.е." extracomment="д.е.">д.е.</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="%" extracomment="%">%</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="10" column="1">
+           <widget class="QComboBox" name="cmbCMPRS_UnitName_m0">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">МПа-1</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">кПа-1</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>см2 / кгс</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="15" column="0">
+           <widget class="QLabel" name="lblTitle_ExperimentData_Pressure_12">
+            <property name="text">
+             <string>Направление оси отн. деформации</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QComboBox" name="cmbCMPRS_UnitName_P">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">МПа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">кПа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="14" column="2">
+           <widget class="QSpinBox" name="spnCMPRS_Plot_Precision_Pressure">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="11" column="2">
+           <widget class="QSpinBox" name="spnCMPRS_Precision_m">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="lblTitle_Fi_3">
+            <property name="text">
+             <string>P (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <spacer name="verticalSpacer_2">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="pgSHEAR">
+      <layout class="QGridLayout" name="gridLayout_4">
+       <item row="0" column="0">
+        <widget class="QGroupBox" name="grpShear">
+         <property name="title">
+          <string>эксперименты одноплоскостного среза</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_7">
+          <item row="7" column="0">
+           <widget class="QLabel" name="lblTitle_ExperimentData_Pressure_7">
+            <property name="text">
+             <string>Направление оси отн. деформации</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="lblTitle_C_2">
+            <property name="text">
+             <string>C (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="2">
+           <widget class="QSpinBox" name="spnSHEAR_Precision_Fi">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="lblTitle_Fi_2">
+            <property name="text">
+             <string>φ (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="1">
+           <widget class="QComboBox" name="cmbSHEAR_UnitName_ExperimentData_Pressure">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">МПа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">кПа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="8" column="0">
+           <widget class="QCheckBox" name="chkSHEAR_Plot_Legend">
+            <property name="text">
+             <string>Легенда на графиках</string>
+            </property>
+           </widget>
+          </item>
+          <item row="8" column="1">
+           <widget class="QComboBox" name="cmbSHEAR_Plot_LegendPos">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">сверху слева</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>сверху справа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">снизу слева</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>снизу справа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="6" column="2">
+           <widget class="QSpinBox" name="spnSHEAR_Plot_Precision_Pressure">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="0">
+           <widget class="QLabel" name="lblTitle_ExperimentData_Pressure_2">
+            <property name="text">
+             <string>Ϭ1, девиатор и U в данных эксперимента</string>
+            </property>
+           </widget>
+          </item>
+          <item row="7" column="1">
+           <widget class="QComboBox" name="cmbSHEAR_Plot_Direction_Epsylon">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">вниз</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>вправо</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">вверх</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="4" column="2">
+           <widget class="QSpinBox" name="spnSHEAR_Precision_ExperimentData_Pressure">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="6" column="1">
+           <widget class="QComboBox" name="cmbSHEAR_Plot_UnitName_Pressure">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">МПа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">кПа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QComboBox" name="cmbSHEAR_UnitName_C">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">МПа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">кПа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QComboBox" name="cmbSHEAR_UnitName_Fi">
+            <item>
+             <property name="text">
+              <string comment="град" extracomment="град">град</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="6" column="0">
+           <widget class="QLabel" name="lblTitle_ExperimentData_Pressure_6">
+            <property name="text">
+             <string>Давлeние/напряжение на графиках</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="2">
+           <widget class="QSpinBox" name="spnSHEAR_Precision_C">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="0" colspan="3">
+           <widget class="Line" name="line_2">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="2">
+           <widget class="QLabel" name="label_41">
+            <property name="text">
+             <string>Число знаков после запятой</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLabel" name="label_42">
+            <property name="text">
+             <string>Единицы измерения</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <spacer name="verticalSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="pgFROZENCMPRS">
+      <layout class="QGridLayout" name="gridLayout_5">
+       <item row="0" column="0">
+        <widget class="QGroupBox" name="grpFrozenCmprs">
+         <property name="title">
+          <string>эксперименты компрессионного сжатия мерзлых грунтов</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_9">
+          <item row="6" column="1">
+           <widget class="QComboBox" name="cmbFROZENCMPRS_UnitName_Ath">
+            <item>
+             <property name="text">
+              <string comment="д.е." extracomment="д.е.">д.е.</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="%" extracomment="%">%</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLabel" name="label_45">
+            <property name="text">
+             <string>Единицы измерения</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="lblTitle_Fi_6">
+            <property name="text">
+             <string>Абс. деформация</string>
+            </property>
+           </widget>
+          </item>
+          <item row="9" column="0">
+           <widget class="QLabel" name="lblTitle_e_porist">
+            <property name="text">
+             <string>коэф. пористости</string>
+            </property>
+           </widget>
+          </item>
+          <item row="6" column="0">
+           <widget class="QLabel" name="lblTitle_Ath">
+            <property name="text">
+             <string>Ath (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="8" column="0">
+           <widget class="QLabel" name="lblTitle_H">
+            <property name="text">
+             <string>Тек. высота образца</string>
+            </property>
+           </widget>
+          </item>
+          <item row="13" column="0">
+           <widget class="QLabel" name="lblTitle_ExperimentData_Pressure_14">
+            <property name="text">
+             <string>Направление оси отн. деформации</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="2">
+           <widget class="QSpinBox" name="spnFROZENCMPRS_Precision_Ef">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="2">
+           <widget class="QLabel" name="label_46">
+            <property name="text">
+             <string>Число знаков после запятой</string>
+            </property>
+           </widget>
+          </item>
+          <item row="12" column="2">
+           <widget class="QSpinBox" name="spnFROZENCMPRS_Plot_Precision_Pressure">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="9" column="1">
+           <widget class="QComboBox" name="cmbFROZENCMPRS_UnitName_e_porist">
+            <item>
+             <property name="text">
+              <string comment="д.е." extracomment="д.е.">д.е.</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="%" extracomment="%">%</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="9" column="2">
+           <widget class="QSpinBox" name="spnFROZENCMPRS_Precision_e_porist">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="0">
+           <widget class="QLabel" name="lblTitle_E50_7">
+            <property name="text">
+             <string>mf (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QComboBox" name="cmbFROZENCMPRS_UnitName_P">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">МПа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">кПа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QComboBox" name="cmbFROZENCMPRS_UnitName_Epsylon">
+            <item>
+             <property name="text">
+              <string comment="д.е." extracomment="д.е.">д.е.</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="%" extracomment="%">%</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="2" column="2">
+           <widget class="QSpinBox" name="spnFROZENCMPRS_Precision_Epsylon">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="12" column="0">
+           <widget class="QLabel" name="lblTitle_ExperimentData_Pressure_13">
+            <property name="text">
+             <string>Давлeние/напряжение на графиках</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="2">
+           <widget class="QSpinBox" name="spnFROZENCMPRS_Precision_P">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="2">
+           <widget class="QSpinBox" name="spnFROZENCMPRS_Precision_DeltaH">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="12" column="1">
+           <widget class="QComboBox" name="cmbFROZENCMPRS_Plot_UnitName_Pressure">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">МПа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">кПа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="7" column="1">
+           <widget class="QComboBox" name="cmbFROZENCMPRS_UnitName_mth">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">МПа-1</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">кПа-1</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>см2 / кгс</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="8" column="2">
+           <widget class="QSpinBox" name="spnFROZENCMPRS_Precision_H">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="11" column="0" colspan="3">
+           <widget class="Line" name="line_5">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </widget>
+          </item>
+          <item row="8" column="1">
+           <widget class="QComboBox" name="cmbFROZENCMPRS_UnitName_H">
+            <item>
+             <property name="text">
+              <string comment="мм" extracomment="мм">мм</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="м" extracomment="м">м</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="см" extracomment="см">см</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QComboBox" name="cmbFROZENCMPRS_UnitName_DeltaH">
+            <item>
+             <property name="text">
+              <string comment="мм" extracomment="мм">мм</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="м" extracomment="м">м</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="см" extracomment="см">см</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="6" column="2">
+           <widget class="QSpinBox" name="spnFROZENCMPRS_Precision_Ath">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="1">
+           <widget class="QComboBox" name="cmbFROZENCMPRS_UnitName_Ef">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">МПа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">кПа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="13" column="1">
+           <widget class="QComboBox" name="cmbFROZENCMPRS_Plot_Direction_Epsylon">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">вниз</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>вправо</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">вверх</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="7" column="2">
+           <widget class="QSpinBox" name="spnFROZENCMPRS_Precision_mth">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="7" column="0">
+           <widget class="QLabel" name="lblTitle_mth">
+            <property name="text">
+             <string>mth (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="2">
+           <widget class="QSpinBox" name="spnFROZENCMPRS_Precision_mf">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="lblTitle_C_4">
+            <property name="text">
+             <string>ε (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="lblTitle_Fi_7">
+            <property name="text">
+             <string>P (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="1">
+           <widget class="QComboBox" name="cmbFROZENCMPRS_UnitName_mf">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">МПа-1</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">кПа-1</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>см2 / кгс</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="4" column="0">
+           <widget class="QLabel" name="lblTitle_Ef">
+            <property name="text">
+             <string>Ef (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="14" column="0">
+           <widget class="QCheckBox" name="chkFROZENCMPRS_Plot_Legend">
+            <property name="text">
+             <string>Легенда на графиках</string>
+            </property>
+           </widget>
+          </item>
+          <item row="14" column="1">
+           <widget class="QComboBox" name="cmbFROZENCMPRS_Plot_LegendPos">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">сверху слева</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>сверху справа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">снизу слева</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>снизу справа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <spacer name="verticalSpacer_4">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="pgSLUMP">
+      <layout class="QGridLayout" name="gridLayout_11">
+       <item row="0" column="0">
+        <widget class="QGroupBox" name="grpSlump">
+         <property name="title">
+          <string>эксперименты определения параметров просадочности</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_10">
+          <item row="19" column="0">
+           <widget class="QCheckBox" name="chkSLUMP_GraphPLogarithm">
+            <property name="text">
+             <string>Логарифмическая шкала напряжения на графиках</string>
+            </property>
+           </widget>
+          </item>
+          <item row="11" column="0">
+           <widget class="QLabel" name="lblTitle_E50_5">
+            <property name="text">
+             <string>m (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="2">
+           <widget class="QSpinBox" name="spnSLUMP_Precision_Epsylon">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="15" column="1">
+           <widget class="QComboBox" name="cmbSLUMP_Plot_Direction_Epsylon">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">вниз</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>вправо</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">вверх</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="5" column="2">
+           <widget class="QSpinBox" name="spnSLUMP_Precision_DeltaH">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="0">
+           <widget class="QLabel" name="lblTitle_Fi_8">
+            <property name="text">
+             <string>Абс. деформация</string>
+            </property>
+           </widget>
+          </item>
+          <item row="9" column="0">
+           <widget class="QLabel" name="lblTitle_E50_6">
+            <property name="text">
+             <string>Eoed, Ek (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="9" column="1">
+           <widget class="QComboBox" name="cmbSLUMP_UnitName_Eoed">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">МПа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">кПа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QComboBox" name="cmbSLUMP_UnitName_Epsylon">
+            <item>
+             <property name="text">
+              <string comment="д.е." extracomment="д.е.">д.е.</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="%" extracomment="%">%</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLabel" name="label_47">
+            <property name="text">
+             <string>Единицы измерения</string>
+            </property>
+           </widget>
+          </item>
+          <item row="14" column="0">
+           <widget class="QLabel" name="lblTitle_ExperimentData_Pressure_16">
+            <property name="text">
+             <string>Давлeние/напряжение на графиках</string>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="1">
+           <widget class="QComboBox" name="cmbSLUMP_UnitName_DeltaH">
+            <item>
+             <property name="text">
+              <string comment="мм" extracomment="мм">мм</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="м" extracomment="м">м</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="см" extracomment="см">см</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="18" column="0">
+           <widget class="QCheckBox" name="chkSLUMP_Plot_Legend">
+            <property name="text">
+             <string>Легенда на графиках</string>
+            </property>
+           </widget>
+          </item>
+          <item row="10" column="0">
+           <widget class="QLabel" name="lblTitle_m0_2">
+            <property name="text">
+             <string>m0 (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="16" column="0">
+           <widget class="QLabel" name="lblTitle_ExperimentData_Pressure_17">
+            <property name="text">
+             <string>Направление оси коэф. пористости</string>
+            </property>
+           </widget>
+          </item>
+          <item row="13" column="0" colspan="3">
+           <widget class="Line" name="line_6">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </widget>
+          </item>
+          <item row="6" column="2">
+           <widget class="QSpinBox" name="spnSLUMP_Precision_e_porist">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="6" column="0">
+           <widget class="QLabel" name="lblTitle_e_porist_3">
+            <property name="text">
+             <string>коэф. пористости</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="2">
+           <widget class="QSpinBox" name="spnSLUMP_Precision_P">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="2">
+           <widget class="QLabel" name="label_48">
+            <property name="text">
+             <string>Число знаков после запятой</string>
+            </property>
+           </widget>
+          </item>
+          <item row="9" column="2">
+           <widget class="QSpinBox" name="spnSLUMP_Precision_Eoed">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="14" column="1">
+           <widget class="QComboBox" name="cmbSLUMP_Plot_UnitName_Pressure">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">МПа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">кПа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="18" column="1">
+           <widget class="QComboBox" name="cmbSLUMP_Plot_LegendPos">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">сверху слева</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>сверху справа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">снизу слева</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>снизу справа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="lblTitle_C_5">
+            <property name="text">
+             <string>ε (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="10" column="2">
+           <widget class="QSpinBox" name="spnSLUMP_Precision_m0">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="16" column="1">
+           <widget class="QComboBox" name="cmbSLUMP_Plot_Direction_e_porist">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">вниз</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>вправо</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">вверх</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="6" column="1">
+           <widget class="QComboBox" name="cmbSLUMP_UnitName_e_porist">
+            <item>
+             <property name="text">
+              <string comment="д.е." extracomment="д.е.">д.е.</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="%" extracomment="%">%</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="10" column="1">
+           <widget class="QComboBox" name="cmbSLUMP_UnitName_m0">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">МПа-1</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">кПа-1</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>см2 / кгс</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="15" column="0">
+           <widget class="QLabel" name="lblTitle_ExperimentData_Pressure_18">
+            <property name="text">
+             <string>Направление оси отн. деформации</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QComboBox" name="cmbSLUMP_UnitName_P">
+            <item>
+             <property name="text">
+              <string comment="МПа" extracomment="МПа">МПа</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string comment="кПа" extracomment="кПа">кПа</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="14" column="2">
+           <widget class="QSpinBox" name="spnSLUMP_Plot_Precision_Pressure">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="11" column="2">
+           <widget class="QSpinBox" name="spnSLUMP_Precision_m">
+            <property name="maximum">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="lblTitle_Fi_9">
+            <property name="text">
+             <string>P (в результатах)</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <spacer name="verticalSpacer_3">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>26</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>buttonBox</sender>
+   <signal>accepted()</signal>
+   <receiver>TDialog_ReportParamsValueFormat</receiver>
+   <slot>accept()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>248</x>
+     <y>254</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>157</x>
+     <y>274</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>buttonBox</sender>
+   <signal>rejected()</signal>
+   <receiver>TDialog_ReportParamsValueFormat</receiver>
+   <slot>reject()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>316</x>
+     <y>260</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>286</x>
+     <y>274</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>

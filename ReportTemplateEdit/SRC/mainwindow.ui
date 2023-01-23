@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>505</width>
+    <height>423</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <widget class="QWidget" name="centralWidget">
+   <layout class="QGridLayout" name="gridLayout">
+    <item row="0" column="0">
+     <widget class="QGroupBox" name="groupBox">
+      <property name="title">
+       <string>Список возможных параметров</string>
+      </property>
+      <layout class="QGridLayout" name="gridLayout_2">
+       <item row="3" column="0">
+        <layout class="QHBoxLayout" name="horizontalLayout">
+         <item>
+          <widget class="QCheckBox" name="chkShowTags">
+           <property name="text">
+            <string>Показать тэги</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="chkAutoInsertTag">
+           <property name="text">
+            <string>При выборе параметра автоматически вставлять тэг в шаблон</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item row="6" column="0">
+        <widget class="QTabWidget" name="tabWidget">
+         <property name="styleSheet">
+          <string notr="true">/*
+  QTabBar QToolButton::right-arrow { /* the arrow mark in the tool buttons */
+/*     
+	image: url(:/PICS/Right_m.png);
+  }
+
+  QTabBar QToolButton::left-arrow {
+     
+	image: url(:/PICS/Left_m.png);
+  }
+*/</string>
+         </property>
+         <property name="currentIndex">
+          <number>0</number>
+         </property>
+         <widget class="QWidget" name="tab_6">
+          <attribute name="title">
+           <string>Общие параметры</string>
+          </attribute>
+          <layout class="QGridLayout" name="gridLayout_5">
+           <item row="0" column="0">
+            <widget class="QListWidget" name="lstTags_Common"/>
+           </item>
+           <item row="1" column="0">
+            <widget class="QTableWidget" name="tabTags_Common"/>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="tab_2">
+          <attribute name="title">
+           <string>Трёхосное сжатие</string>
+          </attribute>
+          <layout class="QGridLayout" name="gridLayout_4">
+           <item row="0" column="0">
+            <widget class="QListWidget" name="lstTags_Prs3"/>
+           </item>
+           <item row="1" column="0">
+            <widget class="QTableWidget" name="tabTags_Prs3"/>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="tab_3">
+          <attribute name="title">
+           <string>Компр. сжатие</string>
+          </attribute>
+          <layout class="QGridLayout" name="gridLayout_6">
+           <item row="0" column="0">
+            <widget class="QListWidget" name="lstTags_Cmprs"/>
+           </item>
+           <item row="1" column="0">
+            <widget class="QTableWidget" name="tabTags_Cmprs"/>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="tab_4">
+          <attribute name="title">
+           <string>Однопл. срез</string>
+          </attribute>
+          <layout class="QGridLayout" name="gridLayout_7">
+           <item row="0" column="0">
+            <widget class="QListWidget" name="lstTags_Shear"/>
+           </item>
+           <item row="1" column="0">
+            <widget class="QTableWidget" name="tabTags_Shear"/>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="tab_7">
+          <attribute name="title">
+           <string>Компр. сж. мерзл.</string>
+          </attribute>
+          <layout class="QGridLayout" name="gridLayout_9">
+           <item row="0" column="0">
+            <widget class="QListWidget" name="lstTags_FrozenCmprs"/>
+           </item>
+           <item row="1" column="0">
+            <widget class="QTableWidget" name="tabTags_FrozenCmprs"/>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="tab_5">
+          <attribute name="title">
+           <string>Графики</string>
+          </attribute>
+          <layout class="QGridLayout" name="gridLayout_8">
+           <item row="0" column="0">
+            <widget class="QListWidget" name="lstTags_Graph"/>
+           </item>
+           <item row="1" column="0">
+            <widget class="QTableWidget" name="tabTags_Graph"/>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="tab">
+          <attribute name="title">
+           <string>Все параметры</string>
+          </attribute>
+          <layout class="QGridLayout" name="gridLayout_3">
+           <item row="0" column="0">
+            <widget class="QListWidget" name="lstTags"/>
+           </item>
+           <item row="1" column="0">
+            <widget class="QTableWidget" name="tabTags"/>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menuBar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>505</width>
+     <height>18</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menu">
+    <property name="title">
+     <string>Файл</string>
+    </property>
+    <addaction name="actOpen"/>
+    <addaction name="actExit"/>
+   </widget>
+   <addaction name="menu"/>
+  </widget>
+  <widget class="QToolBar" name="mainToolBar">
+   <attribute name="toolBarArea">
+    <enum>TopToolBarArea</enum>
+   </attribute>
+   <attribute name="toolBarBreak">
+    <bool>false</bool>
+   </attribute>
+   <addaction name="actOpen"/>
+   <addaction name="actExit"/>
+  </widget>
+  <widget class="QStatusBar" name="statusBar"/>
+  <action name="actOpen">
+   <property name="icon">
+    <iconset resource="../../../SRC/pics.qrc">
+     <normaloff>:/PICS/FILE_Open_m.png</normaloff>:/PICS/FILE_Open_m.png</iconset>
+   </property>
+   <property name="text">
+    <string>Открыть файл с данными</string>
+   </property>
+  </action>
+  <action name="actExit">
+   <property name="icon">
+    <iconset resource="../../../SRC/pics.qrc">
+     <normaloff>:/PICS/exit.png</normaloff>:/PICS/exit.png</iconset>
+   </property>
+   <property name="text">
+    <string>Выход</string>
+   </property>
+  </action>
+  <action name="actSave">
+   <property name="icon">
+    <iconset resource="../../../SRC/pics.qrc">
+     <normaloff>:/PICS/FILE_Save_m.png</normaloff>:/PICS/FILE_Save_m.png</iconset>
+   </property>
+   <property name="text">
+    <string>Сохранить результаты</string>
+   </property>
+  </action>
+  <action name="actFinish">
+   <property name="icon">
+    <iconset resource="../../../SRC/pics.qrc">
+     <normaloff>:/PICS/Ok_2.png</normaloff>:/PICS/Ok_2.png</iconset>
+   </property>
+   <property name="text">
+    <string>Завершить ввод тегов</string>
+   </property>
+   <property name="toolTip">
+    <string>Завершить ввод тегов</string>
+   </property>
+  </action>
+ </widget>
+ <layoutdefault spacing="6" margin="11"/>
+ <resources>
+  <include location="../../../SRC/pics.qrc"/>
+ </resources>
+ <connections/>
+</ui>

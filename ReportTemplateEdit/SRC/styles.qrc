@@ -1,0 +1,37 @@
+<RCC>
+    <qresource prefix="/styles">
+        <file>styles/green.qss</file>
+        <file>styles/old.qss</file>
+    </qresource>
+    <qresource prefix="/">
+        <file>icons/add-scheme.png</file>
+        <file>icons/add.png</file>
+        <file>icons/arrow-down.png</file>
+        <file>icons/arrow-up.png</file>
+        <file>icons/compression.png</file>
+        <file>icons/device_medium.png</file>
+        <file>icons/device_small.png</file>
+        <file>icons/down_bar.png</file>
+        <file>icons/down_nobar.png</file>
+        <file>icons/edit.png</file>
+        <file>icons/folder-open.png</file>
+        <file>icons/gauge.png</file>
+        <file>icons/hole.png</file>
+        <file>icons/nextstep.png</file>
+        <file>icons/open-excel.png</file>
+        <file>icons/pause.png</file>
+        <file>icons/point.png</file>
+        <file>icons/progressgeo_logo.ico</file>
+        <file>icons/record.png</file>
+        <file>icons/remove-scheme.png</file>
+        <file>icons/remove.png</file>
+        <file>icons/spin-down.png</file>
+        <file>icons/spin-up.png</file>
+        <file>icons/start.png</file>
+        <file>icons/stop.png</file>
+        <file>icons/triaxial.png</file>
+        <file>icons/up_bar.png</file>
+        <file>icons/up_nobar.png</file>
+        <file>icons/x.png</file>
+    </qresource>
+</RCC>

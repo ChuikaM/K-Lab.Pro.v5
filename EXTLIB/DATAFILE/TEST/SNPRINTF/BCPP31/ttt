@@ -1,0 +1,22 @@
+MAKE Version 3.6  Copyright (c) 1992 Borland International
+
+Available memory 15728640 bytes
+
+        bcc -c -ml -P -DPREFER_PORTABLE_SNPRINTF -I.. -otest.obj ..\test.cpp
+Borland C++  Version 3.1 Copyright (c) 1992 Borland International
+..\test.cpp:
+Warning ..\test.cpp 128: Condition is always false in function main(int,char * *)
+Warning ..\test.cpp 138: Unreachable code in function main(int,char * *)
+Warning ..\test.cpp 654: Condition is always false in function main(int,char * *)
+Warning ..\test.cpp 689: 'len3' is assigned a value that is never used in function main(int,char * *)
+
+        Available memory 3944780
+        bcc  -etest.exe test.obj ..\..\..\BIN\BCPP31\snprintf.obj
+Borland C++  Version 3.1 Copyright (c) 1992 Borland International
+Turbo Link  Version 5.1 Copyright (c) 1992 Borland International
+Error: Undefined symbol snprintf(char far*,unsigned int,const char far*,...) in module ..\test.cpp
+Error: Undefined symbol vsnprintf(char far*,unsigned int,const char far*,void far*) in module ..\test.cpp
+
+        Available memory 4253644
+
+** error 1 ** deleting test.exe

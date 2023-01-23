@@ -1,0 +1,79 @@
+EXCEPTION_ACCESS_VIOLATION occurred at 0x00404c1d.
+
+To debug in Visual Studio...
+1. Select menu item File->Open Project
+2. Change 'Files of type' to 'Executable Files'
+3. Open this executable.
+4. Select menu item Debug->Start
+
+Alternatively, set the environment variable 
+UNIT_TESTING_DEBUG to 1 and rebuild this executable, 
+then click 'Debug' in the popup dialog box.
+
+0x2 != 0x1
+ERROR: ..\SRC\test.c:133 Failure!
+0x3 != 0x1
+ERROR: ..\SRC\test.c:156 Failure!
+0x5 != 0x8
+ERROR: ..\SRC\test.c:612 Failure!
+0x0 != 0x7
+ERROR: ..\SRC\test.c:754 Failure!
+0x0 == 0x0
+ERROR: ..\SRC\test.c:799 Failure!
+0x0 != 0x1
+ERROR: ..\SRC\test.c:847 Failure!
+0x0 != 0x8
+ERROR: ..\SRC\test.c:895 Failure!
+0x9 != 0x8
+ERROR: ..\SRC\test.c:958 Failure!
+0xb != 0xa
+ERROR: ..\SRC\test.c:1028 Failure!
+10 out of 30 tests failed!
+    datafile_create_test_2
+    datafile_create_test_3
+    datafile_create_test_4
+    datafile_noexist_line_test_01
+    datafile_fileopen_test
+    datafile_no_opened_file_test_01
+    datafile_no_opened_file_test_02
+    datafile_no_opened_file_test_03
+    datafile_go_BOF_error_test
+    datafile_rdline_cant_copy_error_test
+Blocks allocated...
+  0x00860f48 : ..\..\datafile.c:126
+  0x00864760 : ..\..\datafile.c:126
+  0x00861230 : ..\..\datafile.c:144
+  0x00864a48 : ..\..\datafile.c:152
+  0x00864bc8 : ..\..\datafile.c:160
+  0x00864ce0 : ..\..\datafile.c:168
+  0x00865118 : ..\..\datafile.c:126
+  0x00865400 : ..\..\datafile.c:144
+  0x00865580 : ..\..\datafile.c:152
+  0x00865700 : ..\..\datafile.c:160
+  0x00865818 : ..\..\datafile.c:168
+  0x00865c50 : ..\..\datafile.c:126
+  0x00865f38 : ..\..\datafile.c:144
+  0x008660b8 : ..\..\datafile.c:152
+  0x00866238 : ..\..\datafile.c:160
+  0x00866350 : ..\..\datafile.c:168
+  0x00866788 : ..\..\datafile.c:126
+  0x00866a70 : ..\..\datafile.c:144
+  0x00866bf0 : ..\..\datafile.c:152
+  0x00866d70 : ..\..\datafile.c:160
+  0x00866e88 : ..\..\datafile.c:168
+  0x008672c0 : ..\..\datafile.c:126
+  0x008675a8 : ..\..\datafile.c:144
+  0x00867728 : ..\..\datafile.c:152
+  0x008678a8 : ..\..\datafile.c:160
+  0x008679c0 : ..\..\datafile.c:168
+  0x00867df8 : ..\..\datafile.c:126
+  0x008680e0 : ..\..\datafile.c:144
+  0x00868260 : ..\..\datafile.c:152
+  0x008683e0 : ..\..\datafile.c:160
+  0x008684f8 : ..\..\datafile.c:168
+  0x00868930 : ..\..\datafile.c:126
+  0x00868c18 : ..\..\datafile.c:144
+  0x00868d98 : ..\..\datafile.c:152
+  0x00868f18 : ..\..\datafile.c:160
+  0x00869030 : ..\..\datafile.c:168
+ERROR: run_tests leaked 36 block(s)

@@ -1,0 +1,1704 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DialogTestMain_Proba</class>
+ <widget class="QDialog" name="DialogTestMain_Proba">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1129</width>
+    <height>833</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Dialog</string>
+  </property>
+  <layout class="QGridLayout" name="gridLayout" columnstretch="0,1">
+   <item row="2" column="0">
+    <widget class="QTreeWidget" name="treeWidget">
+     <column>
+      <property name="text">
+       <string>1</string>
+      </property>
+     </column>
+     <item>
+      <property name="text">
+       <string>Объект 1</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>Объект 2</string>
+      </property>
+      <item>
+       <property name="text">
+        <string>Скважина 2-1</string>
+       </property>
+       <item>
+        <property name="text">
+         <string>Монолит 2-1-1</string>
+        </property>
+       </item>
+      </item>
+      <item>
+       <property name="text">
+        <string>Скважина 2-2</string>
+       </property>
+       <item>
+        <property name="text">
+         <string>Монолит 2-2-1</string>
+        </property>
+       </item>
+      </item>
+      <item>
+       <property name="text">
+        <string>Скважина 2-3</string>
+       </property>
+       <item>
+        <property name="text">
+         <string>Монолит 2-3-1</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>Образец 2-3-1-A</string>
+         </property>
+         <item>
+          <property name="text">
+           <string>Эксперимент 2-3-1-A трёхосное сжатие</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Эксперимент 2-3-1-A измерение плотности</string>
+          </property>
+         </item>
+        </item>
+        <item>
+         <property name="text">
+          <string>Образец 2-3-1-B</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Образец 2-3-1-C</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Образец 2-3-1-D</string>
+         </property>
+        </item>
+       </item>
+       <item>
+        <property name="text">
+         <string>Монолит 2-3-2</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Монолит 2-3-3</string>
+        </property>
+       </item>
+      </item>
+      <item>
+       <property name="text">
+        <string>Скважина 2-4</string>
+       </property>
+      </item>
+     </item>
+     <item>
+      <property name="text">
+       <string>Объект 3</string>
+      </property>
+      <item>
+       <property name="text">
+        <string>Скважина 3-1</string>
+       </property>
+       <item>
+        <property name="text">
+         <string>Монолит 3-1-1</string>
+        </property>
+       </item>
+      </item>
+      <item>
+       <property name="text">
+        <string>Скважина 3-2</string>
+       </property>
+       <item>
+        <property name="text">
+         <string>Монолит 3-2-1</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Монолит 3-2-2</string>
+        </property>
+       </item>
+      </item>
+     </item>
+    </widget>
+   </item>
+   <item row="3" column="0" colspan="2">
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+     <property name="standardButtons">
+      <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
+     </property>
+    </widget>
+   </item>
+   <item row="0" column="1">
+    <widget class="QLabel" name="label">
+     <property name="text">
+      <string>Ниже показано то, что отображается, когда в дереве выбран(а):</string>
+     </property>
+    </widget>
+   </item>
+   <item row="0" column="0" rowspan="2">
+    <widget class="QGroupBox" name="groupBox">
+     <property name="title">
+      <string>Фильтр</string>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="1" rowspan="2">
+    <widget class="QTabWidget" name="tabWidget">
+     <property name="currentIndex">
+      <number>2</number>
+     </property>
+     <widget class="QWidget" name="tab">
+      <attribute name="title">
+       <string>объект</string>
+      </attribute>
+      <layout class="QGridLayout" name="gridLayout_5" rowminimumheight="0,0,0">
+       <item row="0" column="0">
+        <widget class="QGroupBox" name="groupBox_3">
+         <property name="title">
+          <string/>
+         </property>
+         <property name="flat">
+          <bool>true</bool>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_2">
+          <item row="0" column="0">
+           <layout class="QHBoxLayout" name="horizontalLayout" stretch="0,1,0,0">
+            <item>
+             <widget class="QLabel" name="label_4">
+              <property name="maximumSize">
+               <size>
+                <width>40</width>
+                <height>40</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="pixmap">
+               <pixmap>../../DataManager/SRC/PICS/objects_m.png</pixmap>
+              </property>
+              <property name="scaledContents">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_3">
+              <property name="font">
+               <font>
+                <pointsize>12</pointsize>
+               </font>
+              </property>
+              <property name="text">
+               <string>Объект:</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_10">
+              <property name="font">
+               <font>
+                <pointsize>12</pointsize>
+               </font>
+              </property>
+              <property name="text">
+               <string>ID 1411111212</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QGroupBox" name="groupBox_8">
+         <property name="title">
+          <string>Ведомости</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_3">
+          <item row="1" column="1">
+           <widget class="QToolButton" name="toolButton_5">
+            <property name="text">
+             <string>Открыть
+скважину</string>
+            </property>
+            <property name="icon">
+             <iconset>
+              <normaloff>../../DataManager/SRC/PICS/skvazhina05.png</normaloff>../../DataManager/SRC/PICS/skvazhina05.png</iconset>
+            </property>
+            <property name="iconSize">
+             <size>
+              <width>40</width>
+              <height>40</height>
+             </size>
+            </property>
+            <property name="toolButtonStyle">
+             <enum>Qt::ToolButtonTextUnderIcon</enum>
+            </property>
+            <property name="autoRaise">
+             <bool>true</bool>
+            </property>
+            <property name="arrowType">
+             <enum>Qt::NoArrow</enum>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QToolButton" name="toolButton_2">
+            <property name="text">
+             <string>Добавить
+скважину</string>
+            </property>
+            <property name="icon">
+             <iconset>
+              <normaloff>../../DataManager/SRC/PICS/AddSub.png</normaloff>../../DataManager/SRC/PICS/AddSub.png</iconset>
+            </property>
+            <property name="iconSize">
+             <size>
+              <width>40</width>
+              <height>40</height>
+             </size>
+            </property>
+            <property name="toolButtonStyle">
+             <enum>Qt::ToolButtonTextUnderIcon</enum>
+            </property>
+            <property name="autoRaise">
+             <bool>true</bool>
+            </property>
+            <property name="arrowType">
+             <enum>Qt::NoArrow</enum>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="0" colspan="4">
+           <widget class="QTableWidget" name="tableWidget">
+            <row>
+             <property name="text">
+              <string/>
+             </property>
+            </row>
+            <row>
+             <property name="text">
+              <string/>
+             </property>
+            </row>
+            <row>
+             <property name="text">
+              <string/>
+             </property>
+            </row>
+            <row>
+             <property name="text">
+              <string/>
+             </property>
+            </row>
+            <row>
+             <property name="text">
+              <string/>
+             </property>
+            </row>
+            <row>
+             <property name="text">
+              <string/>
+             </property>
+            </row>
+            <row>
+             <property name="text">
+              <string/>
+             </property>
+            </row>
+            <row>
+             <property name="text">
+              <string/>
+             </property>
+            </row>
+            <column>
+             <property name="text">
+              <string>Лаб. № пробы</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>№ скв. (шурфа)</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Глубина отбора образца, м</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Наименование грунта</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Гранулометрический состав (в %)</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>rs</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>r</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>rd</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>n</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>e</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>W</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>G</string>
+             </property>
+            </column>
+            <item row="0" column="0">
+             <property name="text">
+              <string>2-1-1</string>
+             </property>
+            </item>
+            <item row="0" column="1">
+             <property name="text">
+              <string>Скважина 2-1</string>
+             </property>
+            </item>
+            <item row="0" column="2">
+             <property name="text">
+              <string>5</string>
+             </property>
+            </item>
+            <item row="0" column="5">
+             <property name="text">
+              <string>2,1</string>
+             </property>
+            </item>
+            <item row="1" column="0">
+             <property name="text">
+              <string>2-2-1</string>
+             </property>
+            </item>
+            <item row="1" column="1">
+             <property name="text">
+              <string>Скважина 2-2</string>
+             </property>
+            </item>
+            <item row="1" column="2">
+             <property name="text">
+              <string>5</string>
+             </property>
+            </item>
+            <item row="1" column="5">
+             <property name="text">
+              <string>2,5</string>
+             </property>
+            </item>
+            <item row="2" column="0">
+             <property name="text">
+              <string>2-3-1</string>
+             </property>
+            </item>
+            <item row="2" column="1">
+             <property name="text">
+              <string>Скважина 2-3</string>
+             </property>
+            </item>
+            <item row="2" column="2">
+             <property name="text">
+              <string>5</string>
+             </property>
+            </item>
+            <item row="2" column="5">
+             <property name="text">
+              <string>2,1</string>
+             </property>
+            </item>
+            <item row="3" column="0">
+             <property name="text">
+              <string>2-3-2</string>
+             </property>
+            </item>
+            <item row="3" column="1">
+             <property name="text">
+              <string>Скважина 2-3</string>
+             </property>
+            </item>
+            <item row="3" column="2">
+             <property name="text">
+              <string>10</string>
+             </property>
+            </item>
+            <item row="3" column="5">
+             <property name="text">
+              <string>2,2</string>
+             </property>
+            </item>
+            <item row="4" column="0">
+             <property name="text">
+              <string>2-3-3</string>
+             </property>
+            </item>
+            <item row="4" column="1">
+             <property name="text">
+              <string>Скважина 2-3</string>
+             </property>
+            </item>
+            <item row="4" column="2">
+             <property name="text">
+              <string>15</string>
+             </property>
+            </item>
+            <item row="4" column="5">
+             <property name="text">
+              <string>1,879</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QGroupBox" name="groupBox_2">
+         <property name="title">
+          <string>Общие данные</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_4">
+          <item row="0" column="0" colspan="2">
+           <widget class="QLabel" name="label_2">
+            <property name="text">
+             <string>Идентификатор</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="2" colspan="2">
+           <widget class="QLabel" name="label_8">
+            <property name="text">
+             <string>ID 1411111212</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_5">
+            <property name="text">
+             <string>Название</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1" colspan="3">
+           <widget class="QLineEdit" name="lineEdit_2"/>
+          </item>
+          <item row="1" column="4" rowspan="4">
+           <widget class="QToolButton" name="toolButton">
+            <property name="text">
+             <string>Редакти-
+ровать</string>
+            </property>
+            <property name="icon">
+             <iconset>
+              <normaloff>../../DataManager/SRC/PICS/Edit_m.png</normaloff>../../DataManager/SRC/PICS/Edit_m.png</iconset>
+            </property>
+            <property name="iconSize">
+             <size>
+              <width>50</width>
+              <height>60</height>
+             </size>
+            </property>
+            <property name="toolButtonStyle">
+             <enum>Qt::ToolButtonTextUnderIcon</enum>
+            </property>
+            <property name="autoRaise">
+             <bool>true</bool>
+            </property>
+            <property name="arrowType">
+             <enum>Qt::NoArrow</enum>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="label_6">
+            <property name="text">
+             <string>Адрес:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1" colspan="3">
+           <widget class="QLineEdit" name="lineEdit"/>
+          </item>
+          <item row="3" column="0" colspan="3">
+           <widget class="QLabel" name="label_7">
+            <property name="text">
+             <string>Всякие разные данные</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="3">
+           <widget class="QLineEdit" name="lineEdit_3"/>
+          </item>
+          <item row="4" column="0" colspan="3">
+           <widget class="QLabel" name="label_9">
+            <property name="text">
+             <string>Всякие разные данные</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="3">
+           <widget class="QLineEdit" name="lineEdit_4"/>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_2">
+      <attribute name="title">
+       <string>скважина (выработка)</string>
+      </attribute>
+      <layout class="QGridLayout" name="gridLayout_9">
+       <item row="0" column="0">
+        <widget class="QGroupBox" name="groupBox_5">
+         <property name="title">
+          <string/>
+         </property>
+         <property name="flat">
+          <bool>true</bool>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_8">
+          <item row="0" column="0">
+           <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="0,1,0,0">
+            <item>
+             <widget class="QLabel" name="label_17">
+              <property name="maximumSize">
+               <size>
+                <width>40</width>
+                <height>40</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="pixmap">
+               <pixmap>../../DataManager/SRC/PICS/skvazhina_m.png</pixmap>
+              </property>
+              <property name="scaledContents">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_18">
+              <property name="font">
+               <font>
+                <pointsize>12</pointsize>
+               </font>
+              </property>
+              <property name="text">
+               <string>Скважина:</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_19">
+              <property name="font">
+               <font>
+                <pointsize>12</pointsize>
+               </font>
+              </property>
+              <property name="text">
+               <string>ID 25456548</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_2">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QGroupBox" name="groupBox_4">
+         <property name="title">
+          <string>Общие данные</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_6">
+          <item row="0" column="0" colspan="2">
+           <widget class="QLabel" name="label_11">
+            <property name="text">
+             <string>Идентификатор</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="2" colspan="2">
+           <widget class="QLabel" name="label_12">
+            <property name="text">
+             <string>ID 25456548</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_13">
+            <property name="text">
+             <string>Название объекта</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1" colspan="3">
+           <widget class="QLineEdit" name="lineEdit_5"/>
+          </item>
+          <item row="1" column="4" rowspan="4">
+           <widget class="QToolButton" name="toolButton_6">
+            <property name="text">
+             <string>Редакти-
+ровать</string>
+            </property>
+            <property name="icon">
+             <iconset>
+              <normaloff>../../DataManager/SRC/PICS/Edit_m.png</normaloff>../../DataManager/SRC/PICS/Edit_m.png</iconset>
+            </property>
+            <property name="iconSize">
+             <size>
+              <width>50</width>
+              <height>60</height>
+             </size>
+            </property>
+            <property name="toolButtonStyle">
+             <enum>Qt::ToolButtonTextUnderIcon</enum>
+            </property>
+            <property name="autoRaise">
+             <bool>true</bool>
+            </property>
+            <property name="arrowType">
+             <enum>Qt::NoArrow</enum>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="label_14">
+            <property name="text">
+             <string>Описание скважины</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1" colspan="3">
+           <widget class="QLineEdit" name="lineEdit_6"/>
+          </item>
+          <item row="3" column="0" colspan="3">
+           <widget class="QLabel" name="label_15">
+            <property name="text">
+             <string>Всякие разные данные</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="3">
+           <widget class="QLineEdit" name="lineEdit_7"/>
+          </item>
+          <item row="4" column="0" colspan="3">
+           <widget class="QLabel" name="label_16">
+            <property name="text">
+             <string>Всякие разные данные</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="3">
+           <widget class="QLineEdit" name="lineEdit_8"/>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QGroupBox" name="groupBox_9">
+         <property name="title">
+          <string>Ведомости</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_7">
+          <item row="0" column="0" colspan="4">
+           <widget class="QTableWidget" name="tableWidget_2">
+            <row>
+             <property name="text">
+              <string/>
+             </property>
+            </row>
+            <row>
+             <property name="text">
+              <string/>
+             </property>
+            </row>
+            <row>
+             <property name="text">
+              <string/>
+             </property>
+            </row>
+            <column>
+             <property name="text">
+              <string>Лаб. № пробы</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Глубина отбора образца, м</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Наименование грунта</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Гранулометрический состав (в %)</string>
+             </property>
+             <property name="textAlignment">
+              <set>AlignCenter</set>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>rs</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>r</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>rd</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>n</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>e</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>W</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>G</string>
+             </property>
+            </column>
+            <item row="0" column="0">
+             <property name="text">
+              <string>2-3-1</string>
+             </property>
+            </item>
+            <item row="0" column="1">
+             <property name="text">
+              <string>5</string>
+             </property>
+            </item>
+            <item row="0" column="4">
+             <property name="text">
+              <string>2,1</string>
+             </property>
+            </item>
+            <item row="1" column="0">
+             <property name="text">
+              <string>2-3-2</string>
+             </property>
+            </item>
+            <item row="1" column="1">
+             <property name="text">
+              <string>10</string>
+             </property>
+            </item>
+            <item row="1" column="4">
+             <property name="text">
+              <string>2,2</string>
+             </property>
+            </item>
+            <item row="2" column="0">
+             <property name="text">
+              <string>2-3-3</string>
+             </property>
+            </item>
+            <item row="2" column="1">
+             <property name="text">
+              <string>15</string>
+             </property>
+            </item>
+            <item row="2" column="4">
+             <property name="text">
+              <string>1,879</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QToolButton" name="toolButton_7">
+            <property name="text">
+             <string>Добавить
+монолит</string>
+            </property>
+            <property name="icon">
+             <iconset>
+              <normaloff>../../DataManager/SRC/PICS/AddSub.png</normaloff>../../DataManager/SRC/PICS/AddSub.png</iconset>
+            </property>
+            <property name="iconSize">
+             <size>
+              <width>40</width>
+              <height>40</height>
+             </size>
+            </property>
+            <property name="toolButtonStyle">
+             <enum>Qt::ToolButtonTextUnderIcon</enum>
+            </property>
+            <property name="autoRaise">
+             <bool>true</bool>
+            </property>
+            <property name="arrowType">
+             <enum>Qt::NoArrow</enum>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QToolButton" name="toolButton_9">
+            <property name="text">
+             <string>Открыть
+монолит</string>
+            </property>
+            <property name="icon">
+             <iconset>
+              <normaloff>../../DataManager/SRC/PICS/proba05.png</normaloff>../../DataManager/SRC/PICS/proba05.png</iconset>
+            </property>
+            <property name="iconSize">
+             <size>
+              <width>40</width>
+              <height>40</height>
+             </size>
+            </property>
+            <property name="toolButtonStyle">
+             <enum>Qt::ToolButtonTextUnderIcon</enum>
+            </property>
+            <property name="autoRaise">
+             <bool>true</bool>
+            </property>
+            <property name="arrowType">
+             <enum>Qt::NoArrow</enum>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_3">
+      <attribute name="title">
+       <string>монолит (проба, керн)</string>
+      </attribute>
+      <layout class="QGridLayout" name="gridLayout_13">
+       <item row="0" column="0">
+        <widget class="QGroupBox" name="groupBox_6">
+         <property name="title">
+          <string/>
+         </property>
+         <property name="flat">
+          <bool>true</bool>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_11">
+          <item row="0" column="0">
+           <layout class="QHBoxLayout" name="horizontalLayout_3" stretch="0,1,0,0">
+            <item>
+             <widget class="QLabel" name="label_20">
+              <property name="maximumSize">
+               <size>
+                <width>40</width>
+                <height>40</height>
+               </size>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="pixmap">
+               <pixmap>../../DataManager/SRC/PICS/proba_m.png</pixmap>
+              </property>
+              <property name="scaledContents">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_21">
+              <property name="font">
+               <font>
+                <pointsize>12</pointsize>
+               </font>
+              </property>
+              <property name="text">
+               <string>Монолит:</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_22">
+              <property name="font">
+               <font>
+                <pointsize>12</pointsize>
+               </font>
+              </property>
+              <property name="text">
+               <string>ID 171121</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_3">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+         </layout>
+         <zorder>groupBox_7</zorder>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QGroupBox" name="groupBox_7">
+         <property name="title">
+          <string>Общие данные</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_12">
+          <item row="2" column="1" colspan="3">
+           <widget class="QLineEdit" name="lineEdit_10"/>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_25">
+            <property name="text">
+             <string>Название объекта</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="4" rowspan="4">
+           <widget class="QToolButton" name="toolButton_11">
+            <property name="text">
+             <string>Редакти-
+ровать</string>
+            </property>
+            <property name="icon">
+             <iconset>
+              <normaloff>../../DataManager/SRC/PICS/Edit_m.png</normaloff>../../DataManager/SRC/PICS/Edit_m.png</iconset>
+            </property>
+            <property name="iconSize">
+             <size>
+              <width>50</width>
+              <height>60</height>
+             </size>
+            </property>
+            <property name="toolButtonStyle">
+             <enum>Qt::ToolButtonTextUnderIcon</enum>
+            </property>
+            <property name="autoRaise">
+             <bool>true</bool>
+            </property>
+            <property name="arrowType">
+             <enum>Qt::NoArrow</enum>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="2" colspan="2">
+           <widget class="QLabel" name="label_24">
+            <property name="text">
+             <string>ID 171121</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="3">
+           <widget class="QLineEdit" name="lineEdit_12"/>
+          </item>
+          <item row="3" column="3">
+           <widget class="QLineEdit" name="lineEdit_11"/>
+          </item>
+          <item row="4" column="0" colspan="3">
+           <widget class="QLabel" name="label_28">
+            <property name="text">
+             <string>Грунт</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="label_26">
+            <property name="text">
+             <string>Описание скважины</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1" colspan="3">
+           <widget class="QLineEdit" name="lineEdit_9"/>
+          </item>
+          <item row="0" column="0" colspan="2">
+           <widget class="QLabel" name="label_23">
+            <property name="text">
+             <string>Идентификатор</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0" colspan="3">
+           <widget class="QLabel" name="label_27">
+            <property name="text">
+             <string>Глубина отбора</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QGroupBox" name="groupBox_10">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>0</height>
+          </size>
+         </property>
+         <property name="title">
+          <string>Ведомости</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_14">
+          <item row="0" column="0">
+           <widget class="QTabWidget" name="tabWidget_2">
+            <property name="currentIndex">
+             <number>1</number>
+            </property>
+            <widget class="QWidget" name="tab_5">
+             <attribute name="title">
+              <string>Tab 1</string>
+             </attribute>
+             <layout class="QGridLayout" name="gridLayout_10">
+              <item row="0" column="0">
+               <widget class="QTableWidget" name="tableWidget_3">
+                <row>
+                 <property name="text">
+                  <string/>
+                 </property>
+                </row>
+                <row>
+                 <property name="text">
+                  <string/>
+                 </property>
+                </row>
+                <row>
+                 <property name="text">
+                  <string/>
+                 </property>
+                </row>
+                <column>
+                 <property name="text">
+                  <string>Лаб. № пробы</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Глубина отбора образца, м</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Наименование грунта</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Гранулометрический состав (в %)</string>
+                 </property>
+                 <property name="textAlignment">
+                  <set>AlignCenter</set>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>rs</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>r</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>rd</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>n</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>e</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>W</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>G</string>
+                 </property>
+                </column>
+                <item row="0" column="0">
+                 <property name="text">
+                  <string>2-3-1</string>
+                 </property>
+                </item>
+                <item row="0" column="1">
+                 <property name="text">
+                  <string>5</string>
+                 </property>
+                </item>
+                <item row="0" column="4">
+                 <property name="text">
+                  <string>2,1</string>
+                 </property>
+                </item>
+                <item row="1" column="0">
+                 <property name="text">
+                  <string>2-3-2</string>
+                 </property>
+                </item>
+                <item row="1" column="1">
+                 <property name="text">
+                  <string>10</string>
+                 </property>
+                </item>
+                <item row="1" column="4">
+                 <property name="text">
+                  <string>2,2</string>
+                 </property>
+                </item>
+                <item row="2" column="0">
+                 <property name="text">
+                  <string>2-3-3</string>
+                 </property>
+                </item>
+                <item row="2" column="1">
+                 <property name="text">
+                  <string>15</string>
+                 </property>
+                </item>
+                <item row="2" column="4">
+                 <property name="text">
+                  <string>1,879</string>
+                 </property>
+                </item>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+            <widget class="QWidget" name="tab_6">
+             <attribute name="title">
+              <string>Tab 2</string>
+             </attribute>
+             <widget class="QTableWidget" name="tableWidget_4">
+              <property name="geometry">
+               <rect>
+                <x>10</x>
+                <y>10</y>
+                <width>771</width>
+                <height>331</height>
+               </rect>
+              </property>
+              <row>
+               <property name="text">
+                <string/>
+               </property>
+              </row>
+              <row>
+               <property name="text">
+                <string/>
+               </property>
+              </row>
+              <row>
+               <property name="text">
+                <string/>
+               </property>
+              </row>
+              <row>
+               <property name="text">
+                <string/>
+               </property>
+              </row>
+              <row>
+               <property name="text">
+                <string/>
+               </property>
+              </row>
+              <row>
+               <property name="text">
+                <string/>
+               </property>
+              </row>
+              <row>
+               <property name="text">
+                <string/>
+               </property>
+              </row>
+              <row>
+               <property name="text">
+                <string/>
+               </property>
+              </row>
+              <row>
+               <property name="text">
+                <string/>
+               </property>
+              </row>
+              <row>
+               <property name="text">
+                <string/>
+               </property>
+              </row>
+              <row>
+               <property name="text">
+                <string/>
+               </property>
+              </row>
+              <column>
+               <property name="text">
+                <string>Название параметра</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Обозначение</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Величина</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Ед. изм.</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Источник данных</string>
+               </property>
+              </column>
+              <item row="0" column="0">
+               <property name="text">
+                <string>Плотность частиц грунта</string>
+               </property>
+              </item>
+              <item row="0" column="1">
+               <property name="text">
+                <string>ro1</string>
+               </property>
+              </item>
+              <item row="0" column="2">
+               <property name="text">
+                <string>2,54</string>
+               </property>
+              </item>
+              <item row="0" column="3">
+               <property name="text">
+                <string>г/см3</string>
+               </property>
+              </item>
+              <item row="1" column="0">
+               <property name="text">
+                <string>Плотность грунта</string>
+               </property>
+              </item>
+              <item row="1" column="1">
+               <property name="text">
+                <string>ro2</string>
+               </property>
+              </item>
+              <item row="1" column="2">
+               <property name="text">
+                <string>2,22</string>
+               </property>
+              </item>
+              <item row="1" column="3">
+               <property name="text">
+                <string>г/см3</string>
+               </property>
+              </item>
+              <item row="2" column="0">
+               <property name="text">
+                <string>Плотность сухого грунта</string>
+               </property>
+              </item>
+              <item row="2" column="1">
+               <property name="text">
+                <string>ro3</string>
+               </property>
+              </item>
+              <item row="2" column="2">
+               <property name="text">
+                <string>1,981</string>
+               </property>
+              </item>
+              <item row="2" column="3">
+               <property name="text">
+                <string>г/см3</string>
+               </property>
+              </item>
+              <item row="3" column="0">
+               <property name="text">
+                <string>Пористость </string>
+               </property>
+              </item>
+              <item row="3" column="1">
+               <property name="text">
+                <string>por</string>
+               </property>
+              </item>
+              <item row="3" column="2">
+               <property name="text">
+                <string>11,25</string>
+               </property>
+              </item>
+              <item row="3" column="3">
+               <property name="text">
+                <string>%</string>
+               </property>
+              </item>
+              <item row="4" column="0">
+               <property name="text">
+                <string>Коэф. пористости</string>
+               </property>
+              </item>
+              <item row="4" column="1">
+               <property name="text">
+                <string>k por</string>
+               </property>
+              </item>
+              <item row="4" column="2">
+               <property name="text">
+                <string>0,15</string>
+               </property>
+              </item>
+              <item row="4" column="3">
+               <property name="text">
+                <string>-</string>
+               </property>
+              </item>
+              <item row="5" column="0">
+               <property name="text">
+                <string>Влажность</string>
+               </property>
+              </item>
+              <item row="5" column="1">
+               <property name="text">
+                <string>wl</string>
+               </property>
+              </item>
+              <item row="5" column="2">
+               <property name="text">
+                <string>15,24</string>
+               </property>
+              </item>
+              <item row="5" column="3">
+               <property name="text">
+                <string>%</string>
+               </property>
+              </item>
+             </widget>
+            </widget>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <layout class="QHBoxLayout" name="horizontalLayout_4">
+            <item>
+             <widget class="QToolButton" name="toolButton_8">
+              <property name="text">
+               <string>Добавить
+образец</string>
+              </property>
+              <property name="icon">
+               <iconset>
+                <normaloff>../../DataManager/SRC/PICS/AddSub.png</normaloff>../../DataManager/SRC/PICS/AddSub.png</iconset>
+              </property>
+              <property name="iconSize">
+               <size>
+                <width>40</width>
+                <height>40</height>
+               </size>
+              </property>
+              <property name="toolButtonStyle">
+               <enum>Qt::ToolButtonTextUnderIcon</enum>
+              </property>
+              <property name="autoRaise">
+               <bool>true</bool>
+              </property>
+              <property name="arrowType">
+               <enum>Qt::NoArrow</enum>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QToolButton" name="toolButton_10">
+              <property name="text">
+               <string>Открыть
+монолит</string>
+              </property>
+              <property name="icon">
+               <iconset>
+                <normaloff>../../DataManager/SRC/PICS/proba05.png</normaloff>../../DataManager/SRC/PICS/proba05.png</iconset>
+              </property>
+              <property name="iconSize">
+               <size>
+                <width>40</width>
+                <height>40</height>
+               </size>
+              </property>
+              <property name="toolButtonStyle">
+               <enum>Qt::ToolButtonTextUnderIcon</enum>
+              </property>
+              <property name="autoRaise">
+               <bool>true</bool>
+              </property>
+              <property name="arrowType">
+               <enum>Qt::NoArrow</enum>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QToolButton" name="toolButton_12">
+              <property name="text">
+               <string>Открыть данные
+эксперимента</string>
+              </property>
+              <property name="icon">
+               <iconset>
+                <normaloff>../../DataManager/SRC/PICS/proba05.png</normaloff>../../DataManager/SRC/PICS/proba05.png</iconset>
+              </property>
+              <property name="iconSize">
+               <size>
+                <width>40</width>
+                <height>40</height>
+               </size>
+              </property>
+              <property name="toolButtonStyle">
+               <enum>Qt::ToolButtonTextUnderIcon</enum>
+              </property>
+              <property name="autoRaise">
+               <bool>true</bool>
+              </property>
+              <property name="arrowType">
+               <enum>Qt::NoArrow</enum>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_4">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_4">
+      <attribute name="title">
+       <string>tmp</string>
+      </attribute>
+      <widget class="QToolButton" name="toolButton_4">
+       <property name="geometry">
+        <rect>
+         <x>240</x>
+         <y>260</y>
+         <width>101</width>
+         <height>81</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Добавить
+</string>
+       </property>
+       <property name="icon">
+        <iconset>
+         <normaloff>../../DataManager/SRC/PICS/proba05.png</normaloff>../../DataManager/SRC/PICS/proba05.png</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>40</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="toolButtonStyle">
+        <enum>Qt::ToolButtonTextUnderIcon</enum>
+       </property>
+       <property name="autoRaise">
+        <bool>true</bool>
+       </property>
+       <property name="arrowType">
+        <enum>Qt::NoArrow</enum>
+       </property>
+      </widget>
+      <widget class="QToolButton" name="toolButton_3">
+       <property name="geometry">
+        <rect>
+         <x>120</x>
+         <y>250</y>
+         <width>101</width>
+         <height>81</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Добавить
+монолит</string>
+       </property>
+       <property name="icon">
+        <iconset>
+         <normaloff>../../DataManager/SRC/PICS/proba05.png</normaloff>../../DataManager/SRC/PICS/proba05.png</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>40</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="toolButtonStyle">
+        <enum>Qt::ToolButtonTextUnderIcon</enum>
+       </property>
+       <property name="autoRaise">
+        <bool>true</bool>
+       </property>
+       <property name="arrowType">
+        <enum>Qt::NoArrow</enum>
+       </property>
+      </widget>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>buttonBox</sender>
+   <signal>accepted()</signal>
+   <receiver>DialogTestMain_Proba</receiver>
+   <slot>accept()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>248</x>
+     <y>254</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>157</x>
+     <y>274</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>buttonBox</sender>
+   <signal>rejected()</signal>
+   <receiver>DialogTestMain_Proba</receiver>
+   <slot>reject()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>316</x>
+     <y>260</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>286</x>
+     <y>274</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>

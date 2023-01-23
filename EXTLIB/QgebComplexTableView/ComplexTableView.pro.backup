@@ -1,0 +1,18 @@
+# -------------------------------------------------
+# Project created by QtCreator 2010-01-19T10:08:30
+# -------------------------------------------------
+QT += \
+    core gui xml printsupport
+
+greaterThan (QT_MAJOR_VERSION, 4): QT += widgets
+greaterThan (QT_MAJOR_VERSION, 4): DEFINES += HAVE_QT5
+
+TARGET = ComplexTableView
+TEMPLATE = app
+SOURCES += main.cpp \
+    mainwindow.cpp \
+    qgebcomplextableview.cpp
+HEADERS += mainwindow.h \
+    qgebcomplextableview.h
+
+CONFIG += exceptions

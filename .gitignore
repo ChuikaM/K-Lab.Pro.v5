@@ -1,0 +1,17 @@
+BIN/
+BUILDS/
+DataManager/BIN/
+DataManager/TEST/BIN/
+DataManager/BUILDS/
+ProbaSelect/BIN/
+ProbaSelect/PRJ/ProbaSelect/ProbaSelect.pro.user*
+TESTBIN/
+TESTS/build*
+TESTS/ProbaSelectCall/ProbaSelectCall.pro.user*
+*~lock*
+*.o
+*.zip
+DBUpdater/
+*.pro.user*
+deploy_ligaproc.sh.bak
+

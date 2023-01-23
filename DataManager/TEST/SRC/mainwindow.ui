@@ -1,0 +1,728 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1242</width>
+    <height>1010</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QPushButton, 
+QToolButton,
+QComboBox,
+QComboBox::drop-down {
+    padding: 4px 8px;
+    min-width: 80px;
+	
+    border: 1px solid #66cc99;
+    border-radius: 2px;
+	
+	background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 white, stop:1 #f4f7f4);
+}
+
+QComboBox,
+QComboBox::drop-down {
+	padding: 2px;
+    min-width: 0px;
+}
+
+QComboBox::drop-down {
+    subcontrol-origin: border;
+    subcontrol-position: top right;
+	
+	border-top-left-radius: 0px;
+	border-bottom-left-radius: 0px;
+	
+	min-width: 16px;
+}
+
+QPushButton:hover,
+QToolButton:hover,
+QComboBox:hover,
+QComboBox::drop-down:hover {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #f4f7f4, stop:1 #e6f0e6);
+}
+
+QPushButton:pressed, 
+QPushButton:checked,
+QToolButton:pressed,
+QToolButton:checked {
+	border-width: 2px;
+	border-radius: 3px;
+	
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #f4f7f4, stop:1 #e6f0e6);
+}
+
+QPushButton:disabled,
+QPushButton:disabled,
+QComboBox:disabled,
+QSpinBox:disabled,
+QDoubleSpinBox:disabled,
+QComboBox::drop-down:disabled,
+QLineEdit:disabled {
+	background-color: transparent;
+	border-color: #b8b8b8;
+}
+
+QSpinBox,
+QDoubleSpinBox,
+QLineEdit {
+	border: 1px solid #66cc99;
+    border-radius: 2px;
+	
+	background-color: white;
+	padding: 2px;
+}
+
+QSpinBox::up-button,
+QSpinBox::down-button,
+QDoubleSpinBox::up-button,
+QDoubleSpinBox::down-button {
+	margin: 0px;
+	padding: 2px;
+	min-width: 20px;
+	subcontrol-origin: border;
+	
+	border: 1px solid #66cc99;	
+}
+
+QSpinBox::up-button,
+QDoubleSpinBox::up-button {
+	border-top-right-radius: 2px;
+	/* border-bottom: none; */
+	
+	background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 white, stop:1 #f9fbfa);
+	
+	subcontrol-position: top right;
+	margin-bottom: -1px;
+}
+
+QSpinBox::down-button,
+QDoubleSpinBox::down-button {
+	border-bottom-right-radius: 2px;
+	
+	background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #f9fbfa, stop:1 #f4f7f4);
+	
+	subcontrol-position: bottom right;
+	margin-top: -1px;
+}
+
+QSpinBox::up-button:hover,
+QSpinBox::up-button:pressed,
+QDoubleSpinBox::up-button:hover,
+QDoubleSpinBox::up-button:pressed {
+	background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #f4f7f4, stop:1 #eef5ee);
+}
+
+QSpinBox::down-button:hover,
+QSpinBox::down-button:pressed,
+QDoubleSpinBox::down-button:hover,
+QDoubleSpinBox::down-button:pressed {
+	background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #eef5ee, stop:1 #e6f0e6);
+}
+
+QSpinBox::up-button:pressed,
+QSpinBox::down-button:pressed,
+QDoubleSpinBox::up-button:pressed,
+QDoubleSpinBox::down-button:pressed {
+	border-width: 2px;
+}
+
+QSpinBox::up-button:pressed,
+QDoubleSpinBox::down-button:pressed {
+	border-top-right-radius: 2px;
+}
+
+QSpinBox::down-button:pressed,
+QDoubleSpinBox::down-button:pressed {
+	border-bottom-right-radius: 2px;
+}
+
+QSpinBox::up-button:disabled,
+QSpinBox::down-button:disabled,
+QDoubleSpinBox::up-button:disabled,
+QDoubleSpinBox::down-button:disabled {
+	background-color: transparent;
+	border-color: #b8b8b8;
+}
+
+QSpinBox::up-arrow,
+QDoubleSpinBox::up-arrow {
+    image: url(:/icons/spin-up.png);
+}
+
+QSpinBox::down-arrow,
+QDoubleSpinBox::down-arrow,
+QComboBox::down-arrow {
+    image: url(:/icons/spin-down.png);
+}
+
+QToolButton {
+	min-width: 0px;
+}
+
+InstrumentSelectionView InstrumentButton {
+    background-color: #f4f7f4;
+    
+	border: 2px solid #66cc99;
+    border-radius: 4px;
+	
+	min-width: 300px;
+	min-height: 300px;
+}
+
+InstrumentSelectionView InstrumentButton:hover {
+	background-color: #e6f0e6;
+}
+
+InstrumentSelectionView InstrumentButton:pressed {
+	border-width: 3px;
+}
+
+TestMenu QPushButton,
+SourceMenu QPushButton,
+UnitSetupMenu QPushButton,
+QPushButton#btnGoBack,
+QPushButton#btnGoForward {
+	font-size: 12pt;
+	font-weight: bold;
+	
+	color: #2f4a3c;
+    background-color: #f4f7f4;
+	
+    border: 2px solid #66cc99;
+    border-radius: 4px;
+	
+	padding: 20px;
+	margin: 15px;
+}
+
+TestMenu QPushButton:hover,
+TestMenu QPushButton:checked,
+SourceMenu QPushButton:hover,
+SourceMenu QPushButton:checked,
+UnitSetupMenu QPushButton:hover,
+QPushButton#btnGoBack:hover,
+QPushButton#btnGoForward:hover {
+	background-color: #e6f0e6;
+}
+
+TestMenu QPushButton:pressed,
+TestMenu QPushButton:checked,
+SourceMenu QPushButton:pressed,
+UnitSetupMenu QPushButton:pressed,
+QPushButton#btnGoBack:pressed,
+QPushButton#btnGoForward:pressed {
+	border-width: 3px;
+}
+
+TestMenu QPushButton:disabled,
+UnitSetupMenu QPushButton:disabled,
+QPushButton#btnGoBack:disabled,
+QPushButton#btnGoForward:disabled {
+	border-color: #b8b8b8;
+	color: #b8b8b8;
+}
+
+QPushButton#btnUnload,
+QPushButton#btnReset {
+	font-size: 10pt;
+	font-weight: bold;
+	
+	color: #2f4a3c;
+
+	border: 2px solid;
+    border-radius: 4px;
+	
+    background-color: #f4f7f4;
+	
+	padding: 10px;
+	
+	margin: 5px;
+	margin-top: 0px;
+	margin-bottom: 0px;
+}
+
+QPushButton#btnUnload {
+	background-color: #fffdf1;
+	border-color: #dcda56;	
+}
+
+QPushButton#btnReset {
+	background-color: #fff0ec;
+	border-color: #ff6e5a;
+}
+
+QPushButton#btnUnload:hover {
+	background-color: #fff9d6;
+}
+
+QPushButton#btnReset:hover {
+	background-color: #ffdcd3;
+}
+
+QPushButton#btnUnload:pressed,
+QPushButton#btnReset:pressed {
+	border-width: 3px;
+	border-radius: 5px;
+}
+
+TestMenu QPushButton#btnTriConDrain,
+TestMenu QPushButton#btnModDeform {
+	border-top-right-radius: 0px;
+	border-bottom-right-radius: 0px;
+	border-right-width: 1px;
+	
+	margin-right: 0px;
+}
+
+TestMenu QPushButton#btnTriConNonDrain {
+	border-radius: 0px;
+	border-right-width: 1px;
+	border-left-width: 1px;
+	
+	margin-right: 0px;
+	margin-left: 0px;
+}
+
+TestMenu QPushButton#btnTriNonConNonDrain,
+TestMenu QPushButton#btnConsCoeff {
+	border-top-left-radius: 0px;
+	border-bottom-left-radius: 0px;
+	border-left-width: 1px;
+	
+	margin-left: 0px;	
+}
+
+TestMenu QPushButton#btnCompression {
+	margin-left: 10px;
+	margin-right: 10px;
+}
+
+TestMenu QPushButton#btnTriConDrain:pressed,
+TestMenu QPushButton#btnModDeform:pressed,
+TestMenu QPushButton#btnTriConDrain:checked,
+TestMenu QPushButton#btnModDeform:checked {
+	border-right-width: 2px;
+}
+
+UnitControlDialog QLabel#lblInstructions,
+SourceMenu QLabel#lblSourceInstructions,
+TestMenu QLabel#lblExperimentInstructions,
+SimpleSpecimenEdit QLabel#lblSimpleSpecimenHeader {
+	color: #2f4a3c;
+	background-color: white;
+
+	border: 2px solid #66cc99;
+	border-radius: 8px;
+	
+	margin: 20px;
+	padding: 20px;
+	
+	font-size: 12pt;
+}
+
+DatabaseView QLabel#lblLoadingPrompt {
+	color: #2f4a3c;
+	font-size: 16pt;
+}
+
+TriaxialView QLabel#lblLinearDeform,
+TriaxialView QLabel#lblVolumeDeform,
+TriaxialView QLabel#lblVerticalPressure,
+TriaxialView QLabel#lblCellPressure,
+TriaxialView QLabel#lblPorePressure,
+TriaxialView QLabel#lblCounterPressure,
+CompressionView QLabel#lblDeform,
+CompressionView QLabel#lblPressure,
+UnitControlDialog QLabel#lblToolPosition {
+	font-size: 18pt;
+	padding: -2px;
+	
+	color: #2f4a3c;
+	background-color: white;
+	
+	border: 1px solid #66cc99;
+	border-radius: 2px;
+}
+
+TriaxialView QFrame#lineSep,
+TriaxialView QFrame#lineSep1 {
+	background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(102, 204, 153, 0), stop:0.5 #66cc99, stop:1 rgba(102, 204, 153, 0));
+	border: none;
+	max-width: 1px;
+}
+
+UnitControlDialog QLabel#lblToolPosition {
+	border-top-left-radius: 0px;
+	border-bottom-left-radius: 0px;
+	
+	margin-right: 6px;
+}
+
+UnitControlDialog QToolButton#btnZero {
+	border-top-right-radius: 0px;
+	border-bottom-right-radius: 0px;
+	
+	border-right: none;
+	margin-left: 6px;
+}
+
+InstrumentButton QLabel#titleLabel {
+	font-size: 12pt;
+	font-weight: bold;
+	
+	color: #0d170f;
+}
+
+InstrumentButton QLabel#statusLabel {
+	/* font-size: 12pt; */
+	font-weight: bold;
+	
+	color: #0d170f;
+}
+
+QTabWidget::pane {
+	background-color: #f0f0f0;
+	
+	border: 1px solid #66cc99;
+    border-radius: 2px;
+	
+	position: absolute;
+    top: -1px;
+}
+
+QTabWidget#tabTriaxialPlots::pane {
+	border-top-left-radius: 0px;
+}
+
+QTabWidget#mainTabs::pane,
+QTabWidget#tabSettings::pane {
+	border-radius: 0px;
+	border-left: none;
+	border-right: none;
+	border-bottom: none;
+}
+
+QTabBar::tab {
+	padding: 6px;
+	padding-left: 10px;
+	padding-right: 10px;
+	
+	margin: 2px;
+	margin-left: 0px;
+	margin-bottom: 0px;
+	
+	border: 1px solid #66cc99;
+	border-bottom: none;
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+}
+
+QTabWidget#mainTabs &gt; QTabBar::tab,
+QTabWidget#tabSettings &gt; QTabBar::tab {
+	margin: 1px;
+	margin-top: 2px;
+	margin-bottom: 0px;
+}
+
+QTabBar::tab:selected {
+	background-color: #f0f0f0;
+	border-width: 2px;
+}
+
+/* QTabWidget#mainTabs &gt; QTabBar::close-button { */
+    /* image: url(:/icons/x.png); */
+/* } */
+
+CompressionStepEditor QPushButton#btnStepAdd,
+TestControlButtons QPushButton#btnStart {
+	border-top-right-radius: 0px;
+	border-bottom-right-radius: 0px;
+}
+
+CompressionStepEditor QPushButton#btnStepRemove,
+CompressionStepEditor QPushButton#btnStepUp,
+TestControlButtons QPushButton#btnNext,
+TestControlButtons QPushButton#btnPause {
+	border-radius: 0px;
+	border-left: none;
+}
+
+CompressionStepEditor QPushButton#btnStepDown,
+TestControlButtons QPushButton#btnStop {
+	border-top-left-radius: 0px;
+	border-bottom-left-radius: 0px;
+	border-left: none;
+}
+
+UnitControlDialog QPushButton {
+	border-radius: 4px;
+}
+
+UnitControlDialog QPushButton:checked {
+	border-color: #ff6e5a;
+	background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #f7f4f4, stop:1 #ffdcdb);
+}
+
+QTableView,
+QTreeView {
+	border: 1px solid #66cc99;
+	background-color: white;
+	alternate-background-color: #f8fdf8; 
+	
+	selection-color: white;
+    selection-background-color: #66cc99;
+	
+	gridline-color: #cfe9cf;
+	
+	outline: none;
+}
+
+QHeaderView::section {
+	padding: 4px;
+	
+	background-color: #f8fdf8;
+	border: 1px solid #cfe9cf;
+}
+
+QHeaderView::section:horizontal {
+	border-top: none;
+	border-left: none;
+}
+
+QHeaderView::section:vertical {
+	border-left: none;
+	border-top: none;
+}
+
+QTableView::item,
+QTreeView::item {
+	outline: none;
+}
+
+QTableView::item:selected,
+QTreeView::item:selected,
+QTreeView::item:hover {
+	color: black;
+	outline: none;
+	background-color: #66cc99;
+}
+
+QTableView QTableCornerButton::section {
+	background-color: #f8fdf8;
+	border: 1px solid #cfe9cf;
+	
+	border-top: none;
+	border-left: none;
+}
+
+IndicatorWidget QLabel {
+	color: white;
+	font-weight: bold;
+}
+
+QwtPlotCanvas {
+	background-color: white;
+	border: 1px solid #66cc99;
+	border-radius: 2px;
+}
+
+QSplitter::handle:horizontal {
+	image: url(:/images/splitter-horizontal.png);
+}</string>
+  </property>
+  <widget class="QWidget" name="centralWidget">
+   <layout class="QGridLayout" name="gridLayout" rowstretch="1,0">
+    <item row="0" column="0">
+     <widget class="QSplitter" name="splitter">
+      <property name="orientation">
+       <enum>Qt::Horizontal</enum>
+      </property>
+      <property name="handleWidth">
+       <number>15</number>
+      </property>
+      <widget class="QFrame" name="horizontalFrame">
+       <layout class="QHBoxLayout" name="horizontalLayout_8">
+        <item>
+         <layout class="QVBoxLayout" name="verticalLayout"/>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+    <item row="1" column="0">
+     <widget class="QLabel" name="lblTest1">
+      <property name="text">
+       <string>TextLabel</string>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menuBar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1242</width>
+     <height>18</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuPlugin">
+    <property name="title">
+     <string>Plugin</string>
+    </property>
+    <addaction name="actionConnect"/>
+    <addaction name="actionDisconnect"/>
+    <addaction name="actionAbout"/>
+    <addaction name="actionExit"/>
+   </widget>
+   <widget class="QMenu" name="menuDataBase">
+    <property name="title">
+     <string>DataBase</string>
+    </property>
+    <addaction name="actionDB_Open_Dialog"/>
+    <addaction name="actionDB_Open"/>
+    <addaction name="actionDB_Close"/>
+    <addaction name="actionDB_Dialog_Objects"/>
+    <addaction name="actionNew_DB"/>
+   </widget>
+   <widget class="QMenu" name="menuExperiments">
+    <property name="title">
+     <string>Experiments</string>
+    </property>
+    <addaction name="actionImport"/>
+    <addaction name="actionEnable_Processing"/>
+    <addaction name="actionDisable_Processing"/>
+   </widget>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title">
+     <string>Help</string>
+    </property>
+    <addaction name="actionAbout_2"/>
+   </widget>
+   <addaction name="menuPlugin"/>
+   <addaction name="menuDataBase"/>
+   <addaction name="menuExperiments"/>
+   <addaction name="menuHelp"/>
+  </widget>
+  <widget class="QToolBar" name="mainToolBar">
+   <attribute name="toolBarArea">
+    <enum>TopToolBarArea</enum>
+   </attribute>
+   <attribute name="toolBarBreak">
+    <bool>false</bool>
+   </attribute>
+   <addaction name="actionConnect"/>
+   <addaction name="actionDisconnect"/>
+   <addaction name="actionDB_Open"/>
+   <addaction name="actionDB_Close"/>
+  </widget>
+  <widget class="QStatusBar" name="statusBar"/>
+  <widget class="QToolBar" name="toolBarLogo">
+   <property name="windowTitle">
+    <string>toolBar</string>
+   </property>
+   <attribute name="toolBarArea">
+    <enum>TopToolBarArea</enum>
+   </attribute>
+   <attribute name="toolBarBreak">
+    <bool>false</bool>
+   </attribute>
+  </widget>
+  <action name="actionConnect">
+   <property name="icon">
+    <iconset resource="pics.qrc">
+     <normaloff>:/PICS/progressgeo.png</normaloff>:/PICS/progressgeo.png</iconset>
+   </property>
+   <property name="text">
+    <string>Connect</string>
+   </property>
+  </action>
+  <action name="actionDisconnect">
+   <property name="icon">
+    <iconset resource="pics.qrc">
+     <normaloff>:/PICS/Cancel_2.png</normaloff>:/PICS/Cancel_2.png</iconset>
+   </property>
+   <property name="text">
+    <string>Disconnect</string>
+   </property>
+  </action>
+  <action name="actionAbout">
+   <property name="text">
+    <string>About</string>
+   </property>
+  </action>
+  <action name="actionDB_Open">
+   <property name="icon">
+    <iconset resource="pics.qrc">
+     <normaloff>:/PICS/db_open_2.png</normaloff>:/PICS/db_open_2.png</iconset>
+   </property>
+   <property name="text">
+    <string>DB Open</string>
+   </property>
+  </action>
+  <action name="actionDB_Close">
+   <property name="icon">
+    <iconset resource="pics.qrc">
+     <normaloff>:/PICS/db_close_2a.png</normaloff>:/PICS/db_close_2a.png</iconset>
+   </property>
+   <property name="text">
+    <string>DB Close</string>
+   </property>
+  </action>
+  <action name="actionDB_Open_Dialog">
+   <property name="text">
+    <string>DB Open with Plugin-Dialog</string>
+   </property>
+  </action>
+  <action name="actionExit">
+   <property name="text">
+    <string>Exit</string>
+   </property>
+  </action>
+  <action name="actionDB_Dialog_Objects">
+   <property name="text">
+    <string>DB Dialog Objects</string>
+   </property>
+  </action>
+  <action name="actionImport">
+   <property name="text">
+    <string>Import</string>
+   </property>
+  </action>
+  <action name="actionAbout_2">
+   <property name="text">
+    <string>About</string>
+   </property>
+  </action>
+  <action name="actionEnable_Processing">
+   <property name="text">
+    <string>Enable Processing</string>
+   </property>
+  </action>
+  <action name="actionDisable_Processing">
+   <property name="text">
+    <string>Disable Processing</string>
+   </property>
+  </action>
+  <action name="actionNew_DB">
+   <property name="text">
+    <string>New DB</string>
+   </property>
+  </action>
+ </widget>
+ <layoutdefault spacing="6" margin="11"/>
+ <resources>
+  <include location="pics.qrc"/>
+ </resources>
+ <connections/>
+</ui>

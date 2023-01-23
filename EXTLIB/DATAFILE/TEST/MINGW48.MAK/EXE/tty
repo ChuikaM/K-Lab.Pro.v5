@@ -1,0 +1,61 @@
+test for DataFile
+datafile_create_test_0: Starting test
+datafile_create_test_0: Test completed successfully.
+datafile_create_test_1: Starting test
+datafile_create_test_1: Test completed successfully.
+datafile_create_test_2: Starting test
+datafile_create_test_2: Test failed.
+datafile_create_test_3: Starting test
+datafile_create_test_3: Test failed.
+datafile_create_test_4: Starting test
+datafile_create_test_4: Test failed.
+datafile_noexist_test_01: Starting test
+datafile_noexist_test_01: Test completed successfully.
+datafile_noexist_test_02: Starting test
+datafile_noexist_test_02: Test completed successfully.
+datafile_noexist_test_03: Starting test
+datafile_noexist_test_03: Test completed successfully.
+datafile_noexist_test_04: Starting test
+datafile_noexist_test_04: Test completed successfully.
+datafile_noexist_test_05: Starting test
+datafile_noexist_test_05: Test completed successfully.
+datafile_noexist_test_06: Starting test
+datafile_noexist_test_06: Test completed successfully.
+datafile_noexist_test_07: Starting test
+datafile_noexist_test_07: Test completed successfully.
+datafile_noexist_test_08: Starting test
+datafile_noexist_test_08: Test completed successfully.
+datafile_noexist_test_09: Starting test
+datafile_noexist_test_09: Test completed successfully.
+datafile_noexist_test_10: Starting test
+datafile_noexist_test_10: Test completed successfully.
+datafile_noexist_test_11: Starting test
+datafile_noexist_test_11: Test completed successfully.
+datafile_noexist_test_12: Starting test
+datafile_noexist_test_12: Test completed successfully.
+datafile_noexist_test_13: Starting test
+datafile_noexist_test_13: Test completed successfully.
+datafile_noexist_test_14: Starting test
+datafile_noexist_test_14: Test completed successfully.
+datafile_noexist_line_test_01: Starting test
+datafile_noexist_line_test_01: Test failed.
+datafile_noexist_line_test_02: Starting test
+datafile_noexist_line_test_02: Test completed successfully.
+datafile_noexist_vals_test_01: Starting test
+datafile_noexist_vals_test_01: Test completed successfully.
+datafile_noexist_vals_test_02: Starting test
+datafile_noexist_vals_test_02: Test completed successfully.
+datafile_fileopen_test: Starting test
+datafile_fileopen_test: Test failed.
+datafile_no_opened_file_test_01: Starting test
+datafile_no_opened_file_test_01: Test failed.
+datafile_no_opened_file_test_02: Starting test
+datafile_no_opened_file_test_02: Test failed.
+datafile_no_opened_file_test_03: Starting test
+datafile_no_opened_file_test_03: Test failed.
+datafile_go_BOF_error_test: Starting test
+datafile_go_BOF_error_test: Test failed.
+datafile_rdline_is_void_error_test: Starting test
+datafile_rdline_is_void_error_test: Test completed successfully.
+datafile_rdline_cant_copy_error_test: Starting test
+datafile_rdline_cant_copy_error_test: Test failed.
