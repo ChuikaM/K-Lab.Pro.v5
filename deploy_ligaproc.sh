@@ -11,7 +11,9 @@ PATH_GCC="D:\Qt\Qt5.11.3\Tools\mingw530_32\bin"
 #example D:\Qt\Qt5.11.3\5.11.3\mingw53_32\bin
 PATH_GCC_LIB="D:\Qt\Qt5.11.3\5.11.3\mingw53_32\bin"
 
-WORK_DIR="D:\PROJECTS\ligaproc_project"
+#WORK_DIR="D:\PROJECTS\ligaproc_project"
+WORK_DIR="D:\PROJECTS\ligaproc-github"
+#Сборка должна производиться в папку release рабочей директории
 
 #example Z:\!Производственная\ПО\2. ЛИГА
 #SERVER_DIR="D:\PROJECTS\server_folder\!Производственная\ПО\2.ЛИГА"
