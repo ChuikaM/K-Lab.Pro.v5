@@ -154,6 +154,19 @@
       </widget>
      </item>
      <item>
+      <widget class="QPushButton" name="btnIntervals">
+       <property name="maximumSize">
+        <size>
+         <width>150</width>
+         <height>16777215</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>Интервалы</string>
+       </property>
+      </widget>
+     </item>
+     <item>
       <widget class="QToolButton" name="btnProcessConfig">
        <property name="text">
         <string>...</string>
@@ -1535,7 +1548,7 @@
          <item row="0" column="0">
           <widget class="QStackedWidget" name="stkDiagramms">
            <property name="currentIndex">
-            <number>3</number>
+            <number>2</number>
            </property>
            <widget class="QWidget" name="pageSigmaEpsylon">
             <layout class="QGridLayout" name="gridLayout_4">
@@ -2746,6 +2759,7 @@
   </customwidget>
  </customwidgets>
  <resources>
+  <include location="pics.qrc"/>
   <include location="pics.qrc"/>
  </resources>
  <connections>

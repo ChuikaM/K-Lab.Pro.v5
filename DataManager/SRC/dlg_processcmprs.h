@@ -414,6 +414,7 @@ private slots:
     void on_btnHelp_clicked();
     void on_btnCalcParamE_clicked();
     void on_btnProcessConfig_clicked();
+    void on_btnIntervals_clicked();
 };
 
 

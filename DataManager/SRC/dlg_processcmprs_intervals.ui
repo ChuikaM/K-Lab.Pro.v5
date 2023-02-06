@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DialogProcessCmprsIntervals</class>
+ <widget class="QDialog" name="DialogProcessCmprsIntervals">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>545</width>
+    <height>368</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Dialog</string>
+  </property>
+  <layout class="QGridLayout" name="gridLayout">
+   <item row="0" column="0">
+    <layout class="QVBoxLayout" name="verticalLayout_3">
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayout_3">
+       <item>
+        <widget class="QLabel" name="label">
+         <property name="text">
+          <string>Редактирование расчётных интервалов напряжения</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_2">
+         <item>
+          <widget class="QTableWidget" name="tblObjects">
+           <property name="editTriggers">
+            <set>QAbstractItemView::NoEditTriggers</set>
+           </property>
+           <property name="alternatingRowColors">
+            <bool>true</bool>
+           </property>
+           <property name="selectionMode">
+            <enum>QAbstractItemView::SingleSelection</enum>
+           </property>
+           <property name="selectionBehavior">
+            <enum>QAbstractItemView::SelectRows</enum>
+           </property>
+           <attribute name="horizontalHeaderCascadingSectionResizes">
+            <bool>true</bool>
+           </attribute>
+           <attribute name="horizontalHeaderHighlightSections">
+            <bool>true</bool>
+           </attribute>
+           <row>
+            <property name="text">
+             <string/>
+            </property>
+           </row>
+           <row>
+            <property name="text">
+             <string/>
+            </property>
+           </row>
+           <row>
+            <property name="text">
+             <string/>
+            </property>
+           </row>
+           <row>
+            <property name="text">
+             <string/>
+            </property>
+           </row>
+           <column>
+            <property name="text">
+             <string>No</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>P i-1 (кПа)</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>P i (кПа)</string>
+            </property>
+           </column>
+           <item row="0" column="0">
+            <property name="text">
+             <string>1</string>
+            </property>
+           </item>
+           <item row="0" column="1">
+            <property name="text">
+             <string>0</string>
+            </property>
+           </item>
+           <item row="0" column="2">
+            <property name="text">
+             <string>100</string>
+            </property>
+           </item>
+           <item row="1" column="0">
+            <property name="text">
+             <string>2</string>
+            </property>
+           </item>
+           <item row="1" column="1">
+            <property name="text">
+             <string>100</string>
+            </property>
+           </item>
+           <item row="1" column="2">
+            <property name="text">
+             <string>200</string>
+            </property>
+           </item>
+           <item row="2" column="0">
+            <property name="text">
+             <string>3</string>
+            </property>
+           </item>
+           <item row="2" column="1">
+            <property name="text">
+             <string>200</string>
+            </property>
+           </item>
+           <item row="2" column="2">
+            <property name="text">
+             <string>400</string>
+            </property>
+           </item>
+           <item row="3" column="0">
+            <property name="text">
+             <string>4</string>
+            </property>
+           </item>
+           <item row="3" column="1">
+            <property name="text">
+             <string>400</string>
+            </property>
+           </item>
+           <item row="3" column="2">
+            <property name="text">
+             <string>800</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item>
+          <layout class="QVBoxLayout" name="verticalLayout">
+           <item>
+            <widget class="QPushButton" name="btnEdit">
+             <property name="text">
+              <string>Редакт.</string>
+             </property>
+             <property name="icon">
+              <iconset resource="pics.qrc">
+               <normaloff>:/PICS/Edit.png</normaloff>:/PICS/Edit.png</iconset>
+             </property>
+             <property name="iconSize">
+              <size>
+               <width>20</width>
+               <height>20</height>
+              </size>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnAdd">
+             <property name="text">
+              <string>Добавить</string>
+             </property>
+             <property name="icon">
+              <iconset resource="pics.qrc">
+               <normaloff>:/PICS/Add.png</normaloff>:/PICS/Add.png</iconset>
+             </property>
+             <property name="iconSize">
+              <size>
+               <width>20</width>
+               <height>20</height>
+              </size>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnDel">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="text">
+              <string>Удалить</string>
+             </property>
+             <property name="icon">
+              <iconset resource="pics.qrc">
+               <normaloff>:/PICS/Del.png</normaloff>:/PICS/Del.png</iconset>
+             </property>
+             <property name="iconSize">
+              <size>
+               <width>20</width>
+               <height>20</height>
+              </size>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="verticalSpacer">
+             <property name="orientation">
+              <enum>Qt::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>40</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnSaveToFile">
+             <property name="text">
+              <string>Сохранить в файл</string>
+             </property>
+             <property name="icon">
+              <iconset resource="pics.qrc">
+               <normaloff>:/PICS/FILE_Save_m.png</normaloff>:/PICS/FILE_Save_m.png</iconset>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnLoadFromFile">
+             <property name="text">
+              <string>Загрузить из файла</string>
+             </property>
+             <property name="icon">
+              <iconset resource="pics.qrc">
+               <normaloff>:/PICS/FILE_Open_m.png</normaloff>:/PICS/FILE_Open_m.png</iconset>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnDiscardChanges">
+             <property name="text">
+              <string>Вернуть в соотв.
+ c выгрузкой</string>
+             </property>
+             <property name="icon">
+              <iconset resource="pics.qrc">
+               <normaloff>:/PICS/graph_prepare_05.png</normaloff>:/PICS/graph_prepare_05.png</iconset>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout">
+         <item>
+          <spacer name="horizontalSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnOk">
+           <property name="text">
+            <string>Ok</string>
+           </property>
+           <property name="icon">
+            <iconset resource="pics.qrc">
+             <normaloff>:/PICS/Ok.png</normaloff>:/PICS/Ok.png</iconset>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnCancel">
+           <property name="text">
+            <string>Отмена</string>
+           </property>
+           <property name="icon">
+            <iconset resource="pics.qrc">
+             <normaloff>:/PICS/Cancel.png</normaloff>:/PICS/Cancel.png</iconset>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources>
+  <include location="pics.qrc"/>
+  <include location="pics.qrc"/>
+ </resources>
+ <connections/>
+</ui>

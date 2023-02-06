@@ -1,3 +1,5 @@
+#include <QList>
+
 #include "dlg_processcmprs.h"
 //#include "ui_dialogprocesscmprs.h"
 #include "ui_dlg_processcmprs.h"
@@ -7,6 +9,7 @@
 
 #include "dlg_cfg_process_cmprs.h"
 #include "programm_options.h"
+#include "dlg_processcmprs_intervals.h"
 
 #define BEGIN goto _BEGIN_LABEL; _BEGIN_LABEL
 
@@ -2543,6 +2546,7 @@ void DialogProcessCmprs :: CalcButtonsSetVisible ()
 #ifdef __DELETED_FRAGMENT__
         ui->btnDiagramm4 ->setVisible (true );
 #endif /*__DELETED_FRAGMENT__*/
+        ui->btnIntervals       ->setVisible (false);
     }
     else if (CalcMode == calcmodeE)
     {
@@ -2563,6 +2567,7 @@ void DialogProcessCmprs :: CalcButtonsSetVisible ()
 #ifdef __DELETED_FRAGMENT__
         ui->btnDiagramm4 ->setVisible (false);
 #endif /*__DELETED_FRAGMENT__*/
+        ui->btnIntervals       ->setVisible ( main_editable);
     }
     else if (CalcMode == calcmodeFIC)
     {
@@ -2583,6 +2588,7 @@ void DialogProcessCmprs :: CalcButtonsSetVisible ()
 #ifdef __DELETED_FRAGMENT__
         ui->btnDiagramm4 ->setVisible (false);
 #endif /*__DELETED_FRAGMENT__*/
+        ui->btnIntervals       ->setVisible (false);
     }
     else if (CalcMode == calcmodeALL)
     {
@@ -2603,6 +2609,7 @@ void DialogProcessCmprs :: CalcButtonsSetVisible ()
 #ifdef __DELETED_FRAGMENT__
         ui->btnDiagramm4 ->setVisible (false);
 #endif /*__DELETED_FRAGMENT__*/
+        ui->btnIntervals       ->setVisible ( main_editable);
     }
 }
 /*------------------------------------------------------------------*/
@@ -4945,5 +4952,54 @@ void DialogProcessCmprs :: ShowEoedKAuxLinesInReportPlot ()
 
         ui->pltReport_EoedK->replot ();
     }
+}
+/*------------------------------------------------------------------*/
+
+void DialogProcessCmprs::on_btnIntervals_clicked()
+{
+    // подготовительные действия: проверяем индекс выбранного эксперимента (образца)
+//  int sel_idx = GparhsForCalcAll[SelectedGraphForCalcAll].ObrazecIdxInList;
+    int sel_idx = IndexOfSelectedObrazec;
+    if (sel_idx <  0                            ) return;
+    if (sel_idx >= ProcessDataForObrazcy.count()) return;
+
+    // подготовительные действия: проверяем общее число интервалов
+    int n = ProcessDataForObrazcy[sel_idx].Pressure.count ();
+
+    // защита от повторного рекурсивного вызова
+    static bool is_running = false;
+    if (is_running) return;
+    is_running = true ;
+
+    QList <double> ends_of_intervals;
+    ends_of_intervals.clear ();
+    for (int i=1; i<n; i++)
+    {
+        ends_of_intervals.append (ProcessDataForObrazcy[sel_idx].Pressure.at(i));
+    }
+
+    DialogProcessCmprsIntervals *p_dlg = new DialogProcessCmprsIntervals (this);
+    int dlg_result;
+
+    p_dlg->SetPoints (ends_of_intervals);
+
+    dlg_result = p_dlg->exec ();
+
+    if (dlg_result == QDialog::Accepted)
+    {
+        p_dlg->GetPoints (ends_of_intervals);
+/*
+        QString approx_type_str = p_dlg->ReadParamValue_ApproxType ();
+        NewCalcVal_ApproxType = approx_type_str;
+
+        SlotShowProcessedData ();
+        CalcEoedK_Auto ();
+        SlotRepaintAndRecalc ();
+        RedrawAfterChangeInterval ();
+*/
+    }
+
+    // сброс защиты от повторного вызова
+    is_running = false;
 }
 /*------------------------------------------------------------------*/
