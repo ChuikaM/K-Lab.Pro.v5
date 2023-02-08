@@ -50,6 +50,24 @@ private:
 
     TDBTableProcess_Cmprs ProcessData;
 
+    // структура данных одной точки границы (верхней или нижней) интервала расчёта
+    typedef struct TOneIntervalBorderPoint
+    {
+        int PointIdx; ///< Индекс точки в массиве данных эксперимента (если эта точка
+                      ///< взята оттуда, если же это расчётная точка, то PointIdx = -1)
+
+        double Pressure;    ///< давление (кПа)
+        double Epsylon ;    ///< отн. деформация (д.е.)
+        double deltaH  ;    ///< абс. деформация (мм)
+
+//      double Eoed    ;    ///< Eoed на интервале от предыдущей до текущей точки (кПа)
+//      double KPorist ;    ///< значения в точках на границах ступеней нагружения: коэффициент пористости (д.е.)
+//      double Ek      ;    ///< значения на ступенях нагружения: Ek   на интервале от предыдущей до текущей точки (кПа)
+//      double m0      ;    ///< значения на ступенях нагружения: m0   на интервале от предыдущей до текущей точки (кПа-1)
+    }
+    TOneIntervalBorderPoint;
+
+
     typedef struct TProcessDataForOneObrazec
     {
         bool UsedFlagAll;
@@ -71,6 +89,21 @@ private:
         QVector <double> KPorist ;    ///< значения в точках на границах ступеней нагружения: коэффициент пористости (д.е.)
         QVector <double> Ek      ;    ///< значения на ступенях нагружения: Ek   на интервале от предыдущей до текущей точки (кПа)
         QVector <double> m0      ;    ///< значения на ступенях нагружения: m0   на интервале от предыдущей до текущей точки (кПа-1)
+
+        // !!!ATT!!! данные наборы точек сейчас ещё не заменяют
+        //           приведённые выше массивы PointIdx, Pressure, Epsylon, deltaH.
+        //           Пока что они служат вспомогательным хранилищем значений
+        //           границ. Это сделано для уменьшения объёма переделок при
+        //           переходе к варианту с возможным ручным заданием границ
+        // точки границ интервалов расчёта, получаемые напрямую из данных эксперимента
+        // (по границам ступеней нагружения)
+        QVector <TOneIntervalBorderPoint> IntervalBorderPoints_Original;
+        // текущие используемые точки границ интервалов расчёта
+        // (изначально берутся напрямую из данных эксперимента, но
+        // впоследствии могут быть изменены вручную, например, для
+        // расчётов по экспериментам релаксации)
+        QVector <TOneIntervalBorderPoint> IntervalBorderPoints_Current;
+
 
         double PressureMax;
         double EpsylonMax ;
@@ -139,6 +172,30 @@ private:
     QVector <TProcessDataForOneObrazec> ProcessDataForObrazcy;
 
     bool   GetExperimentDataForObrazec (int obrazcy_list_idx, TProcessDataForOneObrazec *pObrazec);
+
+    // !!!ATT!!! данная функция для копирования набора точек в
+    //           массивы PointIdx, Pressure, Epsylon, deltaH -
+    //           временная - пока сейчас ещё используются эти массивы.
+    //           Пока что они служат вспомогательным хранилищем значений
+    //           границ. Это сделано для уменьшения объёма переделок при
+    //           переходе к варианту с возможным ручным заданием границ
+    // Копирование набора точек интервала в массивы, которые в текущей
+    // версии непосредственно используются для отображения расчётов и др.
+    void CopyCurrentIntervalBorderPointsToArrays (TProcessDataForOneObrazec *pObrazec)
+    {
+         pObrazec->PointIdx.clear ();
+         pObrazec->Pressure.clear ();
+         pObrazec->Epsylon .clear ();
+         pObrazec->deltaH  .clear ();
+
+         for (int i=0; i<pObrazec->IntervalBorderPoints_Current.count(); i++)
+         {
+             pObrazec->PointIdx.append (pObrazec->IntervalBorderPoints_Current.at(i).PointIdx);
+             pObrazec->Pressure.append (pObrazec->IntervalBorderPoints_Current.at(i).Pressure);
+             pObrazec->Epsylon .append (pObrazec->IntervalBorderPoints_Current.at(i).Epsylon );
+             pObrazec->deltaH  .append (pObrazec->IntervalBorderPoints_Current.at(i).deltaH  );
+         }
+    }
 
 
 //  double NewCalcVal_Fi ;

@@ -56,6 +56,13 @@ void DialogProcessCmprsIntervals :: SetPoints (QList <double> a_Points)
     m_ShowCurrentState ();
 }
 
+/// Получить результат - введённый пользователем/отредактированный
+/// массив границ конца интервалов
+void DialogProcessCmprsIntervals :: GetPoints (QList <double> &a_Points)
+{
+    a_Points = m_Points;
+}
+
 /// Вспомогательная функция:
 /// Подготовка (первоначальная инициализация) таблицы,
 /// в которой отображаются текущие интервалы

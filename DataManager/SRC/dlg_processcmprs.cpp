@@ -793,7 +793,7 @@ BEGIN:
     {
         QColor trend_color = QColor ();
 
-        // простановка образцам галочек "использован при расчёте всех параметров"
+        // простановка образцам галочек "использован при расчёте параметров"
         used_flag_all = false;
 
         int  obrazec_idx = Obrazcy.at(i).ID;
@@ -802,9 +802,9 @@ BEGIN:
         if      (obrazec_idx == ProcessData.USED_EXP.ExpID) used_flag_all = true;
         // Считывание цвета отображения данных образца на графике
         if      (obrazec_idx == ProcessData.USED_EXP.ExpID) trend_color = ProcessData.USED_EXP.TrendColor;
-        // заполнение признака использования данного образца в расчёте Fi, C
+        // заполнение признака использования данного образца в расчёте
         ProcessDataForObrazcy[i].UsedFlagAll = used_flag_all;
-        // Отображения на чекбоксе признака использования в расчёте Fi, C
+        // Отображения на чекбоксе признака использования в расчёте
         QWidget *used_flag_item = ui->tableWidget->cellWidget (i, 1);
         if (!used_flag_item) continue;
         QLabel *used_flag_label = qobject_cast <QLabel*> (used_flag_item->layout()->itemAt(0)->widget());
@@ -1640,8 +1640,12 @@ BEGIN:
         double smooth_epsylon  [n];
         for (int j=0; j<n; j++)
         {
+/*
             smooth_pressure [j] = pObrazec->Pressure [j];
             smooth_epsylon  [j] = pObrazec->Epsylon  [j];
+*/
+            smooth_pressure [j] = pObrazec->IntervalBorderPoints_Original[j].Pressure;
+            smooth_epsylon  [j] = pObrazec->IntervalBorderPoints_Original[j].Epsylon ;
             pSmoothedCalcExperimentData->SetDataPointArray (smooth_pressure, smooth_epsylon , n);
         }
     }
@@ -2836,11 +2840,19 @@ bool DialogProcessCmprs :: GetExperimentDataForObrazec (int obrazcy_list_idx, TP
     QVector <DataPoint_OedometricCompression> *p_data = pExperimentData->GetData ();
 
 //  pObrazec->FirstCTCPoint = -1;
-
+/*
     pObrazec->PointIdx.append (-1 );
     pObrazec->Pressure.append (0.0);
     pObrazec->Epsylon .append (0.0);
     pObrazec->deltaH  .append (0.0);
+*/
+    TOneIntervalBorderPoint interval_border_point;
+
+    interval_border_point.PointIdx = -1 ;
+    interval_border_point.Pressure = 0.0;
+    interval_border_point.Epsylon  = 0.0;
+    interval_border_point.deltaH   = 0.0;
+    pObrazec->IntervalBorderPoints_Original.append (interval_border_point);
 
     int step_curr = 0;
     int step_next = 0;
@@ -2869,14 +2881,32 @@ bool DialogProcessCmprs :: GetExperimentDataForObrazec (int obrazcy_list_idx, TP
         if (!store_point) continue;
 
         // собственно запись данных для обработки
+/*
         pObrazec->PointIdx.append (i);
         pObrazec->Pressure.append (p_data->at(i).VerticalPress_kPa);
         pObrazec->Epsylon .append (p_data->at(i).Epsylon1         );
 //      pObrazec->deltaH  .append (p_data->at(i).VerticalDeformation_mm);    // !!!ATT!!! в исходных данных поля VerticalDeformation_mm могут оказаться незаполненными
         pObrazec->deltaH  .append (p_data->at(i).Epsylon1 * pObrazec->ObrazecHeight * 1000.0); // расчёт абс. деформации в мм через отн. деформацию и начальную высоту в м
+*/
+        interval_border_point.PointIdx = i;
+        interval_border_point.Pressure = p_data->at(i).VerticalPress_kPa;
+        interval_border_point.Epsylon  = p_data->at(i).Epsylon1         ;
+        interval_border_point.deltaH   = p_data->at(i).Epsylon1 * pObrazec->ObrazecHeight * 1000.0; // расчёт абс. деформации в мм через отн. деформацию и начальную высоту в м
+        pObrazec->IntervalBorderPoints_Original.append (interval_border_point);
     }
 
-    // нахождение максимальных зеачений Pressure и Epsylon
+    // копирование данных по границам интервалов из оригинального набора в текущий используемый
+    if (pObrazec->IntervalBorderPoints_Current.count() <= 0)
+    {
+        // копирование данных по границам интервалов из оригинального набора в текущий используемый
+        for (int i=0; i<pObrazec->IntervalBorderPoints_Original.count(); i++)
+        {
+            pObrazec->IntervalBorderPoints_Current.append (pObrazec->IntervalBorderPoints_Original.at(i));
+        }
+    }
+    CopyCurrentIntervalBorderPointsToArrays (pObrazec);
+
+    // нахождение максимальных значений Pressure и Epsylon
     for (int j=0; j<pObrazec->Pressure.size(); j++) if (pObrazec->Pressure.at(j) > pObrazec->PressureMax) pObrazec->PressureMax = pObrazec->Pressure.at(j);
     for (int j=0; j<pObrazec->Epsylon .size(); j++) if (pObrazec->Epsylon .at(j) > pObrazec->EpsylonMax ) pObrazec->EpsylonMax  = pObrazec->Epsylon .at(j);
     for (int j=0; j<pObrazec->deltaH  .size(); j++) if (pObrazec->deltaH  .at(j) > pObrazec->deltaHMax  ) pObrazec->deltaHMax   = pObrazec->deltaH  .at(j);
@@ -4988,15 +5018,85 @@ void DialogProcessCmprs::on_btnIntervals_clicked()
     if (dlg_result == QDialog::Accepted)
     {
         p_dlg->GetPoints (ends_of_intervals);
-/*
-        QString approx_type_str = p_dlg->ReadParamValue_ApproxType ();
-        NewCalcVal_ApproxType = approx_type_str;
 
-        SlotShowProcessedData ();
-        CalcEoedK_Auto ();
-        SlotRepaintAndRecalc ();
-        RedrawAfterChangeInterval ();
-*/
+        // занесение введённого набора граничных точек в
+        // текущий используемый набор
+        ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Current.clear ();
+
+        TOneIntervalBorderPoint point;
+        point.PointIdx = -1;
+        point.Pressure = 0.0;
+        ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Current.append (point);
+        for (int i=0; i<ends_of_intervals.count(); i++)
+        {
+            if (ends_of_intervals.at(i) < 1.0e-5) continue; // нулевые значения (если вдруг они окажутся) пропускаем
+            point.Pressure = ends_of_intervals.at(i);
+            ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Current.append (point);
+        }
+
+        // Пересчёт значений в новых точках компрессионной кривой
+        {
+            TMathMethods *p_interpolation_epsylon;
+            TMathMethods *p_interpolation_delta_h;
+            p_interpolation_epsylon = new TMathMethods;
+            p_interpolation_delta_h = new TMathMethods;
+            // предварительная подготовка = формирование набора точек для расчёта сглаживающих кривых
+            int n = ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Original.count ();
+            double interpolation_pressure [n];
+            double interpolation_epsylon  [n];
+            double interpolation_delta_h  [n];
+            for (int j=0; j<n; j++)
+            {
+                interpolation_pressure [j] = ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Original[j].Pressure;
+                interpolation_epsylon  [j] = ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Original[j].Epsylon ;
+                interpolation_delta_h  [j] = ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Original[j].deltaH  ;
+            }
+            p_interpolation_epsylon->SetDataPointArray (interpolation_pressure, interpolation_epsylon, n);
+            p_interpolation_delta_h->SetDataPointArray (interpolation_pressure, interpolation_delta_h, n);
+
+            // собственно пересчёт epsylon и delta_h
+            n = ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Current.count ();
+            for (int j=0; j<n; j++)
+            {
+                double pressure = ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Current.at(j).Pressure;
+                double epsylon;
+                double delta_h;
+
+                if (NewCalcVal_ApproxType == PROCESS_CMPRS_PARAM_APPROX_TYPE_LINEAR)
+                {
+                    epsylon = p_interpolation_epsylon->LinInt_CalcFunction (pressure);
+                    delta_h = p_interpolation_delta_h->LinInt_CalcFunction (pressure);
+                }
+                else if (NewCalcVal_ApproxType == PROCESS_CMPRS_PARAM_APPROX_TYPE_PPA)
+                {
+                    epsylon = p_interpolation_epsylon->PPA_CalcFunction (pressure);
+                    delta_h = p_interpolation_delta_h->PPA_CalcFunction (pressure);
+                }
+                else if (NewCalcVal_ApproxType == PROCESS_CMPRS_PARAM_APPROX_TYPE_SPLINT)
+                {
+                    p_interpolation_epsylon->SplInt_Recalc ();
+                    p_interpolation_delta_h->SplInt_Recalc ();
+                    epsylon = p_interpolation_epsylon->SplInt_CalcFunction (pressure);
+                    delta_h = p_interpolation_delta_h->SplInt_CalcFunction (pressure);
+                }
+                else
+                {
+                    epsylon = p_interpolation_epsylon->LinInt_CalcFunction (pressure);
+                    delta_h = p_interpolation_delta_h->LinInt_CalcFunction (pressure);
+                }
+
+                ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Current[j].Epsylon = epsylon;
+                ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Current[j].deltaH  = delta_h;
+                ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Current[j].Epsylon = epsylon;
+            }
+
+        }
+
+
+        CopyCurrentIntervalBorderPointsToArrays (&(ProcessDataForObrazcy[sel_idx]));
+
+        // пересчёт и переотрисовка с новыми границами интервалов
+        SlotSelectionChanged ();
     }
 
     // сброс защиты от повторного вызова
