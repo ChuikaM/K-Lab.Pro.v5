@@ -1635,7 +1635,8 @@ BEGIN:
     pSmoothedCalcExperimentData = new TMathMethods;
 
     {    // предварительная подготовка = формирование набора точек для расчёта сглаживающих кривых
-        int n = (pObrazec->Pressure.count() <= pObrazec->Epsylon.count()) ? pObrazec->Pressure.count() : pObrazec->Epsylon.count();
+//      int n = (pObrazec->Pressure.count() <= pObrazec->Epsylon.count()) ? pObrazec->Pressure.count() : pObrazec->Epsylon.count();
+        int n = pObrazec->IntervalBorderPoints_Original.count ();
         double smooth_pressure [n];
         double smooth_epsylon  [n];
         for (int j=0; j<n; j++)
@@ -5041,22 +5042,22 @@ void DialogProcessCmprs::on_btnIntervals_clicked()
             p_interpolation_epsylon = new TMathMethods;
             p_interpolation_delta_h = new TMathMethods;
             // предварительная подготовка = формирование набора точек для расчёта сглаживающих кривых
-            int n = ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Original.count ();
-            double interpolation_pressure [n];
-            double interpolation_epsylon  [n];
-            double interpolation_delta_h  [n];
-            for (int j=0; j<n; j++)
+            int k = ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Original.count ();
+            double interpolation_pressure [k];
+            double interpolation_epsylon  [k];
+            double interpolation_delta_h  [k];
+            for (int j=0; j<k; j++)
             {
                 interpolation_pressure [j] = ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Original[j].Pressure;
                 interpolation_epsylon  [j] = ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Original[j].Epsylon ;
                 interpolation_delta_h  [j] = ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Original[j].deltaH  ;
             }
-            p_interpolation_epsylon->SetDataPointArray (interpolation_pressure, interpolation_epsylon, n);
-            p_interpolation_delta_h->SetDataPointArray (interpolation_pressure, interpolation_delta_h, n);
+            p_interpolation_epsylon->SetDataPointArray (interpolation_pressure, interpolation_epsylon, k);
+            p_interpolation_delta_h->SetDataPointArray (interpolation_pressure, interpolation_delta_h, k);
 
             // собственно пересчёт epsylon и delta_h
-            n = ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Current.count ();
-            for (int j=0; j<n; j++)
+            int l = ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Current.count ();
+            for (int j=0; j<l; j++)
             {
                 double pressure = ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Current.at(j).Pressure;
                 double epsylon;
