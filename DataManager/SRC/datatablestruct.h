@@ -4,13 +4,13 @@
   * @author  ProgressGeo
   * @version 0.2
   * @date    first commit: 06.03.2018
-  * @date    last update : 18.02.2022
+  * @date    last update : 15.02.2023
   * @brief   LigaProc
   * @details data types definitions
   ******************************************************************
   * @attention
   *
-  * <h2><center>&copy; COPYRIGHT 2017-2022 ProgressGeo</center></h2>
+  * <h2><center>&copy; COPYRIGHT 2017-2023 ProgressGeo</center></h2>
   * All rights reserved
   *
   ******************************************************************
@@ -1199,6 +1199,8 @@ public:
         DREN_TYPE  = 0;
         PRESS_TYPE = 0;
         BETA = 0.0;
+
+//      ManuallySetIntervalPoints.clear ();
     }
 // ~TDBTableExperimentMetaData_Cmprs () {}
 
@@ -1214,6 +1216,8 @@ public:
         if (DREN_TYPE  != Other.DREN_TYPE ) {IsEqual = false; DiffText = DiffText + "Не совпадают коды типа дренир.: 1-" + QString::number(DREN_TYPE ) + " 2-" + QString::number(Other.DREN_TYPE ) + "\n";}
         if (PRESS_TYPE != Other.PRESS_TYPE) {IsEqual = false; DiffText = DiffText + "Не совпадают коды типа нагруж.: 1-" + QString::number(PRESS_TYPE) + " 2-" + QString::number(Other.PRESS_TYPE) + "\n";}
         if (BETA       != Other.BETA      ) {IsEqual = false; DiffText = DiffText + "Не совпадают значения Beta: 1-"     + QString::number(BETA      ) + " 2-" + QString::number(Other.BETA      ) + "\n";}
+
+//      if (ManuallySetIntervalPoints != Other.ManuallySetIntervalPoints) {IsEqual = false; DiffText = DiffText + "Не совпадают значения ManuallySetIntervalPoints 1-\""     + ManuallySetIntervalPoints + "\" 2-\"" + Other.ManuallySetIntervalPoints + "\"\n";}
 
         if (!DiffText.isEmpty ()) DiffText = QString ("Описатель данных эксперимента компресс. 1 (ID=") + QString::number (CDATA.ID) +
                                              QString (") не совпадают с данными описателя 2 (") + QString::number (Other.CDATA.ID) + QString (")") +
@@ -2101,6 +2105,7 @@ public:
     TPropertyContainerString ExtraPropertiesString;
 
     static /*const*/ QString EXTRA_PROPERTY_ApproxType      ; // = "APPROX_TYPE"           ;
+    static /*const*/ QString EXTRA_PROPERTY_ManuallySetIntervalPoints;
 
 //  int USED_EXP_ID;
     TExperimentInProcessUsingDescription USED_EXP;

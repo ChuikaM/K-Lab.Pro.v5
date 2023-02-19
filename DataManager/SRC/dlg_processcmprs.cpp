@@ -651,6 +651,101 @@ void DialogProcessCmprs :: SetData (TDBTableProcess_Cmprs &argProcessData)
         NewCalcVal_e0   = ProcessData.Porist_e0;
         NewCalcVal_Beta = ProcessData.beta     ;
 
+        // смотрим, нет ли в обработке данных по точкам расчёта
+        // (ступеням напряжения)
+        // если эти данные есть, то считываем их, находим для
+        // них относительные и абсолютные деформации и записываем
+        // в рабочие структуры
+        QString property_name = TDBTableProcess_Cmprs::EXTRA_PROPERTY_ManuallySetIntervalPoints;
+        bool is_points_data = ProcessData.ExtraPropertiesString.HasVal (property_name);
+        if (is_points_data && (IndexOfSelectedObrazec >= 0))
+        {
+            // попытка считывания текущих данных по границам интервалов из БД
+            ProcessDataForObrazcy[IndexOfSelectedObrazec].IntervalBorderPoints_Current.clear ();
+            QString man_set_interval_points_str = ProcessData.ExtraPropertiesString.GetVal (property_name);
+            if (!man_set_interval_points_str.isEmpty() &&
+                 man_set_interval_points_str.size() > 0 )
+            {
+                QStringList s_list = man_set_interval_points_str.split (" ", QString::SkipEmptyParts);
+                if (s_list.count() > 0)
+                {
+                    TOneIntervalBorderPoint point;
+                    point.PointIdx = -1;
+                    point.Pressure = 0.0;
+                    ProcessDataForObrazcy[IndexOfSelectedObrazec].IntervalBorderPoints_Current.append (point);
+                    for (int i=0; i<s_list.count(); i++)
+                    {
+                        double val = s_list.at(i).toDouble();
+                        if (val < 1.0e-5) continue; // нулевые значения (если вдруг они окажутся) пропускаем
+                        point.Pressure = val;
+                        ProcessDataForObrazcy[IndexOfSelectedObrazec].IntervalBorderPoints_Current.append (point);
+                    }
+
+                    // Пересчёт значений в новых точках компрессионной кривой
+                    {
+                        TMathMethods *p_interpolation_epsylon;
+                        TMathMethods *p_interpolation_delta_h;
+                        p_interpolation_epsylon = new TMathMethods;
+                        p_interpolation_delta_h = new TMathMethods;
+                        // предварительная подготовка = формирование набора точек для расчёта сглаживающих кривых
+                        int k = ProcessDataForObrazcy[IndexOfSelectedObrazec].IntervalBorderPoints_Original.count ();
+                        double interpolation_pressure [k];
+                        double interpolation_epsylon  [k];
+                        double interpolation_delta_h  [k];
+                        for (int j=0; j<k; j++)
+                        {
+                            interpolation_pressure [j] = ProcessDataForObrazcy[IndexOfSelectedObrazec].IntervalBorderPoints_Original[j].Pressure;
+                            interpolation_epsylon  [j] = ProcessDataForObrazcy[IndexOfSelectedObrazec].IntervalBorderPoints_Original[j].Epsylon ;
+                            interpolation_delta_h  [j] = ProcessDataForObrazcy[IndexOfSelectedObrazec].IntervalBorderPoints_Original[j].deltaH  ;
+                        }
+                        p_interpolation_epsylon->SetDataPointArray (interpolation_pressure, interpolation_epsylon, k);
+                        p_interpolation_delta_h->SetDataPointArray (interpolation_pressure, interpolation_delta_h, k);
+
+                        // собственно пересчёт epsylon и delta_h
+                        int l = ProcessDataForObrazcy[IndexOfSelectedObrazec].IntervalBorderPoints_Current.count ();
+                        for (int j=0; j<l; j++)
+                        {
+                            double pressure = ProcessDataForObrazcy[IndexOfSelectedObrazec].IntervalBorderPoints_Current.at(j).Pressure;
+                            double epsylon;
+                            double delta_h;
+
+                            if (NewCalcVal_ApproxType == PROCESS_CMPRS_PARAM_APPROX_TYPE_LINEAR)
+                            {
+                                epsylon = p_interpolation_epsylon->LinInt_CalcFunction (pressure);
+                                delta_h = p_interpolation_delta_h->LinInt_CalcFunction (pressure);
+                            }
+                            else if (NewCalcVal_ApproxType == PROCESS_CMPRS_PARAM_APPROX_TYPE_PPA)
+                            {
+                                epsylon = p_interpolation_epsylon->PPA_CalcFunction (pressure);
+                                delta_h = p_interpolation_delta_h->PPA_CalcFunction (pressure);
+                            }
+                            else if (NewCalcVal_ApproxType == PROCESS_CMPRS_PARAM_APPROX_TYPE_SPLINT)
+                            {
+                                p_interpolation_epsylon->SplInt_Recalc ();
+                                p_interpolation_delta_h->SplInt_Recalc ();
+                                epsylon = p_interpolation_epsylon->SplInt_CalcFunction (pressure);
+                                delta_h = p_interpolation_delta_h->SplInt_CalcFunction (pressure);
+                            }
+                            else
+                            {
+                                epsylon = p_interpolation_epsylon->LinInt_CalcFunction (pressure);
+                                delta_h = p_interpolation_delta_h->LinInt_CalcFunction (pressure);
+                            }
+
+                            ProcessDataForObrazcy[IndexOfSelectedObrazec].IntervalBorderPoints_Current[j].Epsylon = epsylon;
+                            ProcessDataForObrazcy[IndexOfSelectedObrazec].IntervalBorderPoints_Current[j].deltaH  = delta_h;
+                            ProcessDataForObrazcy[IndexOfSelectedObrazec].IntervalBorderPoints_Current[j].Epsylon = epsylon;
+                        }
+
+                    }
+
+                    CopyCurrentIntervalBorderPointsToArrays (&(ProcessDataForObrazcy[IndexOfSelectedObrazec]));
+
+                } // end of s_list.count() > 0
+            }
+        }
+
+
         CalcParamsForExperimentPoints ();
     }
 
@@ -1449,6 +1544,8 @@ void DialogProcessCmprs :: SlotSelectionChanged ()
     TVoidValueWork :: SetNoValue (NewCalcVal_Epsylon1ZG);
 
     NewCalcVal_ApproxType = ProcessData.ExtraPropertiesString.GetVal (TDBTableProcess_Cmprs::EXTRA_PROPERTY_ApproxType);
+
+
 
     // нахождение начальных значений Beta и e0
     StoreDefaultValuesToBetaAndE0 ();
@@ -2895,6 +2992,7 @@ bool DialogProcessCmprs :: GetExperimentDataForObrazec (int obrazcy_list_idx, TP
         interval_border_point.deltaH   = p_data->at(i).Epsylon1 * pObrazec->ObrazecHeight * 1000.0; // расчёт абс. деформации в мм через отн. деформацию и начальную высоту в м
         pObrazec->IntervalBorderPoints_Original.append (interval_border_point);
     }
+
 
     // копирование данных по границам интервалов из оригинального набора в текущий используемый
     if (pObrazec->IntervalBorderPoints_Current.count() <= 0)
@@ -4710,6 +4808,54 @@ void DialogProcessCmprs :: on_btnCalcAllOk_clicked ()
     ProcessData.ExtraPropertiesDouble.SetVal (TDBTableProcess_Cmprs::EXTRA_PROPERTY_EoedK_SigmaZG   , SigmaZGravity_MPa * 1000.0);
     ProcessData.ExtraPropertiesDouble.SetVal (TDBTableProcess_Cmprs::EXTRA_PROPERTY_EoedK_EpsylonZG , NewCalcVal_Epsylon1ZG);
     ProcessData.ExtraPropertiesDouble.SetVal (TDBTableProcess_Cmprs::EXTRA_PROPERTY_EoedK_EpsylonA  , NewCalcVal_Epsylon1A );
+
+    // сохранение массива точек для расчёта
+    {
+        // - проверяем, были ли раньше данные по точкам, если какие-то уже были, то
+        //   запись делать нужно чтобы в любом случае там хранились актуальные значения
+        // - иначе будем сохранять данные по точкам только если они отличаются от тех,
+        //   что берутся из данных эксперимента
+        bool need_to_save = false;
+        bool already_was = false;
+        bool has_changes = false;
+
+        // подготовительные действия: проверяем индекс выбранного эксперимента (образца)
+        int sel_idx = IndexOfSelectedObrazec;
+        if (sel_idx <  0                            ) return;
+        if (sel_idx >= ProcessDataForObrazcy.count()) return;
+
+        // проверка: были ли раньше сохранены данные по точкам
+        already_was = ProcessData.ExtraPropertiesString.HasVal (TDBTableProcess_Cmprs::EXTRA_PROPERTY_ManuallySetIntervalPoints);
+
+        // проверка: отличаются ли текущие данные по точкам от данных, берущихся из эксперимента
+        int n = ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Current.count ();
+        if (ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Original.count () != n)
+        {
+            has_changes = true ;
+        }
+        else
+        {
+            for (int i=0; i<n; i++)
+            {
+                double current  = ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Current .at (i).Pressure;
+                double original = ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Original.at (i).Pressure;
+                if (current != original) {has_changes = true ;    break;}
+            }
+        }
+
+        if (already_was || has_changes) need_to_save = true ;
+
+        if (need_to_save)
+        {
+            QString s = "";
+            for (int i=0; i<n; i++)
+            {
+                s = s + QString::number (ProcessDataForObrazcy[sel_idx].IntervalBorderPoints_Current .at (i).Pressure);
+                if (i<(n-1)) {s = s + " ";}
+            }
+            ProcessData.ExtraPropertiesString.SetVal (TDBTableProcess_Cmprs::EXTRA_PROPERTY_ManuallySetIntervalPoints, s, true);
+        }
+    }
 
     // проход по всем образцам и по тому из них, который
     // выделен и выбран на графике, внесение данных в структуру расчёта

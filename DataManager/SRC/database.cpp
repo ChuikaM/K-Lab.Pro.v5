@@ -6646,6 +6646,7 @@ BEGIN:
         tmp_double = pData->BETA;    if (TVoidValueWork::HasValue (tmp_double) /*&& (tmp_double > 0.0)*/) {var_val.setValue (tmp_double);    metadata_var_map.insert ("BETA", var_val);}
         var_val.setValue (pData->DREN_TYPE );    metadata_var_map.insert ("DREN_TYPE" , var_val);
         var_val.setValue (pData->PRESS_TYPE);    metadata_var_map.insert ("PRESS_TYPE", var_val);
+//      if (pData->HasManuallySetIntervalPoints()) {var_val.setValue (pData->ManuallySetIntervalPoints);    metadata_var_map.insert ("ManuallySetIntervalPoints", var_val);}
         metadata_json_sub_obj = QJsonObject::fromVariantMap (metadata_var_map);
         var_map_new.insert (EXPERIMENT_METADATA_BLOCKNAME_CMPRS, metadata_json_sub_obj);
 
@@ -16205,6 +16206,7 @@ BEGIN:
         tmp_double = pData->BETA;    if (TVoidValueWork::HasValue (tmp_double) /*&& (tmp_double > 0.0)*/) {var_val.setValue (tmp_double);    metadata_var_map.insert ("BETA", var_val);}
         var_val.setValue (pData->DREN_TYPE );    metadata_var_map.insert ("DREN_TYPE" , var_val);
         var_val.setValue (pData->PRESS_TYPE);    metadata_var_map.insert ("PRESS_TYPE", var_val);
+//      if (pData->HasManuallySetIntervalPoints()) {var_val.setValue (pData->ManuallySetIntervalPoints);    metadata_var_map.insert ("ManuallySetIntervalPoints", var_val);}
         metadata_json_sub_obj = QJsonObject::fromVariantMap (metadata_var_map);
         var_map_new.insert (EXPERIMENT_METADATA_BLOCKNAME_CMPRS, metadata_json_sub_obj);
 
@@ -22016,6 +22018,8 @@ BEGIN:
                     else if (metadata_key == "DREN_TYPE" ) pData->DREN_TYPE  = metadata_value.toInt ();
                     else if (metadata_key == "PRESS_TYPE") pData->PRESS_TYPE = metadata_value.toInt ();
                     else if (metadata_key == "BETA"      ) pData->BETA       = metadata_value.toDouble ();
+
+//                  else if (metadata_key == "ManuallySetIntervalPoints") pData->ManuallySetIntervalPoints = metadata_value;
                 }
 
                 // если описатель данных эксперимента нужного типа найден, то результат вызова функции - положительный
