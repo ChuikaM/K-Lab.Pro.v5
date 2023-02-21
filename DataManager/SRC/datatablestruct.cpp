@@ -157,6 +157,7 @@ QString TDBTableProcess_Cmprs :: EXTRA_PROPERTY_EoedK_EpsylonZG  = QString ("E_O
 QString TDBTableProcess_Cmprs :: EXTRA_PROPERTY_EoedK_EpsylonA   = QString ("E_OED_K_EPSYLON_A" );
 
 QString TDBTableProcess_Cmprs :: EXTRA_PROPERTY_ApproxType       = QString ("APPROX_TYPE");
+QString TDBTableProcess_Cmprs :: EXTRA_PROPERTY_ManuallySetIntervalPoints = QString ("MANUALLY_SET_INTERVAL_POINTS");
 
 
 double TDBAllProcessOfProba :: Get_COMBINED_PRS3_C          () const {/*MakeCombinedPrs3Proc ();*/ return process_combined_prs3.C       ;}
