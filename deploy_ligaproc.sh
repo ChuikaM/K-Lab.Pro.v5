@@ -168,8 +168,8 @@ echo "$(ls -l lib*)"
 
 cd ../..
 
-old_arch_update=$(ls *UPD.zip)
-old_arch_full=$(ls *FULL.zip)
+old_arch_update=$(ls *UPD*.zip)
+old_arch_full=$(ls *FULL*.zip)
 
 
 echo "old_arch_full=$old_arch_full"
