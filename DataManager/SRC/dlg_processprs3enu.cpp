@@ -2006,6 +2006,17 @@ bool DialogProcessPrs3ENU :: CalcEtangent ()
             result = true ;
         }
 
+        CalcEtangentManual_Point1_EpsylonV = TMathMethods :: FindInVectorsYByXWithY2 (ProcessDataForObrazcy[sel_idx].Epsylon1,
+                                                                                      ProcessDataForObrazcy[sel_idx].EpsylonV,
+                                                                                      ProcessDataForObrazcy[sel_idx].Sigma1  ,
+                                                                                      CalcEtangentManual_Point1_Epsylon1     ,
+                                                                                      CalcEtangentManual_Point1_Sigma1       );
+        CalcEtangentManual_Point2_EpsylonV = TMathMethods :: FindInVectorsYByXWithY2 (ProcessDataForObrazcy[sel_idx].Epsylon1,
+                                                                                      ProcessDataForObrazcy[sel_idx].EpsylonV,
+                                                                                      ProcessDataForObrazcy[sel_idx].Sigma1  ,
+                                                                                      CalcEtangentManual_Point2_Epsylon1     ,
+                                                                                      CalcEtangentManual_Point2_Sigma1       );
+
     }
 
     // ----- расчёт E(tangent) в соответствии с ГОСТ 12248.3  ----- //
