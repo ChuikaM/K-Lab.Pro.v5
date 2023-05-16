@@ -1720,4 +1720,59 @@ double TMathMethods :: LinInt_CalcDerivDeriv (double Argument)
 
     return 0.0; // на линейном участке вторая производная всегда равна 0.0
 }
+
+/*------------------------------------------------------------------*/
+// Поиск среди набора точек на плоскости XY такой, которая расположена
+// ближе всех к заданной точке
+// При расчёте расстояния координаты X и Y приводятся к единому масштабу
+// с учётом диапазонов их значений.
+// QVector X, QVector Y - координаты точек. Размерности векторов должны
+// быть равны (если они не равны, берётся наименьшая размерность)
+// x_min, x_max, y_min, y_max - границы диапазонов координат
+// x_target и y_target - координаты заданной точки
+// idx_result - индекс найденной ближайшей точки в массиве
+// x_result, y_result - координаты найденной ближайшей точки
+void TMathMethods :: FindNearestPointInVectorsXY (QVector <double> X, QVector <double> Y,
+                                         double x_min, double x_max, double y_min, double y_max,
+                                         double x_target, double y_target,
+                                         int &idx_result, double &x_result, double &y_result)
+{
+    double k_scale_x = 1.0 / (x_max - x_min);
+    double k_scale_y = 1.0 / (y_max - y_min);
+    double dist_scale_square_min;
+
+    idx_result = -1;
+    TVoidValueWork::SetNoValue (x_result);
+    TVoidValueWork::SetNoValue (y_result);
+
+    int idx_max = X.count () - 1;
+    if (Y.count () < X.count ()) {idx_max = Y.count () - 1;}
+
+    for (int idx = 0; idx <= idx_max; idx++)
+    {
+        double dist_scale_x = (X[idx] - x_target) * k_scale_x;
+        double dist_scale_y = (Y[idx] - y_target) * k_scale_y;
+        double dist_scale_square = (dist_scale_x * dist_scale_x) + (dist_scale_y * dist_scale_y);
+
+        if (idx == 0)
+        {
+            idx_result = 0;
+            dist_scale_square_min = dist_scale_square;
+            continue;
+        }
+
+        if (dist_scale_square < dist_scale_square_min)
+        {
+            idx_result = idx;
+            dist_scale_square_min = dist_scale_square;
+        }
+
+    }
+
+    if ((idx_result >= 0) && (idx_result <= idx_max))
+    {
+        x_result = X [idx_result];
+        y_result = Y [idx_result];
+    }
+}
 /*------------------------------------------------------------------*/

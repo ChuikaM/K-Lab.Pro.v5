@@ -284,6 +284,20 @@ class TMathMethods
     double LinInt_CalcDerivDeriv (double Argument);
 
 
+    // Поиск среди набора точек на плоскости XY такой, которая расположена
+    // ближе всех к заданной точке
+    // При расчёте расстояния координаты X и Y приводятся к единому масштабу
+    // с учётом диапазонов их значений.
+    // QVector X, QVector Y - координаты точек. Размерности векторов должны
+    // быть равны (если они не равны, берётся наименьшая размерность)
+    // x_min, x_max, y_min, y_max - границы диапазонов координат
+    // x_target и y_target - координаты заданной точки
+    // idx_result - индекс найденной ближайшей точки в массиве
+    // x_result, y_result - координаты найденной ближайшей точки
+    static void FindNearestPointInVectorsXY (QVector <double> X, QVector <double> Y,
+                                             double x_min, double x_max, double y_min, double y_max,
+                                             double x_target, double y_target,
+                                             int &idx_result, double &x_result, double &y_result);
 
   private:
 

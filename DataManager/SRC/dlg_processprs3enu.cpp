@@ -1802,10 +1802,11 @@ void DialogProcessPrs3ENU :: SlotPlotCalcEMouseClick (QMouseEvent *Event)
     double coord_xm, coord_ym;
     coord_xm = ui->pltSigmaEpsylon_2->xAxis->pixelToCoord (Event->pos().x());
     coord_ym = ui->pltSigmaEpsylon_2->yAxis ->pixelToCoord (Event->pos().y());
-//  qDebug() << "MOUSE: " << "X=" << coord_xm << "    " << "Y=" << coord_ym;
+    qDebug() << "MOUSE: " << "X=" << coord_xm << "    " << "Y=" << coord_ym;
 
     double coord_xg, coord_yg;
 //  pGraphTracer->setGraph (ui->pltSigmaEpsylon_2->graph (0));
+/*
     pGraphTracer->setGraph (GparhsForCalcE[SelectedGraphForCalcE].pGraph);
     pGraphTracer->setStyle (QCPItemTracer :: tsCrosshair );
     pGraphTracer->setGraphKey (coord_xm);
@@ -1813,7 +1814,39 @@ void DialogProcessPrs3ENU :: SlotPlotCalcEMouseClick (QMouseEvent *Event)
     coord_xg = pGraphTracer->position->key ();
     coord_yg = pGraphTracer->position->value();
     ui->pltSigmaEpsylon_2->replot ();
-//  qDebug() << "GRAPH: " << "X=" << coord_xg << "    " << "Y=" << coord_yg;
+    qDebug() << "GRAPH: " << "X=" << coord_xg << "    " << "Y=" << coord_yg;
+    qDebug() << "x min = " << ui->pltSigmaEpsylon_2->xAxis->range().lower
+             << "x max = " << ui->pltSigmaEpsylon_2->xAxis->range().upper
+             << "y min = " << ui->pltSigmaEpsylon_2->yAxis->range().lower
+             << "y max = " << ui->pltSigmaEpsylon_2->yAxis->range().upper;
+*/
+//  TMathMethods math_method;
+    int obrazec_idx = GparhsForCalcE.at(0).ObrazecIdxInList;
+    int point_idx;
+    TMathMethods::FindNearestPointInVectorsXY
+    (
+        ProcessDataForObrazcy.at(obrazec_idx).Epsylon1,
+        ProcessDataForObrazcy.at(obrazec_idx).Sigma1  ,
+        ui->pltSigmaEpsylon_2->xAxis->range().lower   ,
+        ui->pltSigmaEpsylon_2->xAxis->range().upper   ,
+        ui->pltSigmaEpsylon_2->yAxis->range().lower   ,
+        ui->pltSigmaEpsylon_2->yAxis->range().upper   ,
+        coord_xm, coord_ym,
+        point_idx, coord_xg, coord_yg
+    );
+    pGraphTracer->setGraph (GparhsForCalcE[SelectedGraphForCalcE].pGraph);
+    pGraphTracer->setStyle (QCPItemTracer :: tsCrosshair );
+    pGraphTracer->setGraphKey (coord_xg);
+    pGraphTracer->updatePosition ();
+//  coord_xg = pGraphTracer->position->key ();
+//  coord_yg = pGraphTracer->position->value();
+    ui->pltSigmaEpsylon_2->replot ();
+    qDebug() << "GRAPH: " << "X=" << coord_xg << "    " << "Y=" << coord_yg;
+//  qDebug() << "x min = " << ui->pltSigmaEpsylon_2->xAxis->range().lower
+//           << "x max = " << ui->pltSigmaEpsylon_2->xAxis->range().upper
+//           << "y min = " << ui->pltSigmaEpsylon_2->yAxis->range().lower
+//           << "y max = " << ui->pltSigmaEpsylon_2->yAxis->range().upper;
+
 
     if (MouseClickOnGraphMode == 1)
     {
@@ -1974,6 +2007,7 @@ bool DialogProcessPrs3ENU :: CalcEtangent ()
     // ----- расчёт E(tangent) в ручном режиме ----- //
     else if (CalcModeEtangent == etancalcmodeMANUAL)
     {
+/*
         // если 2-ая точка левее 1-ой, то меняем их местами
         if (CalcEtangentManual_Point2_Epsylon1 <= CalcEtangentManual_Point1_Epsylon1)
         {
@@ -1985,9 +2019,16 @@ bool DialogProcessPrs3ENU :: CalcEtangent ()
             CalcEtangentManual_Point2_Epsylon1 = tmp1_x;
             CalcEtangentManual_Point2_Sigma1   = tmp1_y;
         }
-
+*/
         double dx = (CalcEtangentManual_Point2_Epsylon1 - CalcEtangentManual_Point1_Epsylon1);
         double dy = (CalcEtangentManual_Point2_Sigma1   - CalcEtangentManual_Point1_Sigma1  );
+
+        if (dx < 0)
+        {
+            dx = -dx;
+            dy = -dy;
+        }
+
 
         // если точки не отличаются по координате x (epsylon1), то
         // расчёт невозможен
@@ -2005,17 +2046,6 @@ bool DialogProcessPrs3ENU :: CalcEtangent ()
 
             result = true ;
         }
-
-        CalcEtangentManual_Point1_EpsylonV = TMathMethods :: FindInVectorsYByXWithY2 (ProcessDataForObrazcy[sel_idx].Epsylon1,
-                                                                                      ProcessDataForObrazcy[sel_idx].EpsylonV,
-                                                                                      ProcessDataForObrazcy[sel_idx].Sigma1  ,
-                                                                                      CalcEtangentManual_Point1_Epsylon1     ,
-                                                                                      CalcEtangentManual_Point1_Sigma1       );
-        CalcEtangentManual_Point2_EpsylonV = TMathMethods :: FindInVectorsYByXWithY2 (ProcessDataForObrazcy[sel_idx].Epsylon1,
-                                                                                      ProcessDataForObrazcy[sel_idx].EpsylonV,
-                                                                                      ProcessDataForObrazcy[sel_idx].Sigma1  ,
-                                                                                      CalcEtangentManual_Point2_Epsylon1     ,
-                                                                                      CalcEtangentManual_Point2_Sigma1       );
 
     }
 
