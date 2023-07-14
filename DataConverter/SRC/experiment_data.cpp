@@ -7080,7 +7080,7 @@ BEGIN:
                     else if (strcmp (substr, "StaticShear"         ) == 0) rec.Mode = DataPoint_Universal :: modeStaticShear         ;
                     else if (strcmp (substr, "FrozenCompression"   ) == 0) rec.Mode = DataPoint_Universal :: modeFrozenCompression   ;
                     else if (strcmp (substr, "ThawedCompression"   ) == 0) rec.Mode = DataPoint_Universal :: modeThawedCompression   ;
-                    else if (strcmp (substr, "RelaxedCompression"  ) == 0) rec.Mode = DataPoint_Universal :: modeRelaxedCompression  ;
+                    else if (strcmp (substr, "RelaxationCompression" ) == 0) rec.Mode = DataPoint_Universal :: modeRelaxedCompression  ;
                     else if (strcmp (substr, "SoakedCompression"   ) == 0) rec.Mode = DataPoint_Universal :: modeSoakedCompression   ;
 
                     if (0);
@@ -7615,6 +7615,72 @@ BEGIN:
         }
     }
 
+    // ## Заполнение полей для записей, относящихся к нагружению методом релаксации
+
+    bool is_relaxation_compr = false;
+
+    // ### Находим точки начала и завершения участке ступенчатого нагружения (считаем, что он лишь один)
+
+    part_idx_0 = -1;    // индекс начала участка
+    part_idx_k = -1;    // индекс завершения участка
+    for (int i=0; i<Data.count(); i++)
+    {
+        // начало участка
+        if ((part_idx_0 < 0) && (Data.at(i).Mode == DataPoint_Universal::modeRelaxedCompression))
+        {
+            part_idx_0 = i;
+            part_idx_k = i;
+        }
+
+        // завершения участка
+        if ((part_idx_0 >= 0) && (Data.at(i).Mode == DataPoint_Universal::modeRelaxedCompression))
+        {
+            part_idx_k = i;
+        }
+    }
+
+    if ((part_idx_0 >= 0) && (part_idx_k > part_idx_0)) is_relaxation_compr = true ;
+
+    // ### Установка начальных значений
+
+    prvstep_idx    =  -1;    // индекс последней точки предыдущего шага (действия)
+    prvstep_sigma1 = 0.0;    // значение sigma1 в последней точке предыдущего шага (действия)
+    prvstep_action = DataPoint_Universal::actCIDLoadStage;    // действие на предыдущем шаге (предыдущее действие)
+
+    // ### Цикл по всем точкам участка в поисках точек смены номера шага.
+    //     При появлении нового номера шага, заполняются значения всем точкам,
+    //     относящимся к предыдущему шагу. После этого начальными значениями
+    //     становятся уже последние значения предыдущего шага.
+    for (int i=part_idx_0; is_relaxation_compr && (i<=part_idx_k); i++)
+    {
+        bool is_end_of_curr_step = false;
+        if      (i >= part_idx_k                         ) is_end_of_curr_step = true ;
+        else if (Data.at(i).StepNo != Data.at(i+1).StepNo) is_end_of_curr_step = true ;
+
+        // когда достигнуто завершение текущего шага
+        if (is_end_of_curr_step)
+        {
+            // Предварительно прописываем в первую точку шага действие CIDLoadStage и признак Action_Changed,
+            // а в остальные - действие Stabilization
+            Data[prvstep_idx+1].Action = DataPoint_Universal::actCIDLoadStage;
+            if ((prvstep_idx+1) > 0) Data[prvstep_idx+1].Action_Changed = true ;
+//          if (1) Data[prvstep_idx+1].Action_Changed = true ;
+            for (int j=prvstep_idx+2; j<=i; j++)
+            {
+                if (Data.at(j).Stage != DataPoint_Universal::stageVerticalLoading) Data[j].Action = DataPoint_Universal::actStabilization;
+//              if (Data.at(j).Stage != DataPoint_Universal::stageVerticalLoading) Data[j].Action = DataPoint_Universal::actLoadStage;
+                else                                                               Data[j].Action = DataPoint_Universal::actWait         ;
+            }
+
+            // новыми начальными значениями (для шага, который теперь начинается) будут
+            // значения, при которых заверширлся только что пройденный шаг
+            prvstep_idx    = i;
+            prvstep_sigma1 = Data.at(i).VerticalPress_kPa;
+            prvstep_action = Data.at(i).Action;
+        }
+    }
+
+
 
 
     // ## Заполнение полей для записей, относящихся к кинематическому одноплоскостному срезу
@@ -7668,11 +7734,10 @@ BEGIN:
             if ((prvstep_idx+1) > 0) Data[prvstep_idx+1].Action_Changed = true ;
             for (int j=prvstep_idx+2; j<=i; j++)
             {
-                if (Data.at(j).Stage != DataPoint_Universal::stageVerticalLoading)
-//                    Data[j].Action = DataPoint_Universal::actStabilization;
-                    Data[j].Action = DataPoint_Universal::actWaitLimit;
-                else
-                    Data[j].Action = DataPoint_Universal::actWait;
+//              if (Data.at(j).Stage != DataPoint_Universal::stageVerticalLoading) Data[j].Action = DataPoint_Universal::actStabilization;
+//              if (Data.at(j).Stage != DataPoint_Universal::stageVerticalLoading) {Data[j].Action = DataPoint_Universal::actLoadStage; Data[j].Action_Changed = true ;}
+                if (Data.at(j).Stage != DataPoint_Universal::stageVerticalLoading) {Data[j].Action = DataPoint_Universal::actWaitLimit;}
+                else                                                               Data[j].Action = DataPoint_Universal::actWait         ;
             }
 
             // новыми начальными значениями (для шага, который теперь начинается) будут

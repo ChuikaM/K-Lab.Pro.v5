@@ -810,6 +810,7 @@ public:
         actCyclicUnloading = 6,
         actCyclicLoading   = 7,
         actUnload          = 8,
+        actCIDLoadStage    = 9,
 
         actStub = 0
     };
@@ -825,6 +826,7 @@ public:
         else if (Action == actCyclicUnloading) return QString ("CyclicUnloading");
         else if (Action == actCyclicLoading  ) return QString ("CyclicLoading"  );
         else if (Action == actUnload         ) return QString ("Unload"         );
+        else if (Action == actCIDLoadStage   ) return QString ("CIDLoadStage"   );
         else                                   return QString (""               );
     }
 
@@ -916,7 +918,7 @@ public:
         else if (Mode == modeStaticShear         ) return QString ("StaticShear"         );
         else if (Mode == modeFrozenCompression   ) return QString ("FrozenCompression"   );
         else if (Mode == modeThawedCompression   ) return QString ("ThawedCompression"   );
-        else if (Mode == modeRelaxedCompression  ) return QString ("RelaxedCompression"  );
+        else if (Mode == modeRelaxedCompression  ) return QString ("RelaxationCompression");
         else if (Mode == modeSoakedCompression   ) return QString ("SoakedCompression"   );
         else                                       return QString (""                    );
     }

@@ -1,13 +1,13 @@
 /***************************************************************************
 **                                                                        **
 **  Filename: version.h                                                   **
-**  Last updated [dd/mm/yyyy]: 19/04/2021                                 **
+**  Last updated [dd/mm/yyyy]: 22/05/2023
 **                                                                        **
 **  This file is part of project LIGA                                     **
 **  ( http://www.stabilometr.ru , http://progressgeo.ru ).                **
 **  It is a converter from one experiment-data format to other.           **
 **                                                                        **
-**  Copyright (C) 2021 ProgressGeo                                        **
+**  Copyright (C) 2021-2023 ProgressGeo                                   **
 **                                                                        **
 ****************************************************************************/
 
