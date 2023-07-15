@@ -63,7 +63,7 @@ public:
     }
 
 private slots:
-    void on_actionConnect_triggered();
+    void on_actionConnect_triggered(QString fileName);
     void on_actionDisconnect_triggered();
     void on_actionAbout_triggered();
     void on_actionDB_Open_triggered();

@@ -78,7 +78,8 @@ MainWindow :: MainWindow (QWidget *parent) :
         int ret = msg_box.exec ();
         if (ret == QMessageBox::Open)
         {
-            on_actionConnect_triggered ();
+            QFileInfo fileInfo(plugin_file_name);
+            on_actionConnect_triggered (fileInfo.fileName());
         }
     }
 
@@ -139,17 +140,18 @@ MainWindow::~MainWindow()
 /*------------------------------------------------------------------*/
 /*                      Подключение к Plugin                        */
 /*------------------------------------------------------------------*/
-void MainWindow :: on_actionConnect_triggered()
+void MainWindow :: on_actionConnect_triggered(QString fileName)
 {
     // проверяем, не был ли уже загружен Plugin
     if (pPluginLoader != 0) pPluginLoader->unload ();
     pPluginLoader = 0;
 
+    QString msg = "Выберите файл: " + fileName;
     // Выбор файла plugin-библиотеки
     QString filename = QFileDialog :: getOpenFileName
                        (
                            this,
-                           QString::fromUtf8 ("Выберите файл с Plugin-библиотекою ProbaSelect"),
+                           msg,
                            QDir::currentPath (),
                            "DLL (*.dll);;All files (*.*)"
                        );
