@@ -355,7 +355,8 @@ void WidgetTwoPanels :: SlotObjectAdd  ()
 {
     if (!pMainObject  ) return;
     if (!pMainTreeView) return;
-
+    if(!pMainObject->IsConnectedDB())
+        return;
     QModelIndex index = pMainObject->TreeViewSelectedElementIndex (pMainTreeView);
     pMainObject->AddWithDialogObject (index);
     WidgetTreeView *p_tree_view = (WidgetTreeView *) pMainTreeView;
