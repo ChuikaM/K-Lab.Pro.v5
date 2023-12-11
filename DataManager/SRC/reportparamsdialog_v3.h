@@ -106,6 +106,22 @@ private slots:
 
     void on_chkPRS3ParamsUsePage_FiC_clicked();
 
+    void on_btnTest_3_clicked();
+
+    void on_btnTestPdf_clicked();
+
+    void on_btnMSExcel_clicked();
+
+    void on_btnMSExcel_EditTags_clicked();
+
+    void on_btnTestExcel_clicked();
+
+    void on_btnMSWord_clicked();
+
+    void on_btnMSWord_EditTags_clicked();
+
+    void on_btnTestWord_clicked();
+
 private:
     Ui::ReportParamsDialog_v3 *ui;
 
@@ -115,6 +131,29 @@ private:
     TReportParamsShear        ParamsShear      ;
     TReportParamsFrozenCmprs  ParamsFrozenCmprs;
     TReportParamsSlump        ParamsSlump      ;
+ //17.02.2023
+    QString MkReportFileExtension_old;
+    QString MkParamsPrs3_FileFormat_Name_old;
+    void MkSetParamReport(const char* pRE,const char* pFName )
+    {
+        MkReportFileExtension_old=ReportFileExtension;
+        MkParamsPrs3_FileFormat_Name_old=ParamsPrs3.FileFormat_Name;
+        ReportFileExtension=pRE;
+        ParamsPrs3.FileFormat_Name=pFName;
+
+    }
+    void MkRestoreParamReport()
+    {
+        ReportFileExtension=MkReportFileExtension_old;
+        ParamsPrs3.FileFormat_Name=MkParamsPrs3_FileFormat_Name_old;
+
+    }
+    QString MkGetPathToTemplateEditProgramm (QString argFileName);
+    bool MkSearchFilePath (QString StartDirAbsolutePath, QString FileNameToFind, QString &Path, bool IsStartSearch);
+    void MkMakeTest(int par);
+
+
+ //*********************************
     void StoreUsersChoice_ParamsCommon ();
 
     bool MakeReport ();

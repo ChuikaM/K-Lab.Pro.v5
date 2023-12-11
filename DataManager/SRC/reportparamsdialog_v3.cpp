@@ -2926,6 +2926,10 @@ void ReportParamsDialog_v3 :: on_btnTest_clicked ()
     report.SetReportParamsSlump       (&(ParamsSlump      ));
     report.SetParentWidget (this);
 
+ //   qDebug()<<"ReportType========================="<<ReportType; // ReportType ==  25  reptypePRS3_COMBO - pdf
+                                                                 //
+ //   qDebug()<<"ReportType=========================ReportFileExtension <<ParamsPrs3.FileFormat_Name"<<ReportType << ReportFileExtension <<ParamsPrs3.FileFormat_Name  ;
+
     switch (ReportType)
     {
 //    case reptypePRS3:
@@ -2950,6 +2954,7 @@ void ReportParamsDialog_v3 :: on_btnTest_clicked ()
       case reptypePRS3_COMBO:
         {
         bool chk_prs3_pdf_page_selected = CheckForPrs3PdfSomePageSelected ();
+
         if (!chk_prs3_pdf_page_selected) break;
         }
         tmp_result = report.Prs3 ();
@@ -3200,36 +3205,48 @@ void ReportParamsDialog_v3 :: on_btnFileFormat_clicked()
 
     if (p_dlg->exec() == QDialog :: Accepted)
     {
+        qDebug()<<"hera_____________________________________";
+
         if (0);
         else if ((ReportType == reptypePRS3) || (ReportType == reptypePRS3_FCE) || (ReportType == reptypePRS3_E) || (ReportType == reptypePRS3_FC) || (ReportType == reptypePRS3_COMBO))
-        {
+        { // dbf
             ParamsPrs3.FileFormat_Name                 = p_dlg->GetSelectedFormat      ();
             ParamsPrs3.FileFormat_MSWordTemplateFile   = p_dlg->GetMSWordTemplateFile  ();
             ParamsPrs3.FileFormat_MSExcelTemplateFile  = p_dlg->GetMSExcelTemplateFile ();
+            qDebug()<<"hera1111111111_____________________________________"<<ParamsPrs3.FileFormat_Name;
+
         }
         else if (ReportType == reptypeCMPRS)
         {
             ParamsCmprs.FileFormat_Name                = p_dlg->GetSelectedFormat      ();
             ParamsCmprs.FileFormat_MSWordTemplateFile  = p_dlg->GetMSWordTemplateFile  ();
             ParamsCmprs.FileFormat_MSExcelTemplateFile = p_dlg->GetMSExcelTemplateFile ();
+            qDebug()<<"hera2222222_____________________________________"<<ParamsPrs3.FileFormat_Name;
+
         }
         else if (ReportType == reptypeSHEAR)
         {
             ParamsShear.FileFormat_Name                = p_dlg->GetSelectedFormat      ();
             ParamsShear.FileFormat_MSWordTemplateFile  = p_dlg->GetMSWordTemplateFile  ();
             ParamsShear.FileFormat_MSExcelTemplateFile = p_dlg->GetMSExcelTemplateFile ();
+            qDebug()<<"hera333333333_____________________________________";
+
         }
         else if (ReportType == reptypeFROZENCMPRS)
         {
             ParamsFrozenCmprs.FileFormat_Name                = p_dlg->GetSelectedFormat      ();
             ParamsFrozenCmprs.FileFormat_MSWordTemplateFile  = p_dlg->GetMSWordTemplateFile  ();
             ParamsFrozenCmprs.FileFormat_MSExcelTemplateFile = p_dlg->GetMSExcelTemplateFile ();
+            qDebug()<<"hera4444444444_____________________________________";
+
         }
         else if (ReportType == reptypeSLUMP)
         {
             ParamsSlump.FileFormat_Name                = p_dlg->GetSelectedFormat      ();
             ParamsSlump.FileFormat_MSWordTemplateFile  = p_dlg->GetMSWordTemplateFile  ();
             ParamsSlump.FileFormat_MSExcelTemplateFile = p_dlg->GetMSExcelTemplateFile ();
+            qDebug()<<"hera555555555555_____________________________________";
+
         }
         else return;
 
@@ -3412,3 +3429,534 @@ bool ReportParamsDialog_v3 :: CheckForPrs3PdfSomePageSelected ()
     return result;
 }
 /*------------------------------------------------------------------*/
+
+void ReportParamsDialog_v3::on_btnTest_3_clicked()
+{
+
+}
+//***********************************************************************************************
+// Нажатие кнопки Тест pdf
+void ReportParamsDialog_v3::on_btnTestPdf_clicked()
+{
+    MkMakeTest(0);
+ #if 0
+    TReportParamsCommon report_params;
+
+    StoreUsersChoice_ParamsCommon ();
+//  GetData (report_params);
+    report_params = ParamsCommon;
+
+    QString tmpfile_name;
+    QTemporaryFile *p_tmp_file = new QTemporaryFile ();
+     p_tmp_file->open ();
+      tmpfile_name = p_tmp_file->fileName() + ".pdf";
+//  tmpfile_name = p_tmp_file->fileName() + "1111." + ReportFileExtension;
+/////    tmpfile_name = p_tmp_file->fileName() + "." + ReportFileExtension;
+///ParamsPrs3.FileFormat_Name != QString ("MSWord" )
+
+     p_tmp_file->close ();
+    delete p_tmp_file;
+
+//*****************************************************
+// не забыть восстановление
+//     QString ReportFileExtension_old=ReportFileExtension;
+//     QString ParamsPrs3_FileFormat_Name_old=ParamsPrs3.FileFormat_Name;
+//     ReportFileExtension="pdf";
+//     ParamsPrs3.FileFormat_Name="Pdf";
+     MkSetParamReport("pdf","Pdf" );
+//*************************************************8
+     QString filename;
+     filename = tmpfile_name;
+
+
+     PrepareReportParamsPrs3        ();
+     PrepareReportParamsCmprs       ();
+     PrepareReportParamsShear       ();
+     PrepareReportParamsFrozenCmprs ();
+     PrepareReportParamsSlump       ();
+
+    // установка признаков включения в отчёт различных страниц (для формата pdf)
+     ParamsPrs3.UserChoiceUsePage_FiC      = ui->chkPRS3ParamsUsePage_FiC     ->isChecked ();
+     ParamsPrs3.UserChoiceUsePage_Etangent = ui->chkPRS3ParamsUsePage_Etangent->isChecked ();
+     ParamsPrs3.UserChoiceUsePage_E50      = ui->chkPRS3ParamsUsePage_E50     ->isChecked ();
+     ParamsPrs3.UserChoiceUsePage_Eur      = ui->chkPRS3ParamsUsePage_Eur     ->isChecked ();
+     ParamsPrs3.UserChoiceUsePage_Cu       = ui->chkPRS3ParamsUsePage_Cu      ->isChecked ();
+     ParamsPrs3.UserChoiceUsePage_Puasson  = ui->chkPRS3ParamsUsePage_Puasson ->isChecked ();
+     ParamsPrs3.UserChoiceUsePage_Dilatan  = ui->chkPRS3ParamsUsePage_Dilatan ->isChecked ();
+
+     bool tmp_result=false;
+
+     TReportToFile report;
+     report.SetFileName (filename);
+     report.SetReportParamsCommon      (&report_params      );
+     report.SetReportParamsCmprs       (&(ParamsCmprs      ));
+     report.SetReportParamsPrs3        (&(ParamsPrs3       ));
+     report.SetReportParamsShear       (&(ParamsShear      ));
+     report.SetReportParamsFrozenCmprs (&(ParamsFrozenCmprs));
+     report.SetReportParamsSlump       (&(ParamsSlump      ));
+     report.SetParentWidget (this);
+
+//     if (
+//          !ParamsPrs3.UserChoiceUsePage_FiC                                  &&
+//          !ParamsPrs3.UserChoiceUsePage_Etangent                             &&
+//          !ParamsPrs3.UserChoiceUsePage_E50                                  &&
+//          !ParamsPrs3.UserChoiceUsePage_Eur                                  &&
+//          !ParamsPrs3.UserChoiceUsePage_Cu                                   &&
+//          !ParamsPrs3.UserChoiceUsePage_Puasson                              &&
+//          !ParamsPrs3.UserChoiceUsePage_Dilatan                              &&
+//          true
+//        )
+//      {
+//         QMessageBox msgBox (QMessageBox::Warning,
+//                             QString::fromUtf8("Предупреждение"),
+//                             QString::fromUtf8("Не выбрано ни одного листа pdf-отчёта по трёхосному сжатию.\n"
+//                                               "Для формирования отчёта откройте вкладку \"PDF-выбор параметров\"\n"
+//                                               "и в группе \"Параметры отчёта по эксперименту трёхосного сжатия\""
+//                                               "отметьте нужные листы"
+//                                              ),
+//                             0, this);
+//         msgBox.exec ();
+//         //*****************************************************
+//         //  восстановление
+////          ReportFileExtension=ReportFileExtension_old;
+////          ParamsPrs3.FileFormat_Name=ParamsPrs3_FileFormat_Name_old;
+//        MkRestoreParamReport();
+
+//         return;
+//      }
+
+
+//
+     switch (ReportType)
+     {
+ //    case reptypePRS3:
+ //      tmp_result = report.Prs3_FCE ();
+ //      break;
+       case reptypePRS3_FCE:
+         tmp_result = report.Prs3_FCE ();
+         break;
+       case reptypePRS3_FC:
+         tmp_result = report.Prs3_FC  ();
+         break;
+       case reptypePRS3_E:
+         tmp_result = report.Prs3_E   ();
+         break;
+       case reptypePRS3:
+         {
+         bool chk_prs3_pdf_page_selected = CheckForPrs3PdfSomePageSelected ();
+         if (!chk_prs3_pdf_page_selected) break;
+         }
+         tmp_result = report.Prs3 ();
+         break;
+       case reptypePRS3_COMBO:
+         {
+               bool chk_prs3_pdf_page_selected = CheckForPrs3PdfSomePageSelected ();
+
+              if (!chk_prs3_pdf_page_selected)
+              {
+                  MkRestoreParamReport();
+
+                  return;
+              }
+
+         }
+         tmp_result = report.Prs3 ();
+         break;
+       case reptypeCMPRS:
+         tmp_result = report.Cmprs ();
+         break;
+       case reptypeSHEAR:
+         tmp_result = report.Shear ();
+         break;
+       case reptypeFROZENCMPRS:
+         tmp_result = report.FrozenCmprs ();
+         break;
+       case reptypeSLUMP:
+         tmp_result = report.Slump ();
+         break;
+       default:
+         tmp_result = report.Cmprs ();
+         break;
+     }
+
+
+
+
+/////      tmp_result = report.Prs3 ();
+      if (tmp_result) QDesktopServices::openUrl(QUrl(QString("file:///") + filename, QUrl::TolerantMode));
+      //*****************************************************
+      //  восстановление
+//       ReportFileExtension=ReportFileExtension_old;
+//       ParamsPrs3.FileFormat_Name=ParamsPrs3_FileFormat_Name_old;
+       MkRestoreParamReport();
+#endif
+}
+
+void ReportParamsDialog_v3::on_btnMSExcel_clicked()
+{
+    // каталог по умолчанию для поиска открываемого файла
+    QString default_path_to_find_file = QDir::currentPath();
+    QSettings settings(QDir(qApp->applicationDirPath()).filePath("options.ini"));
+    if (settings.contains ("MSExcelTemplateFilePath"))
+    {
+        default_path_to_find_file = settings.value("MSExcelTemplateFilePath").toString();
+    }
+
+    QString fileName = QFileDialog :: getOpenFileName
+                       (
+                           this,
+                           QString::fromUtf8 ("Выбрать файл с шаблоном документа MS Excel"),
+//                         QDir::currentPath (),
+                           default_path_to_find_file,
+                           "MS Excel (*.xlsx *.xltx *.xls *.xlt);;All files (*.*)"
+                       );
+    ui->edtMSExcel->setText (fileName);
+
+    // запоминаем каталог, в котором был открыт файл, как каталог по умолчанию для следующего открытия файла
+    if (!fileName.isEmpty ())
+    {
+        QFileInfo file_info (fileName);
+        default_path_to_find_file = file_info.absolutePath ();
+        settings.setValue ("MSExcelTemplateFilePath", default_path_to_find_file);
+    }
+
+}
+//***************************************************************************
+// Нажатие кнопки редактирования файла шаблона
+//***************************************************************************
+//#define TEMPLATE_MSEXCEL_EDIT_PROGRAMM_NAME  "/ReportTemplateEdit.exe --noopen --msexcel"
+#define TEMPLATE_EDIT_PROGRAMM_NAME            "ReportTemplateEdit.exe"
+#define TEMPLATE_EDIT_PROGRAMM_OPTIONS_COMMON  "--noopen"
+#define TEMPLATE_EDIT_PROGRAMM_OPTIONS_MSEXCEL "--msexcel"
+
+void ReportParamsDialog_v3::on_btnMSExcel_EditTags_clicked()
+{
+    QString filename = ui->edtMSExcel->text ();
+
+    if ((filename == "") || (filename == 0) || (filename == QString()))
+    {
+        QMessageBox :: warning     (this,
+                                    QString::fromUtf8("Предупреждение")  ,
+                                    QString::fromUtf8("Не выбран файл шаблона!")  );
+        return;
+    }
+
+    // запуск программы редактирования шаблона
+
+    QString programm_name = TEMPLATE_EDIT_PROGRAMM_NAME;
+    QString programm_path = MkGetPathToTemplateEditProgramm (programm_name); // нхождение пути по которому расположена программа редактирования шаблона
+    QString programm_full_name = programm_path + "/" + programm_name;
+
+    programm_full_name = QDir::cleanPath (programm_full_name);
+    programm_full_name = QString ("\"") + QDir::toNativeSeparators (programm_full_name) + QString ("\"");
+    QStringList arguments;
+    arguments << TEMPLATE_EDIT_PROGRAMM_OPTIONS_COMMON;
+    arguments << TEMPLATE_EDIT_PROGRAMM_OPTIONS_MSEXCEL;
+
+    filename = QDir::cleanPath (filename);
+    //filename.replace (" ", "%20");
+    filename = QString ("\"") + QDir::toNativeSeparators (filename) + QString ("\"");
+    arguments << filename;
+
+    QProcess template_edit_process;
+    bool template_editor_start_result;
+
+    template_editor_start_result = template_edit_process.startDetached (programm_full_name, arguments);
+    if (!template_editor_start_result)
+    {
+        QString title = QString::fromUtf8 ("Ошибка!");
+        QString text  = QString::fromUtf8 ("Не удалось запустить программу редактирования шаблона отчёта") +
+//                                         QString ("\n") + filename +
+                                           QString ("\n") + programm_full_name +
+                                           QString ("\n") + template_edit_process.errorString ();
+//                                         QString ("\n") + template_edit_process.errorString () +
+//                                         QString ("\n") + command_line;
+
+        QMessageBox :: critical (0, title, text);
+    }
+
+}
+QString ReportParamsDialog_v3::MkGetPathToTemplateEditProgramm (QString argFileName)
+{
+    bool    find_result = false;
+    QString dir_path    = ""   ;
+//  find_result = SearchDirectoryPath (argFileName, dir_path);
+    QDir cur_dir;
+    dir_path = cur_dir.absolutePath ();
+    find_result = MkSearchFilePath (dir_path, argFileName, dir_path, true);
+    if (find_result)
+    {
+        return dir_path;
+    }
+    else
+    {
+        return QString (".");
+    }
+}
+
+bool ReportParamsDialog_v3::MkSearchFilePath (QString StartDirAbsolutePath, QString FileNameToFind, QString &Path, bool IsStartSearch)
+{
+
+    Q_UNUSED (IsStartSearch);
+
+    QDir dir (StartDirAbsolutePath);
+
+    QDirIterator it (StartDirAbsolutePath, QStringList() << FileNameToFind, QDir::NoFilter, QDirIterator::Subdirectories);
+    while (it.hasNext())
+    {
+        QFile f (it.next());
+        QFileInfo file_info (f.fileName());
+        Path = file_info.absolutePath ();
+//      qDebug() << "File find: " << f.fileName () << ", Path = " << Path;
+        return true;
+    }
+
+    {
+        if (!dir.cdUp()) {Path = ""; return false;}
+        bool result_in_subdir = MkSearchFilePath (dir.absolutePath(), FileNameToFind, Path, false);
+        if (result_in_subdir) return true ;
+        else                  return false;
+    }
+}
+
+// Выдача в Excel
+void ReportParamsDialog_v3::on_btnTestExcel_clicked()
+{
+//    ParamsPrs3.FileFormat_Name                 = p_dlg->GetSelectedFormat      ();
+//    ParamsPrs3.FileFormat_MSWordTemplateFile   = p_dlg->GetMSWordTemplateFile  ();
+//    ParamsPrs3.FileFormat_MSExcelTemplateFile  = p_dlg->GetMSExcelTemplateFile ();
+      MkMakeTest(1);
+}
+// par==0 pdf
+//      1 - Excel
+//      2 - Word
+void ReportParamsDialog_v3::MkMakeTest(int par)
+{
+    TReportParamsCommon report_params;
+
+    StoreUsersChoice_ParamsCommon ();
+//  GetData (report_params);
+    report_params = ParamsCommon;
+
+    //     QString ReportFileExtension_old=ReportFileExtension;
+    //     QString ParamsPrs3_FileFormat_Name_old=ParamsPrs3.FileFormat_Name;
+    //     ReportFileExtension="pdf";
+    //     ParamsPrs3.FileFormat_Name="Pdf";
+
+    if (par==0)   MkSetParamReport("pdf","Pdf" );
+    if (par==1)   MkSetParamReport("xls","MSExcel" );
+    if (par==2)   MkSetParamReport("docx","MSWord" );
+
+    QString tmpfile_name;
+    QTemporaryFile *p_tmp_file = new QTemporaryFile ();
+     p_tmp_file->open ();
+///      tmpfile_name = p_tmp_file->fileName() + ".pdf";
+     ///      tmpfile_name = p_tmp_file->fileName() + ".pdf";
+
+    tmpfile_name = p_tmp_file->fileName()  + "." +ReportFileExtension;
+/////    tmpfile_name = p_tmp_file->fileName() + "." + ReportFileExtension;
+///ParamsPrs3.FileFormat_Name != QString ("MSWord" )
+
+     p_tmp_file->close ();
+    delete p_tmp_file;
+
+///     ParamsPrs3.FileFormat_Name                 = p_dlg->GetSelectedFormat      ();
+//     ParamsPrs3.FileFormat_MSWordTemplateFile   = p_dlg->GetMSWordTemplateFile  ();
+//     ParamsPrs3.FileFormat_MSExcelTemplateFile  = p_dlg->GetMSExcelTemplateFile ();
+
+//*****************************************************
+// не забыть восстановление
+//     QString ReportFileExtension_old=ReportFileExtension;
+//     QString ParamsPrs3_FileFormat_Name_old=ParamsPrs3.FileFormat_Name;
+//     ReportFileExtension="pdf";
+//     ParamsPrs3.FileFormat_Name="Pdf";
+     ParamsPrs3.FileFormat_MSExcelTemplateFile  = ui->edtMSExcel->text ();
+     // edtMSWord
+     ParamsPrs3.FileFormat_MSWordTemplateFile = ui->edtMSWord->text ();
+
+  ///   if (par==0)   MkSetParamReport("pdf","Pdf" );
+  ///   if (par==1)   MkSetParamReport("xls","MSExcel" );
+
+//*************************************************8
+     QString filename;
+     filename = tmpfile_name;
+     //  tmpfile_name = p_tmp_file->fileName() + "1111." + ReportFileExtension;
+
+
+     PrepareReportParamsPrs3        ();
+     PrepareReportParamsCmprs       ();
+     PrepareReportParamsShear       ();
+     PrepareReportParamsFrozenCmprs ();
+     PrepareReportParamsSlump       ();
+
+    // установка признаков включения в отчёт различных страниц (для формата pdf)
+     ParamsPrs3.UserChoiceUsePage_FiC      = ui->chkPRS3ParamsUsePage_FiC     ->isChecked ();
+     ParamsPrs3.UserChoiceUsePage_Etangent = ui->chkPRS3ParamsUsePage_Etangent->isChecked ();
+     ParamsPrs3.UserChoiceUsePage_E50      = ui->chkPRS3ParamsUsePage_E50     ->isChecked ();
+     ParamsPrs3.UserChoiceUsePage_Eur      = ui->chkPRS3ParamsUsePage_Eur     ->isChecked ();
+     ParamsPrs3.UserChoiceUsePage_Cu       = ui->chkPRS3ParamsUsePage_Cu      ->isChecked ();
+     ParamsPrs3.UserChoiceUsePage_Puasson  = ui->chkPRS3ParamsUsePage_Puasson ->isChecked ();
+     ParamsPrs3.UserChoiceUsePage_Dilatan  = ui->chkPRS3ParamsUsePage_Dilatan ->isChecked ();
+
+     bool tmp_result=false;
+
+     TReportToFile report;
+     report.SetFileName (filename);
+     report.SetReportParamsCommon      (&report_params      );
+     report.SetReportParamsCmprs       (&(ParamsCmprs      ));
+     report.SetReportParamsPrs3        (&(ParamsPrs3       ));
+     report.SetReportParamsShear       (&(ParamsShear      ));
+     report.SetReportParamsFrozenCmprs (&(ParamsFrozenCmprs));
+     report.SetReportParamsSlump       (&(ParamsSlump      ));
+     report.SetParentWidget (this);
+
+
+
+//
+     switch (ReportType)
+     {
+ //    case reptypePRS3:
+ //      tmp_result = report.Prs3_FCE ();
+ //      break;
+       case reptypePRS3_FCE:
+         tmp_result = report.Prs3_FCE ();
+         break;
+       case reptypePRS3_FC:
+         tmp_result = report.Prs3_FC  ();
+         break;
+       case reptypePRS3_E:
+         tmp_result = report.Prs3_E   ();
+         break;
+       case reptypePRS3:
+         {
+         bool chk_prs3_pdf_page_selected = CheckForPrs3PdfSomePageSelected ();
+         if (!chk_prs3_pdf_page_selected) break;
+         }
+         tmp_result = report.Prs3 ();
+         break;
+       case reptypePRS3_COMBO:
+         {
+               bool chk_prs3_pdf_page_selected = CheckForPrs3PdfSomePageSelected ();
+
+              if (!chk_prs3_pdf_page_selected)
+              {
+                  MkRestoreParamReport();
+
+                  return;
+              }
+
+         }
+         tmp_result = report.Prs3 ();
+         break;
+       case reptypeCMPRS:
+         tmp_result = report.Cmprs ();
+         break;
+       case reptypeSHEAR:
+         tmp_result = report.Shear ();
+         break;
+       case reptypeFROZENCMPRS:
+         tmp_result = report.FrozenCmprs ();
+         break;
+       case reptypeSLUMP:
+         tmp_result = report.Slump ();
+         break;
+       default:
+         tmp_result = report.Cmprs ();
+         break;
+     }
+
+
+
+
+/////      tmp_result = report.Prs3 ();
+      if (tmp_result) QDesktopServices::openUrl(QUrl(QString("file:///") + filename, QUrl::TolerantMode));
+      //*****************************************************
+      //  восстановление
+       MkRestoreParamReport();
+
+}
+//Выбор шаблона Word
+void ReportParamsDialog_v3::on_btnMSWord_clicked()
+{
+    // каталог по умолчанию для поиска открываемого файла
+    QString default_path_to_find_file = QDir::currentPath();
+    QSettings settings(QDir(qApp->applicationDirPath()).filePath("options.ini"));
+    if (settings.contains ("MSWordTemplateFilePath"))
+    {
+        default_path_to_find_file = settings.value("MSWordTemplateFilePath").toString();
+    }
+
+    QString fileName = QFileDialog :: getOpenFileName
+                       (
+                           this,
+                           QString::fromUtf8 ("Выбрать файл с шаблоном документа MS Word"),
+//                         QDir::currentPath (),
+                           default_path_to_find_file,
+                           "MS Word (*.docx *.dotx *.doc *.dot);;All files (*.*)"
+                       );
+    ui->edtMSWord->setText (fileName);
+
+    // запоминаем каталог, в котором был открыт файл, как каталог по умолчанию для следующего открытия файла
+    if (!fileName.isEmpty ())
+    {
+        QFileInfo file_info (fileName);
+        default_path_to_find_file = file_info.absolutePath ();
+        settings.setValue ("MSWordTemplateFilePath", default_path_to_find_file);
+    }
+
+}
+#define TEMPLATE_EDIT_PROGRAMM_OPTIONS_MSWORD  "--msword"
+
+void ReportParamsDialog_v3::on_btnMSWord_EditTags_clicked()
+{
+    //
+    QString filename = ui->edtMSWord->text ();
+
+    if ((filename == "") || (filename == 0) || (filename == QString()))
+    {
+        QMessageBox :: warning     (this,
+                                    QString::fromUtf8("Предупреждение")  ,
+                                    QString::fromUtf8("Не выбран файл шаблона!")  );
+        return;
+    }
+
+    // запуск программы редактирования шаблона
+
+    QString programm_name = TEMPLATE_EDIT_PROGRAMM_NAME;
+    QString programm_path = MkGetPathToTemplateEditProgramm (programm_name); // нхождение пути по которому расположена программа редактирования шаблона
+    QString programm_full_name = programm_path + "/" + programm_name;
+
+    programm_full_name = QDir::cleanPath (programm_full_name);
+    programm_full_name = QString ("\"") + QDir::toNativeSeparators (programm_full_name) + QString ("\"");
+    QStringList arguments;
+    arguments << TEMPLATE_EDIT_PROGRAMM_OPTIONS_COMMON;
+    arguments << TEMPLATE_EDIT_PROGRAMM_OPTIONS_MSWORD;
+
+    filename = QDir::cleanPath (filename);
+    //filename.replace (" ", "%20");
+    filename = QString ("\"") + QDir::toNativeSeparators (filename) + QString ("\"");
+    arguments << filename;
+
+    QProcess template_edit_process;
+    bool template_editor_start_result;
+
+    template_editor_start_result = template_edit_process.startDetached (programm_full_name, arguments);
+    if (!template_editor_start_result)
+    {
+        QString title = QString::fromUtf8 ("Ошибка!");
+        QString text  = QString::fromUtf8 ("Не удалось запустить программу редактирования шаблона отчёта") +
+//                                         QString ("\n") + filename +
+                                           QString ("\n") + programm_full_name +
+                                           QString ("\n") + template_edit_process.errorString ();
+//                                         QString ("\n") + template_edit_process.errorString () +
+//                                         QString ("\n") + command_line;
+
+        QMessageBox :: critical (0, title, text);
+    }
+
+}
+
+void ReportParamsDialog_v3::on_btnTestWord_clicked()
+{
+ MkMakeTest(2);
+}

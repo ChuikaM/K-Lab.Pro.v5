@@ -563,3 +563,8 @@ QString TDialog_ReportParamsFileFormat :: GetExtensionFromFileFormat ()
     return extension;
 }
 /*------------------------------------------------------------------*/
+
+void TDialog_ReportParamsFileFormat::on_buttonBox_accepted()
+{
+
+}
