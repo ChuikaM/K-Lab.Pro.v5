@@ -62,7 +62,10 @@ ReportParamsDialog_v3 :: ReportParamsDialog_v3 (QWidget *parent) :
 //  QObject :: connect (ui->btnMakeReport          , SIGNAL(clicked()), this, SLOT(SlotMakeReport     ()));
     QObject :: connect (ui->buttonBox             , SIGNAL(clicked(QAbstractButton*)), this, SLOT(SlotOkPressed(QAbstractButton*)));
     QObject :: connect (ui->btnReportFileNameSelect, SIGNAL(clicked()), this, SLOT(SlotFileNameSelect ()));
-    QObject :: connect (ui->btnLogoImagePathSelect, SIGNAL(clicked()), this, SLOT(SlotLogoImagePathSelect()));
+/////    QObject :: connect (ui->btnLogoImagePathSelect, SIGNAL(clicked()), this, SLOT(SlotLogoImagePathSelect()));
+    QObject :: connect (ui->btnLogoImagePathSelect_2, SIGNAL(clicked()), this, SLOT(SlotLogoImagePathSelect()));
+
+///    btnLogoImagePathSelect_2
 
     QObject :: connect (ui->btnGruntParamName01, SIGNAL(clicked()), this, SLOT(SlotParamName01Change()));
     QObject :: connect (ui->btnGruntParamName02, SIGNAL(clicked()), this, SLOT(SlotParamName02Change()));
@@ -587,9 +590,11 @@ void ReportParamsDialog_v3 :: SlotFileNameSelect ()
 
 }
 /*------------------------------------------------------------------*/
+// реакция на ОК Cancel
 void ReportParamsDialog_v3 :: SlotOkPressed (QAbstractButton *argBut)
 {
 
+#if 0
 //  qDebug () << "ReportParamsDialog_v3 / SlotOkPressed / 1.0.0";
 
     if (ui->buttonBox->standardButton(argBut) == QDialogButtonBox::Ok)
@@ -618,6 +623,11 @@ void ReportParamsDialog_v3 :: SlotOkPressed (QAbstractButton *argBut)
 
         reject ();
     }
+#else
+////    reject ();
+    accept ();
+#endif
+
 }
 
 void ReportParamsDialog_v3 :: StoreUsersChoice_ParamsCommon ()
@@ -727,8 +737,8 @@ void ReportParamsDialog_v3 :: SlotLogoImagePathSelect ()
                            default_path_to_find_file,
                            "Images (*.jpg *.png *.gif *.bmp);;All files (*.*)"
                        );
-    ui->edtLogoImagePath->setText (fileName);
-
+       // ui->edtLogoImagePath->setText (fileName);
+        ui->edtLogoImagePath->setText (fileName);
     // запоминаем каталог, в котором был открыт файл, как каталог по умолчанию для следующего открытия файла
     if (!fileName.isEmpty ())
     {
@@ -3730,7 +3740,7 @@ void ReportParamsDialog_v3::on_btnTestExcel_clicked()
 // par==0 pdf
 //      1 - Excel
 //      2 - Word
-void ReportParamsDialog_v3::MkMakeTest(int par)
+void ReportParamsDialog_v3::MkMakeTest(int par,bool UseReportsDir)
 {
     TReportParamsCommon report_params;
 
@@ -3747,19 +3757,26 @@ void ReportParamsDialog_v3::MkMakeTest(int par)
     if (par==1)   MkSetParamReport("xls","MSExcel" );
     if (par==2)   MkSetParamReport("docx","MSWord" );
 
-    QString tmpfile_name;
-    QTemporaryFile *p_tmp_file = new QTemporaryFile ();
-     p_tmp_file->open ();
-///      tmpfile_name = p_tmp_file->fileName() + ".pdf";
-     ///      tmpfile_name = p_tmp_file->fileName() + ".pdf";
 
-    tmpfile_name = p_tmp_file->fileName()  + "." +ReportFileExtension;
-/////    tmpfile_name = p_tmp_file->fileName() + "." + ReportFileExtension;
-///ParamsPrs3.FileFormat_Name != QString ("MSWord" )
+    QString tmpfile_name;  //
 
-     p_tmp_file->close ();
-    delete p_tmp_file;
+    if (!UseReportsDir)  // используем временный файл
+    {
+        QTemporaryFile *p_tmp_file = new QTemporaryFile ();
+         p_tmp_file->open ();
 
+         tmpfile_name = p_tmp_file->fileName()  + "." +ReportFileExtension;
+
+         p_tmp_file->close ();
+        delete p_tmp_file;
+
+    }
+    else   // файл в директории отчётов
+    {
+           ReportFileName = MakeNewReportFileName ();
+           tmpfile_name= ReportFullFileName ();
+
+    }
 ///     ParamsPrs3.FileFormat_Name                 = p_dlg->GetSelectedFormat      ();
 //     ParamsPrs3.FileFormat_MSWordTemplateFile   = p_dlg->GetMSWordTemplateFile  ();
 //     ParamsPrs3.FileFormat_MSExcelTemplateFile  = p_dlg->GetMSExcelTemplateFile ();
@@ -3955,8 +3972,47 @@ void ReportParamsDialog_v3::on_btnMSWord_EditTags_clicked()
     }
 
 }
-
+// Обработка кнопки тест Word
 void ReportParamsDialog_v3::on_btnTestWord_clicked()
 {
- MkMakeTest(2);
+    QString strTmp= ui->edtMSWord->text();
+    if (strTmp.length()==0)
+     QMessageBox::warning (this,
+                           "Ошибка ",
+                           "Выберите файл шаблона WORD\n кнопка ...",
+                           QMessageBox::Ok);
+
+    else   MkMakeTest(2);
+}
+
+void ReportParamsDialog_v3::on_btnLogoImagePathSelect_clicked()
+{
+
+}
+// Выдача в pdf
+void ReportParamsDialog_v3::on_btnStorePdf_clicked()
+{
+
+    //ui->edtReportFileName->text ()
+///////    qDebug()<<"ReportFileName "<< ReportFileName <<"ReportsDir "  << ReportsDir;
+    MkMakeTest(0,true);
+}
+
+void ReportParamsDialog_v3::on_btnStoreExcel_clicked()
+{
+    MkMakeTest(1,true);
+
+}
+// Сохранение отчёта Word в хранилище
+void ReportParamsDialog_v3::on_btnStoreWord_clicked()
+{
+    QString strTmp= ui->edtMSWord->text();
+    if (strTmp.length()==0)
+     QMessageBox::warning (this,
+                           "Ошибка ",
+                           "Выберите файл шаблона WORD\n кнопка ...",
+                            QMessageBox::Ok);
+     else
+        MkMakeTest(2,true);
+
 }

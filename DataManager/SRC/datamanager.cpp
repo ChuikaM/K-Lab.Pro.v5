@@ -8975,6 +8975,7 @@ bool TDataManager :: ViewWithDialogReportOfProcess_Prs3_Combined (QAbstractItemM
     QString rep_file_name     = file_info.fileName();
     QString rep_file_fullname = reports_dir + "/" + rep_file_name;
 
+
     QDesktopServices :: openUrl (QUrl(QString("file:///") + rep_file_fullname, QUrl::TolerantMode));
 
     return true ;

@@ -122,6 +122,14 @@ private slots:
 
     void on_btnTestWord_clicked();
 
+    void on_btnLogoImagePathSelect_clicked();
+
+    void on_btnStorePdf_clicked();
+
+    void on_btnStoreExcel_clicked();
+
+    void on_btnStoreWord_clicked();
+
 private:
     Ui::ReportParamsDialog_v3 *ui;
 
@@ -139,7 +147,7 @@ private:
         MkReportFileExtension_old=ReportFileExtension;
         MkParamsPrs3_FileFormat_Name_old=ParamsPrs3.FileFormat_Name;
         ReportFileExtension=pRE;
-        ParamsPrs3.FileFormat_Name=pFName;
+        ParamsPrs3.FileFormat_Name=pFName;  // Pdf MSExcel MSWord
 
     }
     void MkRestoreParamReport()
@@ -150,7 +158,7 @@ private:
     }
     QString MkGetPathToTemplateEditProgramm (QString argFileName);
     bool MkSearchFilePath (QString StartDirAbsolutePath, QString FileNameToFind, QString &Path, bool IsStartSearch);
-    void MkMakeTest(int par);
+    void MkMakeTest(int par,bool UseReportsDir=false);
 
 
  //*********************************
@@ -162,7 +170,7 @@ private:
     QString GetExtensionFromFileFormat ();
     void ShowReportFileName ();
 
-    QString ReportFileName;
+    QString ReportFileName;   //имя файла записи
     QString MakeNewReportFileName ();
     QString ReportFullFileName ();
 
