@@ -80,7 +80,9 @@ private slots:
 
     void SlotOkPressed (QAbstractButton*);
     void SlotLogoImagePathSelect ();
+ #if 0
     void SlotFileNameSelect ();
+#endif
 
     void on_btnOpen_clicked();
 

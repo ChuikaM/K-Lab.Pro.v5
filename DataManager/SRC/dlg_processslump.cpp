@@ -54,7 +54,7 @@ DialogProcessSlump :: DialogProcessSlump (QWidget *parent) :
     ui->setupUi(this);
 
 
-    setWindowTitle ("Обработка данных эксперимента");
+    setWindowTitle ("Обработка данных эксперимента11");
 
     pMonolithData = 0;
 

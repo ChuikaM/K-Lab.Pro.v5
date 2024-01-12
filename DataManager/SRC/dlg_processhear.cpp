@@ -102,7 +102,7 @@ DialogProcessShear :: DialogProcessShear (QWidget *parent) :
 {
     ui->setupUi(this);
 
-    setWindowTitle ("Обработка данных эксперимента");
+    setWindowTitle ("Обработка данных эксперимента4");
 
 /*
     ui->btnDiagramm1->setVisible (false);

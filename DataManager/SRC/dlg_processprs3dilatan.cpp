@@ -39,7 +39,7 @@ DialogProcessPrs3DILATAN::DialogProcessPrs3DILATAN (QWidget *parent) :
 {
     ui->setupUi(this);
 
-    setWindowTitle ("Обработка данных эксперимента");
+    setWindowTitle ("Обработка данных эксперимента6");
 
     pMainObject = 0;
     pProbaDataModel = 0;

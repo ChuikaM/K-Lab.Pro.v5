@@ -111,7 +111,7 @@ DialogProcessPrs3EUR :: DialogProcessPrs3EUR (QWidget *parent) :
 {
     ui->setupUi(this);
 
-    setWindowTitle ("Обработка данных эксперимента");
+    setWindowTitle ("Обработка данных эксперимента9");
 
     pMainObject = 0;
     pProbaDataModel = 0;

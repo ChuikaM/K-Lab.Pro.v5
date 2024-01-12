@@ -15488,6 +15488,71 @@ END:
 /*------------------------------------------------------------------*/
 
 
+// MK 07.01.24
+//
+void TExperimentData_Prs3::MkWriteDataToFileLigaFormat  (QString FileName)
+{
+    QFile file( FileName );
+    if ( file.open(QIODevice::WriteOnly | QIODevice::Text) )
+    {
+        QString one_line;
+        QTextStream stream( &file );
+
+        // Запись строки - заголовка
+        one_line = "";
+        one_line = one_line + QString("Time"                  ) + QString("\t");
+        one_line = one_line + QString("Mode"                  ) + QString("\t");
+        one_line = one_line + QString("Step"                  ) + QString("\t");
+        one_line = one_line + QString("VerticalPressure_kPa") + QString("\t");
+        one_line = one_line + QString("ShearPressure_kPa") + QString("\t");
+        one_line = one_line + QString("CellPressure_kPa") + QString("\t");
+        one_line = one_line + QString("PorePressure_kPa") + QString("\t");
+        one_line = one_line + QString("PorePressureAux_kPa") + QString("\t");
+        one_line = one_line + QString("VerticalDeform_mm") + QString("\t");
+        one_line = one_line + QString("ShearDeform_mm") + QString("\t");
+        one_line = one_line + QString("CellVolume_cm3") + QString("\t");
+        one_line = one_line + QString("PoreVolume_cm3") + QString("\t");
+        one_line = one_line + QString("Epsilon3") + QString("\t");
+
+
+//       one_line = one_line  + ;
+       stream<< one_line <<  endl;
+       for (int i=0; i<Data.size(); i++)
+       {
+           one_line = "";
+           one_line = one_line + QString::number(Data.at(i).TimeSec/60               ) + QString("\t");   // 1  "Time"
+           one_line = one_line + "KinematicDeviator"                         + QString("\t");
+           one_line = one_line + "0"                         + QString("\t");   // step
+           one_line = one_line + QString::number(Data.at(i).Deviator_kPa ) + QString("\t");   // Девиатор напряжения в кПа VerticalPressure_kPa
+            one_line = one_line + "nan"                         + QString("\t"); //ShearPressure_kPa
+
+            one_line = one_line + QString::number(Data.at(i).CellPress_kPa ) + QString("\t"); //CellPress в кПа CellPressure_kPa
+
+            one_line = one_line + QString::number(Data.at(i).PorePress_kPa ) + QString("\t"); //PorePressure_kPa Поровое давление в кПа
+
+            one_line = one_line + "nan"                         + QString("\t"); ///////////// PorePressureAux_kPa
+
+            one_line = one_line + QString::number(Data.at(i).VerticalDeformation_mm ) + QString("\t");   // VerticalDeform_mm Вертикальная деформация в мм
+
+           one_line = one_line + "nan"                         + QString("\t");
+
+           one_line = one_line + QString::number(Data.at(i).CellVolume_mm3/1000 ) + QString("\t"); // CellVolume_cm3
+
+           one_line = one_line + QString::number(Data.at(i).PoreVolume_mm3 ) + QString("\t");
+
+           one_line = one_line + "nan"                         + QString("\t"); // Epsilon3
+//           double PoreVolume_mm3        ;   ///< PoreVolume в мм3
+//           double VerticalPress_kPa     ;   ///< Вертикальное напряжение в кПа
+
+
+
+           stream<< one_line <<  endl;
+
+       }
+
+
+    }
+}
 
 
 

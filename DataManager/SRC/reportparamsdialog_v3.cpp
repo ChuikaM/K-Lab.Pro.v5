@@ -1,4 +1,4 @@
-/** *****************************************************************
+/** ************************************MakeReport*****************************
  ** @file    reportparamsdialog_v3.cpp
  ** @author  ProgressGeo
  ** @version 0.2
@@ -61,8 +61,12 @@ ReportParamsDialog_v3 :: ReportParamsDialog_v3 (QWidget *parent) :
 
 //  QObject :: connect (ui->btnMakeReport          , SIGNAL(clicked()), this, SLOT(SlotMakeReport     ()));
     QObject :: connect (ui->buttonBox             , SIGNAL(clicked(QAbstractButton*)), this, SLOT(SlotOkPressed(QAbstractButton*)));
+
+#if 0
     QObject :: connect (ui->btnReportFileNameSelect, SIGNAL(clicked()), this, SLOT(SlotFileNameSelect ()));
-/////    QObject :: connect (ui->btnLogoImagePathSelect, SIGNAL(clicked()), this, SLOT(SlotLogoImagePathSelect()));
+#endif
+
+    /////    QObject :: connect (ui->btnLogoImagePathSelect, SIGNAL(clicked()), this, SLOT(SlotLogoImagePathSelect()));
     QObject :: connect (ui->btnLogoImagePathSelect_2, SIGNAL(clicked()), this, SLOT(SlotLogoImagePathSelect()));
 
 ///    btnLogoImagePathSelect_2
@@ -158,13 +162,21 @@ ReportParamsDialog_v3 :: ReportParamsDialog_v3 (QWidget *parent) :
     ParamsSlump      .ClearData ();
 
     ShowDataCommon ();
+#if 0
 
     // в новом варианте название имени файла отчёта формируется автоматически, а не выбирается пользователем
     ui->edtReportFileName      ->setEnabled (false);
+
     ui->btnReportFileNameSelect->setVisible (false);
+#endif
+
     ReportFileExtension = "pdf"; //GetExtensionFromFileFormat ();
     ReportFileName = MakeNewReportFileName ();
+
+#if 0
+
     ui->edtReportFileName->setText (ReportFullFileName ());
+#endif
 
     // По умолчанию отчёт имеет тип CMPRS
     ReportType = reptypeCMPRS;
@@ -185,7 +197,10 @@ void ReportParamsDialog_v3 :: SetMainObject (TDataManager *argpMainObject)
     pMainObject = argpMainObject;
     if (pMainObject == 0) return;
     ReportsDir = pMainObject->GetReportsDir ();
+
+#if 0
     ui->edtReportFileName->setText (ReportFullFileName ());
+#endif
 
     return;
 }
@@ -386,6 +401,7 @@ void ReportParamsDialog_v3 :: ShowDataCommon (/*TReportParamsCommon &argParams*/
 /*------------------------------------------------------------------*/
 bool ReportParamsDialog_v3 :: MakeReport ()
 {
+#if 0
 
 //  qDebug () << "ReportParamsDialog_v3 / MakeReport / 1.0.0";
 
@@ -397,6 +413,7 @@ bool ReportParamsDialog_v3 :: MakeReport ()
 
     QString filename;
     filename = ui->edtReportFileName->text ();
+
 
 //  qDebug () << "ReportParamsDialog_v3 / MakeReport / 3.0.0";
 
@@ -564,9 +581,15 @@ bool ReportParamsDialog_v3 :: MakeReport ()
 //  qDebug () << "ReportParamsDialog_v3 / MakeReport / 10.0.0";
 
     return tmp_result;
+#else
+    return false;
+#endif
+
 }
 
 /*------------------------------------------------------------------*/
+
+#if 0
 void ReportParamsDialog_v3 :: SlotFileNameSelect ()
 {
     QString filename = QFileDialog::getSaveFileName
@@ -589,6 +612,8 @@ void ReportParamsDialog_v3 :: SlotFileNameSelect ()
 //  Params.DefaultReportDir = dir_path;
 
 }
+#endif
+
 /*------------------------------------------------------------------*/
 // реакция на ОК Cancel
 void ReportParamsDialog_v3 :: SlotOkPressed (QAbstractButton *argBut)
@@ -3367,8 +3392,11 @@ void ReportParamsDialog_v3 :: ShowReportFileName ()
     }
     else return;
 
+#if 0
     ui->edtReportFileName->setText (ReportFullFileName ());
     ui->grpFile->setTitle (QString ("Файл с отчётом (формат ") + format_name + QString (")"));
+#endif
+
 }
 /*------------------------------------------------------------------*/
 
@@ -3735,7 +3763,14 @@ void ReportParamsDialog_v3::on_btnTestExcel_clicked()
 //    ParamsPrs3.FileFormat_Name                 = p_dlg->GetSelectedFormat      ();
 //    ParamsPrs3.FileFormat_MSWordTemplateFile   = p_dlg->GetMSWordTemplateFile  ();
 //    ParamsPrs3.FileFormat_MSExcelTemplateFile  = p_dlg->GetMSExcelTemplateFile ();
-      MkMakeTest(1);
+    QString strTmp= ui->edtMSExcel->text();
+    if (strTmp.length()==0)
+     QMessageBox::warning (this,
+                           "Ошибка ",
+                           "Выберите файл шаблона Excel\n кнопка ...",
+                            QMessageBox::Ok);
+     else
+       MkMakeTest(1);
 }
 // par==0 pdf
 //      1 - Excel
@@ -3997,10 +4032,17 @@ void ReportParamsDialog_v3::on_btnStorePdf_clicked()
 ///////    qDebug()<<"ReportFileName "<< ReportFileName <<"ReportsDir "  << ReportsDir;
     MkMakeTest(0,true);
 }
-
+// Сохранение отчёта Excel в хранилище
 void ReportParamsDialog_v3::on_btnStoreExcel_clicked()
 {
-    MkMakeTest(1,true);
+    QString strTmp= ui->edtMSExcel->text();
+    if (strTmp.length()==0)
+     QMessageBox::warning (this,
+                           "Ошибка ",
+                           "Выберите файл шаблона Excel\n кнопка ...",
+                            QMessageBox::Ok);
+    else
+     MkMakeTest(1,true);
 
 }
 // Сохранение отчёта Word в хранилище

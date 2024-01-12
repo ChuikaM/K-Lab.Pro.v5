@@ -50,9 +50,11 @@ DialogExperimentPrs3 :: DialogExperimentPrs3 (QWidget *parent) :
     QString permissions = "0";
 
     QSettings settings(QDir(qApp->applicationDirPath()).filePath("options.ini"));
+    QString str=QDir(qApp->applicationDirPath()).filePath("options.ini");
     if (settings.contains ("ExperimentDataPermissions"))
     {
         permissions = settings.value("ExperimentDataPermissions").toString();
+
     }
     else
     {
@@ -140,6 +142,8 @@ DialogExperimentPrs3 :: DialogExperimentPrs3 (QWidget *parent) :
 //  QObject :: connect (ui->btnPrepareCombo      , SIGNAL (clicked()), this, SLOT (SlotPrepDebug               ()));
     QObject :: connect (ui->btnPrepareCombo      , SIGNAL (clicked()), this, SLOT (SlotPrepCombo               ()));
     QObject :: connect (ui->btnPrepareScale      , SIGNAL (clicked()), this, SLOT (SlotPrepScale               ()));
+
+    QObject :: connect (ui->btnSaveCSV      , SIGNAL (clicked()), this, SLOT (MkSaveFileCsv               ()));
 
     ShowPanel_ExperimentData ();
     ui->btnExperimentDataPanel->setVisible (false);    // !!!ATT!!! возможность скрытия/показа панели данных эксперимента временно отключена (спрятана соответствующая кнопка)
@@ -351,6 +355,7 @@ void DialogExperimentPrs3 :: GetData (TDBTableExperimentMetaData_Prs3 *pRec)
         /// Для источников данных типа "Файл выгрузки ГеоТек":
         /// DATASOURCE_SETTINGS02 - имя исходного файла выгрузки, из
         ///                         которого производился импорт в программу
+///        qDebug()<< "sdasdasd"<<   ui->edtGeoTek_SourceFile->text ();
         pRec->CDATA.DATASOURCE_SETTINGS02 = ui->edtGeoTek_SourceFile->text ();
     }
     else if (DataSourceType_ID == TDBTableExperimentMetaData_Common::dstLIGA_FILE  )
@@ -428,6 +433,9 @@ void DialogExperimentPrs3 :: SetModeImport ()
     ui->btnClose ->setVisible (false);
 
     ui->btnExperimentDataPrepareConfig->setVisible (false);
+// MK 09.01.2024 - делаем кнопку сохранить невидимой
+    ui->btnSaveCSV->setVisible (false);
+
 }
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
@@ -469,6 +477,9 @@ void DialogExperimentPrs3 :: SetModeEdit ()
 //  ui->btnPrepareCombo->setVisible (false);
 
     ui->btnExperimentDataPrepareConfig->setVisible (true && Allowed_BtnExperimentDataPrepareConfig);
+// MK 09.01.2024 - делаем кнопку сохранить видимой
+     ui->btnSaveCSV->setVisible (true);
+
 }
 
 /*------------------------------------------------------------------*/
@@ -507,6 +518,9 @@ void DialogExperimentPrs3 :: SetModeView ()
     ui->btnClose ->setVisible (true );
 
     ui->btnExperimentDataPrepareConfig->setVisible (false);
+    // MK 09.01.2024 - делаем кнопку сохранить невидимой
+        ui->btnSaveCSV->setVisible (false);
+
 }
 
 
@@ -4772,21 +4786,6 @@ bool DialogExperimentPrs3 :: ApproximateOneIntervalByLine (double &Theta, double
     return true;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /*------------------------------------------------------------------*/
 double DialogExperimentPrs3 :: Polynom (double x)
 {
@@ -4932,10 +4931,11 @@ void DialogExperimentPrs3 :: SetAllowToPrepareButtons (QString AllowCode)
         Allowed_PrepareButton_Combo       = true ;
         Allowed_PrepareButton_UndoAll     = true ;
         Allowed_PrepareButton_Scale       = true ;
-
+//MK26.12.23 убираем чекбокс
         Allowed_ChkDebugDataToFile = false;
+////        Allowed_ChkDebugDataToFile = true;
 
-        Allowed_BtnExperimentDataPrepareConfig = true ;
+       Allowed_BtnExperimentDataPrepareConfig = true ;
 //      Allowed_BtnExperimentDataPrepareConfig = false;
     }
     else if (AllowCode == "B")
@@ -4976,3 +4976,53 @@ void DialogExperimentPrs3 :: SetAllowToPrepareButtons (QString AllowCode)
 }
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
+// MK 28.12.23
+// Сохранение файла в csv-формате
+////void DialogExperimentPrs3 :: MkSaveFileCsv(TDBTableExperimentMetaData_Prs3& rec)
+void DialogExperimentPrs3 :: MkSaveFileCsv()
+{
+#if 0
+     QString str= ui->edtLiga_SourceFile->text ();
+//     qDebug()<<"edtGeoTek_SourceFile_2 ________________" << str << ui->edtLiga_SourceFile->text ();
+
+
+
+     for (int i=str.length()-1;0<i;i--)
+     {
+         if (str[i]=='.')
+         {
+             str.remove(i,str.length()-i);
+             break;
+         }
+     }
+
+     std::string str1 = str.toStdString(); // чтобы использовать substr
+
+     for (uint i=str1.length()-1;0<i;i--)
+     {
+         if ((str1[i]=='/') || (str1[i]=='\\')   )
+         {
+             str1=str1.substr(i+1,str1.length()-i);
+             break;
+         }
+     }
+
+    str=QString::fromStdString(str1);
+#endif
+
+    QDateTime date = QDateTime::currentDateTime();
+    QString formattedTime = date.toString("dd_MM_yyyy_hh_mm_ss_");
+ /////   QString filename="MK_"+formattedTime+str+".csv";
+    QString filename="MK_"+formattedTime+".csv";
+
+    QString DitPath=qApp->applicationDirPath();
+    filename=DitPath+"/"+filename;
+
+   if (ui->tableWidget->rowCount()==0) {
+       QMessageBox::information(this,"Нет данных","Увы...");
+       return;
+   }
+//    OriginalData.WriteDataToFileWithInternalFormat(filename);
+///    OriginalData.MkWriteDataToFileLigaFormat(filename);
+    PreparedData.MkWriteDataToFileLigaFormat(filename);
+}

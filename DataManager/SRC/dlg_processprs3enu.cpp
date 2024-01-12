@@ -24,7 +24,7 @@ DialogProcessPrs3ENU :: DialogProcessPrs3ENU (QWidget *parent) :
 {
     ui->setupUi(this);
 
-    setWindowTitle ("Обработка данных эксперимента");
+    setWindowTitle ("Обработка данных эксперимента8");
 
     pMainObject = 0;
     pProbaDataModel = 0;
@@ -1186,7 +1186,11 @@ void DialogProcessPrs3ENU :: SetModeNew ()
     MainMode = mainmodeNew ;
     ui->lblMainTitle->setText ("Обработка данных экспериментов трёхосного сжатия: E, ν");
     MainButtonsShow ();
-    SetCalcModeNone ();
+//MK 26.12.23
+
+////    SetCalcModeNone ();
+    SetCalcModeE    ();
+
 }
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
@@ -1195,7 +1199,11 @@ void DialogProcessPrs3ENU :: SetModeEdit ()
     MainMode = mainmodeEdit;
     ui->lblMainTitle->setText ("Обработка данных экспериментов трёхосного сжатия: E, ν");
     MainButtonsShow ();
-    SetCalcModeNone ();
+    //MK 26.12.23
+//     SetCalcModeNone ();
+
+    SetCalcModeE    ();
+
 }
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/

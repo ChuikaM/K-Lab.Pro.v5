@@ -2176,6 +2176,7 @@
  </customwidgets>
  <resources>
   <include location="pics.qrc"/>
+  <include location="pics.qrc"/>
  </resources>
  <connections>
   <connection>

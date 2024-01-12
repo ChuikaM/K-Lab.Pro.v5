@@ -1250,6 +1250,8 @@ class TExperimentData_Prs3 : public TExperimentData
     virtual bool WriteDataToFileWithFormatGeoTekXML (QString FileName);
     virtual bool WriteDataToFileWithFormatGeoTekCSV_Test    (QString FileName);
     virtual bool WriteDataToFileWithFormatGeoTekCSV_General (QString FileName);
+    // MK 07.01.24
+        void MkWriteDataToFileLigaFormat  (QString FileName);
 
     // ----- считывание данных из внешних источников (импорт) -----
     // ----- !!!ATT!!! для поддержки импорта новых типов      -----

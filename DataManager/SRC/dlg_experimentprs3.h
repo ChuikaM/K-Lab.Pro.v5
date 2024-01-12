@@ -64,12 +64,14 @@ public:
     void SetModeImport ();
     void SetModeView   ();
     void SetModeEdit   ();
-
 public slots:
     virtual void keyPressEvent   (QKeyEvent *event);
     virtual void keyReleaseEvent (QKeyEvent *event);
+    //MK28.12.23
+        void MkSaveFileCsv();
 
 private:
+//public:
     Ui::DialogExperimentPrs3 *ui;
 
     // -------------------------------------------------------------

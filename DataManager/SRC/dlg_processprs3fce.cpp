@@ -96,7 +96,7 @@ DialogProcessPrs3FCE :: DialogProcessPrs3FCE (QWidget *parent) :
 {
     ui->setupUi(this);
 
-    setWindowTitle ("Обработка данных эксперимента");
+    setWindowTitle ("Обработка данных эксперимента10");
 
 //  setAttribute (Qt::WA_DeleteOnClose);
 
@@ -1623,23 +1623,38 @@ void DialogProcessPrs3FCE :: SlotSetRangeReportCoulombMohr ()
 }
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
+// Меню "Обработать данные экспериментов"
 void DialogProcessPrs3FCE :: SetModeNew ()
 {
     MainMode = mainmodeNew ;
 //  ui->lblMainTitle->setText ("Обработка данных экспериментов трёхосного сжатия: φ, c, E");
     MakeMainTitleText ();
     MainButtonsShow ();
-    SetCalcModeNone ();
+    //MK  25.12.23
+    // Сразу в режим вычисления
+
+////    SetCalcModeNone ();
+
+    SetCalcModeFIC ();
+
 }
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
+// Вызывается из меню "Правка обработки эксперимента"
 void DialogProcessPrs3FCE :: SetModeEdit ()
 {
     MainMode = mainmodeEdit;
 //  ui->lblMainTitle->setText ("Обработка данных экспериментов трёхосного сжатия: φ, c, E");
     MakeMainTitleText ();
     MainButtonsShow ();
-    SetCalcModeNone ();
+
+//MK  25.12.23
+// Сразу в режим вычисления
+
+ ////////   SetCalcModeNone ();
+    SetCalcModeFIC ();
+
+
 }
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
