@@ -190,7 +190,8 @@ SOURCES += \
     ./SRC/experiment_type_data_SLUMP.cpp \
     ./SRC/dlg_processslump_curvetypeselect.cpp \
     ./SRC/debug_cfg.cpp \
-    SRC/dlg_processcmprs_intervals.cpp
+    SRC/dlg_processcmprs_intervals.cpp \
+    SRC/mk_dlggoodlinesetting.cpp
 
 #   ../../SRC/probaselect.cpp \
 
@@ -270,7 +271,8 @@ HEADERS += \
     ./SRC/debug_cfg.h \
     ./SRC/basestruct.h \
     ./SRC/basesignals.h \
-    SRC/dlg_processcmprs_intervals.h
+    SRC/dlg_processcmprs_intervals.h \
+    SRC/mk_dlggoodlinesetting.h
 
 
 #   ../SRC/probaselect_interface.h \
@@ -355,7 +357,8 @@ FORMS += \
     ./SRC/dlg_processslump.ui \
     ./SRC/dlg_experiment_scaleparams.ui \
     ./SRC/dlg_processslump_curvetypeselect.ui \
-    SRC/dlg_processcmprs_intervals.ui
+    SRC/dlg_processcmprs_intervals.ui \
+    SRC/mk_dlggoodlinesetting.ui
 
 LIBS += -lz
 

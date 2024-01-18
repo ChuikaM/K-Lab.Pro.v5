@@ -4,6 +4,7 @@
 
 #include "math_methods.h"
 #include "reportparamsdialog.h"
+#include "mk_dlggoodlinesetting.h"
 
 #define BEGIN goto _BEGIN_LABEL; _BEGIN_LABEL
 
@@ -191,6 +192,8 @@ DialogProcessPrs3FCE :: DialogProcessPrs3FCE (QWidget *parent) :
     QObject :: connect (ui->pltCoulombMohr_2, SIGNAL (beforeReplot ()), this, SLOT(SlotSetRangeCoulombMohr_2 ()));
     QObject :: connect (ui->pltCoulombMohr_0, SIGNAL (beforeReplot ()), this, SLOT(SlotSetRangeCoulombMohr_0 ()));
     QObject :: connect (ui->pltReportCoulombMohr, SIGNAL (beforeReplot ()), this, SLOT(SlotSetRangeReportCoulombMohr ()));
+// MK 18.01.2024
+    QObject :: connect (ui->tlBtLine, SIGNAL (clicked()), this,  SLOT(Mk_GoodLineSetting ()));
 
     SetFCE_FC_E (fce_fc_eMODE_FCE);
 
@@ -3915,4 +3918,12 @@ void DialogProcessPrs3FCE :: MakeMainTitleText ()
     }
 
     ui->lblMainTitle->setText (type_str + param_str);
+}
+// Вызов диалога проведения "хорошей линии"
+void DialogProcessPrs3FCE::Mk_GoodLineSetting()
+{
+ Mk_DlgGoodLineSetting* dlg = new Mk_DlgGoodLineSetting();
+  dlg->exec(); // Вызов модального диалога
+
+ delete dlg;
 }

@@ -128,6 +128,16 @@
       </widget>
      </item>
      <item>
+      <widget class="QToolButton" name="tlBtLine">
+       <property name="toolTip">
+        <string>Задать φ и С</string>
+       </property>
+       <property name="text">
+        <string>L</string>
+       </property>
+      </widget>
+     </item>
+     <item>
       <widget class="QLabel" name="lblMainTitle">
        <property name="sizePolicy">
         <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
@@ -2163,15 +2173,15 @@
  </widget>
  <customwidgets>
   <customwidget>
-   <class>QNumpadSpinBox</class>
-   <extends>QDoubleSpinBox</extends>
-   <header>qnumpadspinbox.h</header>
-  </customwidget>
-  <customwidget>
    <class>QCustomPlot</class>
    <extends>QWidget</extends>
    <header>qcustomplot.h</header>
    <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>QNumpadSpinBox</class>
+   <extends>QDoubleSpinBox</extends>
+   <header>qnumpadspinbox.h</header>
   </customwidget>
  </customwidgets>
  <resources>

@@ -356,6 +356,7 @@ private slots:
     void SlotAdjustSize () {this->adjustSize ();}
 
     void MakeMainTitleText ();
+    void Mk_GoodLineSetting();
 };
 
 #endif // DIALOGPROCESSPRS3FCE_H
