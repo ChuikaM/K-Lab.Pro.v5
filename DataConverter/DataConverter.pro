@@ -59,9 +59,9 @@ SOURCES += \
     ../EXTLIB/DATAFILE/DATAFILE.C \
     ../EXTLIB/math_methods/math_methods.cpp \
 #    ../DataManager/SRC/basestruct.cpp \
-#    ../DataManager/SRC/datatablestruct.cpp \
+    ../DataManager/SRC/datatablestruct.cpp \
 #    ../DataManager/SRC/experiment_data.cpp \
-    ./SRC/datatablestruct.cpp \
+#    ./SRC/datatablestruct.cpp \
     ./SRC/experiment_data.cpp \
 #    ../DataManager/SRC/basestruct.cpp
 
@@ -78,9 +78,9 @@ HEADERS  += \
     ../EXTLIB/ZIP/zip_p.h \
     ../EXTLIB/DesignPatterns/property_container.h \
     ../DataManager/SRC/basestruct.h \
-#    ../DataManager/SRC/datatablestruct.h \
+    ../DataManager/SRC/datatablestruct.h \
 #    ../DataManager/SRC/experiment_data.h
-    ./SRC/datatablestruct.h \
+#    ./SRC/datatablestruct.h \
     ./SRC/experiment_data.h
 #    ../DataManager/SRC/basestruct.h
 
