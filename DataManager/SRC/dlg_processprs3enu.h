@@ -35,24 +35,6 @@ public:
     // для случая, когда расчёт уже произведён
     void MakeDataForReport (/*TReportParamsCommon &argParamsCommon, */TReportParamsPrs3 &argReportPrs3);
 
-#ifdef __DELETED_FRAGMENT__
-    typedef enum
-    {
-        fce_fc_eMODE_FCE = 1,
-        fce_fc_eMODE_FC  = 2,
-        fce_fc_eMODE_E   = 3,
-
-        fce_fc_eMODE_FC_SHEAR = 4,
-
-        fce_fc_eMODE_Stub = 0
-    }
-    TFCE_FC_E_Mode;
-
-    void SetFCE_FC_E (TFCE_FC_E_Mode mode);
-
-    TFCE_FC_E_Mode FCE_FC_E_Mode;
-#endif /*__DELETED_FRAGMENT__*/
-
     // временный способ указать какой тип обработки PRS3 используется,
     // чтобы знать, с какой таблицей в БД иметь дело.
     // может быть "PRS3_FCE", "PRS3_FC", "PRS3_E", "PRS3_CU" и "PRS3"

@@ -576,27 +576,6 @@ void ReportTemplateFileTags_Add_Common (QVector <TReportTemplateFileTag> &Tags)
     tag.Code = REP_TEMPLATE_TAG_DATE         ;    tag.Description = "Дата формирования отчёта (текущая дата)";
     Tags.append (tag);
 
-#ifdef __DELETED_FRAGMENT__
-// !!!ATT!!! в будущем это можно будет удалить, так как оно уже заменено на отдельный тег для каждого вида испытаний
-    tag.Code = REP_TEMPLATE_TAG_PRIBOR       ;    tag.Description = "Испытание произведено на приборах";
-    Tags.append (tag);
-    tag.Code = REP_TEMPLATE_TAG_SIZE_H       ;    tag.Description = "Высота образца, мм";
-    Tags.append (tag);
-    tag.Code = REP_TEMPLATE_TAG_SIZE_D       ;    tag.Description = "Диаметр образца, мм";
-    Tags.append (tag);
-    tag.Code = REP_TEMPLATE_TAG_SIZE_S       ;    tag.Description = "Площадь образца, мм2";
-    Tags.append (tag);
-//  tag.Code = REP_TEMPLATE_TAG_STOCK        ;    tag.Description = "площадь штока, мм2";
-//  Tags.append (tag);
-    tag.Code = REP_TEMPLATE_TAG_CAPTION      ;    tag.Description = "испытание (описание типа эксперимента)";
-    Tags.append (tag);
-//  tag.Code = REP_TEMPLATE_TAG_DATE         ;    tag.Description = "Дата проведения опыта";
-//  Tags.append (tag);
-//  tag.Code = REP_TEMPLATE_TAG_GRUNT_STATE  ;    tag.Description = "Состояние грунта";
-//  Tags.append (tag);
-// удалить досюда
-#endif /*__DELETED_FRAGMENT__*/
-
     tag.Code = REP_TEMPLATE_TAG_LAB_OPERATOR ;    tag.Description = "Подпись: Составил";
     Tags.append (tag);
     tag.Code = REP_TEMPLATE_TAG_LAB_CONTROL  ;    tag.Description = "Подпись: Проверил";
@@ -678,10 +657,6 @@ void ReportTemplateFileTags_Add_Graphs (QVector <TReportTemplateFileTag> &Tags)
     Tags.append (tag);
     tag.Code = REP_TEMPLATE_TAG_GRAPH_COLOUMB_MOHR    ;    tag.Description = "Трёхосное сжатие. Диаграмма Кулона-Мора";
     Tags.append (tag);
-#ifdef __DELETED_FRAGMENT__
-    tag.Code = REP_TEMPLATE_TAG_GRAPH_E_E50           ;    tag.Description = "Трёхосное сжатие. График расчёта E (E50)";
-    Tags.append (tag);
-#endif /*__DELETED_FRAGMENT__*/
     tag.Code = REP_TEMPLATE_TAG_GRAPH_E50             ;    tag.Description = "Трёхосное сжатие. График расчёта E50";
     Tags.append (tag);
     tag.Code = REP_TEMPLATE_TAG_GRAPH_E               ;    tag.Description = "Трёхосное сжатие. График расчёта E";
@@ -719,10 +694,6 @@ void ReportTemplateFileTags_Add_Graphs (QVector <TReportTemplateFileTag> &Tags)
     Tags.append (tag);
     tag.Code = REP_TEMPLATE_TAG_ENDGRAPH_COLOUMB_MOHR    ;    tag.Description = "Трёхосное сжатие. Конец диагр. "/*Диаграмма*/ "Кулона-Мора";
     Tags.append (tag);
-#ifdef __DELETED_FRAGMENT__
-    tag.Code = REP_TEMPLATE_TAG_ENDGRAPH_E_E50           ;    tag.Description = "Трёхосное сжатие. График расчёта E (E50)";
-    Tags.append (tag);
-#endif /*__DELETED_FRAGMENT__*/
     tag.Code = REP_TEMPLATE_TAG_ENDGRAPH_E50             ;    tag.Description = "Трёхосное сжатие. Конец граф. расчёта E50";
     Tags.append (tag);
     tag.Code = REP_TEMPLATE_TAG_ENDGRAPH_E               ;    tag.Description = "Трёхосное сжатие. Конец граф. расчёта E";

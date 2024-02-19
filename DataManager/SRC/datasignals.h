@@ -76,10 +76,6 @@ signals:
     // сигнал образец выбран с помощью кнопки "выбрать образец"
     void SignalObrazecSelectedByButton (const TDBTableRecordObrazec   &);
 
-#ifdef __DELETED_FRAGMENT__
-    void SignalItemSelectedExperimentMetaData (const TDBTableRecordExperimentMetaData &);
-#endif /*__DELETED_FRAGMENT__*/
-
 private:
     int tmp;
 };

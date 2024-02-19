@@ -1139,30 +1139,6 @@ BEGIN:
 
         curve_gr_p_epsylon_th->setName (QString("εth(p) ") + ui->tableWidget->item (i, 2)->text());
 
-
-#ifdef __DELETED_FRAGMENT__
-Удалено, потому что в координатах epsylon th, этот график должен всегда совпадать с осью X
-
-        // добавление графика delta_h_g (вариант с оттаиванием)
-        if (ProcessDataForObrazcy.at(i).ObrazecHeight > 1.0e-5)
-        {
-Здесь расчёт не в тех координатах            double epsylon_g = ProcessDataForObrazcy.at(i).deltaHg / (ProcessDataForObrazcy.at(i).ObrazecHeight * 1000.0);
-            QCPGraph *gr_p_epsylon_g = ui->pltCalc_EpsylonThP->addGraph ();
-            QVector <double> x_eps_g;
-            QVector <double> y_eps_g;
-//          x_eps_g.append (ui->pltCalc_EpsylonThP->xAxis->range().minRange);
-//          x_eps_g.append (ui->pltCalc_EpsylonThP->xAxis->range().maxRange);
-            x_eps_g.append (pressure_0);
-            x_eps_g.append (pressure_k);
-            y_eps_g.append (epsylon_g);
-            y_eps_g.append (epsylon_g);
-            gr_p_epsylon_g->setData (x_eps_g, y_eps_g);
-            QPen pen (QBrush(Qt::lightGray, Qt::Dense7Pattern), 2);
-            gr_p_epsylon_g->setPen (pen);
-            gr_p_epsylon_g->setName (QString("ε перед отт."));
-        }
-#endif /*__DELETED_FRAGMENT__*/
-
         // добавление графика epsylon_th_1 (вариант с оттаиванием)
 
         // точка 1 (переход с Step 0 в Step 1) - завершение сжатия мерзлого грунта перед оттаиванием
@@ -2021,10 +1997,6 @@ bool DialogProcessFrozenCmprs :: GetExperimentDataForObrazec (int obrazcy_list_i
 //      pMainObject->ShowErr ("Ошибка при считывании данных!\nКод ошибки E2R61");
         return false;
     }
-#ifdef __DELETED_FRAGMENT__
-    // в описателе эксперимента есть информация о величине Sigma3
-    pObrazec->Sigma3 = metadata.SIGMA3;
-#endif /*__DELETED_FRAGMENT__*/
     // попутно заносим в структуру значение ID образца
 //  pObrazec->ObrazecID =  Obrazcy[obrazcy_list_idx].ID;
     // также в описателе эксперимента есть информация о некоторых дополнительных параметрах, которые могут понадобиться, например, для отчёта
@@ -2045,9 +2017,6 @@ bool DialogProcessFrozenCmprs :: GetExperimentDataForObrazec (int obrazcy_list_i
         QMessageBox :: warning (pMainObject->GetpCommonParentWidget(), "Ошибка!", pExperimentData->GetErrorString());
         return false;
     }
-#ifdef __DELETED_FRAGMENT__
-    QVector <DataPoint_FrozenOedCompr> *p_data = pExperimentData->GetData ();
-#endif /*__DELETED_FRAGMENT__*/
     QVector <DataPoint_Universal> *p_data = pExperimentData->GetData ();
 
     double max_pressure = 0.0;
@@ -2383,17 +2352,6 @@ void DialogProcessFrozenCmprs :: SlotPlotCalcSelectChanged ()
     CalcParams ();
 */
 }
-
-#ifdef __DELETED_FRAGMENT__
-/*------------------------------------------------------------------*/
-/* Вызов ф-ции пересчёта Eoed ref при изменении Pref                */
-/*------------------------------------------------------------------*/
-void DialogProcessFrozenCmprs :: SlotPrefChanged ()
-{
-    CalcParamsRef ();
-    ShowCurrentCalcVals ();
-}
-#endif /*__DELETED_FRAGMENT__*/
 
 /*------------------------------------------------------------------*/
 /*   нахождение значений расчётных параметров, то есть, собственно  */
@@ -2826,135 +2784,6 @@ bool DialogProcessFrozenCmprs :: CalcParams ()
     return result;
 }
 
-#ifdef __DELETED_FRAGMENT__
-/*------------------------------------------------------------------*/
-/* Обсчёт параметров, зависящих от Pref при изменении его значения  */
-/*------------------------------------------------------------------*/
-bool DialogProcessFrozenCmprs :: CalcParamsRef ()
-{
-    bool result = false;
-
-    TVoidValueWork :: SetNoValue (NewCalcVal_Pref    );
-    TVoidValueWork :: SetNoValue (NewCalcVal_Eoed_ref);
-    TVoidValueWork :: SetNoValue (NewCalcVal_m       );
-
-    NewCalcVal_Pref = ui->spnCalcPref->value ();
-    if (GraphCalcPref        ) ui->pltCalc_EpsylonEoed->removeGraph (GraphCalcPref        );
-    GraphCalcPref    = 0;
-    if (GraphCalcEoedRef     ) ui->pltCalc_EpsylonEoed->removeGraph (GraphCalcEoedRef     );
-    GraphCalcEoedRef = 0;
-    if (GraphCalcEoedPowerFun) ui->pltCalc_EpsylonEoed->removeGraph (GraphCalcEoedPowerFun);
-    GraphCalcEoedPowerFun = 0;
-//  if (GraphPrefPolynom) ui->pltCalc_EpsylonEoed->removeGraph (GraphPrefPolynom);
-//  GraphPrefPolynom = 0;
-    ui->pltCalc_EpsylonEoed->replot ();
-
-    if ((SelectedGraphForCalcAll < 0) || (SelectedGraphForCalcAll >= GparhsForCalcAll.count()))
-    {
-        return false;
-    }
-
-    QPen   pen (QBrush(), 2);
-
-    QVector <double> p_ref_line_x;
-    QVector <double> p_ref_line_y;
-
-    p_ref_line_x.append (NewCalcVal_Pref);
-    p_ref_line_x.append (NewCalcVal_Pref);
-    p_ref_line_y.append (0.0);
-    p_ref_line_y.append (ui->pltCalc_EpsylonEoed->yAxis2->range().upper);
-
-    GraphCalcPref = ui->pltCalc_EpsylonEoed->addGraph (ui->pltCalc_EpsylonEoed->xAxis, ui->pltCalc_EpsylonEoed->yAxis2);
-    GraphCalcPref ->setData (p_ref_line_x, p_ref_line_y);
-    pen.setWidth (2);
-    pen.setColor (QColor(Qt::green));
-    GraphCalcPref->setPen (pen);
-//  GraphCalcPref->removeFromLegend ();
-    GraphCalcPref->setName (QString("Pref"));
-
-    ui->pltCalc_EpsylonEoed->replot ();
-
-
-    // аппроксимация графика epsylon (p)
-
-    bool approx_result = ApproximateEpsylonByPoynomNearPointP (NewCalcVal_Pref);
-    if (!approx_result) return false;
-
-    // Расчёт Eoed по Pref с использованием найденного аппроксимирующего полинома
-    double deriv = PolynomDeriv (NewCalcVal_Pref);
-    if      (deriv < 1.0e-10) TVoidValueWork::SetNoValue (NewCalcVal_Eoed_ref);
-    else if (deriv > 1.0e+10) TVoidValueWork::SetNoValue (NewCalcVal_Eoed_ref);
-    else                      NewCalcVal_Eoed_ref = 1.0 / deriv;
-//  ui->lblCalcEoed_ref->setText (QString::number (NewCalcVal_Eoed_ref));
-//  ShowValOnLabel (ui->lblCalcEoed_ref, NewCalcVal_Eoed_ref);
-
-    // Расчёт параметра m - показателя степенной функции, аппроксимирующей
-    // график Eoed при выбранном Pref и соответствующем Eoed_ref
-    // Аппроксимирующая функция Eoed имеет вид Eoed(p) = Eoed_ref * (p/Pref) ^ m;
-
-    // заполняем данные для расчёта показателя аппроксимирующей
-    // функции степенной функции для Eoed
-    TMathMethods MathMethods;
-    int sel_idx = GparhsForCalcAll[SelectedGraphForCalcAll].ObrazecIdxInList;
-    if (sel_idx <  0                            ) return false;
-    if (sel_idx >= ProcessDataForObrazcy.count()) return false;
-
-//  int n = (TimeMinSQRT.size() <= Epsylon.size()) ? TimeMinSQRT.size() : Epsylon.size();
-    int n = (ProcessDataForObrazcy.at(sel_idx).Pressure.size() <= ProcessDataForObrazcy.at(sel_idx).Epsylon.size()) ? ProcessDataForObrazcy.at(sel_idx).Pressure.size() : ProcessDataForObrazcy.at(sel_idx).Epsylon.size();
-
-    DataForEoedPowerFunApprox.ClearAll ();
-    DataForEoedPowerFunApprox.Eoed_ref = NewCalcVal_Eoed_ref;
-    DataForEoedPowerFunApprox.Pref     = NewCalcVal_Pref    ;
-    for (int i=1; i<n; i++)
-    {
-        double p_i_1 = ProcessDataForObrazcy.at(sel_idx).Pressure.at(i-1);
-        double p_i   = ProcessDataForObrazcy.at(sel_idx).Pressure.at(i  );
-        double e_oed = ProcessDataForObrazcy.at(sel_idx).Eoed    .at(i  );
-        if (p_i <= p_i_1) continue;
-
-        TDataForFrozenEoedPowerFunApprox::TOneIntervalData interval;
-        interval.P_prev = p_i_1;
-        interval.P_curr = p_i  ;
-        interval.E_oed  = e_oed;
-        DataForEoedPowerFunApprox.Intervals.append (interval);
-    }
-    MathMethods.SetRangeX (1.0e-7, 1.0); // границы диапазона, в котором ищется величина m
-    // установка функции, которая будет максимизироваться
-//  MathMethods.SetFuncY (EoedPowerFunDeviation);
-    MathMethods.SetFuncY (EoedPowerFunDeviationV2);
-    // вызов метода поиска оптимального значения m
-    double s;
-    MathMethods.MaxYByX (NewCalcVal_m, s);
-//  ui->lblCalcM->setText (QString::number (NewCalcVal_m));
-    // отображение графика
-    SlotShowEoedApproxPowerFun ();
-
-    // отображение на графике вычисленного значения Eoed_ref
-    QVector <double> e_oed_ref_line_x;
-    QVector <double> e_oed_ref_line_y;
-
-    e_oed_ref_line_x.append (NewCalcVal_Pref);
-    e_oed_ref_line_x.append (ui->pltCalc_EpsylonEoed->xAxis->range().upper);
-    e_oed_ref_line_y.append (NewCalcVal_Eoed_ref);
-    e_oed_ref_line_y.append (NewCalcVal_Eoed_ref);
-
-    GraphCalcEoedRef = ui->pltCalc_EpsylonEoed->addGraph (ui->pltCalc_EpsylonEoed->xAxis, ui->pltCalc_EpsylonEoed->yAxis2);
-    GraphCalcEoedRef ->setData (e_oed_ref_line_x, e_oed_ref_line_y);
-    pen.setWidth (2);
-    pen.setColor (QColor(255, 0, 0, 127));
-    GraphCalcEoedRef->setPen (pen);
-//  GraphCalcEoedRef->removeFromLegend ();
-    GraphCalcEoedRef->setName (QString("Eoed ref"));
-
-    ui->pltCalc_EpsylonEoed->replot ();
-
-    // отображение получившегося аппроксимирующего полинома графике
-    SlotShowEpsylonApproxPref ();
-
-    return result;
-}
-#endif /*__DELETED_FRAGMENT__*/
-
 /*------------------------------------------------------------------*/
 bool DialogProcessFrozenCmprs :: ApproximateEpsylonByPoynomNearPointP (double PVal)
 {
@@ -3213,88 +3042,9 @@ bool DialogProcessFrozenCmprs :: ApproximateEpsylonByPoynomNearPointP (double PV
     return true ;
 }
 
-#ifdef __DELETED_FRAGMENT__
-/*------------------------------------------------------------------*/
-void DialogProcessFrozenCmprs :: SlotShowEpsylonApproxPref ()
-{
-    if (GraphCalcPrefPolynom) ui->pltCalc_EpsylonEoed->removeGraph (GraphCalcPrefPolynom);
-    GraphCalcPrefPolynom = 0;
-    ui->pltCalc_EpsylonEoed->replot ();
-
-    if (!ui->chkShowEpsylonApproxPref->isChecked ()) return;
-
-    // для того, чтобы в окне диалога можно было отобразить аппроксимирующий полином,
-    // формируем точки его графика на рассматриваемом участке
-    QVector <double> polynom_x;
-    QVector <double> polynom_y;
-
-    polynom_x.clear ();
-    polynom_y.clear ();
-    for (int i=0; i<100; i++)
-    {
-        double x, y;
-        double x_min = EpsApproxPmin;
-        double x_max = EpsApproxPmax;
-        x = ((x_max - x_min) / 100.0) * i + x_min;
-
-        y = Polynom (x);
-        polynom_x.append (x);
-        polynom_y.append (y);
-    }
-
-    GraphCalcPrefPolynom = ui->pltCalc_EpsylonEoed->addGraph (ui->pltCalc_EpsylonEoed->xAxis, ui->pltCalc_EpsylonEoed->yAxis);
-    GraphCalcPrefPolynom ->setData (polynom_x, polynom_y);
-    QPen   pen (QBrush(), 2);
-    pen.setWidth (2);
-    pen.setColor (QColor(Qt::gray));
-    GraphCalcPrefPolynom->setPen (pen);
-//  GraphPrefPolynom->removeFromLegend ();
-    GraphCalcPrefPolynom->setName (QString("ε аппрокс. (при Pref=") + QString::number(NewCalcVal_Pref) + QString(" кПа)"));
-
-    ui->pltCalc_EpsylonEoed->replot ();
-}
-#endif /*__DELETED_FRAGMENT__*/
-
 /*------------------------------------------------------------------*/
 void DialogProcessFrozenCmprs :: SlotShowEoedApproxPowerFun ()
 {
-#ifdef __DELETED_FRAGMENT__
-    if (GraphCalcEoedPowerFun) ui->pltCalc_EpsylonEoed->removeGraph (GraphCalcEoedPowerFun);
-    GraphCalcEoedPowerFun = 0;
-    ui->pltCalc_EpsylonEoed->replot ();
-
-//  if (!ui->chkShowEpsylonApproxPref->isChecked ()) return;
-
-    // для того, чтобы в окне диалога можно было отобразить аппроксимирующий полином,
-    // формируем точки его графика на рассматриваемом участке
-    QVector <double> x_data;
-    QVector <double> y_data;
-
-    x_data.clear ();
-    y_data.clear ();
-    for (int i=0; i<100; i++)
-    {
-        double x, y;
-        double x_min = ui->pltCalc_EpsylonEoed->xAxis->range().lower;
-        double x_max = ui->pltCalc_EpsylonEoed->xAxis->range().upper;
-        x = ((x_max - x_min) / 100.0) * i + x_min;
-
-        y = NewCalcVal_Eoed_ref * pow ((x / NewCalcVal_Pref), NewCalcVal_m);
-        x_data.append (x);
-        y_data.append (y);
-    }
-
-    GraphCalcEoedPowerFun = ui->pltCalc_EpsylonEoed->addGraph (ui->pltCalc_EpsylonEoed->xAxis, ui->pltCalc_EpsylonEoed->yAxis2);
-    GraphCalcEoedPowerFun ->setData (x_data, y_data);
-    QPen   pen (QBrush(), 2);
-    pen.setWidth (2);
-    pen.setColor (QColor(Qt::yellow));
-    GraphCalcEoedPowerFun->setPen (pen);
-//  GraphCalcEoedPowerFun->removeFromLegend ();
-    GraphCalcEoedPowerFun->setName (QString("Eoed аппрокс. (при Pref=") + QString::number(NewCalcVal_Pref) + QString(" кПа)"));
-
-    ui->pltCalc_EpsylonEoed->replot ();
-#endif /*__DELETED_FRAGMENT__*/
 }
 
 /*------------------------------------------------------------------*/

@@ -178,7 +178,3 @@ void ProbaSelect :: WidgetsSendRepaintSignal ()
 }
 
 /*------------------------------------------------------------------*/
-
-#ifdef __DELETED_FRAGMENT__
-/*------------------------------------------------------------------*/
-#endif /*__DELETED_FRAGMENT__*/

@@ -77,22 +77,10 @@ class ProbaSelectPluginInterface
     virtual TDBSignals * GetDBSignals () = 0;
 
     /// @}
-
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
-
+    ///
     /*------------------------------------------------------------------*/
     /// @name методы работы с древовидною моделью представления данных
     /// @{
-
-#ifdef __DELETED_FRAGMENT__
-    /// @brief OpenTreeModel - открытие древовидной модели представления данных
-    /// @return true если модель открылась, false в противоположном случае
-    virtual bool OpenTreeModel  () = 0;
-    /// @brief CloseTreeModel - закрытие древовидной модели представления данных
-    /// @return true если модель закрылась, false в противоположном случае
-    virtual bool CloseTreeModel () = 0;
-#endif /*__DELETED_FRAGMENT__*/
     /// @brief GetpTreeModel - получение ссылки на древовидную модель данных
     /// @return ссылка на древовидную модель данных
     virtual QAbstractItemModel * GetpTreeModel      () = 0;
@@ -117,9 +105,6 @@ class ProbaSelectPluginInterface
     /// @param Text - строка, используемая в фильтре
     virtual void SetFiltrForTreeModel    (int Type, QString Text) = 0;
 
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
-
     /// @brief NewVoidRecordObject, NewVoidRecordSkvazhina, NewVoidRecordProba, NewVoidRecordObrazec
     ///        Готовит данные для нового пустого
     ///        элемента, являющегося дочерним для элемента с указанным
@@ -135,9 +120,6 @@ class ProbaSelectPluginInterface
     virtual bool NewVoidRecordSkvazhina (QModelIndex ParentNodeIndex, TDBTableRecordSkvazhina &Data) = 0;
     virtual bool NewVoidRecordProba     (QModelIndex ParentNodeIndex, TDBTableRecordProba     &Data) = 0;
     virtual bool NewVoidRecordObrazec   (QModelIndex ParentNodeIndex, TDBTableRecordObrazec   &Data) = 0;
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
-
     /// @}
     /*------------------------------------------------------------------*/
 

@@ -896,17 +896,7 @@ static bool paint_report (QPrinter *pPrinter, TReportParams_OLD ReportParams, bo
 
         // проверка наличия достоверных окончательных результатов по текущему методу обработки
         // попутно производится запись изображения графика текущего метода в переменную ppixmap
-#ifdef __DELETED_FRAGMENT__
-//      if      (process_pages_cnt == 1)    // 1 - fi, c
-        if      ((process_pages_cnt == 1) || (process_pages_cnt == 4))   // 1 - fi, c, 4 - cu
-        {
-            ppixmap = &(ReportParams.PlotFiC);
-            if (ppixmap == (QPixmap *) 0)
-            {
-                break;
-            }
-        }
-#endif /*__DELETED_FRAGMENT__*/
+
         if (0);
 
         else if (process_pages_cnt == 1)    // 1 - fi
@@ -925,17 +915,6 @@ static bool paint_report (QPrinter *pPrinter, TReportParams_OLD ReportParams, bo
                 break;
             }
         }
-#ifdef __DELETED_FRAGMENT__
-//      else if (process_pages_cnt == 2)
-        else if ((process_pages_cnt == 2) || (process_pages_cnt == 3) || (process_pages_cnt == 5))    // 2 - e50, 3 - e, 5 - puasson
-        {
-            ppixmap = &(ReportParams.PlotE50);
-            if (ppixmap == (QPixmap *) 0)
-            {
-                break;
-            }
-        }
-#endif /*__DELETED_FRAGMENT__*/
         else if (process_pages_cnt == 2)    // 2 - e50
         {
             ppixmap = &(ReportParams.PlotE50);
@@ -1412,9 +1391,6 @@ static bool paint_report (QPrinter *pPrinter, TReportParams_OLD ReportParams, bo
                 text_doc.setHtml (puasson_lbl_title1_text + puasson_lbl_unit_text + puasson_lbl_title2_text + QString::number(puasson_report_val, 'f', puasson_precision).replace (".", ",") + puasson_lbl_title3_text);
             }
 
-
-
-
             painter.save ();
             scale (scale_x, scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
             painter.translate(QPointF(sx_a-3, sy_a-3));
@@ -1426,20 +1402,10 @@ static bool paint_report (QPrinter *pPrinter, TReportParams_OLD ReportParams, bo
         }
         while (false);
         //-------------------------------------------------------------
-
-
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
-
         new_page_created = false;
-
     }
-
     painter.end();
-
-
     return result;
-
 }
 /*------------------------------------------------------------------*/
 static bool compare_two_experiments_by_sigma3 (const TReportExperimentData_Prs3  &exp1, const TReportExperimentData_Prs3  &exp2)
@@ -2206,11 +2172,6 @@ BEGIN:
             case 51: key_str  = REP_TEMPLATE_TAG_GRAPH_COLOUMB_MOHR;
                      is_graph = true;
                      break;
-#ifdef __DELETED_FRAGMENT__
-            case 52: key_str  = REP_TEMPLATE_TAG_GRAPH_E_E50;
-                     is_graph = true;
-                     break;
-#endif /*__DELETED_FRAGMENT__*/
             case 52: key_str  = REP_TEMPLATE_TAG_GRAPH_E50;
                      is_graph = true;
                      break;
@@ -2237,10 +2198,6 @@ BEGIN:
                      break;
             case 11: key_str = REP_TEMPLATE_TAG_ENDGRAPH_COLOUMB_MOHR;
                      break;
-#ifdef __DELETED_FRAGMENT__
-            case 12: key_str = REP_TEMPLATE_TAG_ENDGRAPH_E_E50;
-                     break;
-#endif /*__DELETED_FRAGMENT__*/
             case 12: key_str = REP_TEMPLATE_TAG_ENDGRAPH_E50;
                      break;
             case 13: key_str = REP_TEMPLATE_TAG_ENDGRAPH_E;
@@ -2489,257 +2446,257 @@ BEGIN:
 
     do
     {
-    bool found_flag = false;
+        bool found_flag = false;
 
-    // поиск места, где находятся теги - признаки начала и конца таблиц с данными эксперимента
+        // поиск места, где находятся теги - признаки начала и конца таблиц с данными эксперимента
 
-    progress_dialog->setMaximum (rows_count-1);
+        progress_dialog->setMaximum (rows_count-1);
 
-    for (int rowcntr = 1; rowcntr <= rows_count; rowcntr++)
-    {
-        for (int colcntr = 1; colcntr <= cols_count; colcntr++)
+        for (int rowcntr = 1; rowcntr <= rows_count; rowcntr++)
         {
-            p_used_range = p_main_sheet->querySubObject ("Cells (int, int)", rowcntr, colcntr);
-            if (p_used_range)
+            for (int colcntr = 1; colcntr <= cols_count; colcntr++)
             {
-                curr_cell_text = p_used_range->property ("Value").toString ();
-                if (curr_cell_text == "") continue;
-
-                if (curr_cell_text.indexOf (REP_TEMPLATE_PRS3_EXPERIMENT_TABLE_SIGN) >= 0)
+                p_used_range = p_main_sheet->querySubObject ("Cells (int, int)", rowcntr, colcntr);
+                if (p_used_range)
                 {
-                    // определение номеров строки и стлобца, где стоит тег-признак
+                    curr_cell_text = p_used_range->property ("Value").toString ();
+                    if (curr_cell_text == "") continue;
 
-                    // experiment_table_sign_row = rowcntr; // pwordselection->dynamicCall ("Information(const QVariant)", QVariant(wdEndOfRangeRowNumber   ));
-                    // experiment_table_sign_col = colcntr; // pwordselection->dynamicCall ("Information(const QVariant)", QVariant(wdEndOfRangeColumnNumber));
-                    // qDebug () << "ExperimentTable Sign: row = " << experiment_table_sign_row.toInt() << ", col = " << experiment_table_sign_col.toInt();
+                    if (curr_cell_text.indexOf (REP_TEMPLATE_PRS3_EXPERIMENT_TABLE_SIGN) >= 0)
+                    {
+                        // определение номеров строки и стлобца, где стоит тег-признак
 
-//                  qDebug () << "EXPERIMENT_TABLE FOUND" << "row = " << rowcntr << ", " << "col = " << colcntr << ", " << "curr_cell_text = " << curr_cell_text;
+                        // experiment_table_sign_row = rowcntr; // pwordselection->dynamicCall ("Information(const QVariant)", QVariant(wdEndOfRangeRowNumber   ));
+                        // experiment_table_sign_col = colcntr; // pwordselection->dynamicCall ("Information(const QVariant)", QVariant(wdEndOfRangeColumnNumber));
+                        // qDebug () << "ExperimentTable Sign: row = " << experiment_table_sign_row.toInt() << ", col = " << experiment_table_sign_col.toInt();
 
-                    /* нахождение таблицы, в которую входит ячейка с меткою */
-                    QAxObject *p_table_with_experiment_data = p_used_range->querySubObject ("CurrentRegion");
+                        //                  qDebug () << "EXPERIMENT_TABLE FOUND" << "row = " << rowcntr << ", " << "col = " << colcntr << ", " << "curr_cell_text = " << curr_cell_text;
 
-                    first_experiment_row = rowcntr;
-                    first_experiment_col = colcntr;
+                        /* нахождение таблицы, в которую входит ячейка с меткою */
+                        QAxObject *p_table_with_experiment_data = p_used_range->querySubObject ("CurrentRegion");
 
-                    // определение общего числа столбцов и строк в таблице
+                        first_experiment_row = rowcntr;
+                        first_experiment_col = colcntr;
 
-                    int first_col     = p_table_with_experiment_data->property ("Column").toInt ();
-                    Q_UNUSED (first_col);
+                        // определение общего числа столбцов и строк в таблице
 
-                    p_experiment_table_rows    = p_table_with_experiment_data->querySubObject ("Rows"   );
-                    p_experiment_table_columns = p_table_with_experiment_data->querySubObject ("Columns");
-                    experiment_table_row_count = p_experiment_table_rows   ->property ("Count");
-                    experiment_table_col_count = p_experiment_table_columns->property ("Count");
-//                  qDebug () << "ExperimentTable, RowCount = " << experiment_table_row_count.toInt() << "ColumnCount = " << experiment_table_col_count.toInt();
+                        int first_col     = p_table_with_experiment_data->property ("Column").toInt ();
+                        Q_UNUSED (first_col);
 
-                    found_flag = true ;
-                    break;
+                        p_experiment_table_rows    = p_table_with_experiment_data->querySubObject ("Rows"   );
+                        p_experiment_table_columns = p_table_with_experiment_data->querySubObject ("Columns");
+                        experiment_table_row_count = p_experiment_table_rows   ->property ("Count");
+                        experiment_table_col_count = p_experiment_table_columns->property ("Count");
+                        //                  qDebug () << "ExperimentTable, RowCount = " << experiment_table_row_count.toInt() << "ColumnCount = " << experiment_table_col_count.toInt();
+
+                        found_flag = true ;
+                        break;
+                    }
+
                 }
 
+                if (found_flag) break;
             }
 
             if (found_flag) break;
+
+            // отрисовка диалога хода вычислений (progress bar)
+            progress_dialog->setValue (rowcntr);
+            qApp->processEvents ();
+            if (progress_dialog->wasCanceled())
+            {
+                if (progress_dialog) delete progress_dialog;
+                progress_dialog = 0;
+                goto END;
+            }
         }
 
-        if (found_flag) break;
+        if (progress_dialog) delete progress_dialog;
+        progress_dialog = 0;
 
-        // отрисовка диалога хода вычислений (progress bar)
-        progress_dialog->setValue (rowcntr);
-        qApp->processEvents ();
-        if (progress_dialog->wasCanceled())
+
+        if (!found_flag) break;
+
+        // ----- проход по всем ячейкам строки, где содержится тег-признак ----- //
+        // ----- и заполнение шаблона строк данных экспериментов           ----- //
+
+        experiment_table_line_template.clear ();
+        experiment_table_line_formats .clear ();
+        experiment_table_line_fonts   .clear ();
+        experiment_table_line_colors  .clear ();
+
+        progress_dialog = new QProgressDialog ("Подготовка отчёта\nЭтап 2", "&Отмена", 0, 100, ReportParams.ParentWidget);
+        progress_dialog->setWindowTitle ("Пожалуйста, подождите...");
+        progress_dialog->setMinimumDuration (1000);
+        progress_dialog->setValue (0);
+
+        progress_dialog->setMaximum (experiment_table_col_count.toInt());
+
+        for (int cell_col = 1; cell_col <= experiment_table_col_count.toInt(); cell_col ++)
         {
-            if (progress_dialog) delete progress_dialog;
-            progress_dialog = 0;
-            goto END;
+            //      p_used_range = p_main_sheet->querySubObject ("Cells (int, int)", experiment_table_sign_row.toInt(), cell_col);
+            p_used_range = p_main_sheet->querySubObject ("Cells (int, int)", first_experiment_row, first_experiment_col + cell_col - 1);
+            if (!p_used_range) continue;
+
+            curr_cell_text = p_used_range->property ("Value").toString ();
+            if (curr_cell_text == "") continue;
+
+            //      qDebug () << "CELL TEXT = " << curr_cell_text << " Row=" << first_experiment_row << " Col=" << cell_col;
+
+            QString s = curr_cell_text;
+            //      s.chop   (2);                        // удаление концевых символов перевода строки и т.п.
+            s.remove (REP_TEMPLATE_PRS3_EXPERIMENT_TABLE_SIGN);    // удаление тега-признака, если он присутствует в теле ячейки
+            s.remove (" ");                      // удаление пробелов
+            s.remove ("\t");                     // удаление пробелов
+            s.remove ("\r");                     // удаление символов перевода строки и т.п.
+            s.remove ("\n");                     // удаление символов перевода строки и т.п.
+            experiment_table_line_template << s;
+
+            QAxObject *format = p_used_range->querySubObject ("Font");
+            //      qDebug () << "FONTTT!!!: "    << format->property ("Name"     ).toString ()
+            //                << ", bold = "      << format->property ("Bold"     ).toBool   ()
+            //                << ", underline = " << format->property ("Underline").toBool   ();
+            experiment_table_line_formats  << format;
+            //      QFont font = p_used_range->property ("Font").value <QFont> ();
+            QFont font;
+            font.setFamily    (format->property ("Name"     ).toString ());
+            font.setBold      (format->property ("Bold"     ).toBool   ());
+            font.setPointSize (format->property ("Size"     ).toInt    ());
+            font.setItalic    (format->property ("Italic"   ).toBool   ());
+            font.setUnderline (format->property ("Underline").toBool   ());
+            experiment_table_line_fonts << font;
+            QColor color;
+            color = format->property ("Color").value <QColor> ();
+            experiment_table_line_colors << color;
+            //      qDebug () << "FON333!!!: " << font.family() << ", bold = " << font.bold () << ", underline = " << font.underline () << ", color = " << color;
+
+            //      QAxObject *formattt = p_used_range->querySubObject ("Font");
+            //      qDebug () << "FONTTT!!!: " << formattt->property ("Name").toString () << ", bold = " << formattt->property ("Bold").toBool ();
+
+            if (p_used_range) delete p_used_range; p_used_range = 0;
+            //      if (cell ) delete cell ; cell  = 0;
+
+            // отрисовка диалога хода вычислений (progress bar)
+            progress_dialog->setValue (cell_col);
+            qApp->processEvents ();
+            if (progress_dialog->wasCanceled())
+            {
+                if (progress_dialog) delete progress_dialog;
+                progress_dialog = 0;
+                goto END;
+            }
         }
-    }
 
-    if (progress_dialog) delete progress_dialog;
-    progress_dialog = 0;
-
-
-    if (!found_flag) break;
-
-    // ----- проход по всем ячейкам строки, где содержится тег-признак ----- //
-    // ----- и заполнение шаблона строк данных экспериментов           ----- //
-
-    experiment_table_line_template.clear ();
-    experiment_table_line_formats .clear ();
-    experiment_table_line_fonts   .clear ();
-    experiment_table_line_colors  .clear ();
-
-    progress_dialog = new QProgressDialog ("Подготовка отчёта\nЭтап 2", "&Отмена", 0, 100, ReportParams.ParentWidget);
-    progress_dialog->setWindowTitle ("Пожалуйста, подождите...");
-    progress_dialog->setMinimumDuration (1000);
-    progress_dialog->setValue (0);
-
-    progress_dialog->setMaximum (experiment_table_col_count.toInt());
-
-    for (int cell_col = 1; cell_col <= experiment_table_col_count.toInt(); cell_col ++)
-    {
-//      p_used_range = p_main_sheet->querySubObject ("Cells (int, int)", experiment_table_sign_row.toInt(), cell_col);
-        p_used_range = p_main_sheet->querySubObject ("Cells (int, int)", first_experiment_row, first_experiment_col + cell_col - 1);
-        if (!p_used_range) continue;
-
-        curr_cell_text = p_used_range->property ("Value").toString ();
-        if (curr_cell_text == "") continue;
-
-//      qDebug () << "CELL TEXT = " << curr_cell_text << " Row=" << first_experiment_row << " Col=" << cell_col;
-
-        QString s = curr_cell_text;
-//      s.chop   (2);                        // удаление концевых символов перевода строки и т.п.
-        s.remove (REP_TEMPLATE_PRS3_EXPERIMENT_TABLE_SIGN);    // удаление тега-признака, если он присутствует в теле ячейки
-        s.remove (" ");                      // удаление пробелов
-        s.remove ("\t");                     // удаление пробелов
-        s.remove ("\r");                     // удаление символов перевода строки и т.п.
-        s.remove ("\n");                     // удаление символов перевода строки и т.п.
-        experiment_table_line_template << s;
-
-        QAxObject *format = p_used_range->querySubObject ("Font");
-//      qDebug () << "FONTTT!!!: "    << format->property ("Name"     ).toString ()
-//                << ", bold = "      << format->property ("Bold"     ).toBool   ()
-//                << ", underline = " << format->property ("Underline").toBool   ();
-        experiment_table_line_formats  << format;
-//      QFont font = p_used_range->property ("Font").value <QFont> ();
-        QFont font;
-        font.setFamily    (format->property ("Name"     ).toString ());
-        font.setBold      (format->property ("Bold"     ).toBool   ());
-        font.setPointSize (format->property ("Size"     ).toInt    ());
-        font.setItalic    (format->property ("Italic"   ).toBool   ());
-        font.setUnderline (format->property ("Underline").toBool   ());
-        experiment_table_line_fonts << font;
-        QColor color;
-        color = format->property ("Color").value <QColor> ();
-        experiment_table_line_colors << color;
-//      qDebug () << "FON333!!!: " << font.family() << ", bold = " << font.bold () << ", underline = " << font.underline () << ", color = " << color;
-
-//      QAxObject *formattt = p_used_range->querySubObject ("Font");
-//      qDebug () << "FONTTT!!!: " << formattt->property ("Name").toString () << ", bold = " << formattt->property ("Bold").toBool ();
-
-        if (p_used_range) delete p_used_range; p_used_range = 0;
-//      if (cell ) delete cell ; cell  = 0;
-
-        // отрисовка диалога хода вычислений (progress bar)
-        progress_dialog->setValue (cell_col);
-        qApp->processEvents ();
-        if (progress_dialog->wasCanceled())
-        {
-            if (progress_dialog) delete progress_dialog;
-            progress_dialog = 0;
-            goto END;
-        }
-    }
-
-    if (progress_dialog) delete progress_dialog;
-    progress_dialog = 0;
-/*
+        if (progress_dialog) delete progress_dialog;
+        progress_dialog = 0;
+        /*
     for (int i=0; i<experiment_table_line_template.count(); i++)
     {
         qDebug () << "Table line template [" << i << "] = " << experiment_table_line_template [i];
     }
 */
-    // ----- подготовка отсортированного по sigma3 списка данных экспериментов ----- //
+        // ----- подготовка отсортированного по sigma3 списка данных экспериментов ----- //
 
-    QList <TReportExperimentData_Prs3> sorted_experiment_data = ReportParams.ExperimentData;
-    std::sort (sorted_experiment_data.begin(), sorted_experiment_data.end(), compare_two_experiments_by_sigma3);
+        QList <TReportExperimentData_Prs3> sorted_experiment_data = ReportParams.ExperimentData;
+        std::sort (sorted_experiment_data.begin(), sorted_experiment_data.end(), compare_two_experiments_by_sigma3);
 
-    // ----- заполнение ячеек строки данными эксперимента ----- //
+        // ----- заполнение ячеек строки данными эксперимента ----- //
 
-    psheet->dynamicCall ("Activate");
+        psheet->dynamicCall ("Activate");
 
-    progress_dialog = new QProgressDialog ("Подготовка отчёта\nЭтап 3", "&Отмена", 0, 100, ReportParams.ParentWidget);
-    progress_dialog->setWindowTitle ("Пожалуйста, подождите...");
-    progress_dialog->setMinimumDuration (1000);
-    progress_dialog->setValue (0);
+        progress_dialog = new QProgressDialog ("Подготовка отчёта\nЭтап 3", "&Отмена", 0, 100, ReportParams.ParentWidget);
+        progress_dialog->setWindowTitle ("Пожалуйста, подождите...");
+        progress_dialog->setMinimumDuration (1000);
+        progress_dialog->setValue (0);
 
-    progress_dialog->setMaximum (ReportParams.ExperimentData.count());
+        progress_dialog->setMaximum (ReportParams.ExperimentData.count());
 
-    curr_used_experiment_idx = 0;
-    for (int i=0; i<ReportParams.ExperimentData.count(); i++)
-    {
-        int row = first_experiment_row + curr_used_experiment_idx;
-
-//      if (!ReportParams.ExperimentData[i].UsedInFiC) continue;
-        if (!sorted_experiment_data     [i].UsedInFiC) continue;
-
-        for (int j=1; j<=experiment_table_line_template.count(); j++)
+        curr_used_experiment_idx = 0;
+        for (int i=0; i<ReportParams.ExperimentData.count(); i++)
         {
+            int row = first_experiment_row + curr_used_experiment_idx;
 
-            p_used_range = p_main_sheet->querySubObject ("Cells (int, int)", row, first_experiment_col + j - 1);
-            if (!p_used_range) continue;
+            //      if (!ReportParams.ExperimentData[i].UsedInFiC) continue;
+            if (!sorted_experiment_data     [i].UsedInFiC) continue;
 
-            // Нужно чтобы формат ячеек данных во всех строках таблицы
-            // был таким же, как и в первой строке данных.
-            // Для этого в каждую ячейку сначала копируется целиком
-            // ячейка того же столбца из первой строки. Только после
-            // этого заносятся собственно данные.
-            // Понятно, что для ячеек 1-ой строки никакого копирования
-            // не требуется - сразу данные.
-            QAxObject *p_first_row_cell = 0;
-            if (i>0) p_first_row_cell = p_main_sheet->querySubObject ("Cells (int, int)", first_experiment_row, first_experiment_col + j - 1);
-            if (p_first_row_cell)
+            for (int j=1; j<=experiment_table_line_template.count(); j++)
             {
-                p_first_row_cell->dynamicCall ("Select");
-                p_first_row_cell->dynamicCall ("Copy");
-                p_used_range    ->dynamicCall ("Select");
-                psheet->dynamicCall ("Paste");
+
+                p_used_range = p_main_sheet->querySubObject ("Cells (int, int)", row, first_experiment_col + j - 1);
+                if (!p_used_range) continue;
+
+                // Нужно чтобы формат ячеек данных во всех строках таблицы
+                // был таким же, как и в первой строке данных.
+                // Для этого в каждую ячейку сначала копируется целиком
+                // ячейка того же столбца из первой строки. Только после
+                // этого заносятся собственно данные.
+                // Понятно, что для ячеек 1-ой строки никакого копирования
+                // не требуется - сразу данные.
+                QAxObject *p_first_row_cell = 0;
+                if (i>0) p_first_row_cell = p_main_sheet->querySubObject ("Cells (int, int)", first_experiment_row, first_experiment_col + j - 1);
+                if (p_first_row_cell)
+                {
+                    p_first_row_cell->dynamicCall ("Select");
+                    p_first_row_cell->dynamicCall ("Copy");
+                    p_used_range    ->dynamicCall ("Select");
+                    psheet->dynamicCall ("Paste");
+                }
+
+                QString str = "";
+                double data_val;    int data_precision;
+                if (0);
+                else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_PRS3_EXPERIMENT_TABLE_SIGMA3))
+                {
+                    //              data_val       = ReportParams.ExperimentData[i].Sigma3;
+                    data_val       = sorted_experiment_data[i].Sigma3;
+                    data_val       = ValueWithFormat     (data_val, "kPa", ReportParams.Format_PRS3_ExperimentData_Pressure);
+                    data_precision = PrecisionWithFormat (          "kPa", ReportParams.Format_PRS3_ExperimentData_Pressure);
+                    str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
+                }
+                else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_PRS3_EXPERIMENT_TABLE_SIGMA1))
+                {
+                    //              data_val       = ReportParams.ExperimentData[i].Deviator + ReportParams.ExperimentData[i].Sigma3;
+                    data_val       = sorted_experiment_data[i].Deviator + sorted_experiment_data[i].Sigma3;
+                    data_val       = ValueWithFormat     (data_val, "kPa", ReportParams.Format_PRS3_ExperimentData_Pressure);
+                    data_precision = PrecisionWithFormat (          "kPa", ReportParams.Format_PRS3_ExperimentData_Pressure);
+                    str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
+                }
+                else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_PRS3_EXPERIMENT_TABLE_DEVIATOR))
+                {
+                    //              data_val       = ReportParams.ExperimentData[i].Deviator;
+                    data_val       = sorted_experiment_data[i].Deviator;
+                    data_val       = ValueWithFormat     (data_val, "kPa", ReportParams.Format_PRS3_ExperimentData_Pressure);
+                    data_precision = PrecisionWithFormat (          "kPa", ReportParams.Format_PRS3_ExperimentData_Pressure);
+                    str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
+                }
+                else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_PRS3_EXPERIMENT_TABLE_DELTA_L )) str = QString (" - ");
+                else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_PRS3_EXPERIMENT_TABLE_EPSYLON1)) str = QString (" - ");
+                else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_PRS3_EXPERIMENT_TABLE_E       )) str = QString (" - ");
+                else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_PRS3_EXPERIMENT_TABLE_V       )) str = QString (" - ");
+                else                                                                                           str = QString (" - ");
+
+                //          p_used_range->setProperty ("Value", QString("'") + str);
+                p_used_range->setProperty ("Value",                str);
+                QAxObject * p_font = p_used_range->querySubObject ("Font");
+
+                Q_UNUSED (p_font);
             }
 
-            QString str = "";
-            double data_val;    int data_precision;
-            if (0);
-            else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_PRS3_EXPERIMENT_TABLE_SIGMA3))
-            {
-//              data_val       = ReportParams.ExperimentData[i].Sigma3;
-                data_val       = sorted_experiment_data[i].Sigma3;
-                data_val       = ValueWithFormat     (data_val, "kPa", ReportParams.Format_PRS3_ExperimentData_Pressure);
-                data_precision = PrecisionWithFormat (          "kPa", ReportParams.Format_PRS3_ExperimentData_Pressure);
-                str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-            }
-            else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_PRS3_EXPERIMENT_TABLE_SIGMA1))
-            {
-//              data_val       = ReportParams.ExperimentData[i].Deviator + ReportParams.ExperimentData[i].Sigma3;
-                data_val       = sorted_experiment_data[i].Deviator + sorted_experiment_data[i].Sigma3;
-                data_val       = ValueWithFormat     (data_val, "kPa", ReportParams.Format_PRS3_ExperimentData_Pressure);
-                data_precision = PrecisionWithFormat (          "kPa", ReportParams.Format_PRS3_ExperimentData_Pressure);
-                str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-            }
-            else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_PRS3_EXPERIMENT_TABLE_DEVIATOR))
-            {
-//              data_val       = ReportParams.ExperimentData[i].Deviator;
-                data_val       = sorted_experiment_data[i].Deviator;
-                data_val       = ValueWithFormat     (data_val, "kPa", ReportParams.Format_PRS3_ExperimentData_Pressure);
-                data_precision = PrecisionWithFormat (          "kPa", ReportParams.Format_PRS3_ExperimentData_Pressure);
-                str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-            }
-            else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_PRS3_EXPERIMENT_TABLE_DELTA_L )) str = QString (" - ");
-            else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_PRS3_EXPERIMENT_TABLE_EPSYLON1)) str = QString (" - ");
-            else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_PRS3_EXPERIMENT_TABLE_E       )) str = QString (" - ");
-            else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_PRS3_EXPERIMENT_TABLE_V       )) str = QString (" - ");
-            else                                                                                           str = QString (" - ");
+            curr_used_experiment_idx ++ ;
 
-//          p_used_range->setProperty ("Value", QString("'") + str);
-            p_used_range->setProperty ("Value",                str);
-            QAxObject * p_font = p_used_range->querySubObject ("Font");
-
-            Q_UNUSED (p_font);
+            // отрисовка диалога хода вычислений (progress bar)
+            progress_dialog->setValue (i);
+            qApp->processEvents ();
+            if (progress_dialog->wasCanceled())
+            {
+                if (progress_dialog) delete progress_dialog;
+                progress_dialog = 0;
+                goto END;
+            }
         }
 
-        curr_used_experiment_idx ++ ;
-
-        // отрисовка диалога хода вычислений (progress bar)
-        progress_dialog->setValue (i);
-        qApp->processEvents ();
-        if (progress_dialog->wasCanceled())
-        {
-            if (progress_dialog) delete progress_dialog;
-            progress_dialog = 0;
-            goto END;
-        }
-    }
-
-    if (progress_dialog) delete progress_dialog;
-    progress_dialog = 0;
+        if (progress_dialog) delete progress_dialog;
+        progress_dialog = 0;
 
 
     } while (0);
@@ -3754,16 +3711,6 @@ bool TReportToFile :: Pdf_PaintCommonParams ()
     Painter.drawText(QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
 
     // вывод текста "Определение параметров консолидации грунтова"
-#ifdef __DELETED_FRAGMENT__
-    Font.setBold (true);
-    Painter.setFont (Font);
-    x_a = x_l_left + 2; y_a = y_a + height + 2; height = HEIGHT_LINE_1; width = x_l_right - x_a - 2;
-    tmp_str = DocumentTitle;
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Painter.drawText(QRect(sx_a, sy_a, swidth, sheight), Qt::AlignCenter, tmp_str);
-    Font.setBold (false);
-    Painter.setFont (Font);
-#endif /*__DELETED_FRAGMENT__*/
 
     Font.setBold (true);
     Painter.setFont (Font);
@@ -3872,102 +3819,6 @@ bool TReportToFile :: Pdf_PaintCommonParams ()
     tmp_str = pReportParamsCommon->GruntName;
     scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
     Painter.drawText(QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-
-#ifdef __DELETED_FRAGMENT__
-    // вывод текста "состояние грунта ..."
-    width = x_l_right - x_l_left;
-    x_a = x_l_left + 2; y_a = y_a + height + LINE_INTERVAL_1; height = HEIGHT_LINE_1;
-    tmp_str = "Состояние грунта: ";
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Rect = Painter.boundingRect (QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-    Painter.drawText(Rect, Qt::AlignLeft, tmp_str);
-    x_a = x_a + Rect.width()/Scale_x + 2; y_a = Rect.y()/Scale_y; width = x_l_mid - x_a;
-    tmp_str = pReportParamsCommon->GruntState;
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Painter.drawText(QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-
-    // вывод текста "схема проведения опыта ..."
-    width = x_l_right - x_l_left;
-    x_a = x_l_left + 2; y_a = y_a + height + LINE_INTERVAL_1; height = HEIGHT_LINE_1;
-    tmp_str = "Схема проведения опыта: ";
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Rect = Painter.boundingRect (QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-    Painter.drawText(Rect, Qt::AlignLeft, tmp_str);
-    x_a = x_a + Rect.width()/Scale_x + 2; y_a = Rect.y()/Scale_y; width = x_l_mid - x_a;
-//  tmp_str = pReportParamsCommon->ExperimentSchema;
-    tmp_str = "?????";
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Painter.drawText(QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-
-    // вывод текста "режим испытаний ..."
-    width = x_l_right - x_l_left;
-    x_a = x_l_left + 2; y_a = y_a + height + LINE_INTERVAL_1; height = HEIGHT_LINE_1;
-    tmp_str = "Режим испытаний: ";
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Rect = Painter.boundingRect (QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-    Painter.drawText(Rect, Qt::AlignLeft, tmp_str);
-    x_a = x_a + Rect.width()/Scale_x + 2; y_a = Rect.y()/Scale_y; width = x_l_right - x_a;
-    tmp_str = pReportParamsCommon->ExperimentMode;
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Painter.drawText(QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-
-    // вывод текста "диаметр образца ..."
-    width = (x_l_right - x_l_left) / 2.0;
-    x_a = x_l_left + 2; y_a = y_a + height + LINE_INTERVAL_1; height = HEIGHT_LINE_1;
-    tmp_str = "Диаметр образца: ";
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Rect = Painter.boundingRect (QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-    Painter.drawText(Rect, Qt::AlignLeft, tmp_str);
-    x_a = x_a + Rect.width()/Scale_x + 2; y_a = Rect.y()/Scale_y; width = x_l_mid - x_a;
-    tmp_str = QString :: number (pReportParamsCommon->ObrazecDiameter) + " мм";
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Painter.drawText(QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-
-    // вывод текста "высота образца ..."
-//  width = x_l_right - x_l_left;
-//  x_a = x_l_left + 2; y_a = y_a + height + LINE_INTERVAL_1; height = HEIGHT_LINE_1;
-    x_a = x_a + width + 2 + 2;
-    width = x_l_right - x_a;
-    tmp_str = "Высота образца: ";
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Rect = Painter.boundingRect (QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-    Painter.drawText(Rect, Qt::AlignLeft, tmp_str);
-    x_a = x_a + Rect.width()/Scale_x + 2; y_a = Rect.y()/Scale_y; width = x_l_right - x_a;
-    tmp_str = QString :: number (pReportParamsCommon->ObrazecHeight) + " мм";
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Painter.drawText(QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-/*
-    // вывод текста "всестороннее давление ..."
-    width = x_l_right - x_l_left;
-    x_a = x_l_left + 2; y_a = y_a + height + LINE_INTERVAL_1; height = HEIGHT_LINE_1;
-//  x_a = x_a + width + 2 + 2;
-//  width = x_l_right - x_l_left;
-    tmp_str = "Всестороннее давление: ";
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    rect = Painter.boundingRect (QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-    Painter.drawText(rect, Qt::AlignLeft, tmp_str);
-    x_a = x_a + rect.width()/scale_x + 2; y_a = rect.y()/scale_y; width = x_l_mid - x_a;
-    if      (methods_cnt == 1) tmp_str = QString :: number (pReportParamsCommon->ConsPressMpa_FiC) + " МПа";
-    else if (methods_cnt == 2) tmp_str = QString :: number (pReportParamsCommon->ConsPressMpa_E50) + " МПа";
-    else                       tmp_str = QString ("____")                                  + " МПа";
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Painter.drawText(QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-*/
-
-    // вывод текста "Оборудование ..."
-//  x_a = x_a + width + 2 + 2;
-    x_a = x_l_left + 2; y_a = y_a + height + LINE_INTERVAL_1; height = HEIGHT_LINE_1;
-    width = x_l_right - x_l_left;
-    tmp_str = "Оборудование: ";
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Rect = Painter.boundingRect (QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-    Painter.drawText(Rect, Qt::AlignLeft, tmp_str);
-    x_a = x_a + Rect.width()/Scale_x + 2; y_a = Rect.y()/Scale_y; width = x_l_right - x_a;
-    tmp_str = pReportParamsCommon->EquipmentName;
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Painter.drawText(QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-
-#endif /*__DELETED_FRAGMENT__*/
 
     // смещение вниз, чтобы оставить место для вывода некоторых параметров,
     // зависящих от текущего расчёта и участвующего(их) в нём эксперименте(тов):
@@ -4126,137 +3977,6 @@ bool TReportToFile :: Pdf_PaintCommonParams ()
 
     return true;
 }
-
-#ifdef __DELETED_FRAGMENT__
-/*------------------------------------------------------------------*/
-bool TReportToFile :: Pdf_PaintGeneralExpParams (QString argExperimentSchema,
-                                                 QString argExperimentMode  ,
-                                                 double  argObrazecDiameter ,
-                                                 double  argObrazecHeight   ,
-                                                 double  argConsPressMpa    ,
-                                                 QString argEquipmentName   )
-{
-    double x_a , x_b , y_a , y_b , height , width ;
-    double sx_a, sx_b, sy_a, sy_b, sheight, swidth;
-    double x_l_right, x_l_mid, x_l_left;
-    QString  tmp_str;
-/*
-    int height_min;
-    int height_max;
-    int width_min ;
-    int width_max ;
-    QTextDocument text_doc;
-*/
-    x_a = Pdf_ExperimentSchema_Xa;
-    y_a = Pdf_ExperimentSchema_Ya;
-
-    //-------------------------------------------------------------
-    // вывод параметров отчёта (одинаковых для всех методов и
-    // независящих от результатов обработки) и элементов оформлению
-    //-------------------------------------------------------------
-
-    // подготовка
-    Pen.setColor (Qt::black);
-    Painter.setPen (Pen);
-
-    x_l_right = (210 - 5);                              // координата x (в мм) правого края листа с учётом полей
-    x_l_left  = (20);                                   // координата x (в мм) левого  края листа с учётом полей
-    x_l_mid   = (x_l_right - x_l_left) / 2 + x_l_left;  // координата x (в мм) середины     листа с учётом полей
-
-    XLRight = x_l_right;
-    XLLeft  = x_l_left ;
-    XLMid   = x_l_mid  ;
-
-    // вывод текста "схема проведения опыта ..."
-    width = x_l_right - x_l_left;
-    height = HEIGHT_LINE_1;
-    tmp_str = "Схема проведения опыта: ";
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Rect = Painter.boundingRect (QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-    Painter.drawText(Rect, Qt::AlignLeft, tmp_str);
-    x_a = x_a + Rect.width()/Scale_x + 2; y_a = Rect.y()/Scale_y; width = x_l_mid - x_a;
-//  tmp_str = pReportParamsCommon->ExperimentSchema;
-//  tmp_str = "?????";
-    tmp_str = argExperimentSchema;
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Painter.drawText(QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-
-    // вывод текста "режим испытаний ..."
-    width = x_l_right - x_l_left;
-    x_a = x_l_left + 2; y_a = y_a + height + LINE_INTERVAL_1; height = HEIGHT_LINE_1;
-    tmp_str = "Режим испытаний: ";
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Rect = Painter.boundingRect (QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-    Painter.drawText(Rect, Qt::AlignLeft, tmp_str);
-    x_a = x_a + Rect.width()/Scale_x + 2; y_a = Rect.y()/Scale_y; width = x_l_right - x_a;
-//  tmp_str = pReportParamsCommon->ExperimentMode;
-    tmp_str = argExperimentMode;
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Painter.drawText(QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-
-    // вывод текста "диаметр образца ..."
-    width = (x_l_right - x_l_left) / 2.0;
-    x_a = x_l_left + 2; y_a = y_a + height + LINE_INTERVAL_1; height = HEIGHT_LINE_1;
-    tmp_str = "Диаметр образца: ";
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Rect = Painter.boundingRect (QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-    Painter.drawText(Rect, Qt::AlignLeft, tmp_str);
-    x_a = x_a + Rect.width()/Scale_x + 2; y_a = Rect.y()/Scale_y; width = x_l_mid - x_a;
-//  tmp_str = QString :: number (pReportParamsCommon->ObrazecDiameter) + " мм";
-    tmp_str = QString :: number (argObrazecDiameter) + " мм";
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Painter.drawText(QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-
-    // вывод текста "высота образца ..."
-//  width = x_l_right - x_l_left;
-//  x_a = x_l_left + 2; y_a = y_a + height + LINE_INTERVAL_1; height = HEIGHT_LINE_1;
-    x_a = x_a + width + 2 + 2;
-    width = x_l_right - x_a;
-    tmp_str = "Высота образца: ";
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Rect = Painter.boundingRect (QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-    Painter.drawText(Rect, Qt::AlignLeft, tmp_str);
-    x_a = x_a + Rect.width()/Scale_x + 2; y_a = Rect.y()/Scale_y; width = x_l_right - x_a;
-//  tmp_str = QString :: number (pReportParamsCommon->ObrazecHeight) + " мм";
-    tmp_str = QString :: number (argObrazecHeight) + " мм";
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Painter.drawText(QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-/*
-    // вывод текста "всестороннее давление ..."
-    width = x_l_right - x_l_left;
-    x_a = x_l_left + 2; y_a = y_a + height + LINE_INTERVAL_1; height = HEIGHT_LINE_1;
-//  x_a = x_a + width + 2 + 2;
-//  width = x_l_right - x_l_left;
-    tmp_str = "Всестороннее давление: ";
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    rect = Painter.boundingRect (QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-    Painter.drawText(rect, Qt::AlignLeft, tmp_str);
-    x_a = x_a + rect.width()/scale_x + 2; y_a = rect.y()/scale_y; width = x_l_mid - x_a;
-//  if      (methods_cnt == 1) tmp_str = QString :: number (pReportParamsCommon->ConsPressMpa_FiC) + " МПа";
-//  else if (methods_cnt == 2) tmp_str = QString :: number (pReportParamsCommon->ConsPressMpa_E50) + " МПа";
-//  else                       tmp_str = QString ("____")                                  + " МПа";
-    tmp_str = QString :: number (argConsPressMpa) + " МПа";
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Painter.drawText(QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-*/
-
-    // вывод текста "Оборудование ..."
-//  x_a = x_a + width + 2 + 2;
-    x_a = x_l_left + 2; y_a = y_a + height + LINE_INTERVAL_1; height = HEIGHT_LINE_1;
-    width = x_l_right - x_l_left;
-    tmp_str = "Оборудование: ";
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Rect = Painter.boundingRect (QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-    Painter.drawText(Rect, Qt::AlignLeft, tmp_str);
-    x_a = x_a + Rect.width()/Scale_x + 2; y_a = Rect.y()/Scale_y; width = x_l_right - x_a;
-//  tmp_str = pReportParamsCommon->EquipmentName;
-    tmp_str = argEquipmentName;
-    scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-    Painter.drawText(QRect(sx_a, sy_a, swidth, sheight), Qt::AlignLeft, tmp_str);
-
-    return true;
-}
-#endif /*__DELETED_FRAGMENT__*/
 
 bool TReportToFile :: Pdf_PaintGeneralExpParams (TReportParamsExperimentCommon argParams)
 {
@@ -4722,14 +4442,6 @@ bool TReportToFile :: Pdf_PaintResultsPrs3_FiC  ()
     }
     while (false);
     //-------------------------------------------------------------
-
-
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
-
-//  new_page_created = false;
-
-//  Painter.end();
 
     return true ;
 }
@@ -5911,50 +5623,6 @@ bool TReportToFile :: Pdf_PaintResultsCmprs ()
                 tmp_y_b = tmp_y_a + height;
             }
 
-#ifdef __DELETED_FRAGMENT__
-            // для каждого эксперимента (один под другим) выводятся значения параметров в рамках
-            // эти данные выводятся в порядке возрастания sigma3
-            double tmp_y_a = y_a     + height;
-            double tmp_y_b = tmp_y_a + height;
-            QList <TReportExperimentData> sorted_experiment_data = ReportParamsCmprs.ExperimentData;
-            std::sort (sorted_experiment_data.begin(), sorted_experiment_data.end(), compare_two_experiments_by_sigma3);
-//          for (int j=0; (j<ReportParams.ExperimentData.count()) && (j<MAX_EXPERIMENTS_COUNT); j++)
-//          for (int j=0; (j<sorted_experiment_data.count()) && (j<MAX_EXPERIMENTS_COUNT); j++)
-            for (int j=0; (j<sorted_experiment_data.count()) && (used_experiments_count<MAX_EXPERIMENTS_COUNT); j++)
-            {
-                // если данные эксперимента не используются в расчёте Fi, C, то они пропускаются
-//              if (!ReportParams.ExperimentData[j].UsedInFiC) continue;
-                if (!sorted_experiment_data[j].UsedInFiC) continue;
-
-                // рисуются рамки значений параметров для каждого эксперимента
-                scale (Scale_x, Scale_y, x_a, x_b, tmp_y_a, tmp_y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-                Painter.drawLine (sx_a, sy_a, sx_b, sy_a);
-                Painter.drawLine (sx_a, sy_a, sx_a, sy_b);
-                Painter.drawLine (sx_b, sy_a, sx_b, sy_b);
-                Painter.drawLine (sx_a, sy_b, sx_b, sy_b);
-//              Painter.drawLine (sx_a, (sy_a + sy_b) / 2, sx_b, (sy_a + sy_b) / 2);
-
-                // вывод значений параметров
-//              if (i == 0) tmp_str = QString::number (ReportParams.ExperimentData[j].Sigma3  );
-//              else        tmp_str = QString::number (ReportParams.ExperimentData[j].Deviator);
-                if (i == 0) tmp_str = QString::number (sorted_experiment_data[j].Sigma3  );
-                else        tmp_str = QString::number (sorted_experiment_data[j].Deviator);
-                scale (Scale_x, Scale_y, x_a, x_b, tmp_y_a-3, tmp_y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-                rect = QRect (sx_a+1, (sy_a + sy_b)/2+1, (sx_b-sx_a-1), ((sy_b-sy_a)/2-1));
-//              Pen.setColor (ReportParams.ExperimentData[j].Color);
-                Pen.setColor (sorted_experiment_data[j].Color);
-                Painter.setPen (Pen);
-                Painter.drawText(rect, Qt::AlignCenter, tmp_str);
-                Pen.setColor (Qt::black);
-                Painter.setPen (Pen);
-                tmp_y_a = tmp_y_a + height;
-                tmp_y_b = tmp_y_a + height;
-            }
-#endif /*__DELETED_FRAGMENT__*/
-/*
-            if (i == 1) width = 35;
-            else        width = 15;
-*/
             if (i == 1) width = 30;
             else        width = 15;
 
@@ -6259,10 +5927,6 @@ bool TReportToFile :: Pdf_PaintResultsCmprs ()
     while (false);
     //-------------------------------------------------------------
 
-
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
-
 //  new_page_created = false;
 
 //  Painter.end();
@@ -6558,10 +6222,6 @@ bool TReportToFile :: Pdf_PaintResultsShear ()
     }
     while (false);
     //-------------------------------------------------------------
-
-
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
 
 //  new_page_created = false;
 
@@ -7217,10 +6877,6 @@ bool TReportToFile :: Pdf_PaintResultsFrozenCmprs ()
     while (false);
     //-------------------------------------------------------------
 
-
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
-
 //  new_page_created = false;
 
 //  Painter.end();
@@ -7371,141 +7027,6 @@ bool TReportToFile :: Pdf_PaintResultsSlump ()
         Painter.translate(QPointF(sx_a-3, sy_a-3));
         text_doc.drawContents (&Painter);
         Painter.restore ();
-
-#ifdef __DELETED_FRAGMENT__
-
-!!!ATT!!! этот фрагмент остаётся пока здесь, чтобы служить отправной точкой в
-          случае если в отчёте потребуется произвести аналогичную доработку
-          17.02.2022 г.
-
-        // табличка под графиком Epsylon (P) с результатами по выбранному интервалу и Pref
-        // Табличка имеет следующий вид:
-        // 1-ая строка - 1 столбец заголовка: "Значения для интервала P"
-        // 2-ая строка - 2 столбца подзаголовка под столбцом 1-ой строки
-        // 3-я строка - 2 столбца с собственно значениями
-        // Итого:
-        // +-------------------------------+                .
-        // \    Значения для интервала P   \                .
-        // +------------------+------------+                .
-        // \ Интервал P (кПа) \ mf (кПа-1) \                .
-        // +------------------+------------+                .
-        // \ ##### ... #####  \ #####      \                .
-        // +------------------+------------+                .
-        {
-            Font.setPixelSize (10);
-            Painter.setFont (Font);
-
-            double width_col_1 = 50;
-            double width_col_2 = 20;
-            height = 5;
-
-            // ..............................................................
-            // рисуются рамки 1-ой строки заголовка и в них выводятся надписи
-            // ..............................................................
-
-            x_a = XLMid + 5;
-            y_a = BottomOfGraph + 2;
-            x_b = x_a + width_col_1 + width_col_2;
-            y_b = y_a + height;
-            scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-            // рамка
-            Painter.drawLine (sx_a, sy_a, sx_b, sy_a);
-            Painter.drawLine (sx_a, sy_a, sx_a, sy_b);
-            Painter.drawLine (sx_b, sy_a, sx_b, sy_b);
-            Painter.drawLine (sx_a, sy_b, sx_b, sy_b);
-            // надпись
-            tmp_str = "Значения для интервала P";
-            Rect = QRect (sx_a+1, (sy_a), (sx_b-sx_a-1), ((sy_b-sy_a)));
-            Painter.drawText(Rect, Qt::AlignCenter, tmp_str);
-
-            // .............................................................................
-            // рисуются рамки 2-ой строки заголовка (подзаголовок) и в них выводятся надписи
-            // .............................................................................
-
-            x_a = XLMid + 5;
-            y_a = y_b;
-            x_b = x_a + width_col_1;
-            y_b = y_a + height;
-            scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-            // рамка
-            Painter.drawLine (sx_a, sy_a, sx_b, sy_a);
-            Painter.drawLine (sx_a, sy_a, sx_a, sy_b);
-            Painter.drawLine (sx_b, sy_a, sx_b, sy_b);
-            Painter.drawLine (sx_a, sy_b, sx_b, sy_b);
-            // надпись
-            text_doc.setDefaultFont (Font);
-            text_doc.setHtml (QString("<p>&nbsp;Интервал &nbsp;<b>P</b>, ") + unit_name_p + QString("</p>"));
-            Painter.save ();
-            Painter.translate(QPointF(sx_a-3, sy_a-3));
-            text_doc.drawContents (&Painter);
-            Painter.restore ();
-
-            x_a = x_b;
-            x_b = x_a + width_col_2;
-            scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-            // рамка
-            Painter.drawLine (sx_a, sy_a, sx_b, sy_a);
-            Painter.drawLine (sx_a, sy_a, sx_a, sy_b);
-            Painter.drawLine (sx_b, sy_a, sx_b, sy_b);
-            Painter.drawLine (sx_a, sy_b, sx_b, sy_b);
-            // надпись
-            text_doc.setDefaultFont (Font);
-            text_doc.setHtml (QString("<p>&nbsp;<b>m</b><sub>f</sub>   , ") + unit_name_mf  + QString("</p>"));
-            Painter.save ();
-            Painter.translate(QPointF(sx_a-3, sy_a-3));
-            text_doc.drawContents (&Painter);
-            Painter.restore ();
-
-            // ........................................................................
-            // рисуются рамки 3-ей строки (строка значений)  и в них выводятся значения
-            // ........................................................................
-
-            x_a = XLMid + 5;
-            y_a = y_b;
-            x_b = x_a + width_col_1;
-            y_b = y_a + height;
-            scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-            // рамка
-            Painter.drawLine (sx_a, sy_a, sx_b, sy_a);
-            Painter.drawLine (sx_a, sy_a, sx_a, sy_b);
-            Painter.drawLine (sx_b, sy_a, sx_b, sy_b);
-            Painter.drawLine (sx_a, sy_b, sx_b, sy_b);
-            // надпись
-            int    precision_p = PrecisionWithFormat (                                  "кПа", pReportParamsSlump->Format_P);
-            double value_p     = ValueWithFormat     (pReportParamsSlump->Pressure_i  , "кПа", pReportParamsSlump->Format_P);
-            double value_p_1   = ValueWithFormat     (pReportParamsSlump->Pressure_i_1, "кПа", pReportParamsSlump->Format_P);
-
-//          tmp_str = QString::number (value_p_1, 'f', precision_p).replace (".", ",")
-//                  + QString ("...")
-//                  + QString::number (value_p  , 'f', precision_p).replace (".", ",");
-            tmp_str = ValueToStrWithFormat (value_p_1, precision_p)
-                    + QString ("...")
-                    + ValueToStrWithFormat (value_p  , precision_p);
-            Rect = QRect (sx_a+1, (sy_a), (sx_b-sx_a-1), ((sy_b-sy_a)));
-            Painter.drawText(Rect, Qt::AlignCenter, tmp_str);
-
-            x_a = x_b;
-            x_b = x_a + width_col_2;
-            scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-            // рамка
-            Painter.drawLine (sx_a, sy_a, sx_b, sy_a);
-            Painter.drawLine (sx_a, sy_a, sx_a, sy_b);
-            Painter.drawLine (sx_b, sy_a, sx_b, sy_b);
-            Painter.drawLine (sx_a, sy_b, sx_b, sy_b);
-            // надпись
-            int    precision_ef   = PrecisionWithFormat (                            "кПа"  , pReportParamsSlump->Format_Ef  );
-            double value_ef       = ValueWithFormat     (pReportParamsSlump->Ef_i  , "кПа"  , pReportParamsSlump->Format_Ef  );
-            int    precision_mf   = PrecisionWithFormat (                            "кПа-1", pReportParamsSlump->Format_mf  );
-            double value_mf       = ValueWithFormat     (pReportParamsSlump->mf_i  , "кПа-1", pReportParamsSlump->Format_mf  );
-
-//          tmp_str = QString::number (value_mf  , 'f', precision_mf  ).replace (".", ",");
-            tmp_str = ValueToStrWithFormat (value_mf, precision_mf);
-            Rect = QRect (sx_a+1, (sy_a), (sx_b-sx_a-1), ((sy_b-sy_a)));
-            Painter.drawText(Rect, Qt::AlignCenter, tmp_str);
-
-        }
-#endif /*__DELETED_FRAGMENT__*/
-
     }
 
     // вывод результатов расчёта для варианта расчёта по двум кривым
@@ -7743,320 +7264,12 @@ bool TReportToFile :: Pdf_PaintResultsSlump ()
             x_b = x_a + width;
         }
 */
-#ifdef __DELETED_FRAGMENT__
-
-!!!ATT!!! этот фрагмент остаётся пока здесь, чтобы служить отправной точкой в
-          случае если в отчёте потребуется произвести аналогичную доработку
-          17.02.2022 г.
-
-        int n = pReportParamsSlump->Pressure         .count ();
-        if (n > pReportParamsSlump->Epsylon_f        .count ()) n = pReportParamsSlump->Epsylon_f        .count ();
-        if (n > pReportParamsSlump->Epsylon_th       .count ()) n = pReportParamsSlump->Epsylon_th       .count ();
-        if (n > pReportParamsSlump->DeltaH           .count ()) n = pReportParamsSlump->DeltaH           .count ();
-        if (n > pReportParamsSlump->FrozenThawedState.count ()) n = pReportParamsSlump->FrozenThawedState.count ();
-
-        // боковая табличка с данными эксперимента и результатами по интервалам слева от графика Epsylon (P)
-        width = 35;
-        width = 15;
-        height = 5;
-        x_a = x_l_left + 5;
-        y_a = YResultsTop;
-        x_b = x_a + width ;
-        y_b = y_a + height;
-
-        Font.setPixelSize (10);
-        Painter.setFont (Font);
-
-        QString unit_name_p       = UnitNameWithFormat ("кПа"  , pReportParamsSlump->Format_P      );
-        QString unit_name_epsylon = UnitNameWithFormat ("д.е." , pReportParamsSlump->Format_Epsylon);
-        QString unit_name_delta_h = UnitNameWithFormat ("мм"   , pReportParamsSlump->Format_DeltaH );
-        QString unit_name_ath     = UnitNameWithFormat ("кПа-1", pReportParamsSlump->Format_Ath    );
-        QString unit_name_mth     = UnitNameWithFormat ("кПа-1", pReportParamsSlump->Format_mth    );
-
-        for (int i = 0; i<4; i++) // 4 столбца значений (для P, deltaH, Epsylon и состояния грунта)
-        {
-            // рисуются рамки заголовка
-            scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-            Painter.drawLine (sx_a, sy_a, sx_b, sy_a);
-            Painter.drawLine (sx_a, sy_a, sx_a, sy_b);
-            Painter.drawLine (sx_b, sy_a, sx_b, sy_b);
-            Painter.drawLine (sx_a, sy_b, sx_b, sy_b);
-
-            // вывод надписи заголовка
-            text_doc.setDefaultFont (Font);
-
-            if      (i == 0) text_doc.setHtml (QString("<p>&nbsp;&nbsp;<b>P</b>, "                     ) + unit_name_p       + QString("</p>"));
-            else if (i == 1) text_doc.setHtml (QString("<p>&nbsp;&nbsp;<b>&Delta;H</b>, "              ) + unit_name_delta_h + QString("</p>"));
-            else if (i == 2) text_doc.setHtml (QString("<p>&nbsp;&nbsp;<b>&epsilon;</b><sub>th</sub>, ") + unit_name_epsylon + QString("</p>"));
-            else if (i == 3) text_doc.setHtml (QString("<p>&nbsp;сост. грунта"                         ) +                     QString("</p>"));
-
-            Painter.save ();
-            scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-            Painter.translate(QPointF(sx_a-3, sy_a-3));
-            text_doc.drawContents (&Painter);
-            Painter.restore ();
-
-            // для каждой точки данных эксперимента (один под другим) выводятся
-            // значения параметров в рамках
-
-            double tmp_y_a = y_a     + height;
-            double tmp_y_b = tmp_y_a + height;
-
-            int precision_p       = PrecisionWithFormat ("кПа"  , pReportParamsSlump->Format_P      );
-            int precision_epsylon = PrecisionWithFormat ("д.е." , pReportParamsSlump->Format_Epsylon);
-            int precision_delta_h = PrecisionWithFormat ("мм"   , pReportParamsSlump->Format_DeltaH );
-
-            for (int j=0; j<n; j++)
-            {
-                // рисуются рамки значений параметров для каждого эксперимента
-                scale (Scale_x, Scale_y, x_a, x_b, tmp_y_a, tmp_y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-                Painter.drawLine (sx_a, sy_a, sx_b, sy_a);
-                Painter.drawLine (sx_a, sy_a, sx_a, sy_b);
-                Painter.drawLine (sx_b, sy_a, sx_b, sy_b);
-                Painter.drawLine (sx_a, sy_b, sx_b, sy_b);
-
-                // выводятся значения
-                double value_p       = ValueWithFormat (pReportParamsSlump->Pressure  [j  ], "кПа" , pReportParamsSlump->Format_P      );
-                double value_epsylon = ValueWithFormat (pReportParamsSlump->Epsylon_th[j  ], "д.е.", pReportParamsSlump->Format_Epsylon);
-                double value_delta_h = ValueWithFormat (pReportParamsSlump->DeltaH    [j  ], "мм"  , pReportParamsSlump->Format_DeltaH );
-
-                if      (i == 0) tmp_str = ValueToStrWithFormat (value_p      , precision_p      );
-                else if (i == 1) tmp_str = ValueToStrWithFormat (value_delta_h, precision_delta_h);
-                else if (i == 2) tmp_str = ValueToStrWithFormat (value_epsylon, precision_epsylon);
-                else if (i == 3) tmp_str = pReportParamsSlump->FrozenThawedState [j];
-                scale (Scale_x, Scale_y, x_a, x_b, tmp_y_a-3, tmp_y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-                Rect = QRect (sx_a+1, (sy_a + sy_b)/2+1, (sx_b-sx_a-1), ((sy_b-sy_a)/2-1));
-                Painter.drawText(Rect, Qt::AlignCenter, tmp_str);
-
-                tmp_y_a = tmp_y_a + height;
-                tmp_y_b = tmp_y_a + height;
-            }
-
-            if      (i == 2) width = 30;
-            else             width = 15;
-
-            x_a = x_b;
-            x_b = x_a + width;
-        }
-
-        // табличка под графиком Epsylon (P) с результатами по Ath и mth
-        // Табличка имеет следующий вид:
-        // +-------------------------------+                .
-        // \   Относительная деформация    \                .
-        // \   (коэффициент) оттаивания,   \                .
-        // \           Ath                 \                .
-        // +------------------+------------+                .
-        // \ #####                         \                .
-        // +------------------+------------+                .
-        // \    Коэффициент сжимаемости    \                .
-        // \   при оттаивании, mth (###)   \                .
-        // +------------------+------------+                .
-        // \ #####                         \                .
-        // +------------------+------------+                .
-        {
-            Font.setPixelSize (10);
-            Painter.setFont (Font);
-
-            double width_col   = 50 + 20;
-//          double width_col_1 = 50;
-//          double width_col_2 = 20;
-            height = 5;
-
-            // ..............................................................
-            // рисуются рамки 1-ой строки заголовка Ath и в них выводятся надписи
-            // ..............................................................
-
-            x_a = XLMid + 5;
-            y_a = BottomOfGraph + 2;
-            x_b = x_a + width_col;
-            y_b = y_a + height;
-            scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-            // рамка
-            Painter.drawLine (sx_a, sy_a, sx_b, sy_a);
-            Painter.drawLine (sx_a, sy_a, sx_a, sy_b);
-            Painter.drawLine (sx_b, sy_a, sx_b, sy_b);
-//          Painter.drawLine (sx_a, sy_b, sx_b, sy_b);
-            // надпись
-            tmp_str = "Относительная деформация";
-            Rect = QRect (sx_a+1, (sy_a), (sx_b-sx_a-1), ((sy_b-sy_a)));
-            Painter.drawText(Rect, Qt::AlignCenter, tmp_str);
-
-            // ..............................................................
-            // рисуются рамки 2-ой строки заголовка Ath и в них выводятся надписи
-            // ..............................................................
-
-            x_a = XLMid + 5;
-            y_a = y_b;
-            x_b = x_a + width_col;
-            y_b = y_a + height;
-            scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-            // рамка
-//          Painter.drawLine (sx_a, sy_a, sx_b, sy_a);
-            Painter.drawLine (sx_a, sy_a, sx_a, sy_b);
-            Painter.drawLine (sx_b, sy_a, sx_b, sy_b);
-//          Painter.drawLine (sx_a, sy_b, sx_b, sy_b);
-            // надпись
-            tmp_str = "(коэффициент) оттаивания,";
-            Rect = QRect (sx_a+1, (sy_a), (sx_b-sx_a-1), ((sy_b-sy_a)));
-            Painter.drawText(Rect, Qt::AlignCenter, tmp_str);
-
-            // ..............................................................
-            // рисуются рамки 3-й строки заголовка Ath и в них выводятся надписи
-            // ..............................................................
-
-            x_a = XLMid + 5;
-            y_a = y_b;
-            x_b = x_a + width_col;
-            y_b = y_a + height;
-            scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-            // рамка
-//          Painter.drawLine (sx_a, sy_a, sx_b, sy_a);
-            Painter.drawLine (sx_a, sy_a, sx_a, sy_b);
-            Painter.drawLine (sx_b, sy_a, sx_b, sy_b);
-            Painter.drawLine (sx_a, sy_b, sx_b, sy_b);
-            // надпись
-            tmp_str = " Ath ";
-            Rect = QRect (sx_a+1, (sy_a), (sx_b-sx_a-1), ((sy_b-sy_a)));
-            Painter.drawText(Rect, Qt::AlignCenter, tmp_str);
-
-            // ........................................................................
-            // рисуются рамки 4-ой строки (строка значений Ath) и в них выводится значение
-            // ........................................................................
-
-            x_a = XLMid + 5;
-            y_a = y_b;
-            x_b = x_a + width_col;
-            y_b = y_a + height;
-            scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-            // рамка
-            Painter.drawLine (sx_a, sy_a, sx_b, sy_a);
-            Painter.drawLine (sx_a, sy_a, sx_a, sy_b);
-            Painter.drawLine (sx_b, sy_a, sx_b, sy_b);
-            Painter.drawLine (sx_a, sy_b, sx_b, sy_b);
-            // надпись
-            int    precision_ath = PrecisionWithFormat (                         "д.е.", pReportParamsSlump->Format_Ath);
-            double value_ath     = ValueWithFormat     (pReportParamsSlump->Ath, "д.е.", pReportParamsSlump->Format_Ath);
-            tmp_str = ValueToStrWithFormat (value_ath, precision_ath);
-            Rect = QRect (sx_a+1, (sy_a), (sx_b-sx_a-1), ((sy_b-sy_a)));
-            Painter.drawText(Rect, Qt::AlignCenter, tmp_str);
-
-            // .............................................................................
-            // рисуются рамки 5-ой строки заголовка mth и в них выводятся надписи
-            // .............................................................................
-
-            x_a = XLMid + 5;
-            y_a = y_b;
-            x_b = x_a + width_col;
-            y_b = y_a + height;
-            scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-            // рамка
-//          Painter.drawLine (sx_a, sy_a, sx_b, sy_a);
-            Painter.drawLine (sx_a, sy_a, sx_a, sy_b);
-            Painter.drawLine (sx_b, sy_a, sx_b, sy_b);
-//          Painter.drawLine (sx_a, sy_b, sx_b, sy_b);
-            // надпись
-            tmp_str = "Коэффициент сжимаемости";
-            Rect = QRect (sx_a+1, (sy_a), (sx_b-sx_a-1), ((sy_b-sy_a)));
-            Painter.drawText(Rect, Qt::AlignCenter, tmp_str);
-
-            // ..............................................................
-            // рисуются рамки 6-й строки заголовка mth и в них выводятся надписи
-            // ..............................................................
-
-            x_a = XLMid + 5;
-            y_a = y_b;
-            x_b = x_a + width_col;
-            y_b = y_a + height;
-            scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-            // рамка
-//          Painter.drawLine (sx_a, sy_a, sx_b, sy_a);
-            Painter.drawLine (sx_a, sy_a, sx_a, sy_b);
-            Painter.drawLine (sx_b, sy_a, sx_b, sy_b);
-            Painter.drawLine (sx_a, sy_b, sx_b, sy_b);
-            // надпись
-            tmp_str = "при оттаивании, mth (" + unit_name_mth + ")";
-            Rect = QRect (sx_a+1, (sy_a), (sx_b-sx_a-1), ((sy_b-sy_a)));
-            Painter.drawText(Rect, Qt::AlignCenter, tmp_str);
-
-            // ........................................................................
-            // рисуются рамки 7-ой строки (строка значений mth) и в них выводится значение
-            // ........................................................................
-
-            x_a = XLMid + 5;
-            y_a = y_b;
-            x_b = x_a + width_col;
-            y_b = y_a + height;
-            scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-            // рамка
-            Painter.drawLine (sx_a, sy_a, sx_b, sy_a);
-            Painter.drawLine (sx_a, sy_a, sx_a, sy_b);
-            Painter.drawLine (sx_b, sy_a, sx_b, sy_b);
-            Painter.drawLine (sx_a, sy_b, sx_b, sy_b);
-            // надпись
-            int    precision_mth = PrecisionWithFormat (                         "кПа-1", pReportParamsSlump->Format_mth);
-            double value_mth     = ValueWithFormat     (pReportParamsSlump->mth, "кПа-1", pReportParamsSlump->Format_mth);
-            tmp_str = ValueToStrWithFormat (value_mth, precision_mth);
-            Rect = QRect (sx_a+1, (sy_a), (sx_b-sx_a-1), ((sy_b-sy_a)));
-            Painter.drawText(Rect, Qt::AlignCenter, tmp_str);
-
-
-
-
-
-
-
-/*
-            x_a = XLMid + 5;
-            y_a = y_b;
-            x_b = x_a + width_col_1;
-            y_b = y_a + height;
-            scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-            // рамка
-            Painter.drawLine (sx_a, sy_a, sx_b, sy_a);
-            Painter.drawLine (sx_a, sy_a, sx_a, sy_b);
-            Painter.drawLine (sx_b, sy_a, sx_b, sy_b);
-//          Painter.drawLine (sx_a, sy_b, sx_b, sy_b);
-            // надпись
-            text_doc.setDefaultFont (Font);
-            text_doc.setHtml (QString("<p>&nbsp;Интервал &nbsp;<b>P</b>, ") + unit_name_p + QString("</p>"));
-            Painter.save ();
-            Painter.translate(QPointF(sx_a-3, sy_a-3));
-            text_doc.drawContents (&Painter);
-            Painter.restore ();
-
-            x_a = x_b;
-            x_b = x_a + width_col_2;
-            scale (Scale_x, Scale_y, x_a, x_b, y_a, y_b, height, width, sx_a, sx_b, sy_a, sy_b, sheight, swidth);
-            // рамка
-            Painter.drawLine (sx_a, sy_a, sx_b, sy_a);
-            Painter.drawLine (sx_a, sy_a, sx_a, sy_b);
-            Painter.drawLine (sx_b, sy_a, sx_b, sy_b);
-            Painter.drawLine (sx_a, sy_b, sx_b, sy_b);
-            // надпись
-            text_doc.setDefaultFont (Font);
-            text_doc.setHtml (QString("<p>&nbsp;<b>m</b><sub>f</sub>   , ") + unit_name_mf  + QString("</p>"));
-            Painter.save ();
-            Painter.translate(QPointF(sx_a-3, sy_a-3));
-            text_doc.drawContents (&Painter);
-            Painter.restore ();
-*/
-        }
-#endif /*__DELETED_FRAGMENT__*/
 
     }
 
     }
     while (false);
     //-------------------------------------------------------------
-
-
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
-
-//  new_page_created = false;
-
-//  Painter.end();
-
     return true ;
 }
 
@@ -8582,11 +7795,6 @@ BEGIN:
             case 51: key_str  = REP_TEMPLATE_TAG_GRAPH_COLOUMB_MOHR;
                      is_graph = true;
                      break;
-#ifdef __DELETED_FRAGMENT__
-            case 52: key_str  = REP_TEMPLATE_TAG_GRAPH_E_E50;
-                     is_graph = true;
-                     break;
-#endif /*__DELETED_FRAGMENT__*/
             case 52: key_str  = REP_TEMPLATE_TAG_GRAPH_E50;
                      is_graph = true;
                      break;
@@ -8613,10 +7821,6 @@ BEGIN:
                      break;
             case 11: key_str = REP_TEMPLATE_TAG_ENDGRAPH_COLOUMB_MOHR;
                      break;
-#ifdef __DELETED_FRAGMENT__
-            case 12: key_str = REP_TEMPLATE_TAG_ENDGRAPH_E_E50;
-                     break;
-#endif /*__DELETED_FRAGMENT__*/
             case 12: key_str = REP_TEMPLATE_TAG_ENDGRAPH_E50;
                      break;
             case 13: key_str = REP_TEMPLATE_TAG_ENDGRAPH_E;
@@ -8930,13 +8134,6 @@ BEGIN:
             }
         }
 
-#ifdef __DELETED_FRAGMENT__
-        // подготовка отсортированного по sigma3 списка данных экспериментов
-
-        QList <TReportExperimentData_Prs3> sorted_experiment_data = ReportParams.ExperimentData;
-        std::sort (sorted_experiment_data.begin(), sorted_experiment_data.end(), compare_two_experiments_by_sigma3);
-#endif /*__DELETED_FRAGMENT__*/
-
         // заполнение ячеек строки данными эксперимента
 
         curr_used_experiment_idx = 0;
@@ -8981,9 +8178,6 @@ BEGIN:
 
     }
     while (0);
-//  while (table_search_result.toBool());
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
 
     /* ----- Поиск и замена всех тегов на значения ----- */
 
@@ -9185,8 +8379,6 @@ BEGIN:
         }
     }
 
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
     /* ----- Завершающее закрытие документа ----- */
 
     result = true;
@@ -10233,8 +9425,6 @@ BEGIN:
 
     }
     while (0);
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
 
     /* ----- Поиск в шаблоне и заполнение таблицы с данными эксперимента с оттаиванием ----- */
 
@@ -10666,8 +9856,6 @@ BEGIN:
         }
     }
 
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
     /* ----- Завершающее закрытие документа ----- */
 
     result = true;
@@ -10696,842 +9884,8 @@ END:
 }
 /*------------------------------------------------------------------*/
 bool TReportToFile :: MSWord_ReportSlump ()
-{   /*
-VAR: */
-
+{
     bool result = false;
-
-#ifdef __DELETED_FRAGMENT__
-    QAxObject *pword = 0;
-    QAxObject *pdoc  = 0;
-    QAxObject *pwordselection = 0;
-    QAxObject *pfind = 0;
-    QAxObject *pfullselection = 0;
-
-    QAxObject *p_table_with_experiment_data = 0;
-
-    QList <QVariant> find_params;
-
-    int used_experiments_count = 0;
-
-    QVariant experiment_table_sign_row;
-    QVariant experiment_table_sign_col;
-    QAxObject *p_experiment_table_rows    = 0;
-    QAxObject *p_experiment_table_columns = 0;
-    QVariant experiment_table_row_count;
-    QVariant experiment_table_col_count;
-    int first_experiment_row;
-
-    QStringList      experiment_table_line_template;
-    QList <QVariant> experiment_table_line_formats ;
-
-    int curr_used_experiment_idx;
-
-    QAxObject *phyperlinks = 0;
-
-    QVariant table_search_result;
-
-BEGIN:
-
-    /* ----- Копирование файла-шаблона в файл отчёта ----- */
-
-    if (QFile::exists (FileName)) QFile::remove (FileName);
-    QFile::copy (pReportParamsFrozenCmprs->FileFormat_MSWordTemplateFile, FileName);
-
-    /* ----- Получение хендлеров приложения Word и документа ----- */
-
-    pword = new QAxObject ("Word.Application");
-    if (!pword) goto END;
-    pdoc  = pword->querySubObject ("Documents");
-    if (!pdoc ) goto END;
-    pdoc->dynamicCall ("Open(QVariant)", QDir::toNativeSeparators(FileName));
-    if (!pdoc ) goto END;
-
-    pfullselection = pword->querySubObject ("Selection");
-
-    pwordselection = pword->querySubObject ("Selection");
-    if (!pwordselection) goto END;
-    pfind          = pwordselection->querySubObject ("Find");
-    if (!pfind) goto END;
-
-    /* ----- Поиск в шаблоне и заполнение таблицы с данными эксперимента без оттаивания ----- */
-
-    do
-    {
-        // поиск места, где находится тег - признак таблицы 1 с данными эксперимента
-        // (таблицы, в которой каждая строчка - интервал давления)
-
-        find_params.clear ();
-        find_params.operator << (QVariant(QString(REP_TEMPLATE_FROZENCMPRS_TABLE_1_SIGN)));    // FindText,
-        find_params.operator << (QVariant("0"));          // MatchCase,
-        find_params.operator << (QVariant("1"));          // MatchWholeWord,
-        find_params.operator << (QVariant("0"));          // MatchWildcards,
-        find_params.operator << (QVariant("0"));          // MatchSoundsLike,
-        find_params.operator << (QVariant("0"));          // MatchAllWordForms,
-        find_params.operator << (QVariant(true));         // Forward,
-        find_params.operator << (QVariant("1"));          // Wrap,
-        find_params.operator << (QVariant("0"));          // Format,
-        find_params.operator << (QVariant(QString("")));    // ReplaceWith,
-        find_params.operator << (QVariant("0"));          // Replace,
-        find_params.operator << (QVariant("0"));          // MatchKashida,
-        find_params.operator << (QVariant("0"));          // MatchDiacritics,
-        find_params.operator << (QVariant("0"));          // MatchAlefHamza,
-        find_params.operator << (QVariant("0"));          // MatchControl
-
-        table_search_result =
-        pfind->dynamicCall("Execute(const QVariant&,const QVariant&,"
-                           "const QVariant&,const QVariant&,"
-                           "const QVariant&,const QVariant&,"
-                           "const QVariant&,const QVariant&,"
-                           "const QVariant&,const QVariant&,"
-                           "const QVariant&,const QVariant&,"
-                           "const QVariant&,const QVariant&,const QVariant&)",
-                           find_params);
-
-        // если таблица не была найдена, прерываем работу с таблицами экспериментов
-        // и переходим к последующим пунктам формирования отчёта
-        if (!table_search_result.toBool()) break;
-
-        // определение таблицы, внутри которой находится тег-признак
-
-        p_table_with_experiment_data = pwordselection->querySubObject ("Tables(const QVariant)", QVariant(1));
-        if (!p_table_with_experiment_data)
-        {
-//          qDebug () << "FOUND ptable not created";
-            goto END;
-        }
-        {
-            QVariant table_caption = p_table_with_experiment_data->property ("Title");
-//          qDebug () << "FOUND ExperimentTable.title = " << table_caption.toString();
-        }
-
-        // определение номеров строки и стлобца, где стоит тег-признак
-
-        experiment_table_sign_row = pwordselection->dynamicCall ("Information(const QVariant)", QVariant(wdEndOfRangeRowNumber   ));
-        experiment_table_sign_col = pwordselection->dynamicCall ("Information(const QVariant)", QVariant(wdEndOfRangeColumnNumber));
-//      qDebug () << "ExperimentTable Sign: row = " << experiment_table_sign_row.toInt() << ", col = " << experiment_table_sign_col.toInt();
-
-        first_experiment_row = experiment_table_sign_row.toInt ();
-
-        // определение общего числа столбцов и строк в таблице
-
-        p_experiment_table_rows    = p_table_with_experiment_data ->querySubObject ("Rows"   );
-        p_experiment_table_columns = p_table_with_experiment_data ->querySubObject ("Columns");
-        experiment_table_row_count = p_experiment_table_rows   ->property ("Count");
-        experiment_table_col_count = p_experiment_table_columns->property ("Count");
-//      qDebug () << "ExperimentTable, RowCount = " << experiment_table_row_count.toInt() << "ColumnCount = " << experiment_table_col_count.toInt();
-
-
-        // проход по всем ячейкам строки, где содержится тег-признак
-        // и заполнение шаблона строк данных экспериментов
-
-        experiment_table_line_template.clear ();
-        experiment_table_line_formats .clear ();
-
-        for (int cell_col = 1; cell_col <= experiment_table_col_count.toInt(); cell_col ++)
-        {
-            QAxObject *cell = p_table_with_experiment_data->querySubObject ("Cell(const QVariant,const QVariant)", experiment_table_sign_row, QVariant(cell_col));
-            if (!cell)
-            {
-//              qDebug () << "CAN'T CREATE CELL: Row=" << experiment_table_sign_row.toInt() << " Col=" << cell_col;
-                continue;
-            }
-            QAxObject *range = cell->querySubObject ("Range()");
-            if (!range)
-            {
-//              qDebug () << "CAN'T CREATE RANGE: Row=" << experiment_table_sign_row.toInt() << " Col=" << cell_col;
-                continue;
-            }
-            QVariant text = range->property ("Text");
-//          qDebug () << "CELL TEXT = " << text.toString() << " Row=" << experiment_table_sign_row.toInt() << " Col=" << cell_col;
-
-            QString s = text.toString ();
-            s.chop   (2);                        // удаление концевых символов перевода строки и т.п.
-            s.remove (REP_TEMPLATE_FROZENCMPRS_TABLE_1_SIGN);    // удаление тега-признака, если он присутствует в теле ячейки
-            s.remove (" ");                      // удаление пробелов
-            s.remove ("\t");                     // удаление пробелов
-            s.remove ("\r");                     // удаление символов перевода строки и т.п.
-            s.remove ("\n");                     // удаление символов перевода строки и т.п.
-            experiment_table_line_template << s;
-
-            QVariant   format = range->property ("Font");
-            experiment_table_line_formats  << format;
-
-            if (range) delete range; range = 0;
-            if (cell ) delete cell ; cell  = 0;
-        }
-/*
-        for (int i=0; i<experiment_table_line_template.count(); i++)
-        {
-            qDebug () << "Table line template [" << i << "] = " << experiment_table_line_template [i];
-        }
-*/
-        // добавление строк в таблицу, чтобы хватило для представления данных всех экспериментов
-
-        used_experiments_count = 0;
-        for (int i=0; i<pReportParamsFrozenCmprs->Pressure.count(); i++)
-        {
-//          // добавляются строки только для экспериментов, используемых в расчёте fi, c
-//          if (ReportParams.ExperimentData[i].UsedInFiC) used_experiments_count ++ ;
-            if (true                                    ) used_experiments_count ++ ;
-        }
-        {
-            int curr_row_count = experiment_table_row_count.toInt ();
-            int curr_lines_for_experiments_data = curr_row_count - first_experiment_row + 1;
-            int needed_lines_for_experiments_data = used_experiments_count;
-            int nedded_rows_to_add = needed_lines_for_experiments_data - curr_lines_for_experiments_data;
-//          qDebug () << "first_experiment_row"              << first_experiment_row;
-//          qDebug () << "curr_row_count"                    << curr_row_count;
-//          qDebug () << "curr_lines_for_experiments_data"   << curr_lines_for_experiments_data;
-//          qDebug () << "needed_lines_for_experiments_data" << needed_lines_for_experiments_data;
-//          qDebug () << "nedded_rows_to_add"                << nedded_rows_to_add;
-            for (int i=1; i<=nedded_rows_to_add; i++)
-            {
-                p_experiment_table_rows->dynamicCall ("Add()");
-//              qDebug () << "ADD ROW ----- ";
-            }
-        }
-
-        // заполнение ячеек строки данными эксперимента
-
-        curr_used_experiment_idx = 0;
-        for (int i=0; i<pReportParamsFrozenCmprs->Pressure.count(); i++)
-        {
-            int row = first_experiment_row + curr_used_experiment_idx;
-
-            for (int j=1; j<=experiment_table_line_template.count(); j++)
-            {
-                QAxObject *cell = p_table_with_experiment_data->querySubObject ("Cell(const QVariant,const QVariant)", QVariant(row), QVariant(j));
-                if (!cell)
-                {
-//                  qDebug () << "CAN'T CREATE CELL: Row=" << row << " Col=" << j;
-                    continue;
-                }
-                QAxObject *range = cell->querySubObject ("Range()");
-                if (!range)
-                {
-//                  qDebug () << "CAN'T CREATE RANGE: Row=" << row << " Col=" << j;
-                    continue;
-                }
-
-
-                QString str = "";
-                double data_val;    int data_precision;
-                if (0);
-                else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_1_P))
-                {
-                    data_val       = pReportParamsFrozenCmprs->Pressure [i];
-//                  data_val       = ValueWithFormat     (data_val, "kPa", pReportParamsFrozenCmprs->Format_P);
-//                  data_precision = PrecisionWithFormat (          "kPa", pReportParamsFrozenCmprs->Format_P);
-//                  str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                    str = ValueTextWithFormat (data_val, "kPa", pReportParamsFrozenCmprs->Format_P, false);
-                }
-                else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_1_P_INTERVAL))
-                {
-                    if (i <= 0) str = QString (" - ");
-                    else
-                    {
-                        data_val       = pReportParamsFrozenCmprs->Pressure [i-1];
-//                      data_val       = ValueWithFormat     (data_val, "kPa", pReportParamsFrozenCmprs->Format_P);
-//                      data_precision = PrecisionWithFormat (          "kPa", pReportParamsFrozenCmprs->Format_P);
-//                      QString str1 = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                        QString str1 = ValueTextWithFormat (data_val, "kPa", pReportParamsFrozenCmprs->Format_P, false);
-
-                        data_val       = pReportParamsFrozenCmprs->Pressure [i];
-//                      data_val       = ValueWithFormat     (data_val, "kPa", pReportParamsFrozenCmprs->Format_P);
-//                      data_precision = PrecisionWithFormat (          "kPa", pReportParamsFrozenCmprs->Format_P);
-//                      QString str2 = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                        QString str2 = ValueTextWithFormat (data_val, "kPa", pReportParamsFrozenCmprs->Format_P, false);
-
-                        str = str1 + "..." + str2;
-                    }
-                }
-                else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_1_DELTA_H))
-                {
-                    if ((i < 0) || (i >= pReportParamsFrozenCmprs->DeltaH.count ())) str = QString (" - ");
-                    else
-                    {
-                        data_val       = pReportParamsFrozenCmprs->DeltaH [i];
-//                      data_val       = ValueWithFormat     (data_val, "mm", pReportParamsFrozenCmprs->Format_DeltaH);
-//                      data_precision = PrecisionWithFormat (          "mm", pReportParamsFrozenCmprs->Format_DeltaH);
-//                      str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                        str = ValueTextWithFormat (data_val, "mm", pReportParamsFrozenCmprs->Format_DeltaH, false);
-                    }
-                }
-                else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_1_DELTA_H_INTERVAL))
-                {
-                    if ((i <= 0) || (i >= pReportParamsFrozenCmprs->DeltaH.count ())) str = QString (" - ");
-                    else
-                    {
-                        data_val       = pReportParamsFrozenCmprs->DeltaH [i-1];
-//                      data_val       = ValueWithFormat     (data_val, "mm", pReportParamsFrozenCmprs->Format_DeltaH);
-//                      data_precision = PrecisionWithFormat (          "mm", pReportParamsFrozenCmprs->Format_DeltaH);
-//                      QString str1 = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                        QString str1 = ValueTextWithFormat (data_val, "mm", pReportParamsFrozenCmprs->Format_DeltaH, false);
-
-                        data_val       = pReportParamsFrozenCmprs->DeltaH [i];
-//                      data_val       = ValueWithFormat     (data_val, "mm", pReportParamsFrozenCmprs->Format_DeltaH);
-//                      data_precision = PrecisionWithFormat (          "mm", pReportParamsFrozenCmprs->Format_DeltaH);
-//                      QString str2 = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                        QString str2 = ValueTextWithFormat (data_val, "mm", pReportParamsFrozenCmprs->Format_DeltaH, false);
-
-                        str = str1 + "..." + str2;
-                    }
-                }
-
-                else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_1_H))
-                {
-                    if ((i < 0) || (i >= pReportParamsFrozenCmprs->H.count ())) str = QString (" - ");
-                    else
-                    {
-                        data_val       = pReportParamsFrozenCmprs->H [i];
-//                      data_val       = ValueWithFormat     (data_val, "mm", pReportParamsFrozenCmprs->Format_H);
-//                      data_precision = PrecisionWithFormat (          "mm", pReportParamsFrozenCmprs->Format_H);
-//                      str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                        str = ValueTextWithFormat (data_val, "mm", pReportParamsFrozenCmprs->Format_H, false);
-                    }
-                }
-                else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_1_H_INTERVAL))
-                {
-                    if ((i <= 0) || (i >= pReportParamsFrozenCmprs->H.count ())) str = QString (" - ");
-                    else
-                    {
-                        data_val       = pReportParamsFrozenCmprs->H [i-1];
-//                      data_val       = ValueWithFormat     (data_val, "mm", pReportParamsFrozenCmprs->Format_H);
-//                      data_precision = PrecisionWithFormat (          "mm", pReportParamsFrozenCmprs->Format_H);
-//                      QString str1 = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                        QString str1 = ValueTextWithFormat (data_val, "mm", pReportParamsFrozenCmprs->Format_H, false);
-
-                        data_val       = pReportParamsFrozenCmprs->H [i];
-//                      data_val       = ValueWithFormat     (data_val, "mm", pReportParamsFrozenCmprs->Format_H);
-//                      data_precision = PrecisionWithFormat (          "mm", pReportParamsFrozenCmprs->Format_H);
-//                      QString str2 = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                        QString str2 = ValueTextWithFormat (data_val, "mm", pReportParamsFrozenCmprs->Format_H, false);
-
-                        str = str1 + "..." + str2;
-                    }
-                }
-                else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_1_EPSYLON_F))
-                {
-                    if ((i < 0) || (i >= pReportParamsFrozenCmprs->Epsylon_f.count ())) str = QString (" - ");
-                    else
-                    {
-                        data_val       = pReportParamsFrozenCmprs->Epsylon_f [i];
-//                      data_val       = ValueWithFormat     (data_val, "д.е.", pReportParamsFrozenCmprs->Format_Epsylon);
-//                      data_precision = PrecisionWithFormat (          "д.е.", pReportParamsFrozenCmprs->Format_Epsylon);
-//                      str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                        str = ValueTextWithFormat (data_val, "д.е.", pReportParamsFrozenCmprs->Format_Epsylon, false);
-                    }
-                }
-                else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_1_M_F))
-                {
-                    if ((i < 0) || (i >= pReportParamsFrozenCmprs->mf.count ())) str = QString (" - ");
-                    else
-                    {
-                        data_val       = pReportParamsFrozenCmprs->mf [i];
-//                      data_val       = ValueWithFormat     (data_val, "kPa-1", pReportParamsFrozenCmprs->Format_mf);
-//                      data_precision = PrecisionWithFormat (          "kPa-1", pReportParamsFrozenCmprs->Format_mf);
-//                      str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                        str = ValueTextWithFormat (data_val, "kPa-1", pReportParamsFrozenCmprs->Format_mf, false);
-                    }
-                }
-                else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_1_E_F))
-                {
-                    if ((i < 0) || (i >= pReportParamsFrozenCmprs->Ef.count ())) str = QString (" - ");
-                    else
-                    {
-                        data_val       = pReportParamsFrozenCmprs->Ef [i];
-//                      data_val       = ValueWithFormat     (data_val, "kPa", pReportParamsFrozenCmprs->Format_Ef);
-//                      data_precision = PrecisionWithFormat (          "kPa", pReportParamsFrozenCmprs->Format_Ef);
-//                      str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                        str = ValueTextWithFormat (data_val, "kPa", pReportParamsFrozenCmprs->Format_Ef, false);
-                    }
-                }
-                else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_1_PORIST))
-                {
-                    if ((i < 0) || (i >= pReportParamsFrozenCmprs->e_porist.count ())) str = QString (" - ");
-                    else
-                    {
-                        data_val       = pReportParamsFrozenCmprs->e_porist [i];
-//                      data_val       = ValueWithFormat     (data_val, "д.е.", pReportParamsFrozenCmprs->Format_e_porist);
-//                      data_precision = PrecisionWithFormat (          "д.е.", pReportParamsFrozenCmprs->Format_e_porist);
-//                      str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                        str = ValueTextWithFormat (data_val, "д.е.", pReportParamsFrozenCmprs->Format_e_porist, false);
-                    }
-                }
-
-                QVariant text = range->setProperty ("Text", str);
-                range->setProperty ("Font", experiment_table_line_formats[j-1]);
-
-                if (range) delete range; range = 0;
-                if (cell ) delete cell ; cell  = 0;
-
-//              qDebug () << "Col = " << j << ": " << experiment_table_line_template[j-1] << " = " << str;
-
-//              curr_used_experiment_idx ++ ;
-            }
-
-            curr_used_experiment_idx ++ ;
-        }
-
-    }
-    while (0);
-
-    /* ----- Поиск в шаблоне и заполнение таблицы с данными эксперимента с оттаиванием ----- */
-
-    do
-    {
-        // поиск места, где находится тег - признак таблицы 2 с данными эксперимента
-
-        find_params.clear ();
-        find_params.operator << (QVariant(QString(REP_TEMPLATE_FROZENCMPRS_TABLE_2_SIGN)));    // FindText,
-        find_params.operator << (QVariant("0"));          // MatchCase,
-        find_params.operator << (QVariant("1"));          // MatchWholeWord,
-        find_params.operator << (QVariant("0"));          // MatchWildcards,
-        find_params.operator << (QVariant("0"));          // MatchSoundsLike,
-        find_params.operator << (QVariant("0"));          // MatchAllWordForms,
-        find_params.operator << (QVariant(true));         // Forward,
-        find_params.operator << (QVariant("1"));          // Wrap,
-        find_params.operator << (QVariant("0"));          // Format,
-        find_params.operator << (QVariant(QString("")));    // ReplaceWith,
-        find_params.operator << (QVariant("0"));          // Replace,
-        find_params.operator << (QVariant("0"));          // MatchKashida,
-        find_params.operator << (QVariant("0"));          // MatchDiacritics,
-        find_params.operator << (QVariant("0"));          // MatchAlefHamza,
-        find_params.operator << (QVariant("0"));          // MatchControl
-
-        table_search_result =
-        pfind->dynamicCall("Execute(const QVariant&,const QVariant&,"
-                           "const QVariant&,const QVariant&,"
-                           "const QVariant&,const QVariant&,"
-                           "const QVariant&,const QVariant&,"
-                           "const QVariant&,const QVariant&,"
-                           "const QVariant&,const QVariant&,"
-                           "const QVariant&,const QVariant&,const QVariant&)",
-                           find_params);
-
-        // если таблица не была найдена, прерываем работу с таблицами экспериментов
-        // и переходим к последующим пунктам формирования отчёта
-        if (!table_search_result.toBool()) break;
-
-        // определение таблицы, внутри которой находится тег-признак
-
-        p_table_with_experiment_data = pwordselection->querySubObject ("Tables(const QVariant)", QVariant(1));
-        if (!p_table_with_experiment_data)
-        {
-//          qDebug () << "FOUND ptable not created";
-            goto END;
-        }
-        {
-            QVariant table_caption = p_table_with_experiment_data->property ("Title");
-//          qDebug () << "FOUND ExperimentTable.title = " << table_caption.toString();
-        }
-
-        // определение номеров строки и столбца, где стоит тег-признак
-
-        experiment_table_sign_row = pwordselection->dynamicCall ("Information(const QVariant)", QVariant(wdEndOfRangeRowNumber   ));
-        experiment_table_sign_col = pwordselection->dynamicCall ("Information(const QVariant)", QVariant(wdEndOfRangeColumnNumber));
-//      qDebug () << "ExperimentTable Sign: row = " << experiment_table_sign_row.toInt() << ", col = " << experiment_table_sign_col.toInt();
-
-        first_experiment_row = experiment_table_sign_row.toInt ();
-
-        // определение общего числа столбцов и строк в таблице
-
-        p_experiment_table_rows    = p_table_with_experiment_data ->querySubObject ("Rows"   );
-        p_experiment_table_columns = p_table_with_experiment_data ->querySubObject ("Columns");
-        experiment_table_row_count = p_experiment_table_rows   ->property ("Count");
-        experiment_table_col_count = p_experiment_table_columns->property ("Count");
-//      qDebug () << "ExperimentTable, RowCount = " << experiment_table_row_count.toInt() << "ColumnCount = " << experiment_table_col_count.toInt();
-
-
-        // проход по всем ячейкам строки, где содержится тег-признак
-        // и заполнение шаблона строк данных экспериментов
-
-        experiment_table_line_template.clear ();
-        experiment_table_line_formats .clear ();
-
-        for (int cell_col = 1; cell_col <= experiment_table_col_count.toInt(); cell_col ++)
-        {
-            QAxObject *cell = p_table_with_experiment_data->querySubObject ("Cell(const QVariant,const QVariant)", experiment_table_sign_row, QVariant(cell_col));
-            if (!cell)
-            {
-//              qDebug () << "CAN'T CREATE CELL: Row=" << experiment_table_sign_row.toInt() << " Col=" << cell_col;
-                continue;
-            }
-            QAxObject *range = cell->querySubObject ("Range()");
-            if (!range)
-            {
-//              qDebug () << "CAN'T CREATE RANGE: Row=" << experiment_table_sign_row.toInt() << " Col=" << cell_col;
-                continue;
-            }
-            QVariant text = range->property ("Text");
-//          qDebug () << "CELL TEXT = " << text.toString() << " Row=" << experiment_table_sign_row.toInt() << " Col=" << cell_col;
-
-            QString s = text.toString ();
-            s.chop   (2);                        // удаление концевых символов перевода строки и т.п.
-            s.remove (REP_TEMPLATE_FROZENCMPRS_TABLE_2_SIGN);    // удаление тега-признака, если он присутствует в теле ячейки
-            s.remove (" ");                      // удаление пробелов
-            s.remove ("\t");                     // удаление пробелов
-            s.remove ("\r");                     // удаление символов перевода строки и т.п.
-            s.remove ("\n");                     // удаление символов перевода строки и т.п.
-            experiment_table_line_template << s;
-
-            QVariant   format = range->property ("Font");
-            experiment_table_line_formats  << format;
-
-            if (range) delete range; range = 0;
-            if (cell ) delete cell ; cell  = 0;
-        }
-/*
-        for (int i=0; i<experiment_table_line_template.count(); i++)
-        {
-            qDebug () << "Table line template [" << i << "] = " << experiment_table_line_template [i];
-        }
-*/
-        // добавление строк в таблицу, чтобы хватило для представления данных всех экспериментов
-
-        used_experiments_count = 0;
-        for (int i=0; i<pReportParamsFrozenCmprs->Pressure.count(); i++)
-        {
-//          // добавляются строки только для экспериментов, используемых в расчёте fi, c
-//          if (ReportParams.ExperimentData[i].UsedInFiC) used_experiments_count ++ ;
-            if (true                                    ) used_experiments_count ++ ;
-        }
-        {
-            int curr_row_count = experiment_table_row_count.toInt ();
-            int curr_lines_for_experiments_data = curr_row_count - first_experiment_row + 1;
-            int needed_lines_for_experiments_data = used_experiments_count;
-            int nedded_rows_to_add = needed_lines_for_experiments_data - curr_lines_for_experiments_data;
-//          qDebug () << "first_experiment_row"              << first_experiment_row;
-//          qDebug () << "curr_row_count"                    << curr_row_count;
-//          qDebug () << "curr_lines_for_experiments_data"   << curr_lines_for_experiments_data;
-//          qDebug () << "needed_lines_for_experiments_data" << needed_lines_for_experiments_data;
-//          qDebug () << "nedded_rows_to_add"                << nedded_rows_to_add;
-            for (int i=1; i<=nedded_rows_to_add; i++)
-            {
-                p_experiment_table_rows->dynamicCall ("Add()");
-//              qDebug () << "ADD ROW ----- ";
-            }
-        }
-
-        // заполнение ячеек строки данными эксперимента
-
-        curr_used_experiment_idx = 0;
-        for (int i=0; i<pReportParamsFrozenCmprs->Pressure.count(); i++)
-        {
-            int row = first_experiment_row + curr_used_experiment_idx;
-
-            for (int j=1; j<=experiment_table_line_template.count(); j++)
-            {
-                QAxObject *cell = p_table_with_experiment_data->querySubObject ("Cell(const QVariant,const QVariant)", QVariant(row), QVariant(j));
-                if (!cell)
-                {
-//                  qDebug () << "CAN'T CREATE CELL: Row=" << row << " Col=" << j;
-                    continue;
-                }
-                QAxObject *range = cell->querySubObject ("Range()");
-                if (!range)
-                {
-//                  qDebug () << "CAN'T CREATE RANGE: Row=" << row << " Col=" << j;
-                    continue;
-                }
-
-
-                QString str = "";
-                double data_val;    int data_precision;
-                if (0);
-                else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_2_P))
-                {
-                    data_val       = pReportParamsFrozenCmprs->Pressure [i];
-//                  data_val       = ValueWithFormat     (data_val, "kPa", pReportParamsFrozenCmprs->Format_P);
-//                  data_precision = PrecisionWithFormat (          "kPa", pReportParamsFrozenCmprs->Format_P);
-//                  str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                    str = ValueTextWithFormat (data_val, "kPa", pReportParamsFrozenCmprs->Format_P, false);
-                }
-                else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_2_DELTA_H))
-                {
-                    if ((i < 0) || (i >= pReportParamsFrozenCmprs->DeltaH.count ())) str = QString (" - ");
-                    else
-                    {
-                        data_val       = pReportParamsFrozenCmprs->DeltaH [i];
-//                      data_val       = ValueWithFormat     (data_val, "mm", pReportParamsFrozenCmprs->Format_DeltaH);
-//                      data_precision = PrecisionWithFormat (          "mm", pReportParamsFrozenCmprs->Format_DeltaH);
-//                      str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                        str = ValueTextWithFormat (data_val, "mm", pReportParamsFrozenCmprs->Format_DeltaH, false);
-                    }
-                }
-                else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_2_H))
-                {
-                    if ((i < 0) || (i >= pReportParamsFrozenCmprs->H.count ())) str = QString (" - ");
-                    else
-                    {
-                        data_val       = pReportParamsFrozenCmprs->H [i];
-//                      data_val       = ValueWithFormat     (data_val, "mm", pReportParamsFrozenCmprs->Format_H);
-//                      data_precision = PrecisionWithFormat (          "mm", pReportParamsFrozenCmprs->Format_H);
-//                      str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                        str = ValueTextWithFormat (data_val, "mm", pReportParamsFrozenCmprs->Format_H, false);
-                    }
-                }
-                else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_2_EPSYLON_TH))
-                {
-                    if ((i < 0) || (i >= pReportParamsFrozenCmprs->Epsylon_th.count ())) str = QString (" - ");
-                    else
-                    {
-                        data_val       = pReportParamsFrozenCmprs->Epsylon_th [i];
-//                      data_val       = ValueWithFormat     (data_val, "д.е.", pReportParamsFrozenCmprs->Format_Epsylon);
-//                      data_precision = PrecisionWithFormat (          "д.е.", pReportParamsFrozenCmprs->Format_Epsylon);
-//                      str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                        str = ValueTextWithFormat (data_val, "д.е.", pReportParamsFrozenCmprs->Format_Epsylon, false);
-                    }
-                }
-                else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_2_PORIST))
-                {
-                    if ((i < 0) || (i >= pReportParamsFrozenCmprs->e_porist.count ())) str = QString (" - ");
-                    else
-                    {
-                        data_val       = pReportParamsFrozenCmprs->e_porist [i];
-//                      data_val       = ValueWithFormat     (data_val, "д.е.", pReportParamsFrozenCmprs->Format_e_porist);
-//                      data_precision = PrecisionWithFormat (          "д.е.", pReportParamsFrozenCmprs->Format_e_porist);
-//                      str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                        str = ValueTextWithFormat (data_val, "д.е.", pReportParamsFrozenCmprs->Format_e_porist, false);
-                    }
-                }
-                else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_2_FROZEN_THAWED))
-                {
-                    if ((i < 0) || (i >= pReportParamsFrozenCmprs->FrozenThawedState.count ())) str = QString (" - ");
-                    else
-                    {
-                        str = pReportParamsFrozenCmprs->FrozenThawedState [i];
-                    }
-                }
-
-                QVariant text = range->setProperty ("Text", str);
-                range->setProperty ("Font", experiment_table_line_formats[j-1]);
-
-                if (range) delete range; range = 0;
-                if (cell ) delete cell ; cell  = 0;
-
-//              qDebug () << "Col = " << j << ": " << experiment_table_line_template[j-1] << " = " << str;
-
-//              curr_used_experiment_idx ++ ;
-            }
-
-            curr_used_experiment_idx ++ ;
-        }
-
-    }
-    while (0);
-
-    /* ----- Поиск и замена всех тегов на значения ----- */
-
-    pfind->dynamicCall ("ClearFormatting()");
-
-    {
-//      QMap <QString, QString> replacing_map;
-//      FillReplacingMap (replacing_map, ReportParams);
-        FillReplacingMapCommon ();
-
-        for (int i=0; i<ReplacingMapCommon.keys().count(); i++)
-        {
-            QString key_str;
-            QString val_str;
-            key_str   = ReplacingMapCommon.keys().at(i);
-            val_str   = ReplacingMapCommon.value (key_str);
-
-            if ((val_str.isEmpty ()) || (val_str == QString(""))) val_str = "-";
-
-            QList <QVariant> params;
-
-            // Пример поиска и замены текста в документе MSWord взят по адресу:
-            // http://slow-tone.blogspot.com/2011/03/qt-search-and-replace-in-msword-using.html
-
-            params.operator << (QVariant(key_str));      // FindText,
-            params.operator << (QVariant("0"));          // MatchCase,
-            params.operator << (QVariant("1"));          // MatchWholeWord,
-            params.operator << (QVariant("0"));          // MatchWildcards,
-            params.operator << (QVariant("0"));          // MatchSoundsLike,
-            params.operator << (QVariant("0"));          // MatchAllWordForms,
-            params.operator << (QVariant(true));         // Forward,
-            params.operator << (QVariant("1"));          // Wrap,
-            params.operator << (QVariant("0"));          // Format,
-            params.operator << (QVariant(val_str));      // ReplaceWith,
-            params.operator << (QVariant("2"));          // Replace,
-            params.operator << (QVariant("0"));          // MatchKashida,
-            params.operator << (QVariant("0"));          // MatchDiacritics,
-            params.operator << (QVariant("0"));          // MatchAlefHamza,
-            params.operator << (QVariant("0"));          // MatchControl
-
-            pfind->dynamicCall("Execute(const QVariant&,const QVariant&,"
-                               "const QVariant&,const QVariant&,"
-                               "const QVariant&,const QVariant&,"
-                               "const QVariant&,const QVariant&,"
-                               "const QVariant&,const QVariant&,"
-                               "const QVariant&,const QVariant&,"
-                               "const QVariant&,const QVariant&,const QVariant&)",
-                               params);
-        }
-    }
-
-    pfind->dynamicCall ("ClearFormatting()");
-
-    {
-        FillReplacingMapFrozenCmprs ();
-
-        for (int i=0; i<ReplacingMapFrozenCmprs.keys().count(); i++)
-        {
-            QString key_str;
-            QString val_str;
-            key_str   = ReplacingMapFrozenCmprs.keys().at(i);
-            val_str   = ReplacingMapFrozenCmprs.value (key_str);
-
-            if ((val_str.isEmpty ()) || (val_str == QString(""))) val_str = "-";
-
-            QList <QVariant> params;
-
-            // Пример поиска и замены текста в документе MSWord взят по адресу:
-            // http://slow-tone.blogspot.com/2011/03/qt-search-and-replace-in-msword-using.html
-
-            params.operator << (QVariant(key_str));      // FindText,
-            params.operator << (QVariant("0"));          // MatchCase,
-            params.operator << (QVariant("1"));          // MatchWholeWord,
-            params.operator << (QVariant("0"));          // MatchWildcards,
-            params.operator << (QVariant("0"));          // MatchSoundsLike,
-            params.operator << (QVariant("0"));          // MatchAllWordForms,
-            params.operator << (QVariant(true));         // Forward,
-            params.operator << (QVariant("1"));          // Wrap,
-            params.operator << (QVariant("0"));          // Format,
-            params.operator << (QVariant(val_str));      // ReplaceWith,
-            params.operator << (QVariant("2"));          // Replace,
-            params.operator << (QVariant("0"));          // MatchKashida,
-            params.operator << (QVariant("0"));          // MatchDiacritics,
-            params.operator << (QVariant("0"));          // MatchAlefHamza,
-            params.operator << (QVariant("0"));          // MatchControl
-
-            pfind->dynamicCall("Execute(const QVariant&,const QVariant&,"
-                               "const QVariant&,const QVariant&,"
-                               "const QVariant&,const QVariant&,"
-                               "const QVariant&,const QVariant&,"
-                               "const QVariant&,const QVariant&,"
-                               "const QVariant&,const QVariant&,"
-                               "const QVariant&,const QVariant&,const QVariant&)",
-                               params);
-        }
-    }
-
-
-
-    /* ----- Вставка графиков ----- */
-
-    for (int i=1; i<100; i++)
-    {
-        bool next_flag = false;
-        QString key_str;
-        bool is_graph = false;
-
-        switch (i)
-        {
-            case 50: key_str  = REP_TEMPLATE_TAG_GRAPH_FROZENCMPRS1;
-                     is_graph = true;
-                     break;
-            case 51: key_str  = REP_TEMPLATE_TAG_GRAPH_FROZENCMPRS2;
-                     is_graph = true;
-                     break;
-
-            case 10: key_str = REP_TEMPLATE_TAG_ENDGRAPH_FROZENCMPRS1;
-                     break;
-
-            case 11: key_str = REP_TEMPLATE_TAG_ENDGRAPH_FROZENCMPRS2;
-                     break;
-            default:
-                     next_flag = true;
-                     break;
-        }
-
-        if (next_flag) continue;
-
-        QList <QVariant> params;
-
-        // ищется тег вставки изображения графика
-        // или соответствующий завершающий тег
-        // в любом случае тег будет заменён пустой строкою
-        {
-            params.operator << (QVariant(key_str));      // FindText,
-            params.operator << (QVariant("0"));          // MatchCase,
-            params.operator << (QVariant("1"));          // MatchWholeWord,
-            params.operator << (QVariant("0"));          // MatchWildcards,
-            params.operator << (QVariant("0"));          // MatchSoundsLike,
-            params.operator << (QVariant("0"));          // MatchAllWordForms,
-            params.operator << (QVariant(true));         // Forward,
-            params.operator << (QVariant("1"));          // Wrap,
-            params.operator << (QVariant("0"));          // Format,
-            params.operator << (QVariant(QString("")));  // ReplaceWith, // пустая строка, заменяющая тег
-            params.operator << (QVariant("0"));          // Replace,
-            params.operator << (QVariant("0"));          // MatchKashida,
-            params.operator << (QVariant("0"));          // MatchDiacritics,
-            params.operator << (QVariant("0"));          // MatchAlefHamza,
-            params.operator << (QVariant("0"));          // MatchControl
-
-            QVariant search_result =
-            pfind->dynamicCall("Execute(const QVariant&,const QVariant&,"
-                               "const QVariant&,const QVariant&,"
-                               "const QVariant&,const QVariant&,"
-                               "const QVariant&,const QVariant&,"
-                               "const QVariant&,const QVariant&,"
-                               "const QVariant&,const QVariant&,"
-                               "const QVariant&,const QVariant&,const QVariant&)",
-                               params);
-
-            // если найденный тег был тегом вставки графика, то
-            // вставляем требующийся график
-            if (is_graph && search_result.toBool())
-            {
-//              qDebug () << "Before paste ------------- ";
-
-                QClipboard *clip = QApplication :: clipboard ();
-                QMimeData  mime_new;
-
-                if (0);
-                else if (key_str == REP_TEMPLATE_TAG_GRAPH_FROZENCMPRS1)
-                {
-                    if (!pReportParamsFrozenCmprs->IsThawed) mime_new.setImageData (pReportParamsFrozenCmprs->PlotEpsylonMfP);
-                    else                                     mime_new.setImageData (pReportParamsFrozenCmprs->PlotEpsylonThP);
-                }
-                else if (key_str == REP_TEMPLATE_TAG_GRAPH_FROZENCMPRS2) mime_new.setImageData (pReportParamsFrozenCmprs->PlotKPoristSigma);
-
-                clip->setMimeData (&mime_new);
-                pwordselection->dynamicCall ("Paste()");
-
-//              qDebug () << "After  paste ------------- ";
-            }
-
-        }
-    }
-
-    /* ----- Завершающее закрытие документа ----- */
-
-    result = true;
-
-END:
-
-    // !!!ATT!!! удаление элементов QAxObject производится в обратном порядке,
-    //           чтобы не уничтожить корневые элементы раньше зависимых от них
-    //           и, тем самым, не вызвать ошибку при удалении зависимых
-    if (phyperlinks                 ) {delete phyperlinks                 ; phyperlinks                  = 0;}
-    if (p_experiment_table_rows     ) {delete p_experiment_table_rows     ; p_experiment_table_rows      = 0;}
-    if (p_experiment_table_columns  ) {delete p_experiment_table_columns  ; p_experiment_table_columns   = 0;}
-    if (p_table_with_experiment_data) {delete p_table_with_experiment_data; p_table_with_experiment_data = 0;}
-    if (pfind                       ) {delete pfind                       ; pfind                        = 0;}
-    if (pwordselection              ) {delete pwordselection              ; pwordselection               = 0;}
-    if (pfullselection              ) {delete pfullselection              ; pfullselection               = 0;}
-    if (pdoc                        ) {delete pdoc                        ; pdoc                         = 0;}
-    if (pword)
-    {
-        pword->querySubObject ("ActiveDocument")->dynamicCall("Close()");
-        pword->dynamicCall ("Quit()");
-    }
-//  if (pword                       ) {delete pword                       ; pword                        = 0;}
-#endif /*__DELETED_FRAGMENT__*/
-
     return result;
 }
 /*------------------------------------------------------------------*/
@@ -12665,18 +11019,6 @@ BEGIN:
 
     if (progress_dialog) delete progress_dialog;
     progress_dialog = 0;
-/*
-    for (int i=0; i<experiment_table_line_template.count(); i++)
-    {
-        qDebug () << "Table line template [" << i << "] = " << experiment_table_line_template [i];
-    }
-*/
-#ifdef __DELETED_FRAGMENT__
-    // ----- подготовка отсортированного по sigma3 списка данных экспериментов ----- //
-
-    QList <TReportExperimentData_Prs3> sorted_experiment_data = pReportParamsPrs3->ExperimentData;
-    std::sort (sorted_experiment_data.begin(), sorted_experiment_data.end(), compare_two_experiments_by_sigma3);
-#endif /*__DELETED_FRAGMENT__*/
 
     // ----- заполнение ячеек строки данными эксперимента ----- //
 
@@ -14956,1132 +13298,8 @@ END:
 }
 /*------------------------------------------------------------------*/
 bool TReportToFile :: MSExcel_ReportSlump ()
-{   /*
-VAR: */
-
+{
     bool result = false;
-
-#ifdef __DELETED_FRAGMENT__
-
-    QAxObject *pexcel = 0;
-    QAxObject *pwokrbooks = 0;
-    QAxObject *pbook = 0;
-    QAxObject *psheets = 0;
-    QAxObject *psheet = 0;
-    QAxObject *pwordselection = 0;
-    QAxObject *pfind = 0;
-    QAxObject *pfullselection = 0;
-    QAxBase   *p_sheets;
-    QAxBase   *p_main_sheet;
-
-    QAxObject *p_table_with_experiment_data = 0;
-    QAxObject *p_used_range = 0;
-
-    QList <QVariant> find_params;
-
-    int used_experiments_count = 0;
-
-    QVariant experiment_table_sign_row;
-    QVariant experiment_table_sign_col;
-    QAxObject *p_experiment_table_rows    = 0;
-    QAxObject *p_experiment_table_columns = 0;
-    QVariant experiment_table_row_count;
-    QVariant experiment_table_col_count;
-    int first_experiment_row;
-    int first_experiment_col;
-
-    QStringList         experiment_table_line_template;
-    QList <QAxObject *> experiment_table_line_formats ;
-    QList <QFont>       experiment_table_line_fonts   ;
-    QList <QColor>      experiment_table_line_colors  ;
-
-    int curr_used_experiment_idx;
-
-    QAxObject *phyperlinks = 0;
-
-    QVariant table_search_result;
-
-    QString curr_cell_text;
-
-    QProgressDialog *progress_dialog = 0;
-
-    int rows_count = 0;
-    int cols_count = 0;
-BEGIN:
-
-    Q_UNUSED (pwordselection);
-    Q_UNUSED (pfind);
-    Q_UNUSED (pfullselection);
-    Q_UNUSED (p_table_with_experiment_data);
-    Q_UNUSED (find_params);
-    Q_UNUSED (used_experiments_count);
-    Q_UNUSED (phyperlinks);
-    Q_UNUSED (table_search_result    );
-
-    /* ----- Копирование файла-шаблона в файл отчёта ----- */
-
-    if (QFile::exists (FileName)) QFile::remove (FileName);
-    QFile::copy (pReportParamsFrozenCmprs->FileFormat_MSExcelTemplateFile, QDir::toNativeSeparators(FileName));
-
-    /* ----- Получение хендлеров приложения Excel и документа ----- */
-
-    // получаем указатель на Excel
-    pexcel = new QAxObject ("Excel.Application");
-    if (!pexcel) goto END;
-    pexcel->setProperty ("DisplayAlerts", false);
-    // на книги
-    pwokrbooks = pexcel->querySubObject ("Workbooks");
-    if (!pwokrbooks) goto END;
-    pwokrbooks->setProperty ("CheckCompatibility", false);
-    // на директорию, откуда грузить книг
-    pbook = pwokrbooks->querySubObject ("Open(const QString&)", FileName);
-    if (!pbook) goto END;
-    // на листы
-    psheets = pbook->querySubObject ("Worksheets");
-    if (!psheets) goto END;
-    // 1-ый лист книги
-    psheet = psheets->querySubObject ("Item(int)", 1);
-    if (!psheet) goto END;
-
-    /* Доступ к списку страниц в файле excel */
-    p_sheets = pbook->querySubObject ("Worksheets");
-    /* Открытие 1-ой страницы */
-    p_main_sheet = p_sheets->querySubObject ("Item(int)", 1);
-
-    /* выяснение используемого диапазона данных */
-    if (p_main_sheet)
-    {
-        p_used_range = p_main_sheet->querySubObject ("Cells(int, int)", 1, 1);
-        if (p_used_range)
-        {
-            QAxObject *p_special_cell = p_used_range->querySubObject ("SpecialCells(int)", xlCellTypeLastCell);
-            if (p_special_cell)
-            {
-                rows_count = p_special_cell->property ("Row"   ).toInt ();
-                cols_count = p_special_cell->property ("Column").toInt ();
-                delete p_special_cell;
-            }
-        }
-    }
-//  qDebug () << "rows_count = " << rows_count << ", " << "cols_count = " << cols_count;
-
-
-    if (rows_count > EXCEL_MAX_ROW_IDX) rows_count = EXCEL_MAX_ROW_IDX;
-    if (cols_count > EXCEL_MAX_COL_IDX) cols_count = EXCEL_MAX_COL_IDX;
-
-
-//  QMap <QString, QString> replacing_map;
-    FillReplacingMapCommon      ();
-    FillReplacingMapFrozenCmprs ();
-//  FillReplacingMap (replacing_map, ReportParams);
-
-
-    /* ----- Поиск в шаблоне и заполнение таблицы с данными эксперимента ----- */
-
-    // инициализация диалога Progress Bar
-    progress_dialog = new QProgressDialog ("Подготовка отчёта\nЭтап 1", "&Отмена", 0, 100, pParentWidget);
-    progress_dialog->setWindowTitle ("Пожалуйста, подождите...");
-    progress_dialog->setMinimumDuration (1000);
-    progress_dialog->setValue (0);
-
-
-    // таблица данных эксперимента для варианта без оттаивания
-    do
-    {
-
-    // поиск места, где находятся теги - признаки начала и конца таблиц с данными эксперимента
-
-    bool found_flag = false;
-
-    progress_dialog->setMaximum (rows_count-1);
-
-    for (int rowcntr = 1; rowcntr <= rows_count; rowcntr++)
-    {
-        for (int colcntr = 1; colcntr <= cols_count; colcntr++)
-        {
-            p_used_range = p_main_sheet->querySubObject ("Cells (int, int)", rowcntr, colcntr);
-            if (p_used_range)
-            {
-                curr_cell_text = p_used_range->property ("Value").toString ();
-                if (curr_cell_text == "") continue;
-
-                if (curr_cell_text.indexOf (REP_TEMPLATE_FROZENCMPRS_TABLE_1_SIGN) >= 0)
-                {
-                    // определение номеров строки и стлобца, где стоит тег-признак
-
-//                  qDebug () << "EXPERIMENT_TABLE FOUND" << "row = " << rowcntr << ", " << "col = " << colcntr << ", " << "curr_cell_text = " << curr_cell_text;
-
-                    /* нахождение таблицы, в которую входит ячейка с меткою */
-                    QAxObject *p_table_with_experiment_data = p_used_range->querySubObject ("CurrentRegion");
-
-                    first_experiment_row = rowcntr;
-                    first_experiment_col = colcntr;
-
-                    // определение общего числа столбцов и строк в таблице
-
-                    int first_col     = p_table_with_experiment_data->property ("Column").toInt ();
-
-                    Q_UNUSED (first_col);
-
-                    p_experiment_table_rows    = p_table_with_experiment_data->querySubObject ("Rows"   );
-                    p_experiment_table_columns = p_table_with_experiment_data->querySubObject ("Columns");
-                    experiment_table_row_count = p_experiment_table_rows   ->property ("Count");
-                    experiment_table_col_count = p_experiment_table_columns->property ("Count");
-//                  qDebug () << "ExperimentTable, RowCount = " << experiment_table_row_count.toInt() << "ColumnCount = " << experiment_table_col_count.toInt();
-
-                    found_flag = true ;
-                    break;
-                }
-
-            }
-
-            if (found_flag) break;
-        }
-
-        if (found_flag) break;
-
-        // отрисовка диалога хода вычислений (progress bar)
-        progress_dialog->setValue (rowcntr);
-        qApp->processEvents ();
-        if (progress_dialog->wasCanceled())
-        {
-            if (progress_dialog) delete progress_dialog;
-            progress_dialog = 0;
-            goto END;
-        }
-    }
-
-
-    if (progress_dialog) delete progress_dialog;
-    progress_dialog = 0;
-
-
-    if (!found_flag) break;
-
-    // ----- проход по всем ячейкам строки, где содержится тег-признак ----- //
-    // ----- и заполнение шаблона строк данных экспериментов           ----- //
-
-    experiment_table_line_template.clear ();
-    experiment_table_line_formats .clear ();
-    experiment_table_line_fonts   .clear ();
-    experiment_table_line_colors  .clear ();
-
-    progress_dialog = new QProgressDialog ("Подготовка отчёта\nЭтап 2", "&Отмена", 0, 100, pParentWidget);
-    progress_dialog->setWindowTitle ("Пожалуйста, подождите...");
-    progress_dialog->setMinimumDuration (1000);
-    progress_dialog->setValue (0);
-
-    progress_dialog->setMaximum (experiment_table_col_count.toInt());
-
-    for (int cell_col = 1; cell_col <= experiment_table_col_count.toInt(); cell_col ++)
-    {
-        p_used_range = p_main_sheet->querySubObject ("Cells (int, int)", first_experiment_row, first_experiment_col + cell_col - 1);
-        if (!p_used_range) continue;
-
-        curr_cell_text = p_used_range->property ("Value").toString ();
-        if (curr_cell_text == "") continue;
-
-//      qDebug () << "CELL TEXT = " << curr_cell_text << " Row=" << first_experiment_row << " Col=" << cell_col;
-
-        QString s = curr_cell_text;
-//      s.chop   (2);                        // удаление концевых символов перевода строки и т.п.
-        s.remove (REP_TEMPLATE_FROZENCMPRS_TABLE_1_SIGN);    // удаление тега-признака, если он присутствует в теле ячейки
-        s.remove (" ");                      // удаление пробелов
-        s.remove ("\t");                     // удаление пробелов
-        s.remove ("\r");                     // удаление символов перевода строки и т.п.
-        s.remove ("\n");                     // удаление символов перевода строки и т.п.
-        experiment_table_line_template << s;
-
-        QAxObject *format = p_used_range->querySubObject ("Font");
-//      qDebug () << "FONTTT!!!: "    << format->property ("Name"     ).toString ()
-//                << ", bold = "      << format->property ("Bold"     ).toBool   ()
-//                << ", underline = " << format->property ("Underline").toBool   ();
-        experiment_table_line_formats  << format;
-//      QFont font = p_used_range->property ("Font").value <QFont> ();
-        QFont font;
-        font.setFamily    (format->property ("Name"     ).toString ());
-        font.setBold      (format->property ("Bold"     ).toBool   ());
-        font.setPointSize (format->property ("Size"     ).toInt    ());
-        font.setItalic    (format->property ("Italic"   ).toBool   ());
-        font.setUnderline (format->property ("Underline").toBool   ());
-        experiment_table_line_fonts << font;
-        QColor color;
-        color = format->property ("Color").value <QColor> ();
-        experiment_table_line_colors << color;
-//      qDebug () << "FON333!!!: " << font.family() << ", bold = " << font.bold () << ", underline = " << font.underline () << ", color = " << color;
-
-        if (p_used_range) delete p_used_range; p_used_range = 0;
-
-        // отрисовка диалога хода вычислений (progress bar)
-        progress_dialog->setValue (cell_col);
-        qApp->processEvents ();
-        if (progress_dialog->wasCanceled())
-        {
-            if (progress_dialog) delete progress_dialog;
-            progress_dialog = 0;
-            goto END;
-        }
-    }
-
-    if (progress_dialog) delete progress_dialog;
-    progress_dialog = 0;
-/*
-    for (int i=0; i<experiment_table_line_template.count(); i++)
-    {
-        qDebug () << "Table line template [" << i << "] = " << experiment_table_line_template [i];
-    }
-*/
-    // ----- заполнение ячеек строки данными эксперимента ----- //
-
-    psheet->dynamicCall ("Activate");
-
-    progress_dialog = new QProgressDialog ("Подготовка отчёта\nЭтап 3", "&Отмена", 0, 100, pParentWidget);
-    progress_dialog->setWindowTitle ("Пожалуйста, подождите...");
-    progress_dialog->setMinimumDuration (1000);
-    progress_dialog->setValue (0);
-
-    progress_dialog->setMaximum (pReportParamsFrozenCmprs->Pressure.count());
-
-    curr_used_experiment_idx = 0;
-
-    for (int i=0; i<pReportParamsFrozenCmprs->Pressure.count(); i++)
-    {
-        int row = first_experiment_row + curr_used_experiment_idx;
-
-        for (int j=1; j<=experiment_table_line_template.count(); j++)
-        {
-            p_used_range = p_main_sheet->querySubObject ("Cells (int, int)", row, first_experiment_col + j - 1);
-            if (!p_used_range) continue;
-
-            // Нужно чтобы формат ячеек данных во всех строках таблицы
-            // был таким же, как и в первой строке данных.
-            // Для этого в каждую ячейку сначала копируется целиком
-            // ячейка того же столбца из первой строки. Только после
-            // этого заносятся собственно данные.
-            // Понятно, что для ячеек 1-ой строки никакого копирования
-            // не требуется - сразу данные.
-            QAxObject *p_first_row_cell = 0;
-            if (i>0) p_first_row_cell = p_main_sheet->querySubObject ("Cells (int, int)", first_experiment_row, first_experiment_col + j - 1);
-            if (p_first_row_cell)
-            {
-                p_first_row_cell->dynamicCall ("Select");
-                p_first_row_cell->dynamicCall ("Copy");
-                p_used_range    ->dynamicCall ("Select");
-                psheet->dynamicCall ("Paste");
-            }
-
-            QString str = "";
-            double data_val;    int data_precision;
-            if (0);
-            else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_1_P))
-            {
-                data_val       = pReportParamsFrozenCmprs->Pressure [i];
-//              data_val       = ValueWithFormat     (data_val, "kPa", pReportParamsFrozenCmprs->Format_P);
-//              data_precision = PrecisionWithFormat (          "kPa", pReportParamsFrozenCmprs->Format_P);
-//              str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                str = ValueTextWithFormat (data_val, "kPa", pReportParamsFrozenCmprs->Format_P, false);
-            }
-            else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_1_P_INTERVAL))
-            {
-                if (i <= 0) str = QString (" - ");
-                else
-                {
-                    data_val       = pReportParamsFrozenCmprs->Pressure [i-1];
-//                  data_val       = ValueWithFormat     (data_val, "kPa", pReportParamsFrozenCmprs->Format_P);
-//                  data_precision = PrecisionWithFormat (          "kPa", pReportParamsFrozenCmprs->Format_P);
-//                  QString str1 = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                    QString str1 = ValueTextWithFormat (data_val, "kPa", pReportParamsFrozenCmprs->Format_P, false);
-
-                    data_val       = pReportParamsFrozenCmprs->Pressure [i];
-//                  data_val       = ValueWithFormat     (data_val, "kPa", pReportParamsFrozenCmprs->Format_P);
-//                  data_precision = PrecisionWithFormat (          "kPa", pReportParamsFrozenCmprs->Format_P);
-//                  QString str2 = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                    QString str2 = ValueTextWithFormat (data_val, "kPa", pReportParamsFrozenCmprs->Format_P, false);
-
-                    str = str1 + "..." + str2;
-                }
-            }
-            else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_1_DELTA_H))
-            {
-                if ((i < 0) || (i >= pReportParamsFrozenCmprs->DeltaH.count ())) str = QString (" - ");
-                else
-                {
-                    data_val       = pReportParamsFrozenCmprs->DeltaH [i];
-//                  data_val       = ValueWithFormat     (data_val, "mm", pReportParamsFrozenCmprs->Format_DeltaH);
-//                  data_precision = PrecisionWithFormat (          "mm", pReportParamsFrozenCmprs->Format_DeltaH);
-//                  str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                    str = ValueTextWithFormat (data_val, "mm", pReportParamsFrozenCmprs->Format_DeltaH, false);
-                }
-            }
-            else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_1_DELTA_H_INTERVAL))
-            {
-                if ((i <= 0) || (i >= pReportParamsFrozenCmprs->DeltaH.count ())) str = QString (" - ");
-                else
-                {
-                    data_val       = pReportParamsFrozenCmprs->DeltaH [i-1];
-//                  data_val       = ValueWithFormat     (data_val, "mm", pReportParamsFrozenCmprs->Format_DeltaH);
-//                  data_precision = PrecisionWithFormat (          "mm", pReportParamsFrozenCmprs->Format_DeltaH);
-//                  QString str1 = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                    QString str1 = ValueTextWithFormat (data_val, "mm", pReportParamsFrozenCmprs->Format_DeltaH, false);
-
-                    data_val       = pReportParamsFrozenCmprs->DeltaH [i];
-//                  data_val       = ValueWithFormat     (data_val, "mm", pReportParamsFrozenCmprs->Format_DeltaH);
-//                  data_precision = PrecisionWithFormat (          "mm", pReportParamsFrozenCmprs->Format_DeltaH);
-//                  QString str2 = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                    QString str2 = ValueTextWithFormat (data_val, "mm", pReportParamsFrozenCmprs->Format_DeltaH, false);
-
-                    str = str1 + "..." + str2;
-                }
-            }
-            else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_1_H))
-            {
-                if ((i < 0) || (i >= pReportParamsFrozenCmprs->H.count ())) str = QString (" - ");
-                else
-                {
-                    data_val       = pReportParamsFrozenCmprs->H [i];
-//                  data_val       = ValueWithFormat     (data_val, "mm", pReportParamsFrozenCmprs->Format_H);
-//                  data_precision = PrecisionWithFormat (          "mm", pReportParamsFrozenCmprs->Format_H);
-//                  str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                    str = ValueTextWithFormat (data_val, "mm", pReportParamsFrozenCmprs->Format_H, false);
-                }
-            }
-            else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_1_H_INTERVAL))
-            {
-                if ((i <= 0) || (i >= pReportParamsFrozenCmprs->H.count ())) str = QString (" - ");
-                else
-                {
-                    data_val       = pReportParamsFrozenCmprs->H [i-1];
-//                  data_val       = ValueWithFormat     (data_val, "mm", pReportParamsFrozenCmprs->Format_H);
-//                  data_precision = PrecisionWithFormat (          "mm", pReportParamsFrozenCmprs->Format_H);
-//                  QString str1 = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                    QString str1 = ValueTextWithFormat (data_val, "mm", pReportParamsFrozenCmprs->Format_H, false);
-
-                    data_val       = pReportParamsFrozenCmprs->H [i];
-//                  data_val       = ValueWithFormat     (data_val, "mm", pReportParamsFrozenCmprs->Format_H);
-//                  data_precision = PrecisionWithFormat (          "mm", pReportParamsFrozenCmprs->Format_H);
-//                  QString str2 = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                    QString str2 = ValueTextWithFormat (data_val, "mm", pReportParamsFrozenCmprs->Format_H, false);
-
-                    str = str1 + "..." + str2;
-                }
-            }
-            else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_1_EPSYLON_F))
-            {
-                if ((i < 0) || (i >= pReportParamsFrozenCmprs->Epsylon_f.count ())) str = QString (" - ");
-                else
-                {
-                    data_val       = pReportParamsFrozenCmprs->Epsylon_f [i];
-//                  data_val       = ValueWithFormat     (data_val, "д.е.", pReportParamsFrozenCmprs->Format_Epsylon);
-//                  data_precision = PrecisionWithFormat (          "д.е.", pReportParamsFrozenCmprs->Format_Epsylon);
-//                  str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                    str = ValueTextWithFormat (data_val, "д.е.", pReportParamsFrozenCmprs->Format_Epsylon, false);
-                }
-            }
-            else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_1_M_F))
-            {
-                if ((i < 0) || (i >= pReportParamsFrozenCmprs->mf.count ())) str = QString (" - ");
-                else
-                {
-                    data_val       = pReportParamsFrozenCmprs->mf [i];
-//                  data_val       = ValueWithFormat     (data_val, "kPa-1", pReportParamsFrozenCmprs->Format_mf);
-//                  data_precision = PrecisionWithFormat (          "kPa-1", pReportParamsFrozenCmprs->Format_mf);
-//                  str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                    str = ValueTextWithFormat (data_val, "kPa-1", pReportParamsFrozenCmprs->Format_mf, false);
-                }
-            }
-            else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_1_E_F))
-            {
-                if ((i < 0) || (i >= pReportParamsFrozenCmprs->Ef.count ())) str = QString (" - ");
-                else
-                {
-                    data_val       = pReportParamsFrozenCmprs->Ef [i];
-//                  data_val       = ValueWithFormat     (data_val, "kPa", pReportParamsFrozenCmprs->Format_Ef);
-//                  data_precision = PrecisionWithFormat (          "kPa", pReportParamsFrozenCmprs->Format_Ef);
-//                  str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                    str = ValueTextWithFormat (data_val, "kPa", pReportParamsFrozenCmprs->Format_Ef, false);
-                }
-            }
-            else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_1_PORIST))
-            {
-                if ((i < 0) || (i >= pReportParamsFrozenCmprs->e_porist.count ())) str = QString (" - ");
-                else
-                {
-                    data_val       = pReportParamsFrozenCmprs->e_porist [i];
-//                  data_val       = ValueWithFormat     (data_val, "д.е.", pReportParamsFrozenCmprs->Format_e_porist);
-//                  data_precision = PrecisionWithFormat (          "д.е.", pReportParamsFrozenCmprs->Format_e_porist);
-//                  str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                    str = ValueTextWithFormat (data_val, "д.е.", pReportParamsFrozenCmprs->Format_e_porist, false);
-                }
-            }
-
-//          p_used_range->setProperty ("Value", QString("'") + str);
-            p_used_range->setProperty ("Value",                str);
-            QAxObject * p_font = p_used_range->querySubObject ("Font");
-
-            Q_UNUSED (p_font);
-        }
-
-        curr_used_experiment_idx ++ ;
-
-        // отрисовка диалога хода вычислений (progress bar)
-        progress_dialog->setValue (i);
-        qApp->processEvents ();
-        if (progress_dialog->wasCanceled())
-        {
-            if (progress_dialog) delete progress_dialog;
-            progress_dialog = 0;
-            goto END;
-        }
-    }
-
-    if (progress_dialog) delete progress_dialog;
-    progress_dialog = 0;
-
-
-    } while (0);
-
-    // инициализация диалога Progress Bar
-    progress_dialog = new QProgressDialog ("Подготовка отчёта\nЭтап 1", "&Отмена", 0, 100, pParentWidget);
-    progress_dialog->setWindowTitle ("Пожалуйста, подождите...");
-    progress_dialog->setMinimumDuration (1000);
-    progress_dialog->setValue (0);
-
-    // таблица данных эксперимента для варианта с оттаиванием
-    do
-    {
-
-    // поиск места, где находятся теги - признаки начала и конца таблиц с данными эксперимента
-
-    bool found_flag = false;
-
-    progress_dialog->setMaximum (rows_count-1);
-
-    for (int rowcntr = 1; rowcntr <= rows_count; rowcntr++)
-    {
-        for (int colcntr = 1; colcntr <= cols_count; colcntr++)
-        {
-            p_used_range = p_main_sheet->querySubObject ("Cells (int, int)", rowcntr, colcntr);
-            if (p_used_range)
-            {
-                curr_cell_text = p_used_range->property ("Value").toString ();
-
-                if (curr_cell_text == "") continue;
-
-                if (curr_cell_text.indexOf (REP_TEMPLATE_FROZENCMPRS_TABLE_2_SIGN) >= 0)
-                {
-                    // определение номеров строки и стлобца, где стоит тег-признак
-
-//                  qDebug () << "EXPERIMENT_TABLE FOUND" << "row = " << rowcntr << ", " << "col = " << colcntr << ", " << "curr_cell_text = " << curr_cell_text;
-
-                    /* нахождение таблицы, в которую входит ячейка с меткою */
-                    QAxObject *p_table_with_experiment_data = p_used_range->querySubObject ("CurrentRegion");
-
-                    first_experiment_row = rowcntr;
-                    first_experiment_col = colcntr;
-
-                    // определение общего числа столбцов и строк в таблице
-
-                    int first_col     = p_table_with_experiment_data->property ("Column").toInt ();
-
-                    Q_UNUSED (first_col);
-
-                    p_experiment_table_rows    = p_table_with_experiment_data->querySubObject ("Rows"   );
-                    p_experiment_table_columns = p_table_with_experiment_data->querySubObject ("Columns");
-                    experiment_table_row_count = p_experiment_table_rows   ->property ("Count");
-                    experiment_table_col_count = p_experiment_table_columns->property ("Count");
-//                  qDebug () << "ExperimentTable, RowCount = " << experiment_table_row_count.toInt() << "ColumnCount = " << experiment_table_col_count.toInt();
-
-                    found_flag = true ;
-                    break;
-                }
-
-            }
-
-            if (found_flag) break;
-        }
-
-        if (found_flag) break;
-
-        // отрисовка диалога хода вычислений (progress bar)
-        progress_dialog->setValue (rowcntr);
-        qApp->processEvents ();
-        if (progress_dialog->wasCanceled())
-        {
-            if (progress_dialog) delete progress_dialog;
-            progress_dialog = 0;
-            goto END;
-        }
-    }
-
-    if (progress_dialog) delete progress_dialog;
-    progress_dialog = 0;
-
-    if (!found_flag) break;
-
-    // ----- проход по всем ячейкам строки, где содержится тег-признак ----- //
-    // ----- и заполнение шаблона строк данных экспериментов           ----- //
-
-    experiment_table_line_template.clear ();
-    experiment_table_line_formats .clear ();
-    experiment_table_line_fonts   .clear ();
-    experiment_table_line_colors  .clear ();
-
-    progress_dialog = new QProgressDialog ("Подготовка отчёта\nЭтап 2", "&Отмена", 0, 100, pParentWidget);
-    progress_dialog->setWindowTitle ("Пожалуйста, подождите...");
-    progress_dialog->setMinimumDuration (1000);
-    progress_dialog->setValue (0);
-
-    progress_dialog->setMaximum (experiment_table_col_count.toInt());
-
-    for (int cell_col = 1; cell_col <= experiment_table_col_count.toInt(); cell_col ++)
-    {
-        p_used_range = p_main_sheet->querySubObject ("Cells (int, int)", first_experiment_row, first_experiment_col + cell_col - 1);
-        if (!p_used_range) continue;
-
-        curr_cell_text = p_used_range->property ("Value").toString ();
-        if (curr_cell_text == "") continue;
-
-//      qDebug () << "CELL TEXT = " << curr_cell_text << " Row=" << first_experiment_row << " Col=" << cell_col;
-
-        QString s = curr_cell_text;
-//      s.chop   (2);                        // удаление концевых символов перевода строки и т.п.
-        s.remove (REP_TEMPLATE_FROZENCMPRS_TABLE_2_SIGN);    // удаление тега-признака, если он присутствует в теле ячейки
-        s.remove (" ");                      // удаление пробелов
-        s.remove ("\t");                     // удаление пробелов
-        s.remove ("\r");                     // удаление символов перевода строки и т.п.
-        s.remove ("\n");                     // удаление символов перевода строки и т.п.
-        experiment_table_line_template << s;
-
-        QAxObject *format = p_used_range->querySubObject ("Font");
-//      qDebug () << "FONTTT!!!: "    << format->property ("Name"     ).toString ()
-//                << ", bold = "      << format->property ("Bold"     ).toBool   ()
-//                << ", underline = " << format->property ("Underline").toBool   ();
-        experiment_table_line_formats  << format;
-//      QFont font = p_used_range->property ("Font").value <QFont> ();
-        QFont font;
-        font.setFamily    (format->property ("Name"     ).toString ());
-        font.setBold      (format->property ("Bold"     ).toBool   ());
-        font.setPointSize (format->property ("Size"     ).toInt    ());
-        font.setItalic    (format->property ("Italic"   ).toBool   ());
-        font.setUnderline (format->property ("Underline").toBool   ());
-        experiment_table_line_fonts << font;
-        QColor color;
-        color = format->property ("Color").value <QColor> ();
-        experiment_table_line_colors << color;
-//      qDebug () << "FON333!!!: " << font.family() << ", bold = " << font.bold () << ", underline = " << font.underline () << ", color = " << color;
-
-        if (p_used_range) delete p_used_range; p_used_range = 0;
-
-        // отрисовка диалога хода вычислений (progress bar)
-        progress_dialog->setValue (cell_col);
-        qApp->processEvents ();
-        if (progress_dialog->wasCanceled())
-        {
-            if (progress_dialog) delete progress_dialog;
-            progress_dialog = 0;
-            goto END;
-        }
-    }
-
-    if (progress_dialog) delete progress_dialog;
-    progress_dialog = 0;
-/*
-    for (int i=0; i<experiment_table_line_template.count(); i++)
-    {
-        qDebug () << "Table line template [" << i << "] = " << experiment_table_line_template [i];
-    }
-*/
-    // ----- заполнение ячеек строки данными эксперимента ----- //
-
-    psheet->dynamicCall ("Activate");
-
-    progress_dialog = new QProgressDialog ("Подготовка отчёта\nЭтап 3", "&Отмена", 0, 100, pParentWidget);
-    progress_dialog->setWindowTitle ("Пожалуйста, подождите...");
-    progress_dialog->setMinimumDuration (1000);
-    progress_dialog->setValue (0);
-
-    progress_dialog->setMaximum (pReportParamsFrozenCmprs->Pressure.count());
-
-    curr_used_experiment_idx = 0;
-
-    for (int i=0; i<pReportParamsFrozenCmprs->Pressure.count(); i++)
-    {
-        int row = first_experiment_row + curr_used_experiment_idx;
-
-        for (int j=1; j<=experiment_table_line_template.count(); j++)
-        {
-            p_used_range = p_main_sheet->querySubObject ("Cells (int, int)", row, first_experiment_col + j - 1);
-            if (!p_used_range) continue;
-
-
-            // Нужно чтобы формат ячеек данных во всех строках таблицы
-            // был таким же, как и в первой строке данных.
-            // Для этого в каждую ячейку сначала копируется целиком
-            // ячейка того же столбца из первой строки. Только после
-            // этого заносятся собственно данные.
-            // Понятно, что для ячеек 1-ой строки никакого копирования
-            // не требуется - сразу данные.
-            QAxObject *p_first_row_cell = 0;
-            if (i>0) p_first_row_cell = p_main_sheet->querySubObject ("Cells (int, int)", first_experiment_row, first_experiment_col + j - 1);
-            if (p_first_row_cell)
-            {
-                p_first_row_cell->dynamicCall ("Select");
-                p_first_row_cell->dynamicCall ("Copy");
-                p_used_range    ->dynamicCall ("Select");
-                psheet->dynamicCall ("Paste");
-            }
-
-
-            QString str = "";
-            double data_val;    int data_precision;
-            if (0);
-            else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_2_P))
-            {
-                data_val       = pReportParamsFrozenCmprs->Pressure [i];
-//              data_val       = ValueWithFormat     (data_val, "kPa", pReportParamsFrozenCmprs->Format_P);
-//              data_precision = PrecisionWithFormat (          "kPa", pReportParamsFrozenCmprs->Format_P);
-//              str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                str = ValueTextWithFormat (data_val, "kPa", pReportParamsFrozenCmprs->Format_P, false);
-            }
-            else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_2_DELTA_H))
-            {
-                if ((i < 0) || (i >= pReportParamsFrozenCmprs->DeltaH.count ())) str = QString (" - ");
-                else
-                {
-                    data_val       = pReportParamsFrozenCmprs->DeltaH [i];
-//                  data_val       = ValueWithFormat     (data_val, "mm", pReportParamsFrozenCmprs->Format_DeltaH);
-//                  data_precision = PrecisionWithFormat (          "mm", pReportParamsFrozenCmprs->Format_DeltaH);
-//                  str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                    str = ValueTextWithFormat (data_val, "mm", pReportParamsFrozenCmprs->Format_DeltaH, false);
-                }
-            }
-            else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_2_H))
-            {
-                if ((i < 0) || (i >= pReportParamsFrozenCmprs->H.count ())) str = QString (" - ");
-                else
-                {
-                    data_val       = pReportParamsFrozenCmprs->H [i];
-//                  data_val       = ValueWithFormat     (data_val, "mm", pReportParamsFrozenCmprs->Format_H);
-//                  data_precision = PrecisionWithFormat (          "mm", pReportParamsFrozenCmprs->Format_H);
-//                  str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                    str = ValueTextWithFormat (data_val, "mm", pReportParamsFrozenCmprs->Format_H, false);
-                }
-            }
-            else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_2_EPSYLON_TH))
-            {
-                if ((i < 0) || (i >= pReportParamsFrozenCmprs->Epsylon_th.count ())) str = QString (" - ");
-                else
-                {
-                    data_val       = pReportParamsFrozenCmprs->Epsylon_th [i];
-//                  data_val       = ValueWithFormat     (data_val, "д.е.", pReportParamsFrozenCmprs->Format_Epsylon);
-//                  data_precision = PrecisionWithFormat (          "д.е.", pReportParamsFrozenCmprs->Format_Epsylon);
-//                  str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                    str = ValueTextWithFormat (data_val, "д.е.", pReportParamsFrozenCmprs->Format_Epsylon, false);
-                }
-            }
-            else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_2_PORIST))
-            {
-                if ((i < 0) || (i >= pReportParamsFrozenCmprs->e_porist.count ())) str = QString (" - ");
-                else
-                {
-                    data_val       = pReportParamsFrozenCmprs->e_porist [i];
-//                  data_val       = ValueWithFormat     (data_val, "д.е.", pReportParamsFrozenCmprs->Format_e_porist);
-//                  data_precision = PrecisionWithFormat (          "д.е.", pReportParamsFrozenCmprs->Format_e_porist);
-//                  str = QString :: number (data_val, 'f', data_precision).replace (".", ",");
-                    str = ValueTextWithFormat (data_val, "д.е.", pReportParamsFrozenCmprs->Format_e_porist, false);
-                }
-            }
-            else if (experiment_table_line_template[j-1] == QString(REP_TEMPLATE_TAG_FROZENCMPRS_EXPERIMENT_TABLE_2_FROZEN_THAWED))
-            {
-                if ((i < 0) || (i >= pReportParamsFrozenCmprs->e_porist.count ())) str = QString (" - ");
-                else
-                {
-                    str = pReportParamsFrozenCmprs->FrozenThawedState [i];
-                }
-            }
-
-
-//          p_used_range->setProperty ("Value", QString("'") + str);
-            p_used_range->setProperty ("Value",                str);
-            QAxObject * p_font = p_used_range->querySubObject ("Font");
-
-            Q_UNUSED (p_font);
-        }
-
-        curr_used_experiment_idx ++ ;
-
-        // отрисовка диалога хода вычислений (progress bar)
-        progress_dialog->setValue (i);
-        qApp->processEvents ();
-        if (progress_dialog->wasCanceled())
-        {
-            if (progress_dialog) delete progress_dialog;
-            progress_dialog = 0;
-            goto END;
-        }
-    }
-
-    if (progress_dialog) delete progress_dialog;
-    progress_dialog = 0;
-
-
-    } while (0);
-
-
-    /* ----- Поиск и замена всех тегов на значения ----- */
-
-    FillReplacingMapCommon ();
-
-    progress_dialog = new QProgressDialog ("Подготовка отчёта\nЭтап 4", "&Отмена", 0, 100, pParentWidget);
-    progress_dialog->setWindowTitle ("Пожалуйста, подождите...");
-    progress_dialog->setMinimumDuration (1000);
-    progress_dialog->setValue (0);
-
-    progress_dialog->setMaximum (rows_count);
-
-    for (int rowcntr = 1; rowcntr <= rows_count; rowcntr++)
-    {
-        for (int colcntr = 1; colcntr <= cols_count; colcntr++)
-        {
-            p_used_range = p_main_sheet->querySubObject ("Cells (int, int)", rowcntr, colcntr);
-            if (p_used_range)
-            {
-                QString key_str;
-                QString val_str;
-
-                curr_cell_text = p_used_range->property ("Value").toString ();
-                if (curr_cell_text == "") continue;
-
-//              curr_cell_text.chop   (2);                        // удаление концевых символов перевода строки и т.п.
-                curr_cell_text.remove (REP_TEMPLATE_FROZENCMPRS_TABLE_1_SIGN);    // удаление тега-признака, если он присутствует в теле ячейки
-                curr_cell_text.remove (" ");                      // удаление пробелов
-                curr_cell_text.remove ("\t");                     // удаление пробелов
-                curr_cell_text.remove ("\r");                     // удаление символов перевода строки и т.п.
-                curr_cell_text.remove ("\n");                     // удаление символов перевода строки и т.п.
-
-                key_str   = curr_cell_text;
-                val_str   = ReplacingMapCommon.value (key_str);
-
-                if (ReplacingMapCommon.contains (key_str))
-                {
-                    if ((val_str.isEmpty ()) || (val_str == QString(""))|| (val_str == QString())) val_str = "-";
-                }
-
-                if (val_str != QString())
-                {
-//                  p_used_range->setProperty ("Value", QString("'") + val_str);
-                    p_used_range->setProperty ("Value",                val_str);
-                }
-            }
-        }
-
-        // отрисовка диалога хода вычислений (progress bar)
-        progress_dialog->setValue (rowcntr);
-        qApp->processEvents ();
-        if (progress_dialog->wasCanceled())
-        {
-            if (progress_dialog) delete progress_dialog;
-            progress_dialog = 0;
-            goto END;
-        }
-
-    }
-
-    if (progress_dialog) delete progress_dialog;
-    progress_dialog = 0;
-
-    FillReplacingMapFrozenCmprs ();
-
-    progress_dialog = new QProgressDialog ("Подготовка отчёта\nЭтап 5", "&Отмена", 0, 100, pParentWidget);
-    progress_dialog->setWindowTitle ("Пожалуйста, подождите...");
-    progress_dialog->setMinimumDuration (1000);
-    progress_dialog->setValue (0);
-
-    progress_dialog->setMaximum (rows_count);
-
-    for (int rowcntr = 1; rowcntr <= rows_count; rowcntr++)
-    {
-        for (int colcntr = 1; colcntr <= cols_count; colcntr++)
-        {
-            p_used_range = p_main_sheet->querySubObject ("Cells (int, int)", rowcntr, colcntr);
-            if (p_used_range)
-            {
-                QString key_str;
-                QString val_str;
-
-                curr_cell_text = p_used_range->property ("Value").toString ();
-                if (curr_cell_text == "") continue;
-
-                for (int key_idx = 0; key_idx < ReplacingMapFrozenCmprs.keys().count(); key_idx++)
-                {
-                    QString key       = ReplacingMapFrozenCmprs.keys().at(key_idx);
-                    QString key_value = ReplacingMapFrozenCmprs.value (key);
-                    int key_pos = curr_cell_text.indexOf (key);
-                    if (key_pos >= 0)
-                    {
-                        if ((key_value.isEmpty ()) || (key_value == QString(""))) key_value = "-";
-
-                        curr_cell_text.replace (key_pos, key.length(), key_value);
-//                      p_used_range->setProperty ("Value", QString("'") + curr_cell_text);
-                        p_used_range->setProperty ("Value",                curr_cell_text);
-                    }
-                }
-/*
-//              curr_cell_text.chop   (2);                        // удаление концевых символов перевода строки и т.п.
-                curr_cell_text.remove (REP_TEMPLATE_FROZENCMPRS_TABLE_1_SIGN);    // удаление тега-признака, если он присутствует в теле ячейки
-                curr_cell_text.remove (" ");                      // удаление пробелов
-                curr_cell_text.remove ("\t");                     // удаление пробелов
-                curr_cell_text.remove ("\r");                     // удаление символов перевода строки и т.п.
-                curr_cell_text.remove ("\n");                     // удаление символов перевода строки и т.п.
-
-                key_str   = curr_cell_text;
-                val_str   = ReplacingMapFrozenCmprs.value (key_str);
-
-                if (val_str != QString())
-                {
-                    p_used_range->setProperty ("Value", QString("'") + val_str);
-                }
-*/
-            }
-        }
-
-        // отрисовка диалога хода вычислений (progress bar)
-        progress_dialog->setValue (rowcntr);
-        qApp->processEvents ();
-        if (progress_dialog->wasCanceled())
-        {
-            if (progress_dialog) delete progress_dialog;
-            progress_dialog = 0;
-            goto END;
-        }
-
-    }
-
-    if (progress_dialog) delete progress_dialog;
-    progress_dialog = 0;
-
-
-
-    /* ----- проход по всем ячейкам листа в поисках тегов вставки графиков ----- */
-    /* ----- и собственно вставка графиков                                 ----- */
-
-    progress_dialog = new QProgressDialog ("Подготовка отчёта\nЭтап 6", "&Отмена", 0, 100, pParentWidget);
-    progress_dialog->setWindowTitle ("Пожалуйста, подождите...");
-    progress_dialog->setMinimumDuration (1000);
-    progress_dialog->setValue (0);
-
-    progress_dialog->setMaximum (rows_count);
-
-    for (int rowcntr = 1; rowcntr <= rows_count; rowcntr++)
-    {
-        for (int colcntr = 1; colcntr <= cols_count; colcntr++)
-        {
-            p_used_range = p_main_sheet->querySubObject ("Cells (int, int)", rowcntr, colcntr);
-            if (p_used_range)
-            {
-                curr_cell_text = p_used_range->property ("Value").toString ();
-                if (curr_cell_text == "") continue;
-
-//              curr_cell_text.chop   (2);                        // удаление концевых символов перевода строки и т.п.
-//              curr_cell_text.remove (REP_TEMPLATE_TAG_GRAPH_FROZENCMPRS1);    // удаление тега-признака, если он присутствует в теле ячейки
-                curr_cell_text.remove (" ");                      // удаление пробелов
-                curr_cell_text.remove ("\t");                     // удаление пробелов
-                curr_cell_text.remove ("\r");                     // удаление символов перевода строки и т.п.
-                curr_cell_text.remove ("\n");                     // удаление символов перевода строки и т.п.
-
-                // вставка графиков если встретится соответствующий тег
-
-                if (
-                       (curr_cell_text == REP_TEMPLATE_TAG_GRAPH_FROZENCMPRS1) ||
-                       (curr_cell_text == REP_TEMPLATE_TAG_GRAPH_FROZENCMPRS2) ||
-/*
-                       (curr_cell_text == REP_TEMPLATE_TAG_GRAPH_EPSYLON_DEVIATOR) ||
-                       (curr_cell_text == REP_TEMPLATE_TAG_GRAPH_COLOUMB_MOHR    ) ||
-                       (curr_cell_text == REP_TEMPLATE_TAG_GRAPH_E_E50           ) ||
-*/
-                   0)
-                {
-                    // стираем всё, что до этого было в ячейке
-                    p_used_range->setProperty ("Value", QString (""));
-
-                    p_used_range->dynamicCall ("Select");
-
-                    QClipboard *clip = QApplication :: clipboard ();
-                    QMimeData  mime_new;
-
-                    if (0);
-                    else if (curr_cell_text == REP_TEMPLATE_TAG_GRAPH_FROZENCMPRS1)
-                    {
-                        if (!pReportParamsFrozenCmprs->IsThawed) mime_new.setImageData (pReportParamsFrozenCmprs->PlotEpsylonMfP);
-                        else                                     mime_new.setImageData (pReportParamsFrozenCmprs->PlotEpsylonThP);
-                    }
-                    else if (curr_cell_text == REP_TEMPLATE_TAG_GRAPH_FROZENCMPRS2) mime_new.setImageData (pReportParamsFrozenCmprs->PlotKPoristSigma);
-/*
-                    else if (curr_cell_text == REP_TEMPLATE_TAG_GRAPH_EPSYLON_DEVIATOR) mime_new.setImageData (ReportParams.PlotDeviatorEpsylon);
-                    else if (curr_cell_text == REP_TEMPLATE_TAG_GRAPH_COLOUMB_MOHR    ) mime_new.setImageData (ReportParams.PlotFiC            );
-                    else if (curr_cell_text == REP_TEMPLATE_TAG_GRAPH_E_E50           ) mime_new.setImageData (ReportParams.PlotE50            );
-*/
-                    clip->setMimeData (&mime_new);
-
-                    /* вставка изображения графика */
-                    {
-                        int shapes_count = 0;
-                        QAxObject *p_shapes = psheet->querySubObject ("Shapes");
-                        shapes_count = p_shapes->property ("Count").toInt ();
-                        //                  pwordselection->dynamicCall ("Paste()");
-                                            psheet->dynamicCall ("Paste");
-                        shapes_count = p_shapes->property ("Count").toInt ();
-                        QAxObject *p_shape = psheet->querySubObject ("Shapes(QVariant)", shapes_count);
-
-                        /* поиск ячейки окончания графика (правой нижней ячейки, ограничивающей область графика) */
-
-                        QString    search_text = "";
-                        QAxObject *p_curr_checked_cell   ;
-                        QString    curr_checked_cell_text;
-                        int max_size_x = -1;
-                        int max_size_y = -1;
-
-                        if (0);
-                        else if (curr_cell_text == REP_TEMPLATE_TAG_GRAPH_FROZENCMPRS1) search_text = REP_TEMPLATE_TAG_ENDGRAPH_FROZENCMPRS1;
-                        else if (curr_cell_text == REP_TEMPLATE_TAG_GRAPH_FROZENCMPRS2) search_text = REP_TEMPLATE_TAG_ENDGRAPH_FROZENCMPRS2;
-/*
-                        else if (curr_cell_text == REP_TEMPLATE_TAG_GRAPH_EPSYLON_DEVIATOR) search_text = REP_TEMPLATE_TAG_ENDGRAPH_EPSYLON_DEVIATOR;
-                        else if (curr_cell_text == REP_TEMPLATE_TAG_GRAPH_COLOUMB_MOHR    ) search_text = REP_TEMPLATE_TAG_ENDGRAPH_COLOUMB_MOHR    ;
-                        else if (curr_cell_text == REP_TEMPLATE_TAG_GRAPH_E_E50           ) search_text = REP_TEMPLATE_TAG_ENDGRAPH_E_E50           ;
-*/
-                        bool found = false;
-
-                        for (int row_checked = rowcntr; row_checked <= rows_count; row_checked++)
-                        {
-
-                            for (int col_checked = colcntr; col_checked <= cols_count; col_checked++)
-                            {
-                                p_curr_checked_cell    = p_main_sheet->querySubObject ("Cells (int, int)", row_checked, col_checked);
-                                curr_checked_cell_text = p_curr_checked_cell->property ("Value").toString ();
-
-                                if (curr_checked_cell_text == "") continue;
-
-                                curr_checked_cell_text.remove (" ");                      // удаление пробелов
-                                curr_checked_cell_text.remove ("\t");                     // удаление пробелов
-                                curr_checked_cell_text.remove ("\r");                     // удаление символов перевода строки и т.п.
-                                curr_checked_cell_text.remove ("\n");                     // удаление символов перевода строки и т.п.
-
-                                // если найдена ячейка, отмеченная как окончание области вывода графика, то
-                                if (curr_checked_cell_text == search_text)
-                                {
-                                    // стираем всё, что до этого было в ячейке
-                                    p_curr_checked_cell->setProperty ("Value", QString (""));
-
-                                    // вычисляем и запоминаем размеры этой области
-                                    int begin_top  = p_used_range       ->property ("Top"   ).toInt ();
-                                    int begin_left = p_used_range       ->property ("Left"  ).toInt ();
-                                    int end_top    = p_curr_checked_cell->property ("Top"   ).toInt ();
-                                    int end_left   = p_curr_checked_cell->property ("Left"  ).toInt ();
-                                    int end_height = p_curr_checked_cell->property ("Height").toInt ();
-                                    int end_width  = p_curr_checked_cell->property ("Width" ).toInt ();
-                                    max_size_x = end_left + (end_width  / 1) - begin_left;
-                                    max_size_y = end_top  + (end_height / 2) - begin_top ;
-
-                                    // устанавливается признак "найдена точка окончания области вывода графика"
-                                    found = true;
-                                }
-
-                                if (found) break;
-                            }
-
-                            if (found) break;
-                        }
-
-                        // если найдена ячейка, отмеченная как окончание области, вывода графика,
-                        // то меняем размер изображения (картинки с графиком), чтобы оно не
-                        // выходило за рамки области
-                        if (found)
-                        {
-                            int curr_shape_height = p_shape->property ("Height").toInt ();
-                            int curr_shape_width  = p_shape->property ("Width" ).toInt ();
-                            double k_src = (double) curr_shape_height / (double) curr_shape_width;
-                            double k_rep = (double) max_size_y        / (double) max_size_x      ;
-                            if (k_src >= k_rep) {p_shape->setProperty ("Height", max_size_y);}
-                            else                {p_shape->setProperty ("Width" , max_size_x);}
-                        }
-                    }
-
-                } // конец условия "встретился тег начала графика"
-
-            }
-        }
-
-        // отрисовка диалога хода вычислений (progress bar)
-        progress_dialog->setValue (rowcntr);
-        qApp->processEvents ();
-        if (progress_dialog->wasCanceled())
-        {
-            if (progress_dialog) delete progress_dialog;
-            progress_dialog = 0;
-            goto END;
-        }
-
-    }
-
-    if (progress_dialog) delete progress_dialog;
-    progress_dialog = 0;
-
-    // setup a range of 700 rows and 10 columns
-//  QAxObject *range     = psheet->querySubObject ("Range(A1,Z500)");
-
-
-    // find a word
-//  QString word = REP_TEMPLATE_TAG_RO;
-
-//  range->dynamicCall ("Replace", word, "barpam");
-
-
-    pbook ->dynamicCall ("Save()");
-    pexcel->setProperty ("DisplayAlerts", true);
-
-    // don't forget to quit Excel
-//  pbook ->dynamicCall ("Save()");
-    pexcel->dynamicCall ("Quit()");
-    delete pexcel;
-
-
-    /* ----- Завершающее закрытие документа ----- */
-
-    result = true;
-
-/*
-    QAxObject *excel     = new QAxObject ("Excel.Application");
-    QAxObject *workbooks = excel->querySubObject ("Workbooks");
-    QAxObject *workbook  = workbooks->querySubObject ("Open(const QString&)", FileName);
-    QAxObject *sheets    = workbook->querySubObject ("Worksheets");
-    QAxObject *sheet     = sheets->querySubObject ("Item(int)", 1);    // use first worksheet
-*/
-
-END:
-/*
-    // !!!ATT!!! удаление элементов QAxObject производится в обратном порядке,
-    //           чтобы не уничтожить корневые элементы раньше зависимых от них
-    //           и, тем самым, не вызвать ошибку при удалении зависимых
-    if (phyperlinks                 ) {delete phyperlinks                 ; phyperlinks                  = 0;}
-    if (p_experiment_table_rows     ) {delete p_experiment_table_rows     ; p_experiment_table_rows      = 0;}
-    if (p_experiment_table_columns  ) {delete p_experiment_table_columns  ; p_experiment_table_columns   = 0;}
-    if (p_table_with_experiment_data) {delete p_table_with_experiment_data; p_table_with_experiment_data = 0;}
-    if (pfind                       ) {delete pfind                       ; pfind                        = 0;}
-    if (pwordselection              ) {delete pwordselection              ; pwordselection               = 0;}
-    if (pfullselection              ) {delete pfullselection              ; pfullselection               = 0;}
-    if (pdoc                        ) {delete pdoc                        ; pdoc                         = 0;}
-    if (pword)
-    {
-        pword->querySubObject ("ActiveDocument")->dynamicCall("Close()");
-        pword->dynamicCall ("Quit()");
-    }
-//  if (pword                       ) {delete pword                       ; pword                        = 0;}
-*/
-    if (progress_dialog) delete progress_dialog;
-    progress_dialog = 0;
-
-#endif /*__DELETED_FRAGMENT__*/
-
     return result;
 }
 /*------------------------------------------------------------------*/

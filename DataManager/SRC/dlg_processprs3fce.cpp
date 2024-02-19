@@ -388,9 +388,6 @@ void DialogProcessPrs3FCE :: SetProbaDataModel (QAbstractItemModel *pModel)
 //  ui->tableWidget->clear ();
     ui->tableWidget->setRowCount (0);
 
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
-
     // заполнение таблицы данными по образцам
     for (int i=0; i<Obrazcy.count(); i++)
     {
@@ -2623,16 +2620,6 @@ void DialogProcessPrs3FCE :: SaveGraphForCalcE (TGraphForCalcE &Graph, QVector <
 /*------------------------------------------------------------------*/
 void DialogProcessPrs3FCE :: SlotPlotCalcEMouseClick (QMouseEvent *Event)
 {
-#ifdef __DELETED_FRAGMENT__
-
-    // Event
-    QList <QCPGraph *> sel_graphs = ui->pltSigmaEpsylon_2->selectedGraphs ();
-//  qDebug () << "Mouse Event * * * * * * * *, selected graphs count = " << sel_graphs.count ();
-
-    Q_UNUSED (Event)
-
-#endif /*__DELETED_FRAGMENT__*/
-
     // если сейчас не установлен режим выбора мышкой точки на графике, то выход
     if ((MouseClickOnGraphMode != 1) && (MouseClickOnGraphMode != 2)) return;
 
@@ -2683,47 +2670,6 @@ void DialogProcessPrs3FCE :: SlotPlotCalcEMouseClick (QMouseEvent *Event)
 
     ui->lblCalcEtangent->setText (QString("расчёт"));
     CalcEtangent ();
-
-#ifdef __DELETED_FRAGMENT__
-    /* поиск точки в массиве данных, которую выбрал пользователь */
-    int sel_idx = 0;
-    while (sel_idx >= 0)
-    {
-        sel_idx = m_data->TimeMinSQRT.indexOf (coord_xg, sel_idx);
-        if (sel_idx < 0) break;
-        if (m_data->Epsylon.at(sel_idx) == coord_yg) break;
-        sel_idx ++ ;
-    }
-
-    if (sel_idx < 0) return;
-
-    /* если идёт процесс выбора 1-ой точки */
-    if (PointOnGraphSelectMode == 1)
-    {
-        double SecLine_p0_x = m_data->TimeMinSQRT.at (sel_idx);
-        double SecLine_p0_y = m_data->Epsylon    .at (sel_idx);
-        m_data->Meth1ABLineSetLimLow  (SecLine_p0_x, SecLine_p0_y);
-//      m_data->Meth1Calc ();
-        Meth1CalcAndApply ();
-        this->RedrawPlot ();
-    }
-
-
-    /* если идёт процесс выбора 2-ой точки */
-    else if (PointOnGraphSelectMode == 2)
-    {
-        double SecLine_p1_x = m_data->TimeMinSQRT.at (sel_idx);
-        double SecLine_p1_y = m_data->Epsylon    .at (sel_idx);
-        m_data->Meth1ABLineSetLimHigh (SecLine_p1_x, SecLine_p1_y);
-//      m_data->Meth1Calc ();
-        Meth1CalcAndApply ();
-        this->RedrawPlot ();
-    }
-#endif /*__DELETED_FRAGMENT__*/
-
-
-
-
 }
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/

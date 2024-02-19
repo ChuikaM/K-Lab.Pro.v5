@@ -9,93 +9,6 @@
 
 #define ROUND_INTERVALS 100; // число отрезков, из которых строится круг на графике
 
-#ifdef __DELETED_FRAGMENT__
-/*------------------------------------------------------------------*/
-/* Вспомогательные типы и функции для поиска пересечения двух       */
-/* отрезков прямых. Код взят с:                                     */
-/* https://xgm.guru/p/algorithms/segments-crossing-cpp              */
-/*------------------------------------------------------------------*/
-const double EPS = 1E-9;
-
-struct pt {
-    double x, y;
-
-    bool operator< (const pt & p) const {
-        return x < p.x-EPS || abs(x-p.x) < EPS && y < p.y - EPS;
-    }
-};
-
-struct line {
-    double a, b, c;
-
-    line() {}
-    line (pt p, pt q) {
-        a = p.y - q.y;
-        b = q.x - p.x;
-        c = - a * p.x - b * p.y;
-        norm();
-    }
-
-    void norm() {
-        double z = sqrt (a*a + b*b);
-        if (abs(z) > EPS)
-            a /= z,  b /= z,  c /= z;
-    }
-
-    double dist (pt p) const {
-        return a * p.x + b * p.y + c;
-    }
-};
-
-#define det(a,b,c,d)  (a*d-b*c)
-
-static double max (double a, double b) {return (a>=b) ? a : b;}
-static double min (double a, double b) {return (a<=b) ? a : b;}
-static void   swap (pt     &a, pt     &b) {pt     tmp = a; a = b; b = tmp;}
-static void   swap (double &a, double &b) {double tmp = a; a = b; b = tmp;}
-
-static inline bool betw (double l, double r, double x) {
-    return min(l,r) <= x + EPS && x <= max(l,r) + EPS;
-}
-
-static inline bool intersect_1d (double a, double b, double c, double d) {
-    if (a > b)  swap (a, b);
-    if (c > d)  swap (c, d);
-    return max (a, c) <= min (b, d) + EPS;
-}
-
-static bool intersect (pt a, pt b, pt c, pt d, pt & left, pt & right) {
-    if (! intersect_1d (a.x, b.x, c.x, d.x) || ! intersect_1d (a.y, b.y, c.y, d.y))
-        return false;
-    line m (a, b);
-    line n (c, d);
-    double zn = det (m.a, m.b, n.a, n.b);
-    if (abs (zn) < EPS) {
-        if (abs (m.dist (c)) > EPS || abs (n.dist (a)) > EPS)
-            return false;
-        if (b < a)  swap (a, b);
-        if (d < c)  swap (c, d);
-        left = max (a, c);
-        right = min (b, d);
-        return true;
-    }
-    else {
-        left.x = right.x = - det (m.c, m.b, n.c, n.b) / zn;
-        left.y = right.y = - det (m.a, m.c, n.a, n.c) / zn;
-        return betw (a.x, b.x, left.x)
-            && betw (a.y, b.y, left.y)
-            && betw (c.x, d.x, left.x)
-            && betw (c.y, d.y, left.y);
-    }
-}
-
-
-#endif /*__DELETED_FRAGMENT__*/
-
-
-
-
-
 /*==================================================================*/
 /*                методы класса DialogProcessPrs3EUR                */
 /*==================================================================*/
@@ -363,9 +276,6 @@ void DialogProcessPrs3EUR :: SetProbaDataModel (QAbstractItemModel *pModel)
     // первоначально очищаем таблицу данных
 //  ui->tableWidget->clear ();
     ui->tableWidget->setRowCount (0);
-
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
 
     // заполнение таблицы данными по образцам
     for (int i=0; i<Obrazcy.count(); i++)
@@ -879,72 +789,6 @@ BEGIN:
     /* Напряжение - Деформация                               */
     if (used_count >= 1)
     {
-#ifdef __DELETED_FRAGMENT__
-        // если при нахождении модуля упругости рассчитывалась величина E50
-        if (ProcessData.Get_Old_E_E50 () >= 0.0)
-        {
-            // нахождение координат для отрисовки секущей и вспомогательных линий на графике
-
-            // горизонтальная линия, показывающая максимальное значение sigma1
-            QVector <double> max_sigma1_x(2), max_sigma1_y(2);
-            max_sigma1_x[0] = ui->pltSigmaEpsylon_0->xAxis->range ().lower;
-            max_sigma1_x[1] = ui->pltSigmaEpsylon_0->xAxis->range ().upper / 1.5;
-            max_sigma1_y[0] = for_gr_e_sigma1_max;
-            max_sigma1_y[1] = max_sigma1_y[0];
-            if (GraphEMaxSigma1) ui->pltSigmaEpsylon_0->removeGraph (GraphEMaxSigma1);
-            GraphEMaxSigma1 = ui->pltSigmaEpsylon_0->addGraph ();
-            GraphEMaxSigma1->setData (max_sigma1_x, max_sigma1_y);
-            GraphEMaxSigma1->setPen (QColor(Qt::darkGray));
-
-            // горизонтальная линия, показывающая значение sigma1_50 (половину максимального)
-            QVector <double> sigma1_50_x(2), sigma1_50_y(2);
-            sigma1_50_x[0] = ui->pltSigmaEpsylon_0->xAxis->range ().lower;
-            sigma1_50_x[1] = for_gr_e_epsylon1_50;
-            sigma1_50_y[0] = for_gr_e_sigma1_50  ;
-            sigma1_50_y[1] = sigma1_50_y[0];
-            if (GraphESigma1_50) ui->pltSigmaEpsylon_0->removeGraph (GraphESigma1_50);
-            GraphESigma1_50 = ui->pltSigmaEpsylon_0->addGraph ();
-            GraphESigma1_50->setData (sigma1_50_x, sigma1_50_y);
-            GraphESigma1_50->setPen (QColor(Qt::darkGray));
-
-            // горизонтальная линия, показывающая минимальное значение sigma1
-            QVector <double> min_sigma1_x(2), min_sigma1_y(2);
-            min_sigma1_x[0] = ui->pltSigmaEpsylon_0->xAxis->range ().lower;
-            min_sigma1_x[1] = ui->pltSigmaEpsylon_0->xAxis->range ().upper / 1.5;
-            min_sigma1_y[0] = for_gr_e_sigma1_min;
-            min_sigma1_y[1] = min_sigma1_y[0];
-            if (GraphEMinSigma1) ui->pltSigmaEpsylon_0->removeGraph (GraphEMinSigma1);
-            GraphEMinSigma1 = ui->pltSigmaEpsylon_0->addGraph ();
-            GraphEMinSigma1->setData (min_sigma1_x, min_sigma1_y);
-            GraphEMinSigma1->setPen (QColor(Qt::darkGray));
-
-            // вертикальная линия от горизонтальной оси к точке sigma1_50
-            QVector <double> epsylon1_50_x(2), epsylon1_50_y(2);
-            epsylon1_50_x[0] = for_gr_e_epsylon1_50;
-            epsylon1_50_x[1] = epsylon1_50_x[0];
-            epsylon1_50_y[0] = for_gr_e_sigma1_50;
-            epsylon1_50_y[1] = ui->pltSigmaEpsylon_0->yAxis->range ().lower;
-            if (GraphEEpsylon1_50) ui->pltSigmaEpsylon_0->removeGraph (GraphEEpsylon1_50);
-            GraphEEpsylon1_50 = ui->pltSigmaEpsylon_0->addGraph ();
-            GraphEEpsylon1_50->setData (epsylon1_50_x, epsylon1_50_y);
-            GraphEEpsylon1_50->setPen (QColor(Qt::darkGray));
-
-            // секущая линия
-            QVector <double> secant_x(3), secant_y(3);
-            secant_x[0] = for_gr_e_epsylon1_min;
-            secant_x[1] = for_gr_e_epsylon1_50 ;    secant_x[2] = for_gr_e_epsylon1_max;
-            secant_y[0] = for_gr_e_sigma1_min;
-            secant_y[1] = for_gr_e_sigma1_50 ;    secant_y[2] = for_gr_e_sigma1_max;
-            if (GraphESecant   ) ui->pltSigmaEpsylon_0->removeGraph (GraphESecant   );
-            GraphESecant    = ui->pltSigmaEpsylon_0->addGraph ();
-            GraphESecant   ->setData (secant_x, secant_y);
-            GraphESecant   ->setPen (QColor(Qt::darkBlue));
-
-            ui->pltSigmaEpsylon_0->replot ();
-        }
-        // если при нахождении модуля упругости рассчитывалась величина Etangent
-        else
-#endif /*__DELETED_FRAGMENT__*/
         {
 //          double k_a = -ProcessData.Eur * 1000.0;
             double k_a = ProcessData.Eur * 1000.0 * report_pressure_unit_coef;
@@ -1177,74 +1021,6 @@ BEGIN:
 
 }
 
-
-/*------------------------------------------------------------------*/
-/*------------------------------------------------------------------*/
-#ifdef __DELETED_FRAGMENT__
-void DialogProcessPrs3EUR :: SlotSetRangeCoulombMohr_2 ()
-{
-    double sigma_0 = 0.0, sigma_k = 0.0;
-    double tau_0   = 0.0, tau_k   = 0.0;
-/*
-    sigma_0 = ui->pltCoulombMohr_2->xAxis->range().lower;
-    sigma_k = ui->pltCoulombMohr_2->xAxis->range().upper;
-    tau_0   = ui->pltCoulombMohr_2->yAxis->range().lower;
-    tau_k   = ui->pltCoulombMohr_2->yAxis->range().upper;
-*/
-    // признаки выделения образцов для отображения на графиках
-    QList <bool> obrazcy_using;
-
-    // заполняем признаки использования образцов (признаки того, что они
-    // выделены в списке)
-    for (int i=0; i<Obrazcy.count(); i++) {obrazcy_using.append(false);}
-    int count = ui->tableWidget->selectionModel()->selectedIndexes().count();
-    for (int i = 0; i < count; i++)
-    {
-        int row = ui->tableWidget->selectionModel()->selectedIndexes().at(i).row();
-        if (row < 0) continue;
-        if (row >= Obrazcy.count()) continue;
-        obrazcy_using[row] = true;
-    }
-
-    // нахождение расчётных границ (проход по
-    // всем используемым графикам и нахождение
-    // их максимальных значений
-    for (int i=0; i<Obrazcy.count(); i++)
-    {
-        bool used_flag = obrazcy_using[i];
-        if (!used_flag) continue;
-
-        double x_begin  = ProcessDataForObrazcy.at(i).Sigma3;
-        double diameter = (ProcessDataForObrazcy.at(i).Sigma1Max - x_begin);
-        if ((x_begin + diameter) > sigma_k) sigma_k = x_begin + diameter;
-        if ((diameter / 2      ) > tau_k  ) tau_k   = diameter / 2      ;
-    }
-    // коррекция границ в соответствии с актуальным размером
-    // графика на экране, с тем, чтобы размеры единиц по вертикали и
-    // по горизонтали совпадали и круги Кулона-Мора выглядели
-    // именно кругами, а не эллипсами
-    int size_horizontal = ui->pltCoulombMohr_2->width    ();
-    int size_vertical   = ui->pltCoulombMohr_2->height   ();
-    double k_tau_sigma = (double) size_vertical / (double) size_horizontal;
-    if      (tau_k   < (sigma_k * k_tau_sigma)) tau_k   = sigma_k * k_tau_sigma;
-    else if (sigma_k < (tau_k   / k_tau_sigma)) sigma_k = tau_k   / k_tau_sigma;
-
-    ui->pltCoulombMohr_2->xAxis->setRange (sigma_0, (sigma_k*1.5));
-    ui->pltCoulombMohr_2->yAxis->setRange (tau_0  , (tau_k  *1.5));
-//  ui->pltCoulombMohr_2->replot ();
-}
-#endif /*__DELETED_FRAGMENT__*/
-
-#ifdef __DELETED_FRAGMENT__
-/*------------------------------------------------------------------*/
-/*------------------------------------------------------------------*/
-void DialogProcessPrs3EUR :: SlotSetRangeCoulombMohr_0 () {return;}
-/*------------------------------------------------------------------*/
-/*------------------------------------------------------------------*/
-void DialogProcessPrs3EUR :: SlotSetRangeReportCoulombMohr () {return;}
-
-#endif /*__DELETED_FRAGMENT__*/
-
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
 void DialogProcessPrs3EUR :: SetModeNew ()
@@ -1382,46 +1158,6 @@ void DialogProcessPrs3EUR :: SetCalcModeE ()
 }
 void DialogProcessPrs3EUR :: SetCalcModeFIC ()
 {
-#ifdef __DELETED_FRAGMENT__
-    // вход в режим расчёта Fi, C
-
-    CalcMode = calcmodeFIC;
-
-    // скрываем столбцы с галочками
-    ui->tableWidget->setColumnHidden (1, true );
-    ui->tableWidget->setColumnHidden (2, true );
-    // Устанавливаем режим выделения нескольких строк в таблице
-    ui->tableWidget->setSelectionMode (QAbstractItemView::MultiSelection);
-    // открываем панель с графиками расчёта Fi, C
-    ui->stkDiagramms->setCurrentIndex (3);
-
-    // показываем кнопки перехода к расчётам Fi, C и E
-    CalcButtonsSetVisible ();
-    // скрываем кнопки отчёта и выхода
-    MainButtonsHide ();
-
-    // проходим по всем образцам и выделяем строчки тех,
-    // которые сейчас используются для расчёта Fi, C
-    /* проходим по всем выделенным образцам (экспериментам) */
-    for (int i=0; i<Obrazcy.count(); i++)
-    {
-/*
-        QWidget *fic_item = ui->tableWidget->cellWidget (i, 1);
-        if (!fic_item) continue;
-        QCheckBox *fic_checkbox = qobject_cast <QCheckBox*> (fic_item->layout()->itemAt(0)->widget());
-        if (!fic_checkbox) continue;
-
-        QTableWidgetItem *p_item = ui->tableWidget->item (i, 3);
-        ui->tableWidget->setItemSelected (p_item, fic_checkbox->isChecked ());
-*/
-        bool use_flag = false;
-        Q_UNUSED (use_flag)
-        if (i <= UsingForFiC.count()) use_flag = UsingForFiC[i];
-        QTableWidgetItem *p_item = ui->tableWidget->item (i, 3);
-        ui->tableWidget->setItemSelected (p_item, UsingForFiC[i]);
-    }
-    ui->tableWidget->setFocus ();
-#endif /*__DELETED_FRAGMENT__*/
 }
 
 void DialogProcessPrs3EUR :: CalcButtonsSetVisible ()
@@ -1834,16 +1570,6 @@ void DialogProcessPrs3EUR :: SlotOnTableClicked (int Row, int Column)
 /*------------------------------------------------------------------*/
 void DialogProcessPrs3EUR :: SlotPlotCalcEMouseClick (QMouseEvent *Event)
 {
-#ifdef __DELETED_FRAGMENT__
-
-    // Event
-    QList <QCPGraph *> sel_graphs = ui->pltSigmaEpsylon_2->selectedGraphs ();
-//  qDebug () << "Mouse Event * * * * * * * *, selected graphs count = " << sel_graphs.count ();
-
-    Q_UNUSED (Event)
-
-#endif /*__DELETED_FRAGMENT__*/
-
     // если сейчас не установлен режим выбора мышкой точки на графике, то выход
     if ((MouseClickOnGraphMode != 1) && (MouseClickOnGraphMode != 2)) return;
 
@@ -1891,24 +1617,6 @@ void DialogProcessPrs3EUR :: SlotPlotCalcEMouseClick (QMouseEvent *Event)
         CalcEManual_Point2_Epsylon1 = coord_xg;
         CalcEManual_Point2_Sigma1   = coord_yg;
     }
-
-#ifdef __DELETED_FRAGMENT__
-    // расчёт значений EpsylonV для выбранных точек
-    int sel_idx = GparhsForCalcE[SelectedGraphForCalcE].ObrazecIdxInList;
-    if (sel_idx <  0                            ) return;
-    if (sel_idx >= ProcessDataForObrazcy.count()) return;
-
-    CalcEtangentManual_Point1_EpsylonV = TMathMethods :: FindInVectorsYByXWithY2 (ProcessDataForObrazcy[sel_idx].Epsylon1,
-                                                                                  ProcessDataForObrazcy[sel_idx].EpsylonV,
-                                                                                  ProcessDataForObrazcy[sel_idx].Sigma1  ,
-                                                                                  CalcEtangentManual_Point1_Epsylon1     ,
-                                                                                  CalcEtangentManual_Point1_Sigma1       );
-    CalcEtangentManual_Point2_EpsylonV = TMathMethods :: FindInVectorsYByXWithY2 (ProcessDataForObrazcy[sel_idx].Epsylon1,
-                                                                                  ProcessDataForObrazcy[sel_idx].EpsylonV,
-                                                                                  ProcessDataForObrazcy[sel_idx].Sigma1  ,
-                                                                                  CalcEtangentManual_Point2_Epsylon1     ,
-                                                                                  CalcEtangentManual_Point2_Sigma1       );
-#endif /*__DELETED_FRAGMENT__*/
 
     ui->lblCalcEur->setText (QString("расчёт"));
     CalcEur ();
@@ -1984,61 +1692,6 @@ bool DialogProcessPrs3EUR :: CalcEur ()
         if (ProcessDataForObrazcy[sel_idx].Sigma1  .count () < n) n = ProcessDataForObrazcy[sel_idx].Sigma1  .count ();
 //      if (ProcessDataForObrazcy[sel_idx].EpsylonV.count () < n) n = ProcessDataForObrazcy[sel_idx].EpsylonV.count ();
 
-#ifdef __DELETED_FRAGMENT__
-        // поиск 1-ой точки, относящейся к основной фазе эксперимента
-        int first_act_point = ProcessDataForObrazcy[sel_idx].FirstCTCPoint;
-        if (first_act_point  < 0) first_act_point = 0;
-        if (first_act_point >= n) first_act_point = 0;
-
-        double epsylon1 [n];
-//      double epsylonv [n];
-        double sigma1   [n];
-        int j = 0;
-        for (int i=first_act_point; i<n; i++)
-        {
-            epsylon1 [j] = ProcessDataForObrazcy[sel_idx].Epsylon1 [i];
-//          epsylonv [j] = ProcessDataForObrazcy[sel_idx].EpsylonV [i];
-            sigma1   [j] = ProcessDataForObrazcy[sel_idx].Sigma1   [i];
-            j ++ ;
-        }
-        int calc_points_count = j;
-
-        // собственно автоматический расчёт
-        math_methods.SetDataPointArray (epsylon1, sigma1, calc_points_count);
-        int line_point_idx_first = -1;
-        int line_point_idx_last  = -1;
-        result = math_methods.LongestLinePartOfDataPointArray (&k_a, &k_b, &line_point_idx_first, &line_point_idx_last);
-        NewCalcVal_Eur = (k_a) / 1000.0; // значение переводится из кПа в МПа
-//      CalcEtangentCoefB = k_b;
-//      FlagCalcEtangentCoefB_IsUnknown = false;
-        CalcECoefB = k_b;
-        FlagCalcECoefB_IsUnknown = false;
-        if (result && (line_point_idx_first >= 0) && (line_point_idx_last  >= 0))
-        {
-            CalcEManual_Point1_Epsylon1 = epsylon1 [line_point_idx_first];
-            CalcEManual_Point1_Sigma1   = sigma1   [line_point_idx_first];
-            CalcEManual_Point2_Epsylon1 = epsylon1 [line_point_idx_last ];
-            CalcEManual_Point2_Sigma1   = sigma1   [line_point_idx_last ];
-        }
-/*
-        // расчёт значений EpsylonV для выбранных точек
-        int sel_idx = GparhsForCalcE[SelectedGraphForCalcE].ObrazecIdxInList;
-        if (sel_idx <  0                            ) return false;
-        if (sel_idx >= ProcessDataForObrazcy.count()) return false;
-
-        CalcEtangentManual_Point1_EpsylonV = TMathMethods :: FindInVectorsYByXWithY2 (ProcessDataForObrazcy[sel_idx].Epsylon1,
-                                                                                      ProcessDataForObrazcy[sel_idx].EpsylonV,
-                                                                                      ProcessDataForObrazcy[sel_idx].Sigma1  ,
-                                                                                      CalcEtangentManual_Point1_Epsylon1     ,
-                                                                                      CalcEtangentManual_Point1_Sigma1       );
-        CalcEtangentManual_Point2_EpsylonV = TMathMethods :: FindInVectorsYByXWithY2 (ProcessDataForObrazcy[sel_idx].Epsylon1,
-                                                                                      ProcessDataForObrazcy[sel_idx].EpsylonV,
-                                                                                      ProcessDataForObrazcy[sel_idx].Sigma1  ,
-                                                                                      CalcEtangentManual_Point2_Epsylon1     ,
-                                                                                      CalcEtangentManual_Point2_Sigma1       );
-*/
-#endif /*__DELETED_FRAGMENT__*/
-
         int line_point_idx_first  = -1;
         int line_point_idx_second = -1;
 
@@ -2070,26 +1723,6 @@ bool DialogProcessPrs3EUR :: CalcEur ()
         CalcEManual_Point2_Epsylon1 = ProcessDataForObrazcy[sel_idx].Epsylon1 [cross_point_idx];
         CalcEManual_Point2_Sigma1   = ProcessDataForObrazcy[sel_idx].Sigma1   [cross_point_idx];
 
-
-#ifdef __DELETED_FRAGMENT__
-        // Уточнение точки пересечения путём линейной интерполяции двух отрезков
-        do
-        {
-            // находим две соседние точки на линии повторного нагружения, одна из
-            // которых выше, другая ниже по напряжению чем ранее найденная точка
-            // пересечения
-            int    point_over_idx    , point_under_idx    ;
-            double point_over_sigma  , point_under_sigma  ;
-            double point_over_epsylon, point_under_epsylon;
-
-            bool tmp_res;
-            tmp_res = FindReloadPointsBySigma (obrazec_idx, CalcEManual_Point2_Sigma1, point_under_idx, point_over_idx);
-            if (!tmp_res) break;
-            point_over_sigma  = ProcessDataForObrazcy[sel_idx].Sigma1   [point_over_idx ];
-            point_under_sigma = ProcessDataForObrazcy[sel_idx].Sigma1   [point_under_idx];
-        }
-        while (0);
-#endif /*__DELETED_FRAGMENT__*/
     }
 
     // ----- расчёт E в ручном режиме ----- //
@@ -2389,58 +2022,6 @@ bool DialogProcessPrs3EUR :: FindUnloadAndReloadCross (int obrazec_idx, int &cro
     if (UnloadParts.count() <= 0) goto END;
 
     UnloadParts[0].CrossPoint = -1;
-
-#ifdef __DELETED_FRAGMENT__
-    // Общий принцип поиска: от завершения разгрузки двигаться
-    // вперёд (по линии повторного нагружения), для каждой точки определять
-    // абсциссу (отн. деформацию) и ординату (верикальное напряжение),
-    // находить какая абсцисса соответствует такой ординате на участке
-    // разгрузки. Если находится точка, в которой абсцисса и ордината
-    // на разгрузке и на повторном нагружении совпали, то это
-    // искомая точка.
-    // Совпадение в точках маловероятно, скорее всего пересечение
-    // линий проявится в том, что на участке повторного нагружения найдутся
-    // две соседние точки с индексами i и i+1, у которых:
-    // - абсцисса точки i+1 больше чем у точки i
-    // - ордината точки i+1 больше чем у точки i
-    // - точка на участке разгрузки (интерполированная), имеющая ту же
-    //   ординату, что и точка i+1 на участке повторного нагружения,
-    //   имеет абсциссу меньше, чем у неё
-    // - точка на участке разгрузки (интерполированная), имеющая ту же
-    //   ординату, что и точка i на участке повторного нагружения,
-    //   имеет абсциссу больше, чем у неё
-    // В связи с тем, что данные эксперимента всегда имеют некоторые
-    // случайные составляющие, может получиться, что такая точка встретится
-    // прямо возле конца разгрузки и начала повторного нагружения.
-    // Чтобы избежать такого влияния случайных помех, поиск пересечения
-    // будет начинаться с некоторым отступом от начала повторного
-    // нагружения (например, на четверть высоты участка разгрузки)
-
-    // Этап 1: подбор точки, с которой будем начинать поиск
-    //         Идём от точки завершения разгрузки вперёд, пока
-    //         ордината (напряжение) не достигнет заданного
-    //         значения
-    double sigma_unload_begin = ProcessDataForObrazcy[obrazec_idx].Sigma1 [UnloadParts[0].BeginPoint];
-    double sigma_unload_end   = ProcessDataForObrazcy[obrazec_idx].Sigma1 [UnloadParts[0].EndPoint  ];
-    double d_sigma_unload     = sigma_unload_begin - sigma_unload_end;
-    double cross_find_start_sigma = sigma_unload_end + CFG_UnReloadCross_FindStartRatio * d_sigma_unload;
-    int    cross_find_start_idx = -1;
-    for (int i=UnloadParts[0].EndPoint; i<ProcessDataForObrazcy[obrazec_idx].Sigma1.count(); i++)
-    {
-        double sigma = ProcessDataForObrazcy[obrazec_idx].Sigma1[i];
-        if (sigma >= cross_find_start_sigma)
-        {
-            cross_find_start_idx = i;
-            break;
-        }
-    }
-    // если точка начала поиска не определена, то выход
-    if (cross_find_start_idx < 0) return;
-
-    // Этап 2: проход вперёд от точки начала поиска и сравнение значений
-    //         на ветках разгрузки и повторного нагружения
-
-#endif /*__DELETED_FRAGMENT__*/
     {
     // При описании принципа предполагается, что поиск точки пересечения
     // ветвей разшрузки и повторного нагружения проходит на графике
@@ -2856,16 +2437,6 @@ if (ProcessType != "PRS3")
         ui->stkDiagramms->setCurrentIndex (cur_opened_page_index);
         }
 */
-#ifdef __DELETED_FRAGMENT__
-        // отображение рассчитанных значений Fi, C, E
-        TDataManager :: ReportParams_OLD.Fi  = ProcessData.Fi ;
-        TDataManager :: ReportParams_OLD.C   = ProcessData.C  ;
-//      TDataManager :: ReportParams_OLD.E50 = ProcessData.Get_Old_E_E50 ();
-        TDataManager :: ReportParams_OLD.E50      = ProcessData.Get_E50      ();
-        TDataManager :: ReportParams_OLD.Etangent = ProcessData.Get_Etangent ();
-        TDataManager :: ReportParams_OLD.Puasson = ProcessData.Puasson;
-        TDataManager :: ReportParams_OLD.Dilatan = ProcessData.Dilatan;
-#endif /*__DELETED_FRAGMENT__*/
         // отображение рассчитанных значений Etangent, Puasson
 //      TDataManager :: ReportParams_OLD.Etangent = ProcessData.Get_Etangent ();
 //      TDataManager :: ReportParams_OLD.Puasson = ProcessData.Puasson;

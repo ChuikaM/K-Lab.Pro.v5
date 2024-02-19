@@ -526,71 +526,14 @@ void MainWindow :: on_actionExit_triggered ()
 /*------------------------------------------------------------------*/
 void MainWindow :: on_actionDB_Dialog_Objects_triggered ()
 {
-#ifdef __DELETED_FRAGMENT__
-    DBDialogObjects *pDlg = new DBDialogObjects (this);
-    pDlg->SetPlugin (pProbaSelectPlugin);
-    pDlg->RefreshData ();
-    pDlg->exec ();
-    delete pDlg;
-#endif /*__DELETED_FRAGMENT__*/
 }
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
-/*
-void MainWindow :: ShowMsg (QString txt)
-{
-    QMessageBox msgBox;
-    QString msg = txt;
-    msgBox.setText (msg);
-    msgBox.setStandardButtons (QMessageBox::Close);
-    msgBox.setIcon            (QMessageBox::Information);
-    msgBox.setDefaultButton   (QMessageBox::Close);
-    int res = msgBox.exec(); // собственно выдача сообщения пользователю
-    Q_UNUSED (res)
-}
-void MainWindow :: ShowWrn (QString txt)
-{
-    QMessageBox msgBox;
-    QString msg = txt;
-    msgBox.setText (msg);
-//  msgBox.setInformativeText ("Ок - удалить\nCancel - отказаться");
-//  msgBox.setStandardButtons (QMessageBox::Ok | QMessageBox::Cancel);
-    msgBox.setStandardButtons (QMessageBox::Close);
-//  msgBox.setIcon            (QMessageBox::Question);
-    msgBox.setIcon            (QMessageBox::Warning);
-//  msgBox.setDefaultButton   (QMessageBox::Cancel);
-    msgBox.setDefaultButton   (QMessageBox::Close);
-    int res = msgBox.exec(); // собственно выдача сообщения пользователю
-    Q_UNUSED (res)
-}
-void MainWindow :: ShowErr (QString txt)
-{
-    QMessageBox msgBox;
-    QString msg = txt;
-    msgBox.setText (msg);
-    msgBox.setStandardButtons (QMessageBox::Close);
-    msgBox.setIcon            (QMessageBox::Critical);
-    msgBox.setDefaultButton   (QMessageBox::Close);
-    int res = msgBox.exec(); // собственно выдача сообщения пользователю
-    Q_UNUSED (res)
-}
-*/
 /*------------------------------------------------------------------*/
 void MainWindow :: on_actionImport_triggered ()
 {
     if (!pProbaSelectPlugin) return;
-
-#ifdef __DELETED_FRAGMENT__
-    QModelIndex selected_element_idx = QModelIndex ();
-    if (pMainTreeView)
-    {
-        selected_element_idx = pProbaSelectPlugin->TreeViewSelectedElementIndex (pMainTreeView);
-    }
-
-    QDialog *p_dlg = (QDialog *) pProbaSelectPlugin->MakeWidgetDataEnter (this, selected_element_idx);
-    p_dlg->exec ();
-#endif /*__DELETED_FRAGMENT__*/
 }
 /*------------------------------------------------------------------*/
 bool MainWindow :: SearchDirectoryPath (QString DirName, QString &Path)
@@ -630,116 +573,8 @@ bool MainWindow :: SearchDirectoryPath (QString DirName, QString &Path)
     return result;
 }
 /*------------------------------------------------------------------*/
-/*
-void MainWindow :: SlotOnMainTreeSelectChanged ()
-{
-}
-*/
 /*------------------------------------------------------------------*/
-/*
-void MainWindow :: SlotObjectAdd  ()
-{
-    if (!pProbaSelectPlugin) return;
-    if (!pMainTreeView     ) return;
-
-    QModelIndex index = pProbaSelectPlugin->TreeViewSelectedElementIndex (pMainTreeView);
-    pProbaSelectPlugin->AddWithDialogObject (index);
-}
-void MainWindow :: SlotObjectDel  ()
-{
-    if (!pProbaSelectPlugin) return;
-    if (!pMainTreeView     ) return;
-
-    QModelIndex index = pProbaSelectPlugin->TreeViewSelectedElementIndex (pMainTreeView);
-    pProbaSelectPlugin->DelWithDialogObject (index);
-}
-void MainWindow :: SlotObjectEdit ()
-{
-    if (!pProbaSelectPlugin) return;
-    if (!pMainTreeView     ) return;
-
-    QModelIndex index = pProbaSelectPlugin->TreeViewSelectedElementIndex (pMainTreeView);
-    pProbaSelectPlugin->EditWithDialogObject (index);
-}
-void MainWindow :: SlotObjectView ()
-{
-    if (!pProbaSelectPlugin) return;
-    if (!pMainTreeView     ) return;
-
-    QModelIndex index = pProbaSelectPlugin->TreeViewSelectedElementIndex (pMainTreeView);
-    pProbaSelectPlugin->ViewWithDialogObject (index);
-}
-
-void MainWindow :: SlotSkvazhinaAdd  ()
-{
-    if (!pProbaSelectPlugin) return;
-    if (!pMainTreeView     ) return;
-
-    QModelIndex parent_index = pProbaSelectPlugin->TreeViewSelectedElementIndex (pMainTreeView);
-    QModelIndex index;
-    pProbaSelectPlugin->AddWithDialogSkvazhina (parent_index, index);
-}
-void MainWindow :: SlotSkvazhinaDel  ()
-{
-    if (!pProbaSelectPlugin) return;
-    if (!pMainTreeView     ) return;
-
-    QModelIndex index = pProbaSelectPlugin->TreeViewSelectedElementIndex (pMainTreeView);
-    pProbaSelectPlugin->DelWithDialogSkvazhina (index);
-}
-void MainWindow :: SlotSkvazhinaEdit ()
-{
-    if (!pProbaSelectPlugin) return;
-    if (!pMainTreeView     ) return;
-
-    QModelIndex index = pProbaSelectPlugin->TreeViewSelectedElementIndex (pMainTreeView);
-    pProbaSelectPlugin->EditWithDialogSkvazhina (index);
-}
-void MainWindow :: SlotSkvazhinaView ()
-{
-    if (!pProbaSelectPlugin) return;
-    if (!pMainTreeView     ) return;
-
-    QModelIndex index = pProbaSelectPlugin->TreeViewSelectedElementIndex (pMainTreeView);
-    pProbaSelectPlugin->ViewWithDialogSkvazhina (index);
-}
-
-void MainWindow :: SlotProbaAdd  ()
-{
-    if (!pProbaSelectPlugin) return;
-    if (!pMainTreeView     ) return;
-
-    QModelIndex parent_index = pProbaSelectPlugin->TreeViewSelectedElementIndex (pMainTreeView);
-    QModelIndex index;
-    pProbaSelectPlugin->AddWithDialogProba (parent_index, index);
-}
-void MainWindow :: SlotProbaDel  ()
-{
-    if (!pProbaSelectPlugin) return;
-    if (!pMainTreeView     ) return;
-
-    QModelIndex index = pProbaSelectPlugin->TreeViewSelectedElementIndex (pMainTreeView);
-    pProbaSelectPlugin->DelWithDialogProba (index);
-}
-void MainWindow :: SlotProbaEdit ()
-{
-    if (!pProbaSelectPlugin) return;
-    if (!pMainTreeView     ) return;
-
-    QModelIndex index = pProbaSelectPlugin->TreeViewSelectedElementIndex (pMainTreeView);
-    pProbaSelectPlugin->EditWithDialogProba (index);
-}
-void MainWindow :: SlotProbaView ()
-{
-    if (!pProbaSelectPlugin) return;
-    if (!pMainTreeView     ) return;
-
-    QModelIndex index = pProbaSelectPlugin->TreeViewSelectedElementIndex (pMainTreeView);
-    pProbaSelectPlugin->ViewWithDialogProba (index);
-}
-*/
 /*------------------------------------------------------------------*/
-
 /*------------------------------------------------------------------*/
 void MainWindow :: SlotOpenAuthorSite ()
 {
@@ -884,53 +719,12 @@ VAR: */
 BEGIN:
     // проверяем, не был ли уже загружен Plugin
     if (pProbaSelectPlugin == 0) goto END;
-/*
-    // проверяем, если соединение с БД уже установлено, то сообщение об
-    // этом и запрос пользователю, нужно ли закрыть текущую базу данных
-    // и открыть новую, либо же оставить всё как есть
-    if (pProbaSelectPlugin->IsConnectedDB ())
-    {
-        // запрос пользователю: закрыть текущую БД и продолжить открытие новой или оставить всё как есть
-        QMessageBox msgBox;
-        QString     wrn;
-        wrn = "Внимание!\nСейчас открыта БД";
-        wrn = wrn + "\n\"" + pProbaSelectPlugin->GetDBFileName () + "\"";
-        msgBox.setText (wrn);
-//      msgBox.setInformativeText ("Ок - Закрыть её и открыть другую БД\nCancel - оставить открытой текущую БД");
-        msgBox.setInformativeText ("Закрыть её и открыть другую БД?");
-        msgBox.setStandardButtons (QMessageBox::Ok | QMessageBox::Cancel);
-        msgBox.setIcon            (QMessageBox::Question);
-        msgBox.setDefaultButton   (QMessageBox::Ok);
-        res = msgBox.exec(); // собственно выполнение запроса пользователю
-        if (res != QMessageBox::Ok) goto END;
-        pProbaSelectPlugin->DisconnectDB ();
-    }
-*/
+
     if (!pProbaSelectPlugin->IsConnectedDB ()) return;
 
     /* выбор файла открываемой базы данных */
-/*
-    {
-    // каталог по умолчанию для поиска открываемого файла
-    QString default_path_to_find_file = QDir::currentPath();
-    QSettings settings(QDir(qApp->applicationDirPath()).filePath("options.ini"));
-    if (settings.contains ("DataBaseFilePath"))
-    {
-        default_path_to_find_file = settings.value("DataBaseFilePath").toString();
-    }
-*/
-/*  filename = QFileDialog :: getOpenFileName (this, tr("Open Update-File for Database's Structure"),
-                                               QDir::currentPath(),
-//                                             default_path_to_find_file,
-                                               tr("sql-files (*.sql *.txt)"));
-    if (filename.isEmpty()) goto END;*/
-/*
-    // запоминаем каталог, в котором был открыт файл, как каталог по умолчанию для следующего открытия файла
-    QFileInfo file_info (filename);
-    default_path_to_find_file = file_info.absolutePath ();
-    settings.setValue ("DataBaseFilePath", default_path_to_find_file);
-    } // конец блока выбора файла
-*/
+
+
     {
         QMessageBox msgBox;
         QString     msgtxt;

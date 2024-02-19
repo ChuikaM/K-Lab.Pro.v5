@@ -38,48 +38,8 @@ class TRoundCU
 static QVector <double> SelectedCircles_Xcenter;
 static QVector <double> SelectedCircles_Radius ;
 
-#ifdef __DELETED_FRAGMENT__
-static double SquareDistance (double a, double b)
-{
-    int n;
-    n = SelectedCircles_Xcenter.size ();
-    if (SelectedCircles_Radius .size () < n) n = SelectedCircles_Radius .size ();
-
-    double delta2 = 0.0;
-
-    for (int i=0; i<n; i++)
-    {
-        double p, q;
-        double x, r, lr;
-        double delta;
-
-        x = SelectedCircles_Xcenter.at(i); /* координата центра окружности */
-        r = SelectedCircles_Radius .at(i); /* радиус окружности            */
-        p = a * x + b;                     /* высота аппроксимирующей прямой над центром окружности */
-        q = p / (sqrt(a*a + 1));           /* длина перпендикуляра от прямой до центра окружности   */
-//      q = sqrt (x*x - (x*x + p*p)/((1+a) * (1+a)));          /* длина перпендикуляра от прямой до центра окружности   */
-//      q = sqrt ( (p*p + x*x) / ((a + 1/a) * (a + 1/a)) );          /* длина перпендикуляра от прямой до центра окружности   */
-        lr = q;                            /* это и есть аппроксимированное значение радиуса        */
-        delta = r - lr;                    /* разница между реальным и аппроксимированным радиусами */
-
-        delta2 = delta2 + delta * delta;   /* сумма квадратов разниц */
-    }
-
-    return -delta2; /* возвращается минус сумма квадратов, так как нам надо найти её минимум, а используем для этого алгоритм максимизации */
-}
-
-static double CurrentCoefA;
-
-static double SquareDistanceWithCurrentA (double b)
-{
-    double a = CurrentCoefA;
-    return SquareDistance (a, b);
-}
-#endif /*__DELETED_FRAGMENT__*/
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
-
-
 
 /*==================================================================*/
 /*                методы класса DialogProcessPrs3CU                 */
@@ -338,9 +298,6 @@ void DialogProcessPrs3CU :: SetProbaDataModel (QAbstractItemModel *pModel)
     // первоначально очищаем таблицу данных
 //  ui->tableWidget->clear ();
     ui->tableWidget->setRowCount (0);
-
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
 
     // заполнение таблицы данными по образцам
     for (int i=0; i<Obrazcy.count(); i++)
@@ -633,23 +590,6 @@ BEGIN:
         fic_label->setText (used_flag_fic ? "YES" : " - ");
         fic_label->setPixmap (used_flag_fic ? QPixmap(":/PICS/Ok_2.png").scaled(QSize(25,25)) : QPixmap(":/PICS/void_02_m.png").scaled(QSize(25,25)));
 
-#ifdef __DELETED_FRAGMENT__
-        // проверка, используется ли данный образец при расчёте E
-        if (obrazec_idx == ProcessData.USED_EXP_ID_OLD_E_E50) used_flag_e = true;
-        // заполнение признака использования данного образца в расчёте E
-        ProcessDataForObrazcy[i].UsedFlagE   = used_flag_e;
-        // Отображения на чекбоксе признака использования в расчёте E
-        QWidget *e_item = ui->tableWidget->cellWidget (i, 2);
-        if (!e_item) continue;
-//      QCheckBox *e_checkbox = qobject_cast <QCheckBox*> (e_item->layout()->itemAt(0)->widget());
-//      if (!e_checkbox) continue;
-//      e_checkbox->setChecked (used_flag_e);
-        QLabel *e_label = qobject_cast <QLabel*> (e_item->layout()->itemAt(0)->widget());
-        if (!e_label) continue;
-        e_label->setText (used_flag_e ? "YES" : " - ");
-        e_label->setPixmap (used_flag_e ? QPixmap(":/PICS/Ok_2.png").scaled(QSize(25,25)) : QPixmap(":/PICS/void_02_m.png").scaled(QSize(25,25)));
-#endif /*__DELETED_FRAGMENT__*/
-
         if ((!used_flag_fic) && (!used_flag_e)) continue;
 
         if (used_flag_fic) count_fic ++;
@@ -669,43 +609,6 @@ BEGIN:
         tmp_result = GetPointsForExperiment (i, epsylon1, deviator, sigma1, max_epsylon1, max_deviator, max_sigma1, sigma3, first_act_point);
         if (!tmp_result) continue;
 */
-#ifdef __DELETED_FRAGMENT__
-        // рассчитываем данные для диаграммы Напряжение/Деформация и модуля деформации
-        if (used_flag_e)
-        {
-            do
-            {
-
-            if (ProcessData.Old_E50 <= 1.e-6) {/*used_flag_e = false;*/ break;} // если значение E недопустимо, то принимаем, что оно не было рассчитано
-            double k_e = ProcessData.Old_E50 * 1000.0; // коэфифциент E, пересчитанный из МПа в кПа
-/*
-            int n = sigma1.count (); if (epsylon1.count() < n) n = epsylon1.count ();
-            if ((first_act_point <0) || (first_act_point >= n)) break; // {used_flag_e = false;  break;}
-
-            for_gr_e_sigma1_min   = sigma1  .at (first_act_point);
-            for_gr_e_epsylon1_min = epsylon1.at (first_act_point);
-
-            for_gr_e_sigma1_max   = max_sigma1;
-            for_gr_e_epsylon1_max = (for_gr_e_sigma1_max - for_gr_e_sigma1_min) / k_e + for_gr_e_epsylon1_min;
-
-            for_gr_e_sigma1_50   = (for_gr_e_sigma1_max  + for_gr_e_sigma1_min) / 2.0;
-            for_gr_e_epsylon1_50 = (for_gr_e_sigma1_50   - for_gr_e_sigma1_min) / k_e + for_gr_e_epsylon1_min;
-*/
-            for_gr_e_sigma1_min   = ProcessDataForObrazcy.at(i).Sigma1CTC  ;
-            for_gr_e_epsylon1_min = ProcessDataForObrazcy.at(i).Epsylon1CTC;
-
-            for_gr_e_sigma1_max   = ProcessDataForObrazcy.at(i).Sigma1Max  ;
-            for_gr_e_epsylon1_max = (for_gr_e_sigma1_max - for_gr_e_sigma1_min) / k_e + for_gr_e_epsylon1_min;
-
-            for_gr_e_sigma1_50   = (for_gr_e_sigma1_max  + for_gr_e_sigma1_min) / 2.0;
-            for_gr_e_epsylon1_50 = (for_gr_e_sigma1_50   - for_gr_e_sigma1_min) / k_e + for_gr_e_epsylon1_min;
-
-
-            count_e = 1;
-            }
-            while (false);
-        }
-#endif /*__DELETED_FRAGMENT__*/
 
         // затем рассчитываем данные для кругов Кулона-Мора
         if (used_flag_fic)
@@ -729,14 +632,6 @@ BEGIN:
         }
 
         // создание графиков диаграмм
-#ifdef __DELETED_FRAGMENT__
-        if (used_flag_e)
-        {
-            gr_epsylon1_sigma1 = ui->pltSigmaEpsylon_0->addGraph ();
-//          gr_epsylon1_sigma1->setData (epsylon1, sigma1);
-            gr_epsylon1_sigma1->setData (ProcessDataForObrazcy.at(i).Epsylon1, ProcessDataForObrazcy.at(i).Sigma1);
-        }
-#endif /*__DELETED_FRAGMENT__*/
         if (used_flag_fic)
         {
 /*
@@ -930,73 +825,6 @@ BEGIN:
         // вывод значения в текстовом виде
 //      ui->lblFiAndC->setText ("?=" + QString::number(this->Fi)+" °,  c=" + QString::number(this->C)+" (кПа)");
     }
-
-#ifdef __DELETED_FRAGMENT__
-    /* отрисовка E и соответствующих построений на диаграмме */
-    /* Напряжение - Деформация                               */
-    if (count_e >= 1)
-    {
-        // нахождение координат для отрисовки секущей и вспомогательных линий на графике
-
-        // горизонтальная линия, показывающая максимальное значение sigma1
-        QVector <double> max_sigma1_x(2), max_sigma1_y(2);
-        max_sigma1_x[0] = ui->pltSigmaEpsylon_0->xAxis->range ().lower;
-        max_sigma1_x[1] = ui->pltSigmaEpsylon_0->xAxis->range ().upper / 1.5;
-        max_sigma1_y[0] = for_gr_e_sigma1_max;
-        max_sigma1_y[1] = max_sigma1_y[0];
-        if (GraphEMaxSigma1) ui->pltSigmaEpsylon_0->removeGraph (GraphEMaxSigma1);
-        GraphEMaxSigma1 = ui->pltSigmaEpsylon_0->addGraph ();
-        GraphEMaxSigma1->setData (max_sigma1_x, max_sigma1_y);
-        GraphEMaxSigma1->setPen (QColor(Qt::darkGray));
-
-        // горизонтальная линия, показывающая значение sigma1_50 (половину максимального)
-        QVector <double> sigma1_50_x(2), sigma1_50_y(2);
-        sigma1_50_x[0] = ui->pltSigmaEpsylon_0->xAxis->range ().lower;
-        sigma1_50_x[1] = for_gr_e_epsylon1_50;
-        sigma1_50_y[0] = for_gr_e_sigma1_50  ;
-        sigma1_50_y[1] = sigma1_50_y[0];
-        if (GraphESigma1_50) ui->pltSigmaEpsylon_0->removeGraph (GraphESigma1_50);
-        GraphESigma1_50 = ui->pltSigmaEpsylon_0->addGraph ();
-        GraphESigma1_50->setData (sigma1_50_x, sigma1_50_y);
-        GraphESigma1_50->setPen (QColor(Qt::darkGray));
-
-        // горизонтальная линия, показывающая минимальное значение sigma1
-        QVector <double> min_sigma1_x(2), min_sigma1_y(2);
-        min_sigma1_x[0] = ui->pltSigmaEpsylon_0->xAxis->range ().lower;
-        min_sigma1_x[1] = ui->pltSigmaEpsylon_0->xAxis->range ().upper / 1.5;
-        min_sigma1_y[0] = for_gr_e_sigma1_min;
-        min_sigma1_y[1] = min_sigma1_y[0];
-        if (GraphEMinSigma1) ui->pltSigmaEpsylon_0->removeGraph (GraphEMinSigma1);
-        GraphEMinSigma1 = ui->pltSigmaEpsylon_0->addGraph ();
-        GraphEMinSigma1->setData (min_sigma1_x, min_sigma1_y);
-        GraphEMinSigma1->setPen (QColor(Qt::darkGray));
-
-        // вертикальная линия от горизонтальной оси к точке sigma1_50
-        QVector <double> epsylon1_50_x(2), epsylon1_50_y(2);
-        epsylon1_50_x[0] = for_gr_e_epsylon1_50;
-        epsylon1_50_x[1] = epsylon1_50_x[0];
-        epsylon1_50_y[0] = for_gr_e_sigma1_50;
-        epsylon1_50_y[1] = ui->pltSigmaEpsylon_0->yAxis->range ().lower;
-        if (GraphEEpsylon1_50) ui->pltSigmaEpsylon_0->removeGraph (GraphEEpsylon1_50);
-        GraphEEpsylon1_50 = ui->pltSigmaEpsylon_0->addGraph ();
-        GraphEEpsylon1_50->setData (epsylon1_50_x, epsylon1_50_y);
-        GraphEEpsylon1_50->setPen (QColor(Qt::darkGray));
-
-        // секущая линия
-        QVector <double> secant_x(3), secant_y(3);
-        secant_x[0] = for_gr_e_epsylon1_min;
-        secant_x[1] = for_gr_e_epsylon1_50 ;    secant_x[2] = for_gr_e_epsylon1_max;
-        secant_y[0] = for_gr_e_sigma1_min;
-        secant_y[1] = for_gr_e_sigma1_50 ;    secant_y[2] = for_gr_e_sigma1_max;
-        if (GraphESecant   ) ui->pltSigmaEpsylon_0->removeGraph (GraphESecant   );
-        GraphESecant    = ui->pltSigmaEpsylon_0->addGraph ();
-        GraphESecant   ->setData (secant_x, secant_y);
-        GraphESecant   ->setPen (QColor(Qt::darkBlue));
-
-        ui->pltSigmaEpsylon_0->replot ();
-
-    }
-#endif /*__DELETED_FRAGMENT__*/
 
     // отрисовка аппроксимирующей прямой на диаграмме Кулона-Мора, используемой для отчёта
 //  if (count_fic >= 2)
@@ -1234,16 +1062,6 @@ BEGIN:
         // здесь, что не потребовало бы таких затрат памяти и времени. Но пока расчёт все же
         // вынесен в отдельный метод. Представляется, что при этом структура программы будет
         // более понятной.
-#ifdef __DELETED_FRAGMENT__
-        TGraphForCalcE gr_for_calc_e;
-        gr_for_calc_e.ObrazecIdxInList = i;
-//      gr_for_calc_e.pGraph = gr_epsylon1_deviator_2;
-        gr_for_calc_e.pGraph = gr_epsylon1_sigma1;
-//      gr_for_calc_e.Sigma1Max = max_sigma1;
-//      SaveGraphForCalcE (gr_for_calc_e, epsylon1, deviator, sigma1); // вот собственно сохранение точек эксперимента
-//      gr_for_calc_e.FirstActPoint = first_act_point;
-        GparhsForCalcE.append (gr_for_calc_e);
-#endif /*__DELETED_FRAGMENT__*/
 
     } // конец цикла по всем экспериментам
 /*
@@ -1824,47 +1642,6 @@ void DialogProcessPrs3CU :: on_btnCalcFicOk_clicked ()
 
 void DialogProcessPrs3CU :: on_btnCalcEOk_clicked ()
 {
-#ifdef __DELETED_FRAGMENT__
-    // первоначальный сброс в структуре расчёта всех данных,
-    // касающихся E
-/*
-    ProcessData.E50 = 0.0;
-    ProcessData.Calculated_E50 = false;
-*/
-//  TVoidValueWork :: SetNoValue (ProcessData.Fi );
-//  TVoidValueWork :: SetNoValue (ProcessData.C  );
-    TVoidValueWork :: SetNoValue (ProcessData.Old_E50);
-    ProcessData.USED_EXP_ID_OLD_E_E50 = -1;
-
-    // внесение значений Fi, C в структуру расчёта
-    ProcessData.Old_E50 = NewCalcVal_E50;
-/*
-    ProcessData.Calculated_E50 = true ;
-*/
-    // проход по всем образцам и по тому из них, который
-    // выделен и выбран на графике, внесение данных в структуру расчёта
-    if ((SelectedGraphForCalcE >= 0) && (SelectedGraphForCalcE < GparhsForCalcE.count()))
-    {
-        int i = GparhsForCalcE[SelectedGraphForCalcE].ObrazecIdxInList;
-        if ((i >= 0) && (i < Obrazcy.count()))
-        {
-            int obr_idx = Obrazcy[i].ID;
-            ProcessData.USED_EXP_ID_OLD_E_E50 = obr_idx;
-        }
-    }
-
-    // сброс выделения образцов в таблице
-    for (int i=0; i<Obrazcy.count(); i++)
-    {
-        QTableWidgetItem *p_item = ui->tableWidget->item (i, 3);
-        ui->tableWidget->setItemSelected (p_item, false);
-    }
-
-    // переход в режим отображения рассчитанных значений
-    // и перерисовка
-    SetCalcModeNone ();
-    SlotShowProcessedData ();
-#endif /*__DELETED_FRAGMENT__*/
 }
 
 void DialogProcessPrs3CU :: on_btnCalcFicCancel_clicked ()
@@ -2183,161 +1960,6 @@ void DialogProcessPrs3CU :: SlotOnTableClicked (int Row, int Column)
 /*------------------------------------------------------------------*/
 bool DialogProcessPrs3CU :: CalcFiAndC ()
 {
-#ifdef __DELETED_FRAGMENT__
-    // Ищется аппроксимирующая прямая, наиболее близкая к касательным
-    // кругов Кулона-Мора всех выбранных экспериментов. Прямая ищется
-    // в виде y = A * x + B. Далее коэффициенты A и B будут пересчитаны
-    // в значения Fi и C.
-    // Принцип проведения аппроксимирующей прямой:
-    // 0 - Задаётся максимальный и минимальный возможные углы наклона
-    //     прямой (коэффициенты A). Выбирается текущий рассматриваемый
-    //     диапазон углов, его границами становятся максимальный и
-    //     минималный возможные углы. Ширина диапазона равна разнице
-    //     между максимальным и минимальным углами.
-    // 1 - Текущий рассматриваемый диапазон разбивается на n интерва-
-    //     лов.
-    // 2 - Для каждого интервала берётся его угол и ищется наилучшее
-    //     смещение (коэффициент B). Наилучшее, это такое, при котором
-    //     сумма квадратов расстояний от кругов до прямой с заданным
-    //     углом минимальна.
-    // 3 - Находим тот угол, при котором результат оказался самым
-    //     наилучшим.
-    // 4 - Если ширина текущего рассматриваемого диапазона достаточно
-    //     мала, то коэффициентом A искомой прямой считаем найденный
-    //     наилучший угол, а коэффициентом B - то смещение, которое
-    //     соответствует наилучшему результату. Конец поиска.
-    //     Если же диапазон углов недостаточно мал, то поиск продол-
-    //     жается.
-    // 5 - Уменьшаем ширину текущего диапазона углов и выбираем его
-    //     новые границы. Для этого берём найденный наилучший угол
-    //     и откладываем от него в обе стороны по половине новой
-    //     ширины диапазона. После чего повторяем все действия начиная
-    //     с пункта 1.
-
-
-    // экземпляр класса для мат. методов, будет использоваться для поиска
-    // наилучших значений коэф-та B при фиксированных A
-    TMathMethods m;
-    // поиск границ возможных значений коэф-та B. Учитывая специфику
-    // диаграммы Кулона-Мора, можно принять, что максимально возможное
-    // смещение (коэффициент B) будет равно максимальному радиусу
-    // из выбранных кругов. Минимальное возможное смещение должно
-    // быть 0 по физическому смыслу, но, учитывая, что экспериментальные
-    // данные могут иметь различные отклонения, принимаем минимально
-    // возможное смещение равным максимально возможному, но с минусом
-    double b_max = 0.0;
-    for (int i=0; i<SelectedCircles_Radius.count(); i++) {if (SelectedCircles_Radius[i] > b_max) b_max = SelectedCircles_Radius[i];}
-    m.SetRangeX ((-b_max), b_max);
-    // установка функции, которая будет максимизироваться
-    m.SetFuncY (SquareDistanceWithCurrentA);
-
-
-    // 0 - Задаётся максимальный и минимальный возможные углы наклона
-    //     прямой (коэффициенты A). Выбирается текущий рассматриваемый
-    //     диапазон углов, его границами становятся максимальный и
-    //     минималный возможные углы. Ширина диапазона равна разнице
-    //     между максимальным и минимальным углами.
-    double a_max = 20.0; // соответствует наклону > 88 градусов
-    double a_min = 0.03; // соответствует наклону <  2 градусов
-
-    double a0 = a_min;
-    double ak = a_max;
-
-    bool exit_flag = false;
-    while (!exit_flag)
-    {
-//      qDebug () << "---------- 1 -------------";
-
-        double diap_a = ak - a0;
-
-//      qDebug () << "---------- 2 -------------";
-        // 1 - Текущий рассматриваемый диапазон разбивается на n интерва-
-        //     лов.
-        int    n = 20;
-        double delta_a = diap_a / n;
-
-//      qDebug () << "---------- 3 -------------";
-        // 2 - Для каждого интервала берётся его угол и ищется наилучшее
-        //     смещение (коэффициент B). Наилучшее, это такое, при котором
-        //     сумма квадратов расстояний от кругов до прямой с заданным
-        //     углом минимальна.
-        double a_array   [n+5];  // выделяется n+5 элементов, чтобы точно хватило
-        double b_array   [n+5];  // выделяется n+5 элементов, чтобы точно хватило
-        double res_array [n+5];  // выделяется n+5 элементов, чтобы точно хватило
-        for (int i=0; i<(n+5); i++) {a_array[i] = -1.0; b_array[i] = -1.0; res_array[i] = -1e8;}
-//      qDebug () << "---------- 4 -------------";
-
-        int j = 0;
-        double a_curr = a0;
-
-//      qDebug () << "---------- 5 -------------";
-        while (a_curr <= ak)
-        {
-            CurrentCoefA = a_curr;
-            m.MaxYByX (b_array[j], res_array[j]);
-//          qDebug () << "---------- 6 ------------- j=" << j << ", a_curr = " << a_curr << ", b = " << b_array[j] << ", res = " << res_array [j];
-            a_array [j] = a_curr;
-
-//          qDebug () << "---------- 7 -------------";
-            if (a_curr == ak) break;
-            a_curr = a_curr + delta_a;
-            if (a_curr > ak) a_curr = ak;
-            j ++ ;
-
-            if (j >= (n+5)) break;
-        }
-//      qDebug () << "---------- 8 -------------";
-
-        // 3 - Находим тот угол, при котором результат оказался самым
-        //     наилучшим.
-        double   a_best = a_array   [0];
-        double res_best = res_array [0];
-        int      i_best =            0;
-        for (int i = 1; i<j; i++)
-        {
-            if (res_array[i] > res_best)
-            {
-                a_best   = a_array   [i];
-                res_best = res_array [i];
-                i_best   =            i;
-            }
-        }
-//      qDebug () << "---------- 9 -------------";
-        NewCalcVal_FiCApproxA = a_best;
-        NewCalcVal_FiCApproxB = b_array [i_best];
-//      NewCalcVal_FiCApproxB = b_array [i_best] * 1000.0; // пересчёт из МПа в кило
-//      qDebug () << "---------- 10 -------------";
-
-        // 4 - Если ширина текущего рассматриваемого диапазона достаточно
-        //     мала, то коэффициентом A искомой прямой считаем найденный
-        //     наилучший угол, а коэффициентом B - то смещение, которое
-        //     соответствует наилучшему результату. Конец поиска.
-        //     Если же диапазон углов недостаточно мал, то поиск продол-
-        //     жается.
-        if (diap_a < 1.0e-4) break;
-//      qDebug () << "---------- 11 -------------";
-
-        // 5 - Уменьшаем ширину текущего диапазона углов и выбираем его
-        //     новые границы. Для этого берём найденный наилучший угол
-        //     и откладываем от него в обе стороны по половине новой
-        //     ширины диапазона. После чего повторяем все действия начиная
-        //     с пункта 1.
-        diap_a = diap_a / 1.5;
-        a0 = a_best - diap_a / 2.0;
-        ak = a_best + diap_a / 2.0;
-        if (ak > a_max) {ak = a_max; a0 = ak - diap_a;}
-        if (a0 < a_min) {a0 = a_min; ak = a0 + diap_a;}
-        if (ak > a_max) {ak = a_max;}
-        if (a0 < a_min) {a0 = a_min;}
-//      qDebug () << "---------- 12 -------------";
-    }
-
-    // пересчёт коэффициентов A и B в значения Fi и C
-//  Fi = atan (FiCApproxA) * 57.29578;
-//  C  = FiCApproxB                  ;
-    NewCalcVal_Fi = atan (NewCalcVal_FiCApproxA) * 57.29578;
-    NewCalcVal_C  = NewCalcVal_FiCApproxB                  ;
-#endif /*__DELETED_FRAGMENT__*/
     double b_max = 0.0;
     for (int i=0; i<SelectedCircles_Radius.count(); i++) {if (SelectedCircles_Radius[i] > b_max) b_max = SelectedCircles_Radius[i];}
     NewCalcVal_FiCApproxA = 0.0;
@@ -2376,37 +1998,11 @@ void DialogProcessPrs3CU :: SaveGraphForCalcE (TGraphForCalcE &Graph, QVector <d
 /*------------------------------------------------------------------*/
 void DialogProcessPrs3CU :: SlotPlotCalcEMouseClick (QMouseEvent *Event)
 {
-#ifdef __DELETED_FRAGMENT__
-    // Event
-    QList <QCPGraph *> sel_graphs = ui->pltSigmaEpsylon_2->selectedGraphs ();
-//  qDebug () << "Mouse Event * * * * * * * *, selected graphs count = " << sel_graphs.count ();
-
-    Q_UNUSED (Event)
-#endif /*__DELETED_FRAGMENT__*/
 }
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
 void DialogProcessPrs3CU :: SlotPlotCalcESelectChanged ()
 {
-#ifdef __DELETED_FRAGMENT__
-    QList <QCPGraph *> sel_graphs = ui->pltSigmaEpsylon_2->selectedGraphs ();
-    int sel_count = sel_graphs.count ();
-//  qDebug () << "Mouse Event * * * * * * * *, selected graphs count = " << sel_count;
-
-    // поиск номера выделенного графика
-    SelectedGraphForCalcE = -1;
-    if (sel_count > 0)
-    {
-        for (int i=0; i<GparhsForCalcE.count(); i++)
-        {
-            if (GparhsForCalcE[i].pGraph == sel_graphs[0]) {SelectedGraphForCalcE = i; break;}
-        }
-    }
-
-    // перерисовка графиков
-//  SlotRepaintAndRecalc ();
-    CalcE50 ();
-#endif /*__DELETED_FRAGMENT__*/
 }
 /*------------------------------------------------------------------*/
 /*   расчёт значения E и координат 1-ой и 2-ой точек секущей линии  */
@@ -2414,217 +2010,6 @@ void DialogProcessPrs3CU :: SlotPlotCalcESelectChanged ()
 bool DialogProcessPrs3CU :: CalcE50 ()
 {
     bool result = false;
-#ifdef __DELETED_FRAGMENT__
-
-    NewCalcVal_E50 = -1.0;
-    if (GraphCalcEMaxSigma1  ) ui->pltSigmaEpsylon_2->removeGraph (GraphCalcEMaxSigma1  );
-    if (GraphCalcESigma1_50  ) ui->pltSigmaEpsylon_2->removeGraph (GraphCalcESigma1_50  );
-    if (GraphCalcEMinSigma1  ) ui->pltSigmaEpsylon_2->removeGraph (GraphCalcEMinSigma1  );
-    if (GraphCalcEEpsylon1_50) ui->pltSigmaEpsylon_2->removeGraph (GraphCalcEEpsylon1_50);
-    if (GraphCalcESecant     ) ui->pltSigmaEpsylon_2->removeGraph (GraphCalcESecant     );
-    GraphCalcEMaxSigma1   = 0;
-    GraphCalcESigma1_50   = 0;
-    GraphCalcEMinSigma1   = 0;
-    GraphCalcEEpsylon1_50 = 0;
-    GraphCalcESecant      = 0;
-
-    if ((SelectedGraphForCalcE < 0) || (SelectedGraphForCalcE >= GparhsForCalcE.count()))
-    {
-        return false;
-    }
-/*
-    if      (SecLine_p1_ValType == p1valtypeZEROPOINT ) {SecLine_p1_x = 0.0; SecLine_p1_y = 0.0;}
-    else if (SecLine_p1_ValType == p1valtypeFIRSTPOINT) {SecLine_p1_x = SelGraph_epsilon1[0]; SecLine_p1_y = SelGraph_deviator[0];}
-
-    if      (SecLine_p2_ValType == p2valtypeSIGMA50POINT ) {SecLine_p2_x = SelGraph_epsilon1_50; SecLine_p2_y = SelGraph_deviator_50;}
-    else if (SecLine_p2_ValType == p2valtypeSIGMA50FROMP1)
-    {
-        SecLine_p2_y   = SecLine_p1_y + (SelGraph_max_deviator - SecLine_p1_y) / 2.0;
-        SecLine_p2_x = TMathMethods::FindInVectorsYByX (SelGraph_deviator, SelGraph_epsilon1, SecLine_p2_y);
-    }
-
-    ui->lblSecLineP1X->setText (QString::number(SecLine_p1_x));
-    ui->lblSecLineP1Y->setText (QString::number(SecLine_p1_y));
-    ui->lblSecLineP2X->setText (QString::number(SecLine_p2_x));
-    ui->lblSecLineP2Y->setText (QString::number(SecLine_p2_y));
-
-    // расчёт модуля деформации
-    if ((SecLine_p2_x - SecLine_p1_x) > 1.0e-8)
-    {
-        this->E50 = (SecLine_p2_y - SecLine_p1_y) / (SecLine_p2_x - SecLine_p1_x);
-    }
-    else
-    {
-        this->E50 = 0.0;
-    }
-    ui->lblE->setText (QString::number(this->E50));
-
-    // установка значения Ϭ50
-    if      (SecLine_p2_ValType == p2valtypeSIGMA50FROMP1) {this->Sigma50 = SecLine_p2_y        ;}
-    else                                                   {this->Sigma50 = SelGraph_deviator_50;}
-*/
-    int sel_idx = GparhsForCalcE[SelectedGraphForCalcE].ObrazecIdxInList;
-    if (sel_idx <  0                            ) return false;
-    if (sel_idx >= ProcessDataForObrazcy.count()) return false;
-
-    int n = ProcessDataForObrazcy[sel_idx].Epsylon1.count ();
-    if (ProcessDataForObrazcy[sel_idx].Sigma1.count () < n) n = ProcessDataForObrazcy[sel_idx].Sigma1.count ();
-
-    ESecLine_X1 = 0.0;
-    ESecLine_Y1 = 0.0;
-
-    // поиск 1-ой точки, относящейся к основной фазе эксперимента
-    int first_act_point = ProcessDataForObrazcy[sel_idx].FirstCTCPoint;
-    if ((first_act_point >= 0) && (first_act_point < n))
-    {
-        ESecLine_X1 = ProcessDataForObrazcy[sel_idx].Epsylon1.at (first_act_point);
-        ESecLine_Y1 = ProcessDataForObrazcy[sel_idx].Sigma1  .at (first_act_point);
-    }
-
-    // поиск максимального значения sigma1
-    double max_sigma1 = ProcessDataForObrazcy[sel_idx].Sigma1Max;
-
-    // нахождение величины половины максимального значения sigma1
-    double sigma1_50 = ProcessDataForObrazcy[sel_idx].Sigma1_50;
-
-    // поиск минимального значения sigma1
-    double min_sigma1 = ESecLine_Y1;
-
-    // нахождение epsylon1, соответствующего половине максимальной sigma1
-    double epsylon1_50 = TMathMethods::FindInVectorsYByX (
-//                                                        GparhsForCalcE[SelectedGraphForCalcE].Deviator,
-//                                                        ProcessDataForObrazcy[sel_idx].Deviator,
-                                                          ProcessDataForObrazcy[sel_idx].Sigma1  ,
-                                                          ProcessDataForObrazcy[sel_idx].Epsylon1,
-                                                          sigma1_50);
-
-    // подсчёт значения E50
-    if ((epsylon1_50 - ESecLine_X1) > 1.0e-8)
-    {
-//      this->E50 = (sigma1_50 - ESecLine_Y1) / (epsylon1_50 - ESecLine_X1) / 1000.0; // значение переводится из кПа в МПа
-        NewCalcVal_E50 = (sigma1_50 - ESecLine_Y1) / (epsylon1_50 - ESecLine_X1) / 1000.0; // значение переводится из кПа в МПа
-        result = true;
-    }
-    else
-    {
-//      E50 = -1.0;
-        NewCalcVal_E50 = -1.0;
-        result = false;
-    }
-
-    ESecLine_X2 = epsylon1_50;
-    ESecLine_Y2 = sigma1_50  ;
-
-    // нахождение координат для отрисовки секущей и вспомогательных линий на графике
-
-    // горизонтальная линия, показывающая максимальное значение sigma1
-    QVector <double> max_sigma1_x(2), max_sigma1_y(2);
-    max_sigma1_x[0] = ui->pltSigmaEpsylon_2->xAxis->range ().lower;
-    max_sigma1_x[1] = ui->pltSigmaEpsylon_2->xAxis->range ().upper / 1.5;
-    max_sigma1_y[0] = max_sigma1;
-    max_sigma1_y[1] = max_sigma1_y[0];
-    if (GraphCalcEMaxSigma1) ui->pltSigmaEpsylon_2->removeGraph (GraphCalcEMaxSigma1);
-    GraphCalcEMaxSigma1 = ui->pltSigmaEpsylon_2->addGraph ();
-    GraphCalcEMaxSigma1->setData (max_sigma1_x, max_sigma1_y);
-    GraphCalcEMaxSigma1->setPen (QColor(Qt::darkGray));
-
-    // горизонтальная линия, показывающая значение sigma1_50 (половину максимального)
-    QVector <double> sigma1_50_x(2), sigma1_50_y(2);
-    if (result)
-    {
-        sigma1_50_x[0] = ui->pltSigmaEpsylon_2->xAxis->range ().lower;
-        sigma1_50_x[1] = epsylon1_50;
-        sigma1_50_y[0] = sigma1_50;
-        sigma1_50_y[1] = sigma1_50_y[0];
-    }
-    else
-    {
-        sigma1_50_x[0] = 0.0;
-        sigma1_50_x[1] = 0.0;
-        sigma1_50_y[0] = 0.0;
-        sigma1_50_y[1] = 0.0;
-    }
-    if (GraphCalcESigma1_50) ui->pltSigmaEpsylon_2->removeGraph (GraphCalcESigma1_50);
-    GraphCalcESigma1_50 = ui->pltSigmaEpsylon_2->addGraph ();
-    GraphCalcESigma1_50->setData (sigma1_50_x, sigma1_50_y);
-    GraphCalcESigma1_50->setPen (QColor(Qt::darkGray));
-
-    // горизонтальная линия, показывающая минимальное значение sigma1
-    QVector <double> min_sigma1_x(2), min_sigma1_y(2);
-    if (result)
-    {
-        min_sigma1_x[0] = ui->pltSigmaEpsylon_2->xAxis->range ().lower;
-        min_sigma1_x[1] = epsylon1_50;
-        min_sigma1_y[0] = min_sigma1;
-        min_sigma1_y[1] = min_sigma1_y[0];
-    }
-    else
-    {
-        min_sigma1_x[0] = 0.0;
-        min_sigma1_x[1] = 0.0;
-        min_sigma1_y[0] = 0.0;
-        min_sigma1_y[1] = 0.0;
-    }
-    if (GraphCalcEMinSigma1) ui->pltSigmaEpsylon_2->removeGraph (GraphCalcEMinSigma1);
-    GraphCalcEMinSigma1 = ui->pltSigmaEpsylon_2->addGraph ();
-    GraphCalcEMinSigma1->setData (min_sigma1_x, min_sigma1_y);
-    GraphCalcEMinSigma1->setPen (QColor(Qt::darkGray));
-
-    // вертикальная линия от горизонтальной оси к точке sigma1_50
-    QVector <double> epsylon1_50_x(2), epsylon1_50_y(2);
-    if (result)
-    {
-        epsylon1_50_x[0] = epsylon1_50;
-        epsylon1_50_x[1] = epsylon1_50;
-        epsylon1_50_y[0] = sigma1_50;
-        epsylon1_50_y[1] = ui->pltSigmaEpsylon_2->yAxis->range ().lower;
-    }
-    else
-    {
-        epsylon1_50_x[0] = 0.0;
-        epsylon1_50_x[1] = 0.0;
-        epsylon1_50_y[0] = 0.0;
-        epsylon1_50_y[1] = 0.0;
-    }
-    if (GraphCalcEEpsylon1_50) ui->pltSigmaEpsylon_2->removeGraph (GraphCalcEEpsylon1_50);
-    GraphCalcEEpsylon1_50 = ui->pltSigmaEpsylon_2->addGraph ();
-    GraphCalcEEpsylon1_50->setData (epsylon1_50_x, epsylon1_50_y);
-    GraphCalcEEpsylon1_50->setPen (QColor(Qt::darkGray));
-
-    QVector <double> secant_x(3), secant_y(3);
-    if (result)
-    {
-        secant_x[0] = ESecLine_X1;
-        secant_x[1] = ESecLine_X2;    secant_x[2] = ESecLine_X2 + (ESecLine_X2 - ESecLine_X1);
-        secant_y[0] = ESecLine_Y1;
-        secant_y[1] = ESecLine_Y2;    secant_y[2] = max_sigma1;
-    }
-    else
-    {
-        secant_x[0] = 0.0;
-        secant_x[1] = 0.0;
-        secant_y[0] = 0.0;
-        secant_y[1] = 0.0;
-    }
-    if (GraphCalcESecant   ) ui->pltSigmaEpsylon_2->removeGraph (GraphCalcESecant   );
-    GraphCalcESecant    = ui->pltSigmaEpsylon_2->addGraph ();
-    GraphCalcESecant   ->setData (secant_x, secant_y);
-    GraphCalcESecant   ->setPen (QColor(Qt::darkBlue));
-
-    ui->pltSigmaEpsylon_2->replot ();
-
-    // вывод значения в текстовом виде
-    if (result)
-    {
-//      ui->lblE50->setText (QString("E 50 = ") + QString::number(this->E50) + QString(" (МПа)"));
-        ui->lblE50->setText (QString("E 50 = ") + QString::number(NewCalcVal_E50) + QString(" (МПа)"));
-    }
-    else
-    {
-        ui->lblE50->setText ("E 50 = ??? (МПа)");
-    }
-
-#endif /*__DELETED_FRAGMENT__*/
     return result;
 }
 

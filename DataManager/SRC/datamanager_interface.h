@@ -243,15 +243,6 @@ public:
     /* @return               - true если запись считана из базы данных, */
     /*                         false в противоположном случае.          */
     /*------------------------------------------------------------------*/
-/*
-    virtual bool DBGetRecObject             (TDBTableRecordObject             *p_data) = 0;
-    virtual bool DBGetRecSkvazhina          (TDBTableRecordSkvazhina          *p_data) = 0;
-    virtual bool DBGetRecProba              (TDBTableRecordProba              *p_data) = 0;
-    virtual bool DBGetRecObrazec            (TDBTableRecordObrazec            *p_data) = 0;
-*/
-#ifdef __DELETED_FRAGMENT__
-    virtual bool DBGetRecExperimentMetaData (TDBTableRecordExperimentMetaData *p_data) = 0;
-#endif /*__DELETED_FRAGMENT__*/
 
     virtual bool DBGetRecObject             (TBaseRecordObject   *p_data) = 0;
     virtual bool DBGetRecBorehole           (TBaseRecordBorehole *p_data) = 0;
@@ -273,15 +264,6 @@ public:
     /* @return               - true если запись в базе данных изменена, */
     /*                         false в противоположном случае.          */
     /*------------------------------------------------------------------*/
-/*
-    virtual bool DBUpdRecObject             (TDBTableRecordObject             *p_data) = 0;
-    virtual bool DBUpdRecSkvazhina          (TDBTableRecordSkvazhina          *p_data) = 0;
-    virtual bool DBUpdRecProba              (TDBTableRecordProba              *p_data) = 0;
-    virtual bool DBUpdRecObrazec            (TDBTableRecordObrazec            *p_data) = 0;
-*/
-#ifdef __DELETED_FRAGMENT__
-    virtual bool DBUpdRecExperimentMetaData (TDBTableRecordExperimentMetaData *p_data) = 0;
-#endif /*__DELETED_FRAGMENT__*/
 
     virtual bool DBUpdRecObject             (TBaseRecordObject   *p_data) = 0;
     virtual bool DBUpdRecBorehole           (TBaseRecordBorehole *p_data) = 0;
@@ -298,15 +280,6 @@ public:
     /* @return               - true если запись удалена из базы данных, */
     /*                         false в противоположном случае.          */
     /*------------------------------------------------------------------*/
-/*
-    virtual bool DBDelRecObject             (TDBTableRecordObject             *p_data) = 0;
-    virtual bool DBDelRecSkvazhina          (TDBTableRecordSkvazhina          *p_data) = 0;
-    virtual bool DBDelRecProba              (TDBTableRecordProba              *p_data) = 0;
-    virtual bool DBDelRecObrazec            (TDBTableRecordObrazec            *p_data) = 0;
-*/
-#ifdef __DELETED_FRAGMENT__
-    virtual bool DBDelRecExperimentMetaData (TDBTableRecordExperimentMetaData *p_data) = 0;
-#endif /*__DELETED_FRAGMENT__*/
 
     virtual bool DBDelRecObject             (TBaseRecordObject   *p_data) = 0;
     virtual bool DBDelRecBorehole           (TBaseRecordBorehole *p_data) = 0;
@@ -333,14 +306,6 @@ public:
     /* @return               - true если запись добавлена в базу        */
     /*                         данных, false в противоположном случае.  */
     /*------------------------------------------------------------------*/
-/*
-    virtual bool DBAddRecObject             (TDBTableRecordObject             *p_data) = 0;
-    virtual bool DBAddRecSkvazhina          (TDBTableRecordSkvazhina          *p_data) = 0;
-    virtual bool DBAddRecProba              (TDBTableRecordProba              *p_data) = 0;
-    virtual bool DBAddRecObrazec            (TDBTableRecordObrazec            *p_data) = 0;
-*/
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
 
     virtual bool DBAddRecObject             (TBaseRecordObject   *p_data) = 0;
     virtual bool DBAddRecBorehole           (TBaseRecordBorehole *p_data) = 0;
@@ -424,17 +389,6 @@ public:
     /// \param Idx - индекс в древовидной модели добавленной записи
     /// \return true если запись произведена, false в противном случае
     virtual bool AddWithDialogObrazec (QModelIndex ParentIdx, QModelIndex &Idx) = 0;
-#ifdef __DELETED_FRAGMENT__
-    /// \brief AddWithDialogExperimentMetaData -
-    ///        добавление нового описателя эксперимента с выдачей диалога
-    ///        редактирования его записи. Если в диалоге пользователь
-    ///        выберет отмену, то запись добавляться не будет.
-    /// \param ParentIdx - индекс в древовидной модели пробы, к
-    ///        которой относится эксперимент
-    /// \param Idx - индекс в древовидной модели добавленной записи
-    /// \return true если запись произведена, false в противном случае
-    virtual bool AddWithDialogExperimentMetaData (QModelIndex ParentIdx, QModelIndex &Idx) = 0;
-#endif /*__DELETED_FRAGMENT__*/
 
     /// \brief ImportDataOfExperiment_Prs3_Liga -
     ///        бездиалоговый импорт данных эксперимента трёхосного сжатия.
@@ -478,16 +432,6 @@ public:
     /// \return true если удаление произведено успешно,
     ///         false в противном случае
     virtual bool DelWithDialogObrazec (QModelIndex Idx) = 0;
-#ifdef __DELETED_FRAGMENT__
-    /// \brief DelWithDialogExperimentMetaData -
-    ///        удаление описания эксперимента с выдачей запроса на
-    ///        подтверждение.
-    /// \param Idx - индекс в древовидной модели удаляемой записи
-    /// \return true если удаление произведено успешно,
-    ///         false в противном случае
-    virtual bool DelWithDialogExperimentMetaData (QModelIndex Idx) = 0;
-#endif /*__DELETED_FRAGMENT__*/
-
     /// \brief EditWithDialogObject -
     ///        редактирование данных объекта с выдачей соответ-
     ///        ствующего диалога.
@@ -516,16 +460,6 @@ public:
     /// \return true если редактирование произведено успешно,
     ///         false в противном случае
     virtual bool EditWithDialogObrazec (QModelIndex Idx) = 0;
-#ifdef __DELETED_FRAGMENT__
-    /// \brief EditWithDialogExperimentMetaData -
-    ///        редактирование описателя эксперимента с выдачей соответ-
-    ///        ствующего диалога.
-    /// \param Idx - индекс в древовидной модели редактируемой записи
-    /// \return true если редактирование произведено успешно,
-    ///         false в противном случае
-    virtual bool EditWithDialogExperimentMetaData (QModelIndex Idx) = 0;
-#endif /*__DELETED_FRAGMENT__*/
-
     /// \brief ViewWithDialogObject -
     ///        просмотр данных объекта в виде отдельного диалога.
     /// \param Idx - индекс в древовидной модели просматриваемой
@@ -554,25 +488,6 @@ public:
     /// \return true если просмотр произведен успешно,
     ///         false в противном случае
     virtual bool ViewWithDialogObrazec (QModelIndex Idx) = 0;
-#ifdef __DELETED_FRAGMENT__
-    /// \brief ViewWithDialogExperimentMetaData -
-    ///        просмотр описателя образца в виде отдельного диалога.
-    /// \param Idx - индекс в древовидной модели просматриваемой
-    ///        записи
-    /// \return true если просмотр произведен успешно,
-    ///         false в противном случае
-    virtual bool ViewWithDialogExperimentMetaData (QModelIndex Idx) = 0;
-#endif /*__DELETED_FRAGMENT__*/
-
-    /// @}
-
-    /*------------------------------------------------------------------*/
-#ifdef __DELETED_FRAGMENT__
-    /// @name методы работы с отдельной моделью данных описателей экспериментов
-    /// @{
-    virtual QSqlTableModel *GetExperimentMetaDataModel () = 0;
-    /// @}
-#endif /*__DELETED_FRAGMENT__*/
 
     /*------------------------------------------------------------------*/
     /// @name методы работы с отдельной моделью данных "пробы (монолиты)
@@ -628,9 +543,6 @@ public:
     virtual bool NewVoidRecordProba     (QModelIndex ParentNodeIndex, TDBTableRecordProba     &Data) = 0;
     virtual bool NewVoidRecordObrazec   (QModelIndex ParentNodeIndex, TDBTableRecordObrazec   &Data) = 0;
 */
-#ifdef __DELETED_FRAGMENT__
-    virtual bool NewVoidRecordExperimentMetaData (QModelIndex ParentNodeIndex, TDBTableRecordExperimentMetaData &Data) = 0;
-#endif /*__DELETED_FRAGMENT__*/
 
     virtual bool NewVoidRecordObject   (                             TBaseRecordObject   &Data) = 0;
     virtual bool NewVoidRecordBorehole (QModelIndex ParentNodeIndex, TBaseRecordBorehole &Data) = 0;
@@ -666,10 +578,6 @@ public:
     virtual void      WidgetTreeButtonsSetType02     (QWidget *pTreeButtons) = 0;
 
     virtual void      WidgetsSendRepaintSignal () = 0;
-
-#ifdef __DELETED_FRAGMENT__
-    virtual QWidget * MakeWidgetDataEnter   (QWidget *pParent, QModelIndex SelectedElement) = 0;
-#endif /*__DELETED_FRAGMENT__*/
 
     virtual QModelIndex TreeViewSelectedElementIndex (QWidget *pWidgetWithTreeView) = 0;
     virtual void        TreeViewSelectElementByIndex (QWidget *pWidgetWithTreeView, QModelIndex TreeModelIndex) = 0;

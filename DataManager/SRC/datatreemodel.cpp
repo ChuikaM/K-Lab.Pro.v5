@@ -24,7 +24,6 @@ TDataBaseTreeNode :: TDataBaseTreeNode (int argID, TDataBaseTreeNodeType argType
 
     pChildNodes.clear ();
 
-//  Data  = QVariant ();
     Data = QString ("");
 }
 
@@ -51,13 +50,6 @@ QVariant TDataBaseTreeNode :: GetValByCol (int ColIdx)
 
     if (Type == trndtypeROOT)
     {
-/*
-        if      (ColIdx == 0) return QVariant ();
-        else if (ColIdx == 1) return this->ID;
-        else if (ColIdx == 2) return this->Type;
-        else if (ColIdx == 3) {return Data;}
-        else                  return QVariant (); // пустой результат для других столбцов
-*/
         if      (ColIdx == 0) return this->ID;
         else if (ColIdx == 1) return QVariant ();
         else if (ColIdx == 2) return this->Type;
@@ -73,19 +65,6 @@ QVariant TDataBaseTreeNode :: GetValByCol (int ColIdx)
         else if (ColIdx == 2) return this->Type;
         else if (ColIdx == 3) {return Data;}
         else                  return QVariant (); // пустой результат для других столбцов
-/*
-        if      (ColIdx == 0) return this->ID;
-        else if (ColIdx == 1) return rec.NAME + "    " + rec.DESCRIPTION;
-        else if (ColIdx == 2) return this->Type;
-        else if (ColIdx == 3) {return Data;}
-        else                  return QVariant (); // пустой результат для других столбцов
-
-        if      (ColIdx == 0) return QString::number (rec.ID) + ": " + rec.NAME;
-        else if (ColIdx == 1) return rec.DESCRIPTION;
-        else if (ColIdx == 2) return this->Type;
-        else if (ColIdx == 3) {return Data;}
-        else                  return QVariant (); // пустой результат для других столбцов
-*/
     }
     else if (Type == trndtypeSKVAZHINA)
     {
@@ -96,19 +75,6 @@ QVariant TDataBaseTreeNode :: GetValByCol (int ColIdx)
         else if (ColIdx == 2) return this->Type;
         else if (ColIdx == 3) {return Data;}
         else                  return QVariant (); // пустой результат для других столбцов
-/*
-        if      (ColIdx == 0) return this->ID;
-        else if (ColIdx == 1) return rec.NAME + "    " + rec.DESCRIPTION;
-        else if (ColIdx == 2) return this->Type;
-        else if (ColIdx == 3) {return Data;}
-        else                  return QVariant (); // пустой результат для других столбцов
-
-        if      (ColIdx == 0) return QString::number (rec.ID) + ": " + rec.NAME;
-        else if (ColIdx == 1) return rec.DESCRIPTION;
-        else if (ColIdx == 2) return this->Type;
-        else if (ColIdx == 3) {return Data;}
-        else                  return QVariant (); // пустой результат для других столбцов
-*/
     }
     else if (Type == trndtypePROBA)
     {
@@ -119,19 +85,6 @@ QVariant TDataBaseTreeNode :: GetValByCol (int ColIdx)
         else if (ColIdx == 2) return this->Type;
         else if (ColIdx == 3) {return Data;}
         else                  return QVariant (); // пустой результат для других столбцов
-/*
-        if      (ColIdx == 0) return this->ID;
-        else if (ColIdx == 1) return rec.PROBA_NAME + " (" + QString::number(rec.DEEP) + " м)    " + rec.GRUNT_NAME;
-        else if (ColIdx == 2) return this->Type;
-        else if (ColIdx == 3) {return Data;}
-        else                  return QVariant (); // пустой результат для других столбцов
-
-        if      (ColIdx == 0) return QString::number (rec.ID) + ": " + rec.PROBA_NAME;
-        else if (ColIdx == 1) return rec.PROBA_NAME + " (" + QString::number(rec.DEEP) + " м)    " + rec.GRUNT_NAME;
-        else if (ColIdx == 2) return this->Type;
-        else if (ColIdx == 3) {return Data;}
-        else                  return QVariant (); // пустой результат для других столбцов
-*/
     }
     else if (Type == trndtypeOBRAZEC)
     {
@@ -142,45 +95,7 @@ QVariant TDataBaseTreeNode :: GetValByCol (int ColIdx)
         else if (ColIdx == 2) return this->Type;
         else if (ColIdx == 3) {return Data;}
         else                  return QVariant (); // пустой результат для других столбцов
-/*
-        if      (ColIdx == 0) return this->ID;
-        else if (ColIdx == 1) return "Образец №" + QString::number(rec.OBRAZEC_NO) + "    " + rec.DESCRIPTION;
-        else if (ColIdx == 2) return this->Type;
-        else if (ColIdx == 3) {return Data;}
-        else                  return QVariant (); // пустой результат для других столбцов
-
-        if      (ColIdx == 0) return QString::number (rec.ID) + ": " + "Образец №" + QString::number(rec.OBRAZEC_NO);
-        else if (ColIdx == 1) return rec.DESCRIPTION;
-        else if (ColIdx == 2) return this->Type;
-        else if (ColIdx == 3) {return Data;}
-        else                  return QVariant (); // пустой результат для других столбцов
-*/
     }
-#ifdef __DELETED_FRAGMENT__
-    else if (Type == trndtypeEXPERIMENT_META_DATA)
-    {
-        TDBTableRecordExperimentMetaData rec = Data.value <TDBTableRecordExperimentMetaData> ();
-
-        if      (ColIdx == 0) return QString::number (rec.ID) + ": " + rec.NAME + "  \t" + rec.DESCRIPTION;
-        else if (ColIdx == 1) return this->ID;
-        else if (ColIdx == 2) return this->Type;
-        else if (ColIdx == 3) {return Data;}
-        else                  return QVariant (); // пустой результат для других столбцов
-/*
-        if      (ColIdx == 0) return this->ID;
-        else if (ColIdx == 1) return rec.NAME + "    " + rec.DESCRIPTION;
-        else if (ColIdx == 2) return this->Type;
-        else if (ColIdx == 3) {return Data;}
-        else                  return QVariant (); // пустой результат для других столбцов
-
-        if      (ColIdx == 0) return QString::number (rec.ID) + ": " + rec.NAME;
-        else if (ColIdx == 1) return rec.DESCRIPTION;
-        else if (ColIdx == 2) return this->Type;
-        else if (ColIdx == 3) {return Data;}
-        else                  return QVariant (); // пустой результат для других столбцов
-*/
-    }
-#endif /*__DELETED_FRAGMENT__*/
     else
     {
         if      (ColIdx == 0) return QVariant ();
@@ -188,13 +103,6 @@ QVariant TDataBaseTreeNode :: GetValByCol (int ColIdx)
         else if (ColIdx == 2) return this->Type;
         else if (ColIdx == 3) {return Data;}
         else                  return QVariant (); // пустой результат для других столбцов
-/*
-        if      (ColIdx == 0) return this->ID;
-        else if (ColIdx == 1) return QVariant ();
-        else if (ColIdx == 2) return this->Type;
-        else if (ColIdx == 3) {return Data;}
-        else                  return QVariant (); // пустой результат для других столбцов
-*/
     }
 }
 
@@ -268,16 +176,6 @@ void TDataBaseTreeNode :: SetData (QVariant argData)
         curr_data.PROBA_DATA = parent_data;
         this->Data.setValue (curr_data);
     }
-#ifdef __DELETED_FRAGMENT__
-    else if (Type == trndtypeEXPERIMENT_META_DATA)
-    {
-        // считывание данных Родительского элемента и сохранение их в элементе - потомке
-        TDBTableRecordProba              parent_data = this->pParentNode->Data.value <TDBTableRecordProba             > ();
-        TDBTableRecordExperimentMetaData curr_data   = argData.value                 <TDBTableRecordExperimentMetaData> ();
-        curr_data.PROBA_DATA = parent_data;
-        this->Data.setValue (curr_data);
-    }
-#endif /*__DELETED_FRAGMENT__*/
     else
     {
         this->Data.setValue (argData);
@@ -548,9 +446,6 @@ VAR: */
     TDBTableRecordSkvazhina data_skvazhina;
     TDBTableRecordProba     data_proba    ;
     TDBTableRecordObrazec   data_obrazec  ;
-#ifdef __DELETED_FRAGMENT__
-    TDBTableRecordExperimentMetaData data_experiment_meta_data;
-#endif /*__DELETED_FRAGMENT__*/
     TDataBaseTreeNodeType    node_type       ;
 
     QModelIndex        child_index;
@@ -663,17 +558,6 @@ VAR: */
             node->SetData (value);
             emit SignalDataChangedObrazec   ();
             break;
-#ifdef __DELETED_FRAGMENT__
-          case trndtypeEXPERIMENT_META_DATA:
-            // запись структуры образца в базу данных
-            data_experiment_meta_data = value.value <TDBTableRecordExperimentMetaData> ();
-            db_result = pDB->UpdRecExperimentMetaData (&data_experiment_meta_data);
-            if (!db_result) goto END;
-            // запись данных в узел модели
-            node->SetData (value);
-            emit SignalDataChangedExperimentMetaData ();
-            break;
-#endif /*__DELETED_FRAGMENT__*/
           default:
             break;
         }
@@ -724,9 +608,6 @@ VAR: */
     TDBTableRecordSkvazhina data_skvazhina;
     TDBTableRecordProba     data_proba    ;
     TDBTableRecordObrazec   data_obrazec  ;
-#ifdef __DELETED_FRAGMENT__
-    TDBTableRecordExperimentMetaData data_experiment_meta_data;
-#endif /*__DELETED_FRAGMENT__*/
 
     QVariant new_value;
     QVariant parent_value;
@@ -926,48 +807,6 @@ VAR: */
 
     }
 
-#ifdef __DELETED_FRAGMENT__
-    else if (childType == trndtypeEXPERIMENT_META_DATA)
-    {
-        for (row = 0; row < rows; row++)
-        {
-            // получаем из базы данных индекс для новой записи
-            new_rec_index = pDB->GetIdxForNewExperimentMetaData ();
-            if (new_rec_index <= 0) goto END;
-
-            // формируем новую пустую структуру данных
-            data_experiment_meta_data.ID = new_rec_index;
-            data_experiment_meta_data.NAME = "пустая запись";
-
-            // считываем данные Родительского элемента
-            parent_value = parentItem->GetData ();
-            if (parent_value == QVariant()) goto END;
-            data_proba = parent_value.value <TDBTableRecordProba> ();
-            // сохраняем данные о Родительском элементе в новую запись
-            data_experiment_meta_data.PROBA_DATA = data_proba;
-
-            // создаём новую запись в базе данных
-            db_result = pDB->AddRecExperimentMetaData (&data_experiment_meta_data);
-            if (!db_result) goto END;
-
-            // создаём новый элемент в древовидной модели и заносим в него инициализирующие данные
-
-            // !!!ATT!!! в настоящий момент показ образцов и данных экспериментов
-            //           древовидном представлении может быть включен или отключен
-
-//          if (ShowInTree_ExperimentMetaData)
-            {
-                p_tree_node = new TDataBaseTreeNode (data_experiment_meta_data.ID, trndtypeEXPERIMENT_META_DATA);
-                parentItem->AddChild (p_tree_node);
-                new_value.setValue (data_experiment_meta_data);
-                p_tree_node->SetData (new_value);
-            }
-            emit_data_changed_experiment_meta_data = true;
-        }
-
-    }
-#endif /*__DELETED_FRAGMENT__*/
-
     endInsertRows ();
 
     i0 = index (position           , 0, parent);
@@ -998,9 +837,6 @@ VAR: */
     TDBTableRecordSkvazhina data_skvazhina;
     TDBTableRecordProba     data_proba    ;
     TDBTableRecordObrazec   data_obrazec  ;
-#ifdef __DELETED_FRAGMENT__
-    TDBTableRecordExperimentMetaData data_experiment_meta_data;
-#endif /*__DELETED_FRAGMENT__*/
 
     TDataBaseTreeNode *p_parent_item  ;
     TDataBaseTreeNode *p_deleted_item ;
@@ -1205,38 +1041,6 @@ VAR: */
             emit SignalDataChangedObrazec   ();
         }
     }
-
-#ifdef __DELETED_FRAGMENT__
-    else if (deleted_type == trndtypeEXPERIMENT_META_DATA)
-    {
-        for (row = 0; row < rows; row++)
-        {
-            // получаем удаляемый элемент
-            p_deleted_item = p_parent_item->pChildNodes.at (position + row);
-            deleted_index  = this->index (position, 0, parent);
-
-            // удаление подчинённых узлов
-            child_result = DeleteChilds (deleted_index);
-            if (!child_result) goto END;
-
-            // считываем данные удаляемого элемента
-//          p_deleted_item = p_parent_item->pChildNodes.at (position + row);
-            data_experiment_meta_data = p_deleted_item->GetValByCol(3).value <TDBTableRecordExperimentMetaData> ();
-
-            // используя считанные данные, удаляем его из базы данных
-            db_result = pDB->DelRecExperimentMetaData (&data_experiment_meta_data);
-            if (!db_result) goto END;
-
-    beginRemoveRows (parent, position, position+rows-1);
-            // если удаление из базы данных прошло успешно, то
-            // удаляем элемент и из древовидной моделю
-            delete p_deleted_item;
-            p_parent_item->pChildNodes.removeAt (position + row);
-    endRemoveRows ();
-            emit SignalDataChangedExperimentMetaData ();
-        }
-    }
-#endif /*__DELETED_FRAGMENT__*/
 
 //  endRemoveRows ();
 
@@ -1511,32 +1315,6 @@ TTreeSortFiltrModel :: TTreeSortFiltrModel (QObject *parent)
     ObjectFilterText = "";
 }
 
-#ifdef __DELETED_FRAGMENT__
-int TTreeSortFiltrModel :: columnCount (const QModelIndex &parent) const
-{
-    return 2;
-}
-QModelIndex TTreeSortFiltrModel :: parent (const QModelIndex &child) const
-{
-    return QModelIndex();
-}
-QModelIndex TTreeSortFiltrModel :: index (int row, int column, const QModelIndex &parent) const
-{
-    if ( row < rowCount() )
-    {
-/*
-        switch ( column )
-        {
-        case extraCol1:
-        case extraCol2:
-        return createIndex(row, column);
-        }
-*/
-        if (column == 1) return createIndex (row, column);
-        else             return QSortFilterProxyModel :: index (row, column, parent);
-    }
-}
-#endif /* __DELETED_FRAGMENT__ */
 /*------------------------------------------------------------------*/
 /// метод фильтрации, заменяющий стандартный
 bool TTreeSortFiltrModel :: filterAcceptsRow (int sourceRow, const QModelIndex &sourceParent) const

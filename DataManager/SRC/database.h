@@ -95,13 +95,6 @@ class TDataBase : public QObject
     /// @return true если создание произошло, false в противоположном случае
     bool CreateDB ();
 
-#ifdef __DELETED_FRAGMENT__
-    /// @brief StructureUpdate - обновление структуры базы данных по
-    ///        сценарию, заданному в специальном командном файле
-    /// @param CommandFileName - полное имя командного файла со сценарием обновления
-    /// @return true если обновление прошло успешно, false в противоположном случае
-    bool StructureUpdate (QString CommandFileName);
-#endif /*__DELETED_FRAGMENT__*/
     /// @brief StructureUpdateFromV1toV2 - обновление структуры базы
     ///        данных из версии V1 до версии V2
     /// @return true если обновление прошло успешно, false в
@@ -219,58 +212,6 @@ class TDataBase : public QObject
     /// \return true если считывание удалось, иначе (если ошибка) - false
     bool GetIDListObrazcyOfProba (QList <int> &IDList, int ProbaID);
 
-#ifdef __DELETED_FRAGMENT__
-
-!!!ATT!!! эти функции заменяются одной универсальной (см. в конце блока)
-          когда замена будет завершена, блок можно будет удалить
-          26.10.2021
-
-    /// \brief GetIDListProcess_Prs3_FCE - считывает список ID всех записей
-    ///        из таблицы обработок трёхосного сжатия fi, c, e в список IDList
-    /// \param IDList - результирующий список ID обработок
-    /// \return true если считывание удалось, иначе (если ошибка) - false
-    bool GetIDListProcess_Prs3_FCE    (QList <int> &IDList);
-    /// \brief GetIDListProcess_Prs3_FC - считывает список ID всех записей
-    ///        из таблицы обработок трёхосного сжатия fi, c в список IDList
-    /// \param IDList - результирующий список ID обработок
-    /// \return true если считывание удалось, иначе (если ошибка) - false
-    bool GetIDListProcess_Prs3_FC    (QList <int> &IDList);
-    /// \brief GetIDListProcess_Prs3_E - считывает список ID всех записей
-    ///        из таблицы обработок трёхосного сжатия e в список IDList
-    /// \param IDList - результирующий список ID обработок
-    /// \return true если считывание удалось, иначе (если ошибка) - false
-    bool GetIDListProcess_Prs3_E    (QList <int> &IDList);
-    /// \brief GetIDListProcess_Prs3_CU - считывает список ID всех записей
-    ///        из таблицы обработок трёхосного сжатия cu в список IDList
-    /// \param IDList - результирующий список ID обработок
-    /// \return true если считывание удалось, иначе (если ошибка) - false
-    bool GetIDListProcess_Prs3_CU    (QList <int> &IDList);
-    /// \brief GetIDListProcess_Prs3 - считывает список ID всех записей
-    ///        из таблицы обработок трёхосного сжатия (общей) в список IDList
-    /// \param IDList - результирующий список ID обработок
-    /// \return true если считывание удалось, иначе (если ошибка) - false
-    bool GetIDListProcess_Prs3    (QList <int> &IDList);
-    /// \brief GetIDListProcess_CMPRS - считывает список ID всех записей
-    ///        из таблицы обработок компрессионного сжатия в список IDList
-    /// \param IDList - результирующий список ID обработок
-    /// \return true если считывание удалось, иначе (если ошибка) - false
-    bool GetIDListProcess_CMPRS    (QList <int> &IDList);
-    /// \brief GetIDListProcess_SHEAR - считывает список ID всех записей
-    ///        из таблицы обработок компрессионного сжатия в список IDList
-    /// \param IDList - результирующий список ID обработок
-    /// \return true если считывание удалось, иначе (если ошибка) - false
-    bool GetIDListProcess_SHEAR    (QList <int> &IDList);
-    /// \brief GetIDListProcess_FROZENCMPRS - считывает список ID всех записей
-    ///        из таблицы обработок компрессионного сжатия мерзл. груньа в список IDList
-    /// \param IDList - результирующий список ID обработок
-    /// \return true если считывание удалось, иначе (если ошибка) - false
-    bool GetIDListProcess_FROZENCMPRS (QList <int> &IDList);
-    /// \brief GetIDListProcess_SLUMP - считывает список ID всех записей
-    ///        из таблицы обработок просадочности в список IDList
-    /// \param IDList - результирующий список ID обработок
-    /// \return true если считывание удалось, иначе (если ошибка) - false
-    bool GetIDListProcess_SLUMP (QList <int> &IDList);
-#endif /*__DELETED_FRAGMENT__*/
     /// \brief GetIDListProcess (UNIVeRSAL) - считывает список ID всех записей
     ///        из таблицы обработок указанного типа в список IDList
     /// \param aExperimentTypeCode - строка с кодом типа эксперимента.
@@ -416,14 +357,6 @@ class TDataBase : public QObject
     /// @return               - true если запись добавлена в базу
     ///                         данных, false в противоположном случае.
     bool AddRecExperimentMetaDataByObrazec_Shear (TDBTableExperimentMetaData_Shear *pData);
-
-#ifdef __DELETED_FRAGMENT__
-    /// добавлены для совместимости - в структуре БД версии 1.0 данные по срезу
-    /// хранились в той же таблице, что и по трёхосному сжатию и для их внутреннего
-    /// представления использовалась та же структура
-    bool AddRecExperimentMetaData_Shear_V2 (TDBTableExperimentMetaData_Prs3 *pData);
-    bool AddOrUpdRecExperimentMetaData_Shear_V2 (TDBTableExperimentMetaData_Prs3 *pData);
-#endif /*__DELETED_FRAGMENT__*/
 
     /// @brief AddRecExperimentMetaData_FrozenCmprs - добавление нового описа-
     ///                         теля данных эксперимента в базу данных.

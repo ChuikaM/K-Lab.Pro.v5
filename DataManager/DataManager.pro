@@ -155,7 +155,7 @@ SOURCES += \
     ./SRC/report.cpp \
     ./SRC/reportparamsdialog.cpp \
     ./SRC/reportparamsgruntparamnamedialog.cpp \
-    ./SRC/reportparamsdialog_v2.cpp \
+#    ./SRC/reportparamsdialog_v2.cpp \
     ./SRC/reportparams.cpp \
     ./SRC/dlg_experimentcmprs.cpp \
     ./SRC/dlg_experimentprs3.cpp \
@@ -230,7 +230,7 @@ HEADERS += \
     ./SRC/reportparamsdialog.h \
     ./SRC/reportparamsgruntparamnamedialog.h \
     ./SRC/reportparams.h \
-    ./SRC/reportparamsdialog_v2.h \
+#    ./SRC/reportparamsdialog_v2.h \
     ./SRC/dlg_experimentcmprs.h \
     ./SRC/dlg_experimentprs3.h \
     ./SRC/dlg_metadataprs3_sigma3question.h \
@@ -323,7 +323,7 @@ FORMS += \
     ./SRC/widgettwopanels.ui \
     ./SRC/reportparamsdialog.ui \
     ./SRC/reportparamsgruntparamnamedialog.ui \
-    ./SRC/reportparamsdialog_v2.ui \
+#    ./SRC/reportparamsdialog_v2.ui \
     ./SRC/dlg_experimentcmprs.ui \
     ./SRC/dlg_experimentprs3.ui \
     ./SRC/dlg_metadataprs3_sigma3question.ui \

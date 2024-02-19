@@ -3,6 +3,8 @@
 
 #include <QDialog>
 
+#include <QAbstractButton>
+
 namespace Ui {
 class DialogExperimentDataPrepareConfig;
 }
@@ -28,6 +30,7 @@ private slots:
     void on_btnDefaultValues_clicked();
 
     void SlotAdjustSize () {this->adjustSize ();}
+    void on_buttonBox_clicked(QAbstractButton *button);
 };
 
 #endif // DLG_EXPERIMENTDATAPREPARECONFIG_H

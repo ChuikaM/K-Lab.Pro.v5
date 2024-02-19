@@ -85,15 +85,7 @@ bool TDBTableRecordObrazec :: FROZENCMPRS_IS_EXPERIMENT_DATA  () const
     if (pEXPERIMENT_DATA_FROZENCMPRS->CDATA.OBRAZEC_DATA.ID != this->ID) return false;
     return true;
 }
-#ifdef __DELETED_FRAGMENT__
-bool TDBTableRecordObrazec :: SLUMP_IS_EXPERIMENT_DATA  () const
-{
-//  if (pEXPERIMENT_DATA_SLUMP == 0) return false;
-//  if (pEXPERIMENT_DATA_SLUMP->CDATA.OBRAZEC_DATA.ID != this->ID) return false;
-//  return true;
-    return IS_EXPERIMENT_DATA_ByType (EXPERIMENT_TYPE_SHORTNAME_SLUMP);
-}
-#endif /*__DELETED_FRAGMENT__*/
+
 bool TDBTableRecordObrazec :: IS_EXPERIMENT_DATA_ByType (QString aExperimentTypeName) const
 {
     if (!pEXPERIMENT_DATA.HasProperty (aExperimentTypeName)) return false;
@@ -512,90 +504,6 @@ TDBTableProcess_Universal TDBAllProcessOfProba :: GetProcess_SLUMP_ByParamName  
 
 TDBTableProcess_Prs3 TDBAllProcessOfProba :: GetProcess_PRS3_FromCombined (QString argParamName) const
 {
-#ifdef __DELETED_FRAGMENT__
-    TDBTableProcess_Prs3 void_process;
-
-    void_process.ClearFull ();
-
-    if (0);
-
-    else if (argParamName == PARAM_SHORT_NAME_COMBINED_PRS3_FI)
-    {
-        if (0);
-        else if (ProcUsedInCombined_Fi_C == usedprocPRS3    ) return GetProcess_PRS3     ();
-        else if (ProcUsedInCombined_Fi_C == usedprocPRS3_FCE) return GetProcess_PRS3_FCE ();
-        else if (ProcUsedInCombined_Fi_C == usedprocPRS3_FC ) return GetProcess_PRS3_FC  ();
-
-        // если данный параметр не рассчитан, но существует обработка, в которой он
-        // может участвовать. то возвращается эта обработка
-        else if (process_prs3    .ID > 0) return GetProcess_PRS3     ();
-        else if (process_prs3_fce.ID > 0) return GetProcess_PRS3_FCE ();
-        else if (process_prs3_fc .ID > 0) return GetProcess_PRS3_FC  ();
-
-        else return void_process;
-    }
-    else if (argParamName == PARAM_SHORT_NAME_COMBINED_PRS3_C)
-    {
-        if (0);
-        else if (ProcUsedInCombined_Fi_C == usedprocPRS3    ) return GetProcess_PRS3     ();
-        else if (ProcUsedInCombined_Fi_C == usedprocPRS3_FCE) return GetProcess_PRS3_FCE ();
-        else if (ProcUsedInCombined_Fi_C == usedprocPRS3_FC ) return GetProcess_PRS3_FC  ();
-
-        // если данный параметр не рассчитан, но существует обработка, в которой он
-        // может участвовать. то возвращается эта обработка
-        else if (process_prs3    .ID > 0) return GetProcess_PRS3     ();
-        else if (process_prs3_fce.ID > 0) return GetProcess_PRS3_FCE ();
-        else if (process_prs3_fc .ID > 0) return GetProcess_PRS3_FC  ();
-
-        else return void_process;
-    }
-    else if (argParamName == PARAM_SHORT_NAME_COMBINED_PRS3_E)
-    {
-        if (0);
-        else if (ProcUsedInCombined_E == usedprocPRS3    ) return GetProcess_PRS3     ();
-        else if (ProcUsedInCombined_E == usedprocPRS3_FCE) return GetProcess_PRS3_FCE ();
-        else if (ProcUsedInCombined_E == usedprocPRS3_E  ) return GetProcess_PRS3_E   ();
-
-        // если данный параметр не рассчитан, но существует обработка, в которой он
-        // может участвовать. то возвращается эта обработка
-        else if (process_prs3    .ID > 0) return GetProcess_PRS3     ();
-        else if (process_prs3_fce.ID > 0) return GetProcess_PRS3_FCE ();
-        else if (process_prs3_e  .ID > 0) return GetProcess_PRS3_E   ();
-
-        else return void_process;
-    }
-    else if (argParamName == PARAM_SHORT_NAME_COMBINED_PRS3_E50)
-    {
-        if (0);
-        else if (ProcUsedInCombined_E50 == usedprocPRS3    ) return GetProcess_PRS3     ();
-        else if (ProcUsedInCombined_E50 == usedprocPRS3_FCE) return GetProcess_PRS3_FCE ();
-        else if (ProcUsedInCombined_E50 == usedprocPRS3_E  ) return GetProcess_PRS3_E   ();
-
-        // если данный параметр не рассчитан, но существует обработка, в которой он
-        // может участвовать. то возвращается эта обработка
-        else if (process_prs3    .ID > 0) return GetProcess_PRS3     ();
-        else if (process_prs3_fce.ID > 0) return GetProcess_PRS3_FCE ();
-        else if (process_prs3_e  .ID > 0) return GetProcess_PRS3_E   ();
-
-        else return void_process;
-    }
-    else if (argParamName == PARAM_SHORT_NAME_COMBINED_PRS3_CU)
-    {
-        if (0);
-        else if (ProcUsedInCombined_Cu == usedprocPRS3    ) return GetProcess_PRS3     ();
-        else if (ProcUsedInCombined_Cu == usedprocPRS3_CU ) return GetProcess_PRS3_CU  ();
-
-        // если данный параметр не рассчитан, но существует обработка, в которой он
-        // может участвовать. то возвращается эта обработка
-        else if (process_prs3    .ID > 0) return GetProcess_PRS3     ();
-        else if (process_prs3_cu .ID > 0) return GetProcess_PRS3_CU  ();
-
-        else return void_process;
-    }
-
-    else return void_process;
-#endif /*__DELETED_FRAGMENT__*/
-
     TDBTableProcess_Prs3 process  ;
     TProcType            proc_type;
     GetProcessAndType_PRS3_FromCombined (argParamName, proc_type, process);
@@ -605,19 +513,6 @@ TDBTableProcess_Prs3 TDBAllProcessOfProba :: GetProcess_PRS3_FromCombined (QStri
 
 TDBAllProcessOfProba :: TProcType TDBAllProcessOfProba :: GetProcType_PRS3_FromCombined (QString argParamName)
 {
-#ifdef __DELETED_FRAGMENT__
-    TDBAllProcessOfProba :: TProcType result = usedprocNONE;
-
-    if (0);
-    else if (argParamName == PARAM_SHORT_NAME_COMBINED_PRS3_FI ) result = ProcUsedInCombined_Fi_C;
-    else if (argParamName == PARAM_SHORT_NAME_COMBINED_PRS3_C  ) result = ProcUsedInCombined_Fi_C;
-    else if (argParamName == PARAM_SHORT_NAME_COMBINED_PRS3_E  ) result = ProcUsedInCombined_E   ;
-    else if (argParamName == PARAM_SHORT_NAME_COMBINED_PRS3_E50) result = ProcUsedInCombined_E50 ;
-    else if (argParamName == PARAM_SHORT_NAME_COMBINED_PRS3_CU ) result = ProcUsedInCombined_Cu  ;
-
-    return result;
-#endif /*__DELETED_FRAGMENT__*/
-
     TDBTableProcess_Prs3 process  ;
     TProcType            proc_type;
     GetProcessAndType_PRS3_FromCombined (argParamName, proc_type, process);

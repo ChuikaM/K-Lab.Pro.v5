@@ -1338,61 +1338,9 @@ BEGIN:
                 err_code = DataFile_GetNumberValue (p_liga_file, col_no, &val);
                 if (!err_code) rec.PoreVolume_mm3 = val * 1000.0;
             }
-#ifdef __DELETED_FRAGMENT__
-            // значение поля Epsylon3 (столбец 11)
-            col_no = col_no_epsylon3;
-            if (col_no > 0)
-            {
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_liga_file, col_no, &val);
-                if (!err_code) rec.Epsylon3 = val;
-            }
-#endif /*__DELETED_FRAGMENT__*/
-/*
-            // значение поля ShearDeform_mm
-            col_no = col_no_shear_deform_mm;
-            if (col_no > 0)
-            {
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_liga_file, col_no, &val);
-                if (!err_code) rec.ShearDeform_mm = val;
-            }
 
-            // значение поля ShearPressure_kPa
-            col_no = col_no_shear_press_kpa;
-            if (col_no > 0)
-            {
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_liga_file, col_no, &val);
-                if (!err_code) rec.ShearPressure_kPa = val;
-            }
-*/
-            // значение поля CellPress (sigma3, всестороннее давление). Если оно задано
-            // снаружи (Commonsigma3_kPa > 0), то во всех записях, относящихся к нагружению,
-            // вместо значения из файла берётся заданное
-/*          
-            if (CommonSigma3_kPa > 0.0)
-            {
-                if (rec.Trajectory == DataPoint_TriaxialCompression :: trjCTC) rec.CellPress_kPa = CommonSigma3_kPa;
-            }
-*/          
-            // !!!ATT!!! - в настоящий момент файл формата Liga в поле VericalPress
-            //             содержит значение девиатора, а не чистого вертикального
-            //             напряжения. Поэтому мы заносим значение столбца 4 в поле
-            //             Deviator, а поле VerticalPress будет рассчитано ниже
-            
             // значение поля Deviator - рассчитывается вручную (в файле такой столбец отсутствует)
-/*          
-            do
-            {
-            double deviator = rec.VerticalPress_kPa - rec.CellPress_kPa;
-            if (std::isnan (deviator)) break;
-            if (std::isinf (deviator)) break;
-            if ((deviator < 0.0)     ) break;
-            rec.Deviator_kPa = deviator;
-            }
-            while (0);
-*/          
+
             rec.VerticalPress_kPa = rec.Deviator_kPa + rec.CellPress_kPa;
             
             // значения полей SampleHeight_mm и SampleDiameter_mm - в файле такие столбцы отсутствуют,
@@ -1441,70 +1389,6 @@ BEGIN:
         } // end if readed no-void line
 
     }
-
-#ifdef __DELETED_FRAGMENT__
-    // Нахождение значений EpsylonV (если этого поля не было в считанном файле)
-    if ((col_no_epsylonv < 0))
-    {
-        // случай, когда в файле нет столбцов EpsilonV и Epsilon3
-        // это - нормальный файл (штатный формат ГеоТек)
-        // в этом случае поля будут рассчитаны по значениям PoreVolume или CellVolume
-
-        // сначала определяем, по какому из двух полей (PoreVolume или CellVolume) вести расчёт
-
-        bool calc_by_pore_volume = false;
-        bool calc_by_cell_volume = false;
-
-        if ((col_no_pore_volume >= 0) || (col_no_pore_volume_cm3 >= 0))
-        {
-            // случай, когда есть поле PoreVolume
-            // проверяется, что значения в поле PoreVolume актуальные (а не, например, все 0)
-            bool pore_volume_is_actual = false;
-
-            // !!!ATT!!! собственно проверка
-            int non_void_val_count = 0;
-            for (int i=0; i<Data.size(); i++)
-            {
-                if (Data.at(i).Trajectory != DataPoint_TriaxialCompression::trjCTC) continue;
-                double val = (Data.at(i).PoreVolume_mm3);
-                if (!TVoidValueWork::HasValue (val)  ) continue;
-                if ((val > -1.0e-7) && (val < 1.0e-7)) continue;
-                non_void_val_count ++ ;
-            }
-            if (non_void_val_count > 20) pore_volume_is_actual = true ;    // считаем, что значения актуальны если на участке нагружения (СТС) есть более 20 непустых значений
-
-            if (pore_volume_is_actual) calc_by_pore_volume = true ;
-        }
-
-        if ((!calc_by_pore_volume) && ((col_no_cell_volume >= 0) || (col_no_cell_volume_cm3 >= 0)))
-        {
-            // случай, когда есть поле CellVolume
-            // проверяется, что значения в поле CellVolume актуальные (а не, например, все 0)
-            bool cell_volume_is_actual = false;
-
-            // !!!ATT!!! собственно проверка
-            int non_void_val_count = 0;
-            for (int i=0; i<Data.size(); i++)
-            {
-                if (Data.at(i).Trajectory != DataPoint_TriaxialCompression::trjCTC) continue;
-                double val = (Data.at(i).CellVolume_mm3);
-                if (!TVoidValueWork::HasValue (val)  ) continue;
-                if ((val > -1.0e-7) && (val < 1.0e-7)) continue;
-                non_void_val_count ++ ;
-            }
-            if (non_void_val_count > 20) cell_volume_is_actual = true ;    // считаем, что значения актуальны если на участке нагружения (СТС) есть более 20 непустых значений
-
-            if (cell_volume_is_actual) calc_by_cell_volume = true ;
-        }
-
-        if      (calc_by_pore_volume) CalcEpsylonVByPoreValue_GeoTek ();    // Расчёт значений EpsylonV и Epsylon3 по PoreVolume
-        else if (calc_by_cell_volume) CalcEpsylonVByCellValue_GeoTek ();    // Расчёт значений EpsylonV и Epsylon3 по PoreVolume
-        else
-        {
-            // Ошибка: невозможно рассчитать значения EpsylonV и Epsylon3
-        }
-    }
-#endif /*__DELETED_FRAGMENT__*/
 
     DataFile_FileClose (p_liga_file);
 
@@ -1945,44 +1829,7 @@ BEGIN:
                 err_code = DataFile_GetNumberValue (p_geotek_file, col_no, &val);
                 if (!err_code) rec.EpsylonV = val;
             }
-#ifdef __DELETED_FRAGMENT__
-            // значение поля Epsylon3
-            col_no = col_no_epsylon3;
-            if (col_no > 0)
-            {
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_geotek_file, col_no, &val);
-                if (!err_code) rec.Epsylon3 = val;
-            }
-#endif /*__DELETED_FRAGMENT__*/
-/*
-            // значение поля ShearDeform_mm
-            col_no = col_no_shear_deform_mm;
-            if (col_no > 0)
-            {
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_geotek_file, col_no, &val);
-                if (!err_code) rec.ShearDeform_mm = val;
-            }
 
-            // значение поля ShearPressure_kPa
-            col_no = col_no_shear_press_kpa;
-            if (col_no > 0)
-            {
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_geotek_file, col_no, &val);
-                if (!err_code) rec.ShearPressure_kPa = val;
-            }
-
-            // значение поля ShearPressure_MPa
-            col_no = (col_no_shear_press_kpa > 0) ? -1 : col_no_shear_press_mpa;
-            if (col_no > 0)
-            {
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_geotek_file, col_no, &val);
-                if (!err_code) rec.ShearPressure_kPa = val * 1000.0;
-            }
-*/
             // временная обработка поля Stage для случая одноплоскостного среза
             // в дальнейшем, когда для среза будет выделен отдельный тип
             // TExperimentData_Shear, эту обработку нужно будет убрать
@@ -2010,37 +1857,6 @@ BEGIN:
                 }
             }
 
-
-            // значение поля CellPress (sigma3, всестороннее давление). Если оно задано
-            // снаружи (Commonsigma3_kPa > 0), то во всех записях, относящихся к нагружению,
-            // вместо значения из файла берётся заданное
-/*
-            if (CommonSigma3_kPa > 0.0)
-            {
-                if (rec.Trajectory == DataPoint_TriaxialCompression :: trjCTC) rec.CellPress_kPa = CommonSigma3_kPa;
-            }
-*/
-#ifdef __DELETED_FRAGMENT__
-            // если в файле отсутствует столбец поля Epsylon1, то соответствующее значение рассчитывается вручную
-            if (col_no_epsylon < 0)
-            {
-                do
-                {
-                if (rec.SampleHeight_mm < 1.0) break;
-                double eps1 = rec.VerticalDeformation_mm / rec.SampleHeight_mm;
-#ifdef HAVE_C11
-                if (std::isnan (eps1)) break;
-                if (std::isinf (eps1)) break;
-#else
-                if (isnan (eps1)) break;
-                if (isinf (eps1)) break;
-#endif
-                rec.Epsylon1 = eps1;
-                }
-                while (0);
-            }
-#endif /*__DELETED_FRAGMENT__*/
-
 //          rec.USE_IN_PROCESSING = true;
             Data.append (rec);
 
@@ -2064,27 +1880,7 @@ BEGIN:
     // если в файле отсутствует столбец поля Epsylon1, то соответствующее значение рассчитывается вручную
     if (col_no_epsylon < 0)
     {
-#ifdef __DELETED_FRAGMENT__
-        do
-        {
-//      double sample_height = rec.SampleHeight_mm;
-        double sample_height = GetSampleHeight_mm ();
-        if (sample_height < 1.0) break;
-        double eps1 = rec.VerticalDeformation_mm / sample_height;
-#ifdef HAVE_C11
-        if (std::isnan (eps1)) break;
-        if (std::isinf (eps1)) break;
-#else
-        if (isnan (eps1)) break;
-        if (isinf (eps1)) break;
-#endif
-        rec.Epsylon1 = eps1;
-        }
-        while (0);
-#endif /*__DELETED_FRAGMENT__*/
-
         CalcEpsylon1ByVerticalDeform_GeoTek ();
-
     }
 
     // Нахождение значений EpsylonV (если этого поля не было в считанном файле)
@@ -2590,267 +2386,6 @@ void TExperimentData_Prs3 :: FillUnloadParts ()
         }
     }
 }
-/*------------------------------------------------------------------*/
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#ifdef __DELETED_FRAGMENT__
-/*------------------------------------------------------------------*/
-/**
- * @brief ReadExperimentDataFromExtFile_GeoTekPrs3 - считывание
- *        данных эксперимента трёхосного сжатия из внешнего файла
- *        выгрузки прибора ГеоТек
- * @param FileName - имя внешнего файла
- * @param pData - набор точек с данными эксперимента
- * @return true если считывание прошло успешно, false - в про-
- *        тивном случае
- */
-bool ReadExperimentDataFromExtFile_GeoTekPrs3 (QString FileName, QVector <DataPoint_TriaxialCompression> *pData)
-{   /*
-VAR: */
-    char filename [1024];
-    char *s;
-    QString qs;
-    int line_no = 0;
-
-//  int res = 0;
-    int err_code = 0;
-    int k;
-//  char  subs [100];
-    float val;
-
-    bool start_line_use ;
-    int  start_line_no  ;
-
-    bool finish_line_use;
-    int  finish_line_no ;
-
-    bool    val_filtr_use    = false;
-    int     val_filtr_col_no = 0;
-    QString val_filtr_string = "";
-
-//  TLineSelector line_selector;
-    TDataFile *p_geotek_file;
-
-BEGIN:
-
-    // предварительная очистка набора данных
-    pData->clear ();
-
-    // открытие файла с данными
-    p_geotek_file = DataFile_New (1000, 100);
-
-    DataFile_SetCharOfDelim  (p_geotek_file, (char *)";\t");
-    DataFile_SetCharOfNumb   (p_geotek_file, (char *)"0123456789.+-Ee");
-    DataFile_SetCharOfOther  (p_geotek_file, (char *)"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_/\\%@$!~");
-    DataFile_SetCharOfVoid   (p_geotek_file, (char *)" ");
-    DataFile_SetComment      (p_geotek_file, (char *)"#");
-    DataFile_SetDecimalPoint (p_geotek_file, ',');
-
-    strcpy (filename, FileName.toLocal8Bit().constData());
-    err_code = DataFile_FileOpen (p_geotek_file, filename);
-    if (err_code)
-    {
-//      qDebug () << "ERROR: Can't open file " << filename;
-        return false;
-    }
-//  qDebug () << "SUCCESS: File " << filename << " is opened";
-/*
-    // считывание параметров фильтра
-    line_selector.GetStartParam  (&start_line_use , &start_line_no );
-    line_selector.GetFinishParam (&finish_line_use, &finish_line_no);
-    line_selector.GetFilterParam (&val_filtr_use, &val_filtr_string, &val_filtr_col_no);
-*/
-    // установка параметрв фильтра
-    start_line_use  = true ;
-    start_line_no   = 2    ;
-    finish_line_use = false;
-    finish_line_no  = 0    ;
-
-    // цикл считывания данных из файла
-    while (!DataFile_IsEOF (p_geotek_file))
-    {
-        // создание (и обнуление) структуры для одной точки данных эксперимента
-        DataPoint_TriaxialCompression rec;
-
-        // считывание следующей строки
-        s = DataFile_ReadNextNoVoidLine (p_geotek_file);
-        if (s != NULL)
-        {
-            /* учёт фильтра строк по номеру */
-            if (start_line_use)
-            {
-                if (line_no < start_line_no) {line_no++; continue;}
-            }
-            if (finish_line_use)
-            {
-                if (line_no > finish_line_no) break;
-            }
-
-            // разбор считанной строки
-            DataFile_ParceReadedLine (p_geotek_file);
-            if (DataFile_LastErrCode (p_geotek_file)) {continue;}
-            line_no ++ ;
-
-            // учёт фильтра строк по значению
-            if (val_filtr_use)
-            {
-                /* считывание значения из столбца, по которому проходит фильтрация */
-                char    substr [100];
-                QString qsubstr     ;
-                DataFile_GetToken (p_geotek_file, val_filtr_col_no, substr);
-                qsubstr = substr;
-                // сравнение значений с фильтром
-                if (qsubstr != val_filtr_string) continue;
-            }
-
-            // считывание значений записи
-
-            // значение времени (столбец 1)
-            {
-                k = 1;
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_geotek_file, k, &val);
-                if (!err_code) rec.TimeSec = val;
-                else           continue;  // если значение в 1-ом столбце строки не
-                                          // соответствующее, то всю строку пропускаем
-                                          // (так как, например, это могла оказаться
-                                          // строка заголовка)
-            }
-            // значение поля Action (столбец 2)
-            {
-                k = 2;
-                val = 0.0;
-                char substr [100];
-                err_code = DataFile_GetToken (p_geotek_file, k, substr);
-                if (!err_code)
-                {
-                    if      (strcmp (substr, "Start"          ) == 0) rec.Action = DataPoint_TriaxialCompression :: actStart          ;
-                    else if (strcmp (substr, "LoadStage"      ) == 0) rec.Action = DataPoint_TriaxialCompression :: actLoadStage      ;
-                    else if (strcmp (substr, "Wait"           ) == 0) rec.Action = DataPoint_TriaxialCompression :: actWait           ;
-                    else if (strcmp (substr, "Stabilization"  ) == 0) rec.Action = DataPoint_TriaxialCompression :: actStabilization  ;
-                    else if (strcmp (substr, "WaitLimit"      ) == 0) rec.Action = DataPoint_TriaxialCompression :: actWaitLimit      ;
-                    else if (strcmp (substr, "CyclicUnloading") == 0) rec.Action = DataPoint_TriaxialCompression :: actCyclicUnloading;
-                    else if (strcmp (substr, "CyclicLoading"  ) == 0) rec.Action = DataPoint_TriaxialCompression :: actCyclicLoading  ;
-                    else if (strcmp (substr, "Unload"         ) == 0) rec.Action = DataPoint_TriaxialCompression :: actUnload         ;
-                }
-            }
-            // значение поля Action_Changed (столбец 3)
-            {
-                k = 3;
-                val = 0.0;
-                char substr [100];
-                err_code = DataFile_GetToken (p_geotek_file, k, substr);
-                if (!err_code)
-                {
-                    if (strcmp (substr, "True") == 0) rec.Action_Changed = true;
-                }
-            }
-            // значение поля SampleHeight_mm (столбец 4)
-            {
-                k = 4;
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_geotek_file, k, &val);
-                if (!err_code) rec.SampleHeight_mm = val;
-            }
-            // значение поля SampleDiameter_mm (столбец 5)
-            {
-                k = 5;
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_geotek_file, k, &val);
-                if (!err_code) rec.SampleDiameter_mm = val;
-            }
-            // значение поля Deviator_kPa (столбец 6)
-            {
-                k = 6;
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_geotek_file, k, &val);
-                if (!err_code) rec.Deviator_kPa = val;
-            }
-            // значение поля VerticalDeformation_mm (столбец 7)
-            {
-                k = 7;
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_geotek_file, k, &val);
-                if (!err_code) rec.VerticalDeformation_mm = val;
-            }
-            // значение поля CellPress_kPa (столбец 8)
-            {
-                k = 8;
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_geotek_file, k, &val);
-                if (!err_code) rec.CellPress_kPa = val;
-            }
-            // значение поля CellVolume_mm3 (столбец 9)
-            {
-                k = 9;
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_geotek_file, k, &val);
-                if (!err_code) rec.CellVolume_mm3 = val;
-            }
-            // значение поля PorePress_kPa (столбец 10)
-            {
-                k = 10;
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_geotek_file, k, &val);
-                if (!err_code) rec.PorePress_kPa = val;
-            }
-            // значение поля PoreVolume_mm3 (столбец 11)
-            {
-                k = 11;
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_geotek_file, k, &val);
-                if (!err_code) rec.PoreVolume_mm3 = val;
-            }
-            // значение поля VerticalPress_kPa (столбец 12)
-            {
-                k = 12;
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_geotek_file, k, &val);
-                if (!err_code) rec.VerticalPress_kPa = val;
-            }
-            // значение поля Trajectory (столбец 13)
-            {
-                k = 13;
-                val = 0.0;
-                char substr [100];
-                err_code = DataFile_GetToken (p_geotek_file, k, substr);
-                if (!err_code)
-                {
-                    if      (strcmp (substr, "RPSReconsolidation"    ) == 0) rec.Trajectory = DataPoint_TriaxialCompression :: trjRPSReconsolidation    ;
-                    else if (strcmp (substr, "MoisturingBackPressure") == 0) rec.Trajectory = DataPoint_TriaxialCompression :: trjMoisturingBackPressure;
-                    else if (strcmp (substr, "Consolidation"         ) == 0) rec.Trajectory = DataPoint_TriaxialCompression :: trjConsolidation         ;
-                    else if (strcmp (substr, "CTC"                   ) == 0) rec.Trajectory = DataPoint_TriaxialCompression :: trjCTC                   ;
-                    else if (strcmp (substr, "HC"                    ) == 0) rec.Trajectory = DataPoint_TriaxialCompression :: trjHC                    ;
-                    else if (strcmp (substr, "ReconsolidationWoDrain") == 0) rec.Trajectory = DataPoint_TriaxialCompression :: trjReconsolidationWoDrain;
-                }
-            }
-
-        }
-
-        rec.USE_IN_PROCESSING = true;
-        pData->append (rec);
-    }
-
-    DataFile_FileClose (p_geotek_file);
-
-    return true;
-}
-#endif /*__DELETED_FRAGMENT__*/
-
 
 // устанавливает новое значение sigma3 во все записи, относящиеся к этапу нагружения (CTC)
 // и пересчитывает для этих записей значения вертикальной деформации sigma1 по введённому
@@ -2917,44 +2452,6 @@ double TExperimentData_Prs3 :: GetCTCSigma3_kPa ()
     }
     return sigma3;
 }
-
-#ifdef __DELETED_FRAGMENT__
-// проверяет все записи, относящиеся к этапу среза (CTC) и находит значение
-// sigma_vertical, действовавшее на этом этапе (как среднее округлённое значение по всем записям CTC)
-// проверяет все записи, относящиеся к этапу среза (SHEAR) и находит значение
-// sigma_vertical, действовавшее на этом этапе (как среднее округлённое значение по всем записям SHEAR)
-double TExperimentData_Prs3 :: GetShearSigmaVertical_kPa ()
-{
-    // распознавание значения sigma3, действовавшего в
-    // процессе проведения эксперимента
-    int count = Data.count();
-    double sigma_vert;
-    double sigma_vert_sum = 0.0;
-    int    sigma_vert_cnt = 0;
-    for (int i=0; i<count; i++)
-    {
-        DataPoint_TriaxialCompression data_point = Data [i];
-        sigma_vert = data_point.VerticalPress_kPa;
-        if ((data_point.Trajectory == DataPoint_TriaxialCompression::trjCTC) &&             // берутся значения sigma_vert только на этапе собственно эксперимента
-            (sigma_vert > 0.1                                              )  )             // берутся только ненулевые значения sigma_vert
-        {
-            sigma_vert_sum = sigma_vert_sum + sigma_vert;
-            sigma_vert_cnt ++ ;
-        }
-    }
-    if (sigma_vert_cnt > 0)
-    {
-        sigma_vert = sigma_vert_sum / sigma_vert_cnt;
-        sigma_vert = floor (sigma_vert + 0.5);
-//      ui->spnSigma3->setValue (sigma3);
-    }
-    else
-    {
-        TVoidValueWork :: SetNoValue (sigma_vert);
-    }
-    return sigma_vert;
-}
-#endif /*__DELETED_FRAGMENT__*/
 
 /*------------------------------------------------------------------*/
 /* Нахождение размеров образца по считанным данным эксперимента     */
@@ -3024,14 +2521,6 @@ TExperimentData_Cmprs :: ~TExperimentData_Cmprs ()
 
 /*------------------------------------------------------------------*/
 bool TExperimentData_Cmprs :: ReadDataFormFileWithInternalFormat (QString FileName)
-#ifdef __DELETED_FRAGMENT__
-{
-    // ----- считывание распакованного файла с данными -----
-    // !!!ATT!!! в настоящее время используется тот же формат, что и в выгрузках ГеоТек
-    if (!ReadFromExtFile_GeoTek (FileName)) return false;
-    return true ;
-}
-#endif /*__DELETED_FRAGMENT__*/
 {   /*
 VAR: */
     char filename [1024];
@@ -3721,40 +3210,6 @@ BEGIN:
                 err_code = DataFile_GetNumberValue (p_liga_file, col_no, &val);
 //              if (!err_code) rec.ShearPressure_kPa = val;
             }
-
-#ifdef __DELETED_FRAGMENT__
-
-!!!ATT!!! Обработка этого поля уже есть выше. Откуда она здесь взялась непонятно.
-          Если всё будет хорошо работать, то этот фрагмент можно будет удалить
-          03.02.2022 г.
-
-            // значение поля Mode (столбец 2)
-            col_no = col_no_mode;
-            if (col_no > 0)
-            {
-                val = 0.0;
-                char substr [100];
-                err_code = DataFile_GetToken (p_liga_file, col_no, substr);
-                if (!err_code)
-                {
-/*
-                    if      (strcmp (substr, "RPSReconsolidation"    ) == 0) rec.Trajectory = DataPoint_TriaxialCompression :: trjRPSReconsolidation    ;
-                    else if (strcmp (substr, "MoisturingBackPressure") == 0) rec.Trajectory = DataPoint_TriaxialCompression :: trjMoisturingBackPressure;
-                    else if (strcmp (substr, "Consolidation"         ) == 0) rec.Trajectory = DataPoint_TriaxialCompression :: trjConsolidation         ;
-                    else if (strcmp (substr, "CTC"                   ) == 0) rec.Trajectory = DataPoint_TriaxialCompression :: trjCTC                   ;
-                    else if (strcmp (substr, "HC"                    ) == 0) rec.Trajectory = DataPoint_TriaxialCompression :: trjHC                    ;
-                    else if (strcmp (substr, "ReconsolidationWoDrain") == 0) rec.Trajectory = DataPoint_TriaxialCompression :: trjReconsolidationWoDrain;
-*/
-                    if (0);
-                    else if (strcmp (substr, "PhaseComposition"      ) == 0) rec.Trajectory = DataPoint_OedometricCompression :: trjMoisturingBackPressure;
-                    else if (strcmp (substr, "Consolidation"         ) == 0) rec.Trajectory = DataPoint_OedometricCompression :: trjConsolidation         ;
-                    else if (strcmp (substr, "LoadingStatic"         ) == 0) rec.Trajectory = DataPoint_OedometricCompression :: trjCTC                   ;
-                    else if (strcmp (substr, "LoadingKinematic"      ) == 0) rec.Trajectory = DataPoint_OedometricCompression :: trjCTC                   ;
-                    else if (strcmp (substr, "KinematicCompression"  ) == 0) rec.Trajectory = DataPoint_OedometricCompression :: trjCTC                   ;
-                    else if (strcmp (substr, "KinematicDeviator"     ) == 0) rec.Trajectory = DataPoint_OedometricCompression :: trjCTC                   ;
-                }
-            }
-#endif /*__DELETED_FRAGMENT__*/
 
             // значения полей SampleHeight_mm и SampleDiameter_mm - в файле такие столбцы отсутствуют,
             // поэтому берутся единые значения для образца, которые должны быть установлены заранее
@@ -4725,23 +4180,6 @@ BEGIN:
                 err_code = DataFile_GetToken (p_liga_file, col_no, substr);
                 if (!err_code)
                 {
-#ifdef __DELETED_FRAGMENT__
-/*
-                    if      (strcmp (substr, "RPSReconsolidation"    ) == 0) rec.Trajectory = DataPoint_TriaxialCompression :: trjRPSReconsolidation    ;
-                    else if (strcmp (substr, "MoisturingBackPressure") == 0) rec.Trajectory = DataPoint_TriaxialCompression :: trjMoisturingBackPressure;
-                    else if (strcmp (substr, "Consolidation"         ) == 0) rec.Trajectory = DataPoint_TriaxialCompression :: trjConsolidation         ;
-                    else if (strcmp (substr, "CTC"                   ) == 0) rec.Trajectory = DataPoint_TriaxialCompression :: trjCTC                   ;
-                    else if (strcmp (substr, "HC"                    ) == 0) rec.Trajectory = DataPoint_TriaxialCompression :: trjHC                    ;
-                    else if (strcmp (substr, "ReconsolidationWoDrain") == 0) rec.Trajectory = DataPoint_TriaxialCompression :: trjReconsolidationWoDrain;
-*/
-                    if (0);
-                    else if (strcmp (substr, "PhaseComposition"      ) == 0) rec.Trajectory = DataPoint_DirectShear :: trjMoisturingBackPressure;
-                    else if (strcmp (substr, "Consolidation"         ) == 0) rec.Trajectory = DataPoint_DirectShear :: trjConsolidation         ;
-                    else if (strcmp (substr, "LoadingStatic"         ) == 0) rec.Trajectory = DataPoint_DirectShear :: trjCTC                   ;
-                    else if (strcmp (substr, "LoadingKinematic"      ) == 0) rec.Trajectory = DataPoint_DirectShear :: trjCTC                   ;
-                    else if (strcmp (substr, "KinematicCompression"  ) == 0) rec.Trajectory = DataPoint_DirectShear :: trjCTC                   ;
-                    else if (strcmp (substr, "KinematicDeviator"     ) == 0) rec.Trajectory = DataPoint_DirectShear :: trjCTC                   ;
-#endif /*__DELETED_FRAGMENT__*/
                     if (0);
                     else if (strcmp (substr, "Saturation"            ) == 0) rec.Trajectory = DataPoint_DirectShear :: trjMoisturingBackPressure;
                     else if (strcmp (substr, "PhaseComposition"      ) == 0) rec.Trajectory = DataPoint_DirectShear :: trjMoisturingBackPressure;    // остался от каких-то предыдущих вариантов
@@ -5578,77 +5016,6 @@ BEGIN:
 
     return false;
 }
-#ifdef __DELETED_FRAGMENT__
-/*------------------------------------------------------------------*/
-// устанавливает новое значение sigma3 во все записи, относящиеся к этапу нагружения (CTC)
-// и пересчитывает для этих записей значения вертикальной деформации sigma1 по введённому
-// значению sigma3 и значению девиатора
-void   TExperimentData_Shear :: SetCTCSigma3AndRecalcSigma1 (double Value_kPa)
-{
-    if (Value_kPa <= 0.0) return;
-
-    for (int i=0; i<Data.count(); i++)
-    {
-        if (Data[i].Trajectory == DataPoint_TriaxialCompression :: trjCTC)
-        {
-            Data[i].CellPress_kPa = Value_kPa;
-            Data[i].VerticalPress_kPa = Data[i].Deviator_kPa + Data[i].CellPress_kPa;
-        }
-    }
-}
-// устанавливает новое значение sigma3 во все записи, относящиеся к этапу нагружения (CTC)
-// и пересчитывает для этих записей значения девиатора по введённому
-// значению sigma3 и значению вертикальной деформации sigma1
-void   TExperimentData_Shear :: SetCTCSigma3AndRecalcDeviator (double Value_kPa)
-{
-    if (Value_kPa <= 0.0) return;
-
-    for (int i=0; i<Data.count(); i++)
-    {
-        if (Data[i].Trajectory == DataPoint_TriaxialCompression :: trjCTC)
-        {
-            Data[i].CellPress_kPa = Value_kPa;
-            Data[i].Deviator_kPa  = Data[i].VerticalPress_kPa - Data[i].CellPress_kPa;
-        }
-    }
-}
-// проверяет все записи, относящиеся к этапу нагружения (CTC) и находит значение
-// sigma3, действовавшее на этом этапе (как среднее округлённое значение по всем записям CTC)
-double TExperimentData_Shear :: GetCTCSigma3_kPa ()
-{
-    // распознавание значения sigma3, действовавшего в
-    // процессе проведения эксперимента
-    int count = Data.count();
-    double sigma3;
-    double sigma3_sum = 0.0;
-    int    sigma3_cnt = 0;
-    for (int i=0; i<count; i++)
-    {
-        DataPoint_TriaxialCompression data_point = Data [i];
-        sigma3 = data_point.CellPress_kPa;
-        if ((data_point.Trajectory == DataPoint_TriaxialCompression::trjCTC) &&             // берутся значения sigma3 только на этапе собственно эксперимента
-            (sigma3 > 0.1                                                  )  )             // берутся только ненулевые значения sigma3
-        {
-            sigma3_sum = sigma3_sum + sigma3;
-            sigma3_cnt ++ ;
-        }
-    }
-    if (sigma3_cnt > 0)
-    {
-        sigma3 = sigma3_sum / sigma3_cnt;
-        sigma3 = floor (sigma3 + 0.5);
-//      ui->spnSigma3->setValue (sigma3);
-    }
-    else
-    {
-        TVoidValueWork :: SetNoValue (sigma3);
-    }
-    return sigma3;
-}
-
-// проверяет все записи, относящиеся к этапу среза (CTC) и находит значение
-// sigma_vertical, действовавшее на этом этапе (как среднее округлённое значение по всем записям CTC)
-#endif /*__DELETED_FRAGMENT__*/
 
 // проверяет все записи, относящиеся к этапу среза (SHEAR) и находит значение
 // sigma_vertical, действовавшее на этом этапе (как среднее округлённое значение по всем записям SHEAR)
@@ -5755,21 +5122,6 @@ TExperimentData_Universal :: ~TExperimentData_Universal ()
 {
 }
 
-/*------------------------------------------------------------------*/
-/* ReadDataFormFileWithInternalFormat                               */
-/* считывание распакованного файла с данными во внутреннем формате  */
-/* используется (возможно, временно) формат хранения файлов,        */
-/* основанный на формате ГеоТек                                     */
-/*------------------------------------------------------------------*/
-#ifdef __DELETED_FRAGMENT__
-bool TExperimentData_Universal :: ReadDataFormFileWithInternalFormat (QString FileName)
-{
-    // ----- считывание распакованного файла с данными -----
-    // !!!ATT!!! в настоящее время используется тот же формат, что и в выгрузках ГеоТек
-    if (!ReadFromExtFile_GeoTek (FileName)) return false;
-    return true ;
-}
-#endif /*__DELETED_FRAGMENT__*/
 bool TExperimentData_Universal :: ReadDataFormFileWithInternalFormat (QString FileName)
 {   /*
 VAR: */
@@ -6283,19 +5635,6 @@ BEGIN:
                 if (!err_code) rec.EpsylonV = val;
             }
 
-
-#ifdef __DELETED_FRAGMENT__
-            // значение поля "Epsilon3"
-            col_no = col_no_epsylon3;
-            if (col_no > 0)
-            {
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_file, col_no, &val);
-                if (!err_code) rec.Epsylon3 = val;
-            }
-
-#endif /*__DELETED_FRAGMENT__*/
-
             // временная обработка поля Stage для случая одноплоскостного среза
             // в дальнейшем, когда для среза будет выделен отдельный тип
             // TExperimentData_Shear, эту обработку нужно будет убрать
@@ -6374,27 +5713,7 @@ BEGIN:
     // если в файле отсутствует столбец поля Epsylon1, то соответствующее значение рассчитывается вручную
     if (col_no_epsylon < 0)
     {
-#ifdef __DELETED_FRAGMENT__
-        do
-        {
-//      double sample_height = rec.SampleHeight_mm;
-        double sample_height = GetSampleHeight_mm ();
-        if (sample_height < 1.0) break;
-        double eps1 = rec.VerticalDeformation_mm / sample_height;
-#ifdef HAVE_C11
-        if (std::isnan (eps1)) break;
-        if (std::isinf (eps1)) break;
-#else
-        if (isnan (eps1)) break;
-        if (isinf (eps1)) break;
-#endif
-        rec.Epsylon1 = eps1;
-        }
-        while (0);
-#endif /*__DELETED_FRAGMENT__*/
-
         CalcEpsylon1ByVerticalDeform_GeoTek ();
-
     }
 
     // Нахождение значений EpsylonV (если этого поля не было в считанном файле)
@@ -7180,56 +6499,6 @@ BEGIN:
                 err_code = DataFile_GetNumberValue (p_liga_file, col_no, &val);
                 if (!err_code) rec.PoreVolume_mm3 = val * 1000.0;
             }
-#ifdef __DELETED_FRAGMENT__
-            // значение поля Epsylon3 (столбец 11)
-            col_no = col_no_epsylon3;
-            if (col_no > 0)
-            {
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_liga_file, col_no, &val);
-                if (!err_code) rec.Epsylon3 = val;
-            }
-#endif /*__DELETED_FRAGMENT__*/
-/*
-            // значение поля ShearDeform_mm
-            col_no = col_no_shear_deform_mm;
-            if (col_no > 0)
-            {
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_liga_file, col_no, &val);
-                if (!err_code) rec.ShearDeform_mm = val;
-            }
-
-            // значение поля ShearPressure_kPa
-            col_no = col_no_shear_press_kpa;
-            if (col_no > 0)
-            {
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_liga_file, col_no, &val);
-                if (!err_code) rec.ShearPressure_kPa = val;
-            }
-*/
-#ifdef __DELETED_FRAGMENT__
-            // !!!ATT!!! - в настоящий момент файл формата Liga в поле VericalPress
-            //             содержит значение девиатора, а не чистого вертикального
-            //             напряжения. Поэтому мы заносим значение столбца 4 в поле
-            //             Deviator, а поле VerticalPress будет рассчитано ниже
-
-            // значение поля Deviator - рассчитывается вручную (в файле такой столбец отсутствует)
-/*
-            do
-            {
-            double deviator = rec.VerticalPress_kPa - rec.CellPress_kPa;
-            if (std::isnan (deviator)) break;
-            if (std::isinf (deviator)) break;
-            if ((deviator < 0.0)     ) break;
-            rec.Deviator_kPa = deviator;
-            }
-            while (0);
-*/
-            rec.VerticalPress_kPa = rec.Deviator_kPa + rec.CellPress_kPa;
-#endif /*__DELETED_FRAGMENT__*/
-
             // значения полей SampleHeight_mm и SampleDiameter_mm - в файле такие столбцы отсутствуют,
             // поэтому берутся единые значения для образца, которые должны быть установлены заранее
             rec.SampleHeight_mm   = GetSampleHeight_mm   (); // CommonSampleHeight_mm  ;
@@ -8119,44 +7388,7 @@ BEGIN:
                 err_code = DataFile_GetNumberValue (p_geotek_file, col_no, &val);
                 if (!err_code) rec.EpsylonV = val;
             }
-#ifdef __DELETED_FRAGMENT__
-            // значение поля Epsylon3
-            col_no = col_no_epsylon3;
-            if (col_no > 0)
-            {
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_geotek_file, col_no, &val);
-                if (!err_code) rec.Epsylon3 = val;
-            }
-#endif /*__DELETED_FRAGMENT__*/
-/*
-            // значение поля ShearDeform_mm
-            col_no = col_no_shear_deform_mm;
-            if (col_no > 0)
-            {
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_geotek_file, col_no, &val);
-                if (!err_code) rec.ShearDeform_mm = val;
-            }
 
-            // значение поля ShearPressure_kPa
-            col_no = col_no_shear_press_kpa;
-            if (col_no > 0)
-            {
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_geotek_file, col_no, &val);
-                if (!err_code) rec.ShearPressure_kPa = val;
-            }
-
-            // значение поля ShearPressure_MPa
-            col_no = (col_no_shear_press_kpa > 0) ? -1 : col_no_shear_press_mpa;
-            if (col_no > 0)
-            {
-                val = 0.0;
-                err_code = DataFile_GetNumberValue (p_geotek_file, col_no, &val);
-                if (!err_code) rec.ShearPressure_kPa = val * 1000.0;
-            }
-*/
             // временная обработка поля Stage для случая одноплоскостного среза
             // в дальнейшем, когда для среза будет выделен отдельный тип
             // TExperimentData_Shear, эту обработку нужно будет убрать
@@ -8188,33 +7420,6 @@ BEGIN:
             // значение поля CellPress (sigma3, всестороннее давление). Если оно задано
             // снаружи (Commonsigma3_kPa > 0), то во всех записях, относящихся к нагружению,
             // вместо значения из файла берётся заданное
-/*
-            if (CommonSigma3_kPa > 0.0)
-            {
-                if (rec.Trajectory == DataPoint_TriaxialCompression :: trjCTC) rec.CellPress_kPa = CommonSigma3_kPa;
-            }
-*/
-#ifdef __DELETED_FRAGMENT__
-            // если в файле отсутствует столбец поля Epsylon1, то соответствующее значение рассчитывается вручную
-            if (col_no_epsylon < 0)
-            {
-                do
-                {
-                if (rec.SampleHeight_mm < 1.0) break;
-                double eps1 = rec.VerticalDeformation_mm / rec.SampleHeight_mm;
-#ifdef HAVE_C11
-                if (std::isnan (eps1)) break;
-                if (std::isinf (eps1)) break;
-#else
-                if (isnan (eps1)) break;
-                if (isinf (eps1)) break;
-#endif
-                rec.Epsylon1 = eps1;
-                }
-                while (0);
-            }
-#endif /*__DELETED_FRAGMENT__*/
-
 //          rec.USE_IN_PROCESSING = true;
             Data.append (rec);
 
@@ -8238,27 +7443,7 @@ BEGIN:
     // если в файле отсутствует столбец поля Epsylon1, то соответствующее значение рассчитывается вручную
     if (col_no_epsylon < 0)
     {
-#ifdef __DELETED_FRAGMENT__
-        do
-        {
-//      double sample_height = rec.SampleHeight_mm;
-        double sample_height = GetSampleHeight_mm ();
-        if (sample_height < 1.0) break;
-        double eps1 = rec.VerticalDeformation_mm / sample_height;
-#ifdef HAVE_C11
-        if (std::isnan (eps1)) break;
-        if (std::isinf (eps1)) break;
-#else
-        if (isnan (eps1)) break;
-        if (isinf (eps1)) break;
-#endif
-        rec.Epsylon1 = eps1;
-        }
-        while (0);
-#endif /*__DELETED_FRAGMENT__*/
-
         CalcEpsylon1ByVerticalDeform_GeoTek ();
-
     }
 
     // Нахождение значений EpsylonV (если этого поля не было в считанном файле)
@@ -9571,8 +8756,6 @@ BEGIN:
             }
 
         } // окончание отладочного вывода текущих значений
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
 
 //      qDebug () << "SSS -- 2 -- ";
 
@@ -10023,45 +9206,6 @@ void TExperimentData_Prs3 :: Prepare_SmoothInterval     (int IdxFrom, int IdxTo)
             Data.replace (i, data_point);
         }
 
-        // заполнение параметра ShearDeform_mm
-/*
-        for (int i=0; i<n; i++) y_r[i] = reference[i].ShearDeform_mm;
-        MathMethods.PolynomApproximation (n, (double *)x_r, (double *)y_r, POLYNOM_POWER, (double *)polynom_coef);
-        FluctuationRangeAboutPolynom (n, (double *)x_r, (double *)y_r, POLYNOM_POWER, (double *)polynom_coef, rand_min, rand_max);
-        for (int i=sel_row_first; i<=sel_row_last; i++)
-        {
-            DataPoint_TriaxialCompression data_point = Data.at (i);
-
-            val = Polynom (data_point.TimeSec, POLYNOM_POWER, (double *)polynom_coef);
-            rand_val = MathMethods.GaussRandWithRange (rand_min, rand_max, false) * 1.5;
-//          rand_val = ((double) qrand ()) / RAND_MAX * (rand_max - rand_min) + rand_min;
-//          rand_val = rand_val * 0.78;
-            rand_val = rand_val * 0.00;
-            data_point.ShearDeform_mm = val + rand_val;
-            Data.replace (i, data_point);
-        }
-*/
-#ifdef __DELETED_FRAGMENT__
-        // заполнение параметра ShearPressure_kPa
-        for (int i=0; i<n; i++) x_r[i] = reference[i].ShearDeform_mm;
-        for (int i=0; i<n; i++) y_r[i] = reference[i].ShearPressure_kPa;
-        MathMethods.PolynomApproximation (n, (double *)x_r, (double *)y_r, POLYNOM_POWER, (double *)polynom_coef);
-//      FluctuationRangeAboutPolynom (n, (double *)x_r, (double *)y_r, POLYNOM_POWER, (double *)polynom_coef, rand_min, rand_max);
-        for (int i=sel_row_first; i<=sel_row_last; i++)
-        {
-            DataPoint_TriaxialCompression data_point = Data.at (i);
-
-//          val = Polynom (data_point.TimeSec, POLYNOM_POWER, (double *)polynom_coef);
-            val = Polynom (data_point.ShearDeform_mm, POLYNOM_POWER, (double *)polynom_coef);
-            rand_val = MathMethods.GaussRandWithRange (rand_min, rand_max, false) * 1.5;
-//          rand_val = ((double) qrand ()) / RAND_MAX * (rand_max - rand_min) + rand_min;
-//          rand_val = rand_val * 0.78;
-            rand_val = rand_val * 0.00;
-            data_point.ShearPressure_kPa = val + rand_val;
-            Data.replace (i, data_point);
-        }
-#endif /*__DELETED_FRAGMENT__*/
-
         // расчёт зависимых параметров
         for (int i=sel_row_first; i<=sel_row_last; i++)
         {
@@ -10212,11 +9356,6 @@ BEGIN:
 
     Prepare_MoveBeginToZero ();
 
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
-
-
-
     GetFromPrepXYDataArray ();
 
     result = true ;
@@ -10225,123 +9364,6 @@ END:
 
     return result;
 }
-
-#ifdef __DELETED_FRAGMENT__
-/*------------------------------------------------------------------*/
-/* комбинированная автоматическая обработка, тип 2                  */
-/*------------------------------------------------------------------*/
-bool TExperimentData_Prs3 :: Prepare_Combo002           (                      )
-// Подготовка Combo002 в данном случае обрабатывает данные так,
-// как будто это данные эксперимента одноплоскостного среза, а
-// не трёхосного сжатия
-{/*
-VAR: */
-    bool result = false;
-    bool etap1_result       = false;
-    bool etap2_result_step0 = false;
-    bool etap2_result_step1 = false;
-    bool etap2_result_step2 = false;
-    bool etap2_result_step3 = false;
-    bool etap2_result_step4 = false;
-    bool etap2_result_step5 = false;
-    Q_UNUSED (etap2_result_step4);
-    Q_UNUSED (etap2_result_step5);
-
-    int data_count;
-
-    // защита от повторного вызова в процессе исполнения
-    static int procedure_now_is_running = 0;
-BEGIN:
-    if (procedure_now_is_running) {result = true; goto END;}
-    procedure_now_is_running = true;
-
-    data_count = Data.count ();
-
-    // если нет обрабатываемых данных - выход
-    if (data_count <= 0) {result = false; goto END;}
-
-    /* ----- ЭТАП 1 ----- */
-
-    /* ----- поиск точек, являющихся выбросами и их удаление. В данном случае - ----- */
-    /* ----- поиск точек, в которых отн. вертикальная деформация меньше чем     ----- */
-    /* ----- её значения на предыдущих точках и удаление этих точек             ----- */
-
-    etap1_result = DeletePointsWhereDeformationLessThanPrevious_Shear ();
-    if (!etap1_result) {result = false; goto END;}
-
-    /* ----- ЭТАП 2 ----- */
-
-    /* ----- Определение наличия выбросов с использованием скользя-   ----- */
-    /* ----- щей кусочной аппроксимации                               ----- */
-
-    etap2_result_step0 = true ;
-    StoreToPrepXYDataArray_Shear ();
-    data_count = PrepXYDataArray.count ();
-    if (!etap2_result_step0) {result = false; goto END;}
-
-    /* Шаг 1: Определение наличия выбросов по аргументу данных           */
-    /*        Проводится скользящая кусочная аппроксимация зависимости   */
-    /*        аргумента от номера точки. Там, где появляется большое     */
-    /*        отклонение точки от аппроксимирующей кривой, возможен      */
-    /*        выброс. Точки, имеющие выброс по аргументу - удаляются     */
-    etap2_result_step1 = DeletePointsWithWrongArgument ();
-    if (!etap2_result_step1) {result = false; goto END;}
-
-    /* Шаг 2: Повторный запуск процедуры определения наличия выбросов по */
-    /*        аргументу. Повторное срабатывание позволяет обнаружить     */
-    /*        некоторые выбросы, неудалённые в первый раз.               */
-//  etap2_result_step2 = DeletePointsWithWrongArgument ();
-//  if (!etap2_result_step2) {result = false; goto END;}
-
-    /* Шаг 3: Определение наличия выбросов по значениям данных           */
-    /*        Проводится скользящая кусочная аппроксимация зависимости   */
-    /*        значений данных от аргумента. Там, где появляется большое  */
-    /*        отклонение точки от аппроксимирующей кривой, возможен      */
-    /*        выброс. Точки, имеющие выброс по значению заменяются       */
-    /*        точками с аппроксимированными значениями                   */
-    etap2_result_step3 = ApproximatePointsWithWrongValues ();
-    if (!etap2_result_step3) {result = false; goto END;}
-
-#ifdef __DELETED_FRAGMENT__
-    /* Шаг 4: Разбиение интервалов, имеющих дефекты на более мелкие, что */
-    /*        даст возможность более точно выявить места нахождения де-  */
-    /*        фектов.                                                    */
-//  qDebug () << "Prepare_Combo001: etap2_result_step4";
-    etap2_result_step4 = DivideIntervalsWithBigDeviation ();
-//  qDebug () << "Prepare_Combo001: etap2_result_step4 = " << etap2_result_step4;
-    if (!etap2_result_step4) {result = false; goto END;}
-
-    /* Шаг 5: Удаление начального незначащего уачстка графика (данных,   */
-    /*        относящихся к подводке штока, то есть, не являющихся, на   */
-    /*        самом деле, данными эксперимента). Отсеиваются интервалы   */
-    /*        от первого и далее пока не появится интервал, на котором   */
-    /*        изменение по Y будет заметно больше 0.                     */
-//  qDebug () << "Prepare_Combo001: etap2_result_step5";
-    etap2_result_step5 = DeleteFirstNonActualIntervals ();
-//  qDebug () << "Prepare_Combo001: etap2_result_step5 = " << etap2_result_step5;
-    if (!etap2_result_step5) {result = false; goto END;}
-#endif /*__DELETED_FRAGMENT__*/
-
-    GetFromPrepXYDataArray_Shear ();
-
-
-    /* ----- ЭТАП 3 ----- */
-
-    /* ----- Смещение графика так, чтобы он начинался в точке [0:0] ----- */
-
-    Prepare_MoveBeginToZero ();
-
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
-
-
-    result = true ;
-END:
-    procedure_now_is_running = false;
-
-    return result;
-}
-#endif /*__DELETED_FRAGMENT__*/
 
 /*------------------------------------------------------------------*/
 /* Установка нижней  границы параметра с масштабированием всех      */
@@ -10521,26 +9543,6 @@ END:
 /*------------------------------------------------------------------*/
 /* поиск максимальных/минимальных значений данных                   */
 /*------------------------------------------------------------------*/
-#ifdef __DELETED_FRAGMENT__
-bool TExperimentData_Prs3 :: GetParamMaxValue (int ParIdx, double &Value, int &PointIdx)
-{
-    int    i_min, i_max;
-    double x_min, x_max;
-    bool result = GetParamMinMaxValues (ParIdx, x_min, i_min, x_max, i_max);
-    if (result) {Value = x_max; PointIdx = i_max;}
-    else        {Value = 0.0  ; PointIdx = -1   ;}
-    return result;
-}
-bool TExperimentData_Prs3 :: GetParamMinValue (int ParIdx, double &Value, int &PointIdx)
-{
-    int    i_min, i_max;
-    double x_min, x_max;
-    bool result = GetParamMinMaxValues (ParIdx, x_min, i_min, x_max, i_max);
-    if (result) {Value = x_min; PointIdx = i_min;}
-    else        {Value = 0.0  ; PointIdx = -1   ;}
-    return result;
-}
-#endif /*__DELETED_FRAGMENT__*/
 bool TExperimentData_Prs3 :: GetParamMinMaxValues (int ParIdx, double &MinValue, int &MinPointIdx, double &MaxValue, int &MaxPointIdx)
 {   /*
 VAR: */
@@ -10632,44 +9634,6 @@ void TExperimentData_Prs3 :: GetFromPrepXYDataArray ()
         Data.append (tmp_point);
     }
 }
-
-#ifdef __DELETED_FRAGMENT__
-void TExperimentData_Prs3 :: StoreToPrepXYDataArray_Shear ()
-{
-    PrepXYDataArray.clear   ();
-    PrepXYDataArray.squeeze ();
-    int i_max = Data.count() - 1;
-    for (int i=0; i<=i_max; i++)
-    {
-        TPrepXYDataPoint xy_point;
-        xy_point.X = Data[i].ShearDeform_mm;
-        xy_point.Y = Data[i].ShearPressure_kPa;
-        xy_point.Enabled = true ;
-        PrepXYDataArray.append (xy_point);
-    }
-}
-
-void TExperimentData_Prs3 :: GetFromPrepXYDataArray_Shear ()
-{
-    int cnt = Data.count();
-    QVector <DataPoint_TriaxialCompression> tmp_data;
-    tmp_data.clear ();
-    for (int i=0; i<cnt; i++) tmp_data.append (Data[i]);
-    Data.clear ();
-    Data.squeeze ();
-    if (cnt > PrepXYDataArray.count()) cnt = PrepXYDataArray.count();
-    for (int i=0; i<cnt; i++)
-    {
-        if (!PrepXYDataArray[i].Enabled) continue;
-
-        tmp_data[i].ShearDeform_mm    = PrepXYDataArray[i].X;
-        tmp_data[i].ShearPressure_kPa = PrepXYDataArray[i].Y;
-
-        DataPoint_TriaxialCompression tmp_point = tmp_data[i];
-        Data.append (tmp_point);
-    }
-}
-#endif /*__DELETED_FRAGMENT__*/
 
 bool TExperimentData_Prs3 :: DeletePointsWhereEpsylon1LessThanPrevious ()
 {
@@ -10766,106 +9730,6 @@ bool TExperimentData_Prs3 :: DeletePointsWhereEpsylon1LessThanPrevious ()
 
     return true ;
 }
-
-#ifdef __DELETED_FRAGMENT__
-bool TExperimentData_Prs3 :: DeletePointsWhereDeformationLessThanPrevious_Shear ()
-{
-    QProgressDialog *progress_dialog = 0;
-    int substep = 0;
-
-    /* ----- поиск точек, являющихся выбросами и их удаление. В данном случае - ----- */
-    /* ----- поиск точек, в которых деформация среза меньше чем                 ----- */
-    /* ----- её значения на предыдущих точках и удаление этих точек             ----- */
-
-#ifdef __DELETED_FRAGMENT__
-    /* ----- Проверка на неубывание аргумента ----- */
-
-    // инициализация диалога Progress Bar
-    progress_dialog = new QProgressDialog ("Обработка данных\nЭтап 1", "&Отмена", 0, 100, GetParentWidget());
-    progress_dialog->setWindowTitle ("Пожалуйста, подождите...");
-    progress_dialog->setMinimumDuration (1000);
-    progress_dialog->setValue (0);
-    progress_dialog->setMaximum (Data.count()-1);
-    substep = 0;
-
-    // индекс последней нормальной точки = 0
-    int last_normal_idx = 0;
-
-    // Нужен повторный проход
-    bool need_new_pass;
-    do
-    {
-        // Нужен повторный проход = FALSE
-        need_new_pass = false;
-        // индекс последней нормальной точки = 0
-//      int last_normal_idx = 0;
-
-        substep ++ ;
-
-        // Цикл по всем точкам
-        int i_max = Data.count()-1;
-        for (int i=last_normal_idx+1; i<i_max; i++)
-        {
-            // вспомогательные значения
-            DataPoint_TriaxialCompression data_point_prev ;
-            DataPoint_TriaxialCompression data_point_curr ;
-            DataPoint_TriaxialCompression data_point_next ;
-            DataPoint_TriaxialCompression data_point_prev2;
-            DataPoint_TriaxialCompression data_point_next2;
-            DataPoint_TriaxialCompression data_point_last_normal;
-
-            data_point_prev = Data.at(i-1);
-            data_point_curr = Data.at(i  );
-            data_point_next = Data.at(i+1);
-            if (i<2) data_point_prev2 = data_point_prev;
-            else     data_point_prev2 = Data.at(i-2);
-            if (i>i_max-2) data_point_next2 = data_point_next;
-            else           data_point_next2 = Data.at(i+2);
-            data_point_last_normal = Data.at (last_normal_idx);
-
-            double val_curr        = data_point_curr       .ShearDeform_mm;
-            double val_last_normal = data_point_last_normal.ShearDeform_mm;
-
-            // если текущее значение Deformation меньше чем в предыдущей нормальной точке, то
-            if (val_curr < val_last_normal)
-            {
-                // Удаление i-ой точки
-                Prepare_DeletePointsFromTo (i, i);
-                // Нужен повторный проход = TRUE
-                need_new_pass = true ;
-                // завершение текущего прохода
-                break;
-            }
-
-            last_normal_idx = i;
-
-        } // Конец цикла по всем точкам
-
-        // отрисовка диалога хода вычислений (progress bar)
-        progress_dialog->setValue (substep);
-        qApp->processEvents ();
-        if (progress_dialog->wasCanceled())
-        {
-            if (progress_dialog) delete progress_dialog;
-            progress_dialog = 0;
-            return false;
-        }
-
-    } while (need_new_pass); // Нужен повторный проход?
-
-    if (progress_dialog) delete progress_dialog;
-    progress_dialog = 0;
-
-#endif /*__DELETED_FRAGMENT__*/
-
-    if (progress_dialog) delete progress_dialog;
-    progress_dialog = 0;
-
-
-    return true ;
-}
-#endif /*__DELETED_FRAGMENT__*/
-
 
 /*------------------------------------------------------------------*/
 bool TExperimentData_Prs3 :: DeletePointsWithWrongArgument ()
@@ -11718,18 +10582,6 @@ void TExperimentData_Cmprs :: Prepare_SmoothInterval     (int IdxFrom, int IdxTo
             data_point.Deviator_kPa = val + rand_val;
             Data.replace (i, data_point);
         }
-/*
-        // расчёт зависимых параметров
-        for (int i=sel_row_first; i<=sel_row_last; i++)
-        {
-            DataPoint_OedometricCompression data_point = PreparedData.GetData()->at (i);
-            double h        = PreparedData.GetData()->at(i).SampleHeight_mm;
-            if (h < 1.0e-2) continue;
-            double epsylon1 = PreparedData.GetData()->at(i).VerticalDeformation_mm / h;
-            data_point.Epsylon1 = epsylon1;
-            PreparedData.GetData()->replace (i, data_point);
-        }
-*/
     }
 }
 /*------------------------------------------------------------------*/
@@ -11750,15 +10602,6 @@ void TExperimentData_Cmprs :: Prepare_AutoCalc           (                      
     for (int i=0; i<Data.count(); i++)
     {
         DataPoint_OedometricCompression data_point = Data.at (i);
-/*
-        if ( (data_point.Deviator_kPa      >  0.0) &&
-             (data_point.CellPress_kPa     >  0.0) &&
-             (data_point.VerticalPress_kPa <= 0.0)  )
-        {
-            data_point.VerticalPress_kPa = data_point.Deviator_kPa + data_point.VerticalPress_kPa;
-            Data.replace (i, data_point);
-        }
-*/
     }
 }
 /*------------------------------------------------------------------*/
@@ -11791,83 +10634,14 @@ BEGIN:
     if (data_count <= 0) {result = false; goto END;}
 
     /* ----- ЭТАП 1 ----- */
-#ifdef __DELETED_FRAGMENT__
-    /* ----- поиск точек, являющихся выбросами и их удаление. В данном случае - ----- */
-    /* ----- поиск точек, в которых отн. вертикальная деформация меньше чем     ----- */
-    /* ----- её значения на предыдущих точках и удаление этих точек             ----- */
-
-    etap1_result = DeletePointsWhereEpsylon1LessThanPrevious ();
-    if (!etap1_result) {result = false; goto END;}
-#endif /*__DELETED_FRAGMENT__*/
 
     /* ----- ЭТАП 2 ----- */
-#ifdef __DELETED_FRAGMENT__
-    /* ----- Определение наличия "выбросов", начального участка под-  ----- */
-    /* ----- водки, не относящегося к эксперименту, а также определе- ----- */
-    /* ----- ние и устранение других дефектов на основе кусочной      ----- */
-    /* ----- аппроксимации графика. То есть, график делится на интер- ----- */
-    /* ----- валы, эти интервалы аппроксимируются и далее сравнивают- ----- */
-    /* ----- ся исходные и аппроксимированные значения, делаются      ----- */
-    /* ----- выводы о наличии дефектов, дефекты по возможности устра- ----- */
-    /* ----- няются.                                                  ----- */
-    /* ----- Интервалы, на которые разбивается график, первоначально  ----- */
-    /* ----- имеют стандартный размер, но в процессе обработки они    ----- */
-    /* ----- могут быть дополнительно разделены, чтобы точно выде-    ----- */
-    /* ----- лить участки графика с различными дефектами.             ----- */
-
-    etap2_result_step0 = true ;
-    StoreToPrepXYDataArray ();
-    data_count = PrepXYDataArray.count ();
-    if (!etap2_result_step0) {result = false; goto END;}
-
-    /* Шаг 1: Первоначальное разбиение исходного графика на интервалы */
-    /*        стандартного размера.                                   */
-    etap2_result_step1 = InitialMakeIntervalsOfData (data_count);
-    if (!etap2_result_step1) {result = false; goto END;}
-
-    /* Шаг 2: Аппроксимация точек графика (c использованием интервалов) */
-    /*        Расчёт отклонений аппроксимированных значений от исходных. */
-    /*        Определение на каждом интервале максимальных отклонений    */
-    /*        аппроксимированных значений от реальных                    */
-    etap2_result_step2 = ApproximateXYByIntervals ();
-    if (!etap2_result_step2) {result = false; goto END;}
-
-    /* Шаг 3: Поиск интервалов (при текущем разбиении), на которых       */
-    /*        отклонения аппроксимированных значений от исходных слишком */
-    /*        значительны. Это такие интервалы, где максимальное откло-  */
-    /*        нение более чем в K1 раз (например, в 1.2 раза) больше чем */
-    /*        у K2 (например, у 80%) других интервалов, имеющих меньшие  */
-    /*        отклонения.                                                */
-    etap2_result_step3 = MarkIntervalsWithBigDeviation ();
-    if (!etap2_result_step3) {result = false; goto END;}
-
-    /* Шаг 4: Разбиение интервалов, имеющих дефекты на более мелкие, что */
-    /*        даст возможность более точно выявить места нахождения де-  */
-    /*        фектов.                                                    */
-//  qDebug () << "Prepare_Combo001: etap2_result_step4";
-    etap2_result_step4 = DivideIntervalsWithBigDeviation ();
-//  qDebug () << "Prepare_Combo001: etap2_result_step4 = " << etap2_result_step4;
-    if (!etap2_result_step4) {result = false; goto END;}
-
-    /* Шаг 5: Удаление начального незначащего уачстка графика (данных,   */
-    /*        относящихся к подводке штока, то есть, не являющихся, на   */
-    /*        самом деле, данными эксперимента). Отсеиваются интервалы   */
-    /*        от первого и далее пока не появится интервал, на котором   */
-    /*        изменение по Y будет заметно больше 0.                     */
-//  qDebug () << "Prepare_Combo001: etap2_result_step5";
-    etap2_result_step5 = DeleteFirstNonActualIntervals ();
-//  qDebug () << "Prepare_Combo001: etap2_result_step5 = " << etap2_result_step5;
-    if (!etap2_result_step5) {result = false; goto END;}
-#endif /*__DELETED_FRAGMENT__*/
 
     /* ----- ЭТАП 3 ----- */
 
     /* ----- Смещение графика так, чтобы он начинался в точке [0:0] ----- */
 
     Prepare_MoveBeginToZero ();
-
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
 
     Q_UNUSED (etap1_result);
     Q_UNUSED (etap2_result_step0);
@@ -12064,26 +10838,6 @@ END:
 /*------------------------------------------------------------------*/
 /* поиск максимальных/минимальных значений данных                   */
 /*------------------------------------------------------------------*/
-#ifdef __DELETED_FRAGMENT__
-bool TExperimentData_Cmprs :: GetParamMaxValue (int ParIdx, double &Value, int &PointIdx)
-{
-    int    i_min, i_max;
-    double x_min, x_max;
-    bool result = GetParamMinMaxValues (ParIdx, x_min, i_min, x_max, i_max);
-    if (result) {Value = x_max; PointIdx = i_max;}
-    else        {Value = 0.0  ; PointIdx = -1   ;}
-    return result;
-}
-bool TExperimentData_Cmprs :: GetParamMinValue (int ParIdx, double &Value, int &PointIdx)
-{
-    int    i_min, i_max;
-    double x_min, x_max;
-    bool result = GetParamMinMaxValues (ParIdx, x_min, i_min, x_max, i_max);
-    if (result) {Value = x_min; PointIdx = i_min;}
-    else        {Value = 0.0  ; PointIdx = -1   ;}
-    return result;
-}
-#endif /*__DELETED_FRAGMENT__*/
 bool TExperimentData_Cmprs :: GetParamMinMaxValues (int ParIdx, double &MinValue, int &MinPointIdx, double &MaxValue, int &MaxPointIdx)
 {   /*
 VAR: */
@@ -12509,124 +11263,6 @@ void TExperimentData_Shear :: Prepare_AutoCalc           (                      
 
 }
 
-#ifdef __DELETED_FRAGMENT__
-/*------------------------------------------------------------------*/
-/* комбинированная автоматическая обработка, тип 1                  */
-/*------------------------------------------------------------------*/
-bool TExperimentData_Shear :: Prepare_Combo001           (                      )
-{/*
-VAR: */
-    bool result = false;
-    bool etap1_result       = false;
-    bool etap2_result_step0 = false;
-    bool etap2_result_step1 = false;
-    bool etap2_result_step2 = false;
-    bool etap2_result_step3 = false;
-    bool etap2_result_step4 = false;
-    bool etap2_result_step5 = false;
-
-    int data_count;
-
-    // защита от повторного вызова в процессе исполнения
-    static int procedure_now_is_running = 0;
-BEGIN:
-    if (procedure_now_is_running) {result = true; goto END;}
-    procedure_now_is_running = true;
-
-    data_count = Data.count ();
-
-    // если нет обрабатываемых данных - выход
-    if (data_count <= 0) {result = false; goto END;}
-
-    /* ----- ЭТАП 1 ----- */
-
-    /* ----- поиск точек, являющихся выбросами и их удаление. В данном случае - ----- */
-    /* ----- поиск точек, в которых отн. вертикальная деформация меньше чем     ----- */
-    /* ----- её значения на предыдущих точках и удаление этих точек             ----- */
-
-    etap1_result = DeletePointsWhereEpsylon1LessThanPrevious ();
-    if (!etap1_result) {result = false; goto END;}
-
-    /* ----- ЭТАП 2 ----- */
-
-    /* ----- Определение наличия "выбросов", начального участка под-  ----- */
-    /* ----- водки, не относящегося к эксперименту, а также определе- ----- */
-    /* ----- ние и устранение других дефектов на основе кусочной      ----- */
-    /* ----- аппроксимации графика. То есть, график делится на интер- ----- */
-    /* ----- валы, эти интервалы аппроксимируются и далее сравнивают- ----- */
-    /* ----- ся исходные и аппроксимированные значения, делаются      ----- */
-    /* ----- выводы о наличии дефектов, дефекты по возможности устра- ----- */
-    /* ----- няются.                                                  ----- */
-    /* ----- Интервалы, на которые разбивается график, первоначально  ----- */
-    /* ----- имеют стандартный размер, но в процессе обработки они    ----- */
-    /* ----- могут быть дополнительно разделены, чтобы точно выде-    ----- */
-    /* ----- лить участки графика с различными дефектами.             ----- */
-
-    etap2_result_step0 = true ;
-    StoreToPrepXYDataArray ();
-    data_count = PrepXYDataArray.count ();
-    if (!etap2_result_step0) {result = false; goto END;}
-
-    /* Шаг 1: Первоначальное разбиение исходного графика на интервалы */
-    /*        стандартного размера.                                   */
-    etap2_result_step1 = InitialMakeIntervalsOfData (data_count);
-    if (!etap2_result_step1) {result = false; goto END;}
-
-    /* Шаг 2: Аппроксимация точек графика (c использованием интервалов) */
-    /*        Расчёт отклонений аппроксимированных значений от исходных. */
-    /*        Определение на каждом интервале максимальных отклонений    */
-    /*        аппроксимированных значений от реальных                    */
-    etap2_result_step2 = ApproximateXYByIntervals ();
-    if (!etap2_result_step2) {result = false; goto END;}
-
-    /* Шаг 3: Поиск интервалов (при текущем разбиении), на которых       */
-    /*        отклонения аппроксимированных значений от исходных слишком */
-    /*        значительны. Это такие интервалы, где максимальное откло-  */
-    /*        нение более чем в K1 раз (например, в 1.2 раза) больше чем */
-    /*        у K2 (например, у 80%) других интервалов, имеющих меньшие  */
-    /*        отклонения.                                                */
-    etap2_result_step3 = MarkIntervalsWithBigDeviation ();
-    if (!etap2_result_step3) {result = false; goto END;}
-
-    /* Шаг 4: Разбиение интервалов, имеющих дефекты на более мелкие, что */
-    /*        даст возможность более точно выявить места нахождения де-  */
-    /*        фектов.                                                    */
-//  qDebug () << "Prepare_Combo001: etap2_result_step4";
-    etap2_result_step4 = DivideIntervalsWithBigDeviation ();
-//  qDebug () << "Prepare_Combo001: etap2_result_step4 = " << etap2_result_step4;
-    if (!etap2_result_step4) {result = false; goto END;}
-
-    /* Шаг 5: Удаление начального незначащего уачстка графика (данных,   */
-    /*        относящихся к подводке штока, то есть, не являющихся, на   */
-    /*        самом деле, данными эксперимента). Отсеиваются интервалы   */
-    /*        от первого и далее пока не появится интервал, на котором   */
-    /*        изменение по Y будет заметно больше 0.                     */
-//  qDebug () << "Prepare_Combo001: etap2_result_step5";
-    etap2_result_step5 = DeleteFirstNonActualIntervals ();
-//  qDebug () << "Prepare_Combo001: etap2_result_step5 = " << etap2_result_step5;
-    if (!etap2_result_step5) {result = false; goto END;}
-
-    /* ----- ЭТАП 3 ----- */
-
-    /* ----- Смещение графика так, чтобы он начинался в точке [0:0] ----- */
-
-    Prepare_MoveBeginToZero ();
-
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
-
-
-
-    GetFromPrepXYDataArray ();
-
-    result = true ;
-END:
-    procedure_now_is_running = false;
-
-    return result;
-}
-#endif /*__DELETED_FRAGMENT__*/
-
 /*------------------------------------------------------------------*/
 /* комбинированная автоматическая обработка, тип 2                  */
 /*------------------------------------------------------------------*/
@@ -12703,26 +11339,6 @@ BEGIN:
     etap2_result_step3 = ApproximatePointsWithWrongValues ();
     if (!etap2_result_step3) {result = false; goto END;}
 
-#ifdef __DELETED_FRAGMENT__
-    /* Шаг 4: Разбиение интервалов, имеющих дефекты на более мелкие, что */
-    /*        даст возможность более точно выявить места нахождения де-  */
-    /*        фектов.                                                    */
-//  qDebug () << "Prepare_Combo001: etap2_result_step4";
-    etap2_result_step4 = DivideIntervalsWithBigDeviation ();
-//  qDebug () << "Prepare_Combo001: etap2_result_step4 = " << etap2_result_step4;
-    if (!etap2_result_step4) {result = false; goto END;}
-
-    /* Шаг 5: Удаление начального незначащего уачстка графика (данных,   */
-    /*        относящихся к подводке штока, то есть, не являющихся, на   */
-    /*        самом деле, данными эксперимента). Отсеиваются интервалы   */
-    /*        от первого и далее пока не появится интервал, на котором   */
-    /*        изменение по Y будет заметно больше 0.                     */
-//  qDebug () << "Prepare_Combo001: etap2_result_step5";
-    etap2_result_step5 = DeleteFirstNonActualIntervals ();
-//  qDebug () << "Prepare_Combo001: etap2_result_step5 = " << etap2_result_step5;
-    if (!etap2_result_step5) {result = false; goto END;}
-#endif /*__DELETED_FRAGMENT__*/
-
     GetFromPrepXYDataArray ();
 
 
@@ -12731,10 +11347,6 @@ BEGIN:
     /* ----- Смещение графика так, чтобы он начинался в точке [0:0] ----- */
 
     Prepare_MoveBeginToZero ();
-
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
-
 
     result = true ;
 END:
@@ -12746,26 +11358,7 @@ END:
 /*------------------------------------------------------------------*/
 /* поиск максимальных/минимальных значений данных                   */
 /*------------------------------------------------------------------*/
-#ifdef __DELETED_FRAGMENT__
-bool TExperimentData_Shear :: GetParamMaxValue (int ParIdx, double &Value, int &PointIdx)
-{
-    int    i_min, i_max;
-    double x_min, x_max;
-    bool result = GetParamMinMaxValues (ParIdx, x_min, i_min, x_max, i_max);
-    if (result) {Value = x_max; PointIdx = i_max;}
-    else        {Value = 0.0  ; PointIdx = -1   ;}
-    return result;
-}
-bool TExperimentData_Shear :: GetParamMinValue (int ParIdx, double &Value, int &PointIdx)
-{
-    int    i_min, i_max;
-    double x_min, x_max;
-    bool result = GetParamMinMaxValues (ParIdx, x_min, i_min, x_max, i_max);
-    if (result) {Value = x_min; PointIdx = i_min;}
-    else        {Value = 0.0  ; PointIdx = -1   ;}
-    return result;
-}
-#endif /*__DELETED_FRAGMENT__*/
+
 bool TExperimentData_Shear :: GetParamMinMaxValues (int ParIdx, double &MinValue, int &MinPointIdx, double &MaxValue, int &MaxPointIdx)
 {   /*
 VAR: */
@@ -12980,22 +11573,6 @@ void TExperimentData_Shear :: StoreToPrepXYDataArray ()
 }
 void TExperimentData_Shear :: GetFromPrepXYDataArray ()
 {
-/*
-    int cnt = Data.count();
-    QVector <DataPoint_DirectShear> tmp_data;
-    tmp_data.clear ();
-    for (int i=0; i<cnt; i++) tmp_data.append (Data[i]);
-    Data.clear ();
-    Data.squeeze ();
-    if (cnt > PrepXYDataArray.count()) cnt = PrepXYDataArray.count();
-    for (int i=0; i<cnt; i++)
-    {
-        if (!PrepXYDataArray[i].Enabled) continue;
-
-        DataPoint_DirectShear tmp_point = tmp_data[i];
-        Data.append (tmp_point);
-    }
-*/
     int cnt = Data.count();
     QVector <DataPoint_DirectShear> tmp_data;
     tmp_data.clear ();
@@ -13015,104 +11592,6 @@ void TExperimentData_Shear :: GetFromPrepXYDataArray ()
     }
 }
 
-#ifdef __DELETED_FRAGMENT__
-bool TExperimentData_Shear :: DeletePointsWhereEpsylon1LessThanPrevious ()
-{
-    QProgressDialog *progress_dialog = 0;
-
-    /* ----- поиск точек, являющихся выбросами и их удаление. В данном случае - ----- */
-    /* ----- поиск точек, в которых отн. вертикальная деформация меньше чем     ----- */
-    /* ----- её значения на предыдущих точках и удаление этих точек             ----- */
-
-    // инициализация диалога Progress Bar
-    progress_dialog = new QProgressDialog ("Обработка данных\nЭтап 1", "&Отмена", 0, 100, GetParentWidget());
-    progress_dialog->setWindowTitle ("Пожалуйста, подождите...");
-    progress_dialog->setMinimumDuration (1000);
-    progress_dialog->setValue (0);
-    progress_dialog->setMaximum (Data.count()-1);
-    int substep = 0;
-
-    bool exit_flag = true;
-    do
-    {
-        exit_flag = true;
-        int i_max = Data.count()-1;
-
-        substep ++ ;
-/*
-        QString progress_bar_label_text = "Обработка данных\nЭтап 1, Шаг " + QString::number (substep);
-        progress_dialog->setLabelText (progress_bar_label_text);
-        progress_dialog->setValue (0);
-        progress_dialog->setMaximum (i_max);
-*/
-        for (int i=1; i<i_max; i++)
-        {
-            DataPoint_DirectShear data_point_prev ;
-            DataPoint_DirectShear data_point_curr ;
-            DataPoint_DirectShear data_point_next ;
-            DataPoint_DirectShear data_point_prev2;
-            DataPoint_DirectShear data_point_next2;
-
-            data_point_prev = Data.at(i-1);
-            data_point_curr = Data.at(i  );
-            data_point_next = Data.at(i+1);
-            if (i<2) data_point_prev2 = data_point_prev;
-            else     data_point_prev2 = Data.at(i-2);
-            if (i>i_max-2) data_point_next2 = data_point_next;
-            else           data_point_next2 = Data.at(i+2);
-
-            // если текущее значение Epsylon1 меньше чем в предыдущей точке, то
-            if (data_point_curr.Epsylon1 < data_point_prev.Epsylon1)
-            {
-                // если следующая точка ещё меньше, значит это не выброс, а участок разгрузки
-                if (data_point_next.Epsylon1 < data_point_curr.Epsylon1) continue;
-
-                // если предыдущая точка меньше чем пред-предыдущая, то это тоже
-                // говорит о том, что мы имеем дело не с выбросом, а с участком разгрузки
-                if (data_point_prev.Epsylon1 < data_point_prev2.Epsylon1) continue;
-
-                // удаление записи
-                if (data_point_next.Epsylon1 < data_point_prev.Epsylon1) Prepare_DeletePointsFromTo (i-1, i-1);
-                else                                                     Prepare_DeletePointsFromTo (i  , i  );
-
-                exit_flag = false;
-            }
-
-            i_max = Data.count()-1;
-/*
-            // отрисовка диалога хода вычислений (progress bar)
-            progress_dialog->setValue (i);
-            qApp->processEvents ();
-            if (progress_dialog->wasCanceled())
-            {
-                SlotPrepUndoAll ();
-//              goto END;
-                if (progress_dialog) delete progress_dialog;
-                progress_dialog = 0;
-                return;
-            }
-*/
-        }
-
-        // отрисовка диалога хода вычислений (progress bar)
-        progress_dialog->setValue (substep);
-        qApp->processEvents ();
-        if (progress_dialog->wasCanceled())
-        {
-            if (progress_dialog) delete progress_dialog;
-            progress_dialog = 0;
-            return false;
-        }
-
-    } while (!exit_flag);
-
-    if (progress_dialog) delete progress_dialog;
-    progress_dialog = 0;
-
-    return true ;
-}
-#endif /*__DELETED_FRAGMENT__*/
-
 bool TExperimentData_Shear :: DeletePointsWhereDeformationLessThanPrevious ()
 {
     QProgressDialog *progress_dialog = 0;
@@ -13122,86 +11601,6 @@ bool TExperimentData_Shear :: DeletePointsWhereDeformationLessThanPrevious ()
     /* ----- поиск точек, в которых деформация среза меньше чем                 ----- */
     /* ----- её значения на предыдущих точках и удаление этих точек             ----- */
 
-#ifdef __DELETED_FRAGMENT__
-    /* ----- Проверка на неубывание аргумента ----- */
-
-    // инициализация диалога Progress Bar
-    progress_dialog = new QProgressDialog ("Обработка данных\nЭтап 1", "&Отмена", 0, 100, GetParentWidget());
-    progress_dialog->setWindowTitle ("Пожалуйста, подождите...");
-    progress_dialog->setMinimumDuration (1000);
-    progress_dialog->setValue (0);
-    progress_dialog->setMaximum (Data.count()-1);
-    substep = 0;
-
-    // индекс последней нормальной точки = 0
-    int last_normal_idx = 0;
-
-    // Нужен повторный проход
-    bool need_new_pass;
-    do
-    {
-        // Нужен повторный проход = FALSE
-        need_new_pass = false;
-        // индекс последней нормальной точки = 0
-//      int last_normal_idx = 0;
-
-        substep ++ ;
-
-        // Цикл по всем точкам
-        int i_max = Data.count()-1;
-        for (int i=last_normal_idx+1; i<i_max; i++)
-        {
-            // вспомогательные значения
-            DataPoint_TriaxialCompression data_point_prev ;
-            DataPoint_TriaxialCompression data_point_curr ;
-            DataPoint_TriaxialCompression data_point_next ;
-            DataPoint_TriaxialCompression data_point_prev2;
-            DataPoint_TriaxialCompression data_point_next2;
-            DataPoint_TriaxialCompression data_point_last_normal;
-
-            data_point_prev = Data.at(i-1);
-            data_point_curr = Data.at(i  );
-            data_point_next = Data.at(i+1);
-            if (i<2) data_point_prev2 = data_point_prev;
-            else     data_point_prev2 = Data.at(i-2);
-            if (i>i_max-2) data_point_next2 = data_point_next;
-            else           data_point_next2 = Data.at(i+2);
-            data_point_last_normal = Data.at (last_normal_idx);
-
-            double val_curr        = data_point_curr       .ShearDeform_mm;
-            double val_last_normal = data_point_last_normal.ShearDeform_mm;
-
-            // если текущее значение Deformation меньше чем в предыдущей нормальной точке, то
-            if (val_curr < val_last_normal)
-            {
-                // Удаление i-ой точки
-                Prepare_DeletePointsFromTo (i, i);
-                // Нужен повторный проход = TRUE
-                need_new_pass = true ;
-                // завершение текущего прохода
-                break;
-            }
-
-            last_normal_idx = i;
-
-        } // Конец цикла по всем точкам
-
-        // отрисовка диалога хода вычислений (progress bar)
-        progress_dialog->setValue (substep);
-        qApp->processEvents ();
-        if (progress_dialog->wasCanceled())
-        {
-            if (progress_dialog) delete progress_dialog;
-            progress_dialog = 0;
-            return false;
-        }
-
-    } while (need_new_pass); // Нужен повторный проход?
-
-    if (progress_dialog) delete progress_dialog;
-    progress_dialog = 0;
-
-#endif /*__DELETED_FRAGMENT__*/
 
     Q_UNUSED (substep);
 
@@ -13313,21 +11712,7 @@ bool TExperimentData_Shear :: DeletePointsWithWrongArgument ()
             {
                 // Построение аппроксимирующего полинома для x по предыдущим
                 // polynom_base_points_count точкам
-/*
-                double a_approx [polynom_base_points_count];
-                double b_approx [polynom_base_points_count];
 
-                for (int k=0; k<polynom_base_points_count; k++)
-                {
-                    int j = i - k - 1;
-                    if (j <  0) continue;
-                    if (j >= i) continue;
-//                  a_approx [k] = (double) j;
-//                  b_approx [k] = Data.at(j).ShearDeform_mm;
-                    a_approx [k] = (double) j;
-                    b_approx [k] = PrepXYDataArray[j].X;
-                }
-*/
                 math_methods.PolynomApproximation (SETTINGS_POLYNOM_BASE_POINTS_COUNT, (double *)a_approx, (double *)b_approx,
                                                    SETTINGS_POLYNOM_POWER, (double *)polynom_coef);
                 // Нахождение границ допустимого значения для x [ i ]
@@ -14072,54 +12457,9 @@ void TExperimentData_Universal :: Prepare_SmoothInterval     (int IdxFrom, int I
             data_point.Deviator_kPa = val + rand_val;
             Data.replace (i, data_point);
         }
-
-        // заполнение параметра ShearDeform_mm
-/*
-        for (int i=0; i<n; i++) y_r[i] = reference[i].ShearDeform_mm;
-        MathMethods.PolynomApproximation (n, (double *)x_r, (double *)y_r, POLYNOM_POWER, (double *)polynom_coef);
-        FluctuationRangeAboutPolynom (n, (double *)x_r, (double *)y_r, POLYNOM_POWER, (double *)polynom_coef, rand_min, rand_max);
-        for (int i=sel_row_first; i<=sel_row_last; i++)
-        {
-            DataPoint_Universal data_point = Data.at (i);
-
-            val = Polynom (data_point.TimeSec, POLYNOM_POWER, (double *)polynom_coef);
-            rand_val = MathMethods.GaussRandWithRange (rand_min, rand_max, false) * 1.5;
-//          rand_val = ((double) qrand ()) / RAND_MAX * (rand_max - rand_min) + rand_min;
-//          rand_val = rand_val * 0.78;
-            rand_val = rand_val * 0.00;
-            data_point.ShearDeform_mm = val + rand_val;
-            Data.replace (i, data_point);
-        }
-*/
-#ifdef __DELETED_FRAGMENT__
-        // заполнение параметра ShearPressure_kPa
-        for (int i=0; i<n; i++) x_r[i] = reference[i].ShearDeform_mm;
-        for (int i=0; i<n; i++) y_r[i] = reference[i].ShearPressure_kPa;
-        MathMethods.PolynomApproximation (n, (double *)x_r, (double *)y_r, POLYNOM_POWER, (double *)polynom_coef);
-//      FluctuationRangeAboutPolynom (n, (double *)x_r, (double *)y_r, POLYNOM_POWER, (double *)polynom_coef, rand_min, rand_max);
-        for (int i=sel_row_first; i<=sel_row_last; i++)
-        {
-            DataPoint_Universal data_point = Data.at (i);
-
-//          val = Polynom (data_point.TimeSec, POLYNOM_POWER, (double *)polynom_coef);
-            val = Polynom (data_point.ShearDeform_mm, POLYNOM_POWER, (double *)polynom_coef);
-            rand_val = MathMethods.GaussRandWithRange (rand_min, rand_max, false) * 1.5;
-//          rand_val = ((double) qrand ()) / RAND_MAX * (rand_max - rand_min) + rand_min;
-//          rand_val = rand_val * 0.78;
-            rand_val = rand_val * 0.00;
-            data_point.ShearPressure_kPa = val + rand_val;
-            Data.replace (i, data_point);
-        }
-#endif /*__DELETED_FRAGMENT__*/
-
         // расчёт зависимых параметров
         for (int i=sel_row_first; i<=sel_row_last; i++)
         {
-/*
-            double sigma3   = PreparedData[i].Data.CellPress_kPa;
-            double deviator = PreparedData[i].Data.VerticalPress_kPa - sigma3;
-            PreparedData[i].Data.Deviator_kPa = deviator;
-*/
             DataPoint_Universal data_point = Data.at (i);
             double h        = Data.at(i).SampleHeight_mm;
             if (h < 1.0e-2) continue;
@@ -14262,11 +12602,6 @@ BEGIN:
 
     Prepare_MoveBeginToZero ();
 
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
-
-
-
     GetFromPrepXYDataArray ();
 
     result = true ;
@@ -14275,123 +12610,6 @@ END:
 
     return result;
 }
-
-#ifdef __DELETED_FRAGMENT__
-/*------------------------------------------------------------------*/
-/* комбинированная автоматическая обработка, тип 2                  */
-/*------------------------------------------------------------------*/
-bool TExperimentData_Universal :: Prepare_Combo002           (                      )
-// Подготовка Combo002 в данном случае обрабатывает данные так,
-// как будто это данные эксперимента одноплоскостного среза, а
-// не трёхосного сжатия
-{/*
-VAR: */
-    bool result = false;
-    bool etap1_result       = false;
-    bool etap2_result_step0 = false;
-    bool etap2_result_step1 = false;
-    bool etap2_result_step2 = false;
-    bool etap2_result_step3 = false;
-    bool etap2_result_step4 = false;
-    bool etap2_result_step5 = false;
-    Q_UNUSED (etap2_result_step4);
-    Q_UNUSED (etap2_result_step5);
-
-    int data_count;
-
-    // защита от повторного вызова в процессе исполнения
-    static int procedure_now_is_running = 0;
-BEGIN:
-    if (procedure_now_is_running) {result = true; goto END;}
-    procedure_now_is_running = true;
-
-    data_count = Data.count ();
-
-    // если нет обрабатываемых данных - выход
-    if (data_count <= 0) {result = false; goto END;}
-
-    /* ----- ЭТАП 1 ----- */
-
-    /* ----- поиск точек, являющихся выбросами и их удаление. В данном случае - ----- */
-    /* ----- поиск точек, в которых отн. вертикальная деформация меньше чем     ----- */
-    /* ----- её значения на предыдущих точках и удаление этих точек             ----- */
-
-    etap1_result = DeletePointsWhereDeformationLessThanPrevious_Shear ();
-    if (!etap1_result) {result = false; goto END;}
-
-    /* ----- ЭТАП 2 ----- */
-
-    /* ----- Определение наличия выбросов с использованием скользя-   ----- */
-    /* ----- щей кусочной аппроксимации                               ----- */
-
-    etap2_result_step0 = true ;
-    StoreToPrepXYDataArray_Shear ();
-    data_count = PrepXYDataArray.count ();
-    if (!etap2_result_step0) {result = false; goto END;}
-
-    /* Шаг 1: Определение наличия выбросов по аргументу данных           */
-    /*        Проводится скользящая кусочная аппроксимация зависимости   */
-    /*        аргумента от номера точки. Там, где появляется большое     */
-    /*        отклонение точки от аппроксимирующей кривой, возможен      */
-    /*        выброс. Точки, имеющие выброс по аргументу - удаляются     */
-    etap2_result_step1 = DeletePointsWithWrongArgument ();
-    if (!etap2_result_step1) {result = false; goto END;}
-
-    /* Шаг 2: Повторный запуск процедуры определения наличия выбросов по */
-    /*        аргументу. Повторное срабатывание позволяет обнаружить     */
-    /*        некоторые выбросы, неудалённые в первый раз.               */
-//  etap2_result_step2 = DeletePointsWithWrongArgument ();
-//  if (!etap2_result_step2) {result = false; goto END;}
-
-    /* Шаг 3: Определение наличия выбросов по значениям данных           */
-    /*        Проводится скользящая кусочная аппроксимация зависимости   */
-    /*        значений данных от аргумента. Там, где появляется большое  */
-    /*        отклонение точки от аппроксимирующей кривой, возможен      */
-    /*        выброс. Точки, имеющие выброс по значению заменяются       */
-    /*        точками с аппроксимированными значениями                   */
-    etap2_result_step3 = ApproximatePointsWithWrongValues ();
-    if (!etap2_result_step3) {result = false; goto END;}
-
-#ifdef __DELETED_FRAGMENT__
-    /* Шаг 4: Разбиение интервалов, имеющих дефекты на более мелкие, что */
-    /*        даст возможность более точно выявить места нахождения де-  */
-    /*        фектов.                                                    */
-//  qDebug () << "Prepare_Combo001: etap2_result_step4";
-    etap2_result_step4 = DivideIntervalsWithBigDeviation ();
-//  qDebug () << "Prepare_Combo001: etap2_result_step4 = " << etap2_result_step4;
-    if (!etap2_result_step4) {result = false; goto END;}
-
-    /* Шаг 5: Удаление начального незначащего уачстка графика (данных,   */
-    /*        относящихся к подводке штока, то есть, не являющихся, на   */
-    /*        самом деле, данными эксперимента). Отсеиваются интервалы   */
-    /*        от первого и далее пока не появится интервал, на котором   */
-    /*        изменение по Y будет заметно больше 0.                     */
-//  qDebug () << "Prepare_Combo001: etap2_result_step5";
-    etap2_result_step5 = DeleteFirstNonActualIntervals ();
-//  qDebug () << "Prepare_Combo001: etap2_result_step5 = " << etap2_result_step5;
-    if (!etap2_result_step5) {result = false; goto END;}
-#endif /*__DELETED_FRAGMENT__*/
-
-    GetFromPrepXYDataArray_Shear ();
-
-
-    /* ----- ЭТАП 3 ----- */
-
-    /* ----- Смещение графика так, чтобы он начинался в точке [0:0] ----- */
-
-    Prepare_MoveBeginToZero ();
-
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
-
-
-    result = true ;
-END:
-    procedure_now_is_running = false;
-
-    return result;
-}
-#endif /*__DELETED_FRAGMENT__*/
 
 /*------------------------------------------------------------------*/
 /* Установка нижней  границы параметра с масштабированием всех      */
@@ -14571,26 +12789,6 @@ END:
 /*------------------------------------------------------------------*/
 /* поиск максимальных/минимальных значений данных                   */
 /*------------------------------------------------------------------*/
-#ifdef __DELETED_FRAGMENT__
-bool TExperimentData_Universal :: GetParamMaxValue (int ParIdx, double &Value, int &PointIdx)
-{
-    int    i_min, i_max;
-    double x_min, x_max;
-    bool result = GetParamMinMaxValues (ParIdx, x_min, i_min, x_max, i_max);
-    if (result) {Value = x_max; PointIdx = i_max;}
-    else        {Value = 0.0  ; PointIdx = -1   ;}
-    return result;
-}
-bool TExperimentData_Universal :: GetParamMinValue (int ParIdx, double &Value, int &PointIdx)
-{
-    int    i_min, i_max;
-    double x_min, x_max;
-    bool result = GetParamMinMaxValues (ParIdx, x_min, i_min, x_max, i_max);
-    if (result) {Value = x_min; PointIdx = i_min;}
-    else        {Value = 0.0  ; PointIdx = -1   ;}
-    return result;
-}
-#endif /*__DELETED_FRAGMENT__*/
 bool TExperimentData_Universal :: GetParamMinMaxValues (int ParIdx, double &MinValue, int &MinPointIdx, double &MaxValue, int &MaxPointIdx)
 {   /*
 VAR: */
@@ -14682,44 +12880,6 @@ void TExperimentData_Universal :: GetFromPrepXYDataArray ()
         Data.append (tmp_point);
     }
 }
-
-#ifdef __DELETED_FRAGMENT__
-void TExperimentData_Universal :: StoreToPrepXYDataArray_Shear ()
-{
-    PrepXYDataArray.clear   ();
-    PrepXYDataArray.squeeze ();
-    int i_max = Data.count() - 1;
-    for (int i=0; i<=i_max; i++)
-    {
-        TPrepXYDataPoint xy_point;
-        xy_point.X = Data[i].ShearDeform_mm;
-        xy_point.Y = Data[i].ShearPressure_kPa;
-        xy_point.Enabled = true ;
-        PrepXYDataArray.append (xy_point);
-    }
-}
-
-void TExperimentData_Universal :: GetFromPrepXYDataArray_Shear ()
-{
-    int cnt = Data.count();
-    QVector <DataPoint_Universal> tmp_data;
-    tmp_data.clear ();
-    for (int i=0; i<cnt; i++) tmp_data.append (Data[i]);
-    Data.clear ();
-    Data.squeeze ();
-    if (cnt > PrepXYDataArray.count()) cnt = PrepXYDataArray.count();
-    for (int i=0; i<cnt; i++)
-    {
-        if (!PrepXYDataArray[i].Enabled) continue;
-
-        tmp_data[i].ShearDeform_mm    = PrepXYDataArray[i].X;
-        tmp_data[i].ShearPressure_kPa = PrepXYDataArray[i].Y;
-
-        DataPoint_Universal tmp_point = tmp_data[i];
-        Data.append (tmp_point);
-    }
-}
-#endif /*__DELETED_FRAGMENT__*/
 
 bool TExperimentData_Universal :: DeletePointsWhereEpsylon1LessThanPrevious ()
 {
@@ -14816,106 +12976,6 @@ bool TExperimentData_Universal :: DeletePointsWhereEpsylon1LessThanPrevious ()
 
     return true ;
 }
-
-#ifdef __DELETED_FRAGMENT__
-bool TExperimentData_Universal :: DeletePointsWhereDeformationLessThanPrevious_Shear ()
-{
-    QProgressDialog *progress_dialog = 0;
-    int substep = 0;
-
-    /* ----- поиск точек, являющихся выбросами и их удаление. В данном случае - ----- */
-    /* ----- поиск точек, в которых деформация среза меньше чем                 ----- */
-    /* ----- её значения на предыдущих точках и удаление этих точек             ----- */
-
-#ifdef __DELETED_FRAGMENT__
-    /* ----- Проверка на неубывание аргумента ----- */
-
-    // инициализация диалога Progress Bar
-    progress_dialog = new QProgressDialog ("Обработка данных\nЭтап 1", "&Отмена", 0, 100, GetParentWidget());
-    progress_dialog->setWindowTitle ("Пожалуйста, подождите...");
-    progress_dialog->setMinimumDuration (1000);
-    progress_dialog->setValue (0);
-    progress_dialog->setMaximum (Data.count()-1);
-    substep = 0;
-
-    // индекс последней нормальной точки = 0
-    int last_normal_idx = 0;
-
-    // Нужен повторный проход
-    bool need_new_pass;
-    do
-    {
-        // Нужен повторный проход = FALSE
-        need_new_pass = false;
-        // индекс последней нормальной точки = 0
-//      int last_normal_idx = 0;
-
-        substep ++ ;
-
-        // Цикл по всем точкам
-        int i_max = Data.count()-1;
-        for (int i=last_normal_idx+1; i<i_max; i++)
-        {
-            // вспомогательные значения
-            DataPoint_Universal data_point_prev ;
-            DataPoint_Universal data_point_curr ;
-            DataPoint_Universal data_point_next ;
-            DataPoint_Universal data_point_prev2;
-            DataPoint_Universal data_point_next2;
-            DataPoint_Universal data_point_last_normal;
-
-            data_point_prev = Data.at(i-1);
-            data_point_curr = Data.at(i  );
-            data_point_next = Data.at(i+1);
-            if (i<2) data_point_prev2 = data_point_prev;
-            else     data_point_prev2 = Data.at(i-2);
-            if (i>i_max-2) data_point_next2 = data_point_next;
-            else           data_point_next2 = Data.at(i+2);
-            data_point_last_normal = Data.at (last_normal_idx);
-
-            double val_curr        = data_point_curr       .ShearDeform_mm;
-            double val_last_normal = data_point_last_normal.ShearDeform_mm;
-
-            // если текущее значение Deformation меньше чем в предыдущей нормальной точке, то
-            if (val_curr < val_last_normal)
-            {
-                // Удаление i-ой точки
-                Prepare_DeletePointsFromTo (i, i);
-                // Нужен повторный проход = TRUE
-                need_new_pass = true ;
-                // завершение текущего прохода
-                break;
-            }
-
-            last_normal_idx = i;
-
-        } // Конец цикла по всем точкам
-
-        // отрисовка диалога хода вычислений (progress bar)
-        progress_dialog->setValue (substep);
-        qApp->processEvents ();
-        if (progress_dialog->wasCanceled())
-        {
-            if (progress_dialog) delete progress_dialog;
-            progress_dialog = 0;
-            return false;
-        }
-
-    } while (need_new_pass); // Нужен повторный проход?
-
-    if (progress_dialog) delete progress_dialog;
-    progress_dialog = 0;
-
-#endif /*__DELETED_FRAGMENT__*/
-
-    if (progress_dialog) delete progress_dialog;
-    progress_dialog = 0;
-
-
-    return true ;
-}
-#endif /*__DELETED_FRAGMENT__*/
-
 
 /*------------------------------------------------------------------*/
 bool TExperimentData_Universal :: DeletePointsWithWrongArgument ()

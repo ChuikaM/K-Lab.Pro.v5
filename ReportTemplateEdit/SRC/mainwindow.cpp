@@ -345,64 +345,6 @@ void MainWindow :: SlotListTagsClicked (QModelIndex Index)
     QListWidgetItem *p_sel_item = ui->lstTags->item (Index.row());
     QString tag_text = p_sel_item->data (Qt::UserRole).toString ();
     return TagsClicked (tag_text);
-
-#ifdef __DELETED_FRAGMENT__
-    QListWidgetItem *p_sel_item = ui->lstTags->item (Index.row());
-
-    QString tag_text = p_sel_item->data (Qt::UserRole).toString ();
-    tag_text = QString (" ") + tag_text + QString (" ");
-
-    if (0);
-    else if (FormatType == formatMSExcel)
-    {
-        if (pExcel)
-        {
-            QClipboard *clip = QApplication :: clipboard ();
-
-            // считывание текущего значения выбранной ячейки
-            QAxObject *p_active_cell = pExcel->querySubObject ("ActiveCell");
-
-            QString full_text; // The initial string.
-            full_text = p_active_cell->property ("Value").toString ();
-
-            // анализ, пуста ли текущая ячейка и, в зависимости от этого
-            // формирование нового значения ячейки
-            QString text_for_check; // The initial string.
-            text_for_check = full_text;
-            text_for_check.remove (" ");                      // удаление пробелов
-            text_for_check.remove ("\t");                     // удаление табуляций
-            text_for_check.remove ("\r");                     // удаление символов перевода строки и т.п.
-            text_for_check.remove ("\n");                     // удаление символов перевода строки и т.п.
-            if (text_for_check == "") full_text = tag_text;
-            else                      full_text = full_text + QString (" ") + tag_text;
-
-            // вставка нового значения в ячейку
-            clip->setText (full_text);
-            QAxObject *pactivesheet = pExcel->querySubObject ("ActiveSheet");
-            pactivesheet->dynamicCall ("Paste()");
-        }
-    }
-    else if (FormatType == formatMSWord)
-    {
-        if (pWord)
-        {
-            QAxObject *pwordselection = pWord->querySubObject ("Selection");
-            QAxObject *pfind          = pwordselection->querySubObject ("Find");
-
-            QClipboard *clip = QApplication :: clipboard ();
-            clip->setText (tag_text);
-            pwordselection->dynamicCall ("Paste()");
-
-            if (!pfind) return;
-        }
-    }
-    else
-    {
-        return;
-    }
-
-    return;
-#endif /*__DELETED_FRAGMENT__*/
 }
 /*------------------------------------------------------------------*/
 void MainWindow :: SlotListTagsClicked_Common (QModelIndex Index)

@@ -1065,9 +1065,6 @@ qDebug () << " -- 12 -- ";
     *pA = k_a;
     *pB = k_b;
 
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
-
     // определение точек начала и завершения прямолинейного участка
     {
     int k_first = -1;

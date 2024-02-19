@@ -274,46 +274,6 @@ public:
     int     DBGetLastErrCode ();
     QString DBGetLastErrText ();
 
-
-#ifdef __DELETED_FRAGMENT__
-
-!!!ATT!!! вариант без отладочной печати. Был заменён 25.01.2022 г.
-          Если не потребуется, то в дальнейшем может быть удалён
-
-    bool DBGetRecObject             (TDBTableRecordObject             *p_data) {return DB.GetRecObject             (p_data);}
-    bool DBGetRecSkvazhina          (TDBTableRecordSkvazhina          *p_data) {return DB.GetRecSkvazhina          (p_data);}
-    bool DBGetRecProba              (TDBTableRecordProba              *p_data) {return DB.GetRecProba              (p_data);}
-    bool DBGetRecObrazec            (TDBTableRecordObrazec            *p_data) {return DB.GetRecObrazec            (p_data);}
-#ifdef __DELETED_FRAGMENT__
-    bool DBGetRecExperimentMetaData (TDBTableRecordExperimentMetaData *p_data) {return DB.GetRecExperimentMetaData (p_data);}
-#endif /*__DELETED_FRAGMENT__*/
-
-    bool DBUpdRecObject             (TDBTableRecordObject             *p_data) {return DB.UpdRecObject             (p_data);}
-    bool DBUpdRecSkvazhina          (TDBTableRecordSkvazhina          *p_data) {return DB.UpdRecSkvazhina          (p_data);}
-    bool DBUpdRecProba              (TDBTableRecordProba              *p_data) {return DB.UpdRecProba              (p_data);}
-    bool DBUpdRecObrazec            (TDBTableRecordObrazec            *p_data) {return DB.UpdRecObrazec            (p_data);}
-#ifdef __DELETED_FRAGMENT__
-    bool DBUpdRecExperimentMetaData (TDBTableRecordExperimentMetaData *p_data) {return DB.UpdRecExperimentMetaData (p_data);}
-#endif /*__DELETED_FRAGMENT__*/
-
-    bool DBDelRecObject             (TDBTableRecordObject             *p_data) {return DB.DelRecObject             (p_data);}
-    bool DBDelRecSkvazhina          (TDBTableRecordSkvazhina          *p_data) {return DB.DelRecSkvazhina          (p_data);}
-    bool DBDelRecProba              (TDBTableRecordProba              *p_data) {return DB.DelRecProba              (p_data);}
-    bool DBDelRecObrazec            (TDBTableRecordObrazec            *p_data) {return DB.DelRecObrazec            (p_data);}
-#ifdef __DELETED_FRAGMENT__
-    bool DBDelRecExperimentMetaData (TDBTableRecordExperimentMetaData *p_data) {return DB.DelRecExperimentMetaData (p_data);}
-#endif /*__DELETED_FRAGMENT__*/
-
-    bool DBAddRecObject             (TDBTableRecordObject             *p_data) {return DB.AddRecObject             (p_data);}
-    bool DBAddRecSkvazhina          (TDBTableRecordSkvazhina          *p_data) {return DB.AddRecSkvazhina          (p_data);}
-    bool DBAddRecProba              (TDBTableRecordProba              *p_data) {return DB.AddRecProba              (p_data);}
-    bool DBAddRecObrazec            (TDBTableRecordObrazec            *p_data) {return DB.AddRecObrazec            (p_data);}
-#ifdef __DELETED_FRAGMENT__
-    bool DBAddRecExperimentMetaData (TDBTableRecordExperimentMetaData *p_data) {return DB.AddRecExperimentMetaData (p_data);}
-#endif /*__DELETED_FRAGMENT__*/
-
-#endif /*__DELETED_FRAGMENT__*/
-
     bool DBGetRecObject    (TDBTableRecordObject    *p_data) {if (DebugCfg::LevelReaches (2)) qDebug () << " -- DataManager -- : DBGetRecObject   "; return DB.GetRecObject    (p_data);}
     bool DBGetRecSkvazhina (TDBTableRecordSkvazhina *p_data) {if (DebugCfg::LevelReaches (2)) qDebug () << " -- DataManager -- : DBGetRecSkvazhina"; return DB.GetRecSkvazhina (p_data);}
     bool DBGetRecProba     (TDBTableRecordProba     *p_data) {if (DebugCfg::LevelReaches (2)) qDebug () << " -- DataManager -- : DBGetRecProba    "; return DB.GetRecProba     (p_data);}
@@ -957,17 +917,6 @@ public:
     /// \param Idx - индекс в древовидной модели добавленной записи
     /// \return true если запись произведена, false в противном случае
     bool AddWithDialogObrazec (QModelIndex ParentIdx, QModelIndex &Idx);
-#ifdef __DELETED_FRAGMENT__
-    /// \brief AddWithDialogExperimentMetaData -
-    ///        добавление нового описателя эксперимента с выдачей диалога
-    ///        редактирования его записи. Если в диалоге пользователь
-    ///        выберет отмену, то запись добавляться не будет.
-    /// \param ParentIdx - индекс в древовидной модели пробы, к
-    ///        которой относится эксперимент
-    /// \param Idx - индекс в древовидной модели добавленной записи
-    /// \return true если запись произведена, false в противном случае
-    bool AddWithDialogExperimentMetaData (QModelIndex ParentIdx, QModelIndex &Idx);
-#endif /*__DELETED_FRAGMENT__*/
     /// \brief ImportWithDialogDataOfExperiment_Prs3 -
     ///        импорт данных эксперимента трёхосного сжатия.
     ///        Для ввода параметров будет выдан диалог импорта.
@@ -1236,15 +1185,6 @@ public:
     /// \return true если удаление произведено успешно,
     ///         false в противном случае
     bool DelWithDialogObrazec (QModelIndex Idx);
-#ifdef __DELETED_FRAGMENT__
-    /// \brief DelWithDialogExperimentMetaData -
-    ///        удаление описания эксперимента с выдачей запроса на
-    ///        подтверждение.
-    /// \param Idx - индекс в древовидной модели удаляемой записи
-    /// \return true если удаление произведено успешно,
-    ///         false в противном случае
-    bool DelWithDialogExperimentMetaData (QModelIndex Idx);
-#endif /*__DELETED_FRAGMENT__*/
     /// \brief DelWithDialogDataOfExperiment_Prs3 -
     ///        удаление описания эксперимента трёхосного сжатия
     ///        с выдачей запроса на подтверждение.
@@ -1430,15 +1370,6 @@ public:
     /// \return true если редактирование произведено успешно,
     ///         false в противном случае
     bool EditWithDialogObrazec (QModelIndex Idx);
-#ifdef __DELETED_FRAGMENT__
-    /// \brief EditWithDialogExperimentMetaData -
-    ///        редактирование описателя эксперимента с выдачей соответ-
-    ///        ствующего диалога.
-    /// \param Idx - индекс в древовидной модели редактируемой записи
-    /// \return true если редактирование произведено успешно,
-    ///         false в противном случае
-    bool EditWithDialogExperimentMetaData (QModelIndex Idx);
-#endif /*__DELETED_FRAGMENT__*/
     /// \brief EditWithDialogDataOfExperiment_Prs3 -
     ///        редактирование описателя данных эксперимента трёхосного сжатия
     ///        в виде отдельного диалога.
@@ -1468,10 +1399,6 @@ public:
     /// \param ExperimentMetaData - структура метаданных (описателя дан-
     ///        ных) эксперимента
     /// \return true если редактирование произведено, false в противном случае
-#ifdef __DELETED_FRAGMENT__
-    bool EditWithDialogDataOfExperiment_Shear (TDBTableRecordObrazec &Obrazec, TDBTableExperimentMetaData_Prs3 &ExperimentMetaData);
-    bool EditWithDialogDataOfExperiment_Shear (TDBTableRecordObrazec &Obrazec, TDBTableExperimentMetaData_Srez &ExperimentMetaData);
-#endif /*__DELETED_FRAGMENT__*/
     bool EditWithDialogDataOfExperiment_Shear (TDBTableRecordObrazec &Obrazec, TDBTableExperimentMetaData_Shear &ExperimentMetaData);
     /// \brief EditWithDialogDataOfExperiment_FrozenCmprs -
     ///        редактирование описателя данных эксперимента компрессионного сжатия мерзл. грунтов
@@ -1617,15 +1544,6 @@ public:
     /// \return true если просмотр произведен успешно,
     ///         false в противном случае
     bool ViewWithDialogObrazec (QModelIndex Idx);
-#ifdef __DELETED_FRAGMENT__
-    /// \brief ViewWithDialogExperimentMetaData -
-    ///        просмотр описателя образца в виде отдельного диалога.
-    /// \param Idx - индекс в древовидной модели просматриваемой
-    ///        записи
-    /// \return true если просмотр произведен успешно,
-    ///         false в противном случае
-    bool ViewWithDialogExperimentMetaData (QModelIndex Idx);
-#endif /*__DELETED_FRAGMENT__*/
     /// \brief ViewWithDialogDataOfExperiment_Prs3 -
     ///        просмотр описателя данных эксперимента трёхосного сжатия
     ///        в виде отдельного диалога.
@@ -1777,14 +1695,6 @@ public:
     bool DBGetChildsIDList_Object    (TDBTableRecordObject    &Object   , QList <int> &IDList) {return DB.GetChildsIDList_Object    (Object   , IDList);}
 
     /*------------------------------------------------------------------*/
-#ifdef __DELETED_FRAGMENT__
-    /// @name методы работы с отдельной моделью данных описателей экспериментов
-    /// @{
-    QSqlTableModel *GetExperimentMetaDataModel () {return pExperimentMetaDataModel;}
-    /// @}
-#endif /*__DELETED_FRAGMENT__*/
-
-    /*------------------------------------------------------------------*/
     /// @name методы работы с отдельной моделью данных "пробы (монолиты) 
     ///       объекта"
     /// @{
@@ -1821,14 +1731,6 @@ public:
     /// @}
 
     /*------------------------------------------------------------------*/
-#ifdef __DELETED_FRAGMENT__
-    /// @name методы работы с отдельными моделями обработок экспериментов
-    /// @{
-    QSqlTableModel *GetProcessFCEModel () {return pProcessFCEModel;}
-    /// @}
-#endif /*__DELETED_FRAGMENT__*/
-
-    /*------------------------------------------------------------------*/
     /// @name методы формирования новых записей для добавления в базу
     ///       данных и древовидную модель.
     /// @{
@@ -1854,10 +1756,6 @@ public:
     bool NewVoidRecordMonolith (QModelIndex ParentNodeIndex, TBaseRecordMonolith &Data);
     bool NewVoidRecordSpecimen (QModelIndex ParentNodeIndex, TBaseRecordSpecimen &Data);
 
-
-#ifdef __DELETED_FRAGMENT__
-    bool NewVoidRecordExperimentMetaData (QModelIndex ParentNodeIndex, TDBTableRecordExperimentMetaData &Data);
-#endif /*__DELETED_FRAGMENT__*/
     bool NewVoidRecordExperimentMetaData_Prs3        (TDBTableRecordObrazec &Obrazec, TDBTableExperimentMetaData_Prs3        &Data);
     bool NewVoidRecordExperimentMetaData_Cmprs       (TDBTableRecordObrazec &Obrazec, TDBTableExperimentMetaData_Cmprs       &Data);
     bool NewVoidRecordExperimentMetaData_Shear       (TDBTableRecordObrazec &Obrazec, TDBTableExperimentMetaData_Shear       &Data);
@@ -1904,10 +1802,6 @@ public:
     void      WidgetTreeButtonsSetType02     (QWidget *pTreeButtons);
 
     void      WidgetsSendRepaintSignal ();
-
-#ifdef __DELETED_FRAGMENT__
-    QWidget * MakeWidgetDataEnter   (QWidget *pParent, QModelIndex SelectedElement);
-#endif /*__DELETED_FRAGMENT__*/
 
     QModelIndex TreeViewSelectedElementIndex (QWidget *pWidgetWithTreeView);
     void        TreeViewSelectElementByIndex (QWidget *pWidgetWithTreeView, QModelIndex TreeModelIndex);
@@ -2032,17 +1926,10 @@ public:
     TDataBaseTreeModel  *pTreeModel     ;
     TTreeSortFiltrModel *pTreeProxyModel;
 
-#ifdef __DELETED_FRAGMENT__
-    QSqlTableModel *pExperimentMetaDataModel;
-#endif /*__DELETED_FRAGMENT__*/
     QSqlQueryModel *pProbaOfObjectModel     ;
     QSqlQueryModel *pProbaOfSkvazhinaModel  ;
 
 //  QStandardItemModel *pProbaDataHeader;
-
-#ifdef __DELETED_FRAGMENT__
-    QSqlTableModel *pProcessFCEModel;
-#endif /*__DELETED_FRAGMENT__*/
 
     TDBSignals   Signals;
     TBaseSignals BaseSignals;
@@ -2053,9 +1940,6 @@ public:
     bool TreeReadAllSkvazhina (TDataBaseTreeNode *pParent);
     bool TreeReadAllProba     (TDataBaseTreeNode *pParent);
     bool TreeReadAllObrazec   (TDataBaseTreeNode *pParent);
-#ifdef __DELETED_FRAGMENT__
-    bool TreeReadAllExperimentMetaData (TDataBaseTreeNode *pParent);
-#endif /*__DELETED_FRAGMENT__*/
 
     bool ShowInTree_Obrazec           ;
     bool ShowInTree_ExperimentMetaData;

@@ -22,42 +22,42 @@ signals:
     SignalDBOpened (); ///< Сигнал о том, что произошло открытие базы данных
     SignalDBClosed (); ///< Сигнал о том, что произошло закрытие базы данных
 */
-    SignalDataOpened ();
-    SignalDataClosed ();
+//    SignalDataOpened ();
+//    SignalDataClosed ();
 
-    SignalAddedRecObject      ();
-    SignalAddedRecSkvazhina   ();
-    SignalAddedRecProba       ();
-    SignalAddedRecObrazec     ();
+//    SignalAddedRecObject      ();
+//    SignalAddedRecSkvazhina   ();
+//    SignalAddedRecProba       ();
+//    SignalAddedRecObrazec     ();
 
-    SignalDeletedRecObject    ();
-    SignalDeletedRecSkvazhini ();
-    SignalDeletedRecProba     ();
-    SignalDeletedRecObrazec   ();
+//    SignalDeletedRecObject    ();
+//    SignalDeletedRecSkvazhini ();
+//    SignalDeletedRecProba     ();
+//    SignalDeletedRecObrazec   ();
 
-    SignalUpdatedRecObject    ();
-    SignalUpdatedRecSkvazhini ();
-    SignalUpdatedRecProba     ();
-    SignalUpdatedRecObrazec   ();
+//    SignalUpdatedRecObject    ();
+//    SignalUpdatedRecSkvazhini ();
+//    SignalUpdatedRecProba     ();
+//    SignalUpdatedRecObrazec   ();
 
-    SignalReadedRecObject     ();
-    SignalReadedRecSkvazhini  ();
-    SignalReadedRecProba      ();
-    SignalReadedRecObrazec    ();
-/*
-    SignalTreeModelOpened (); ///< Сигнал о том, что была открыта (переоткрыта) древовидная модель
-    SignalTreeModelClosed (); ///< Сигнал о том, что была закрыта               древовидная модель
-*/
-    SignalDataChangedObject    ();
-    SignalDataChangedSkvazhini ();
-    SignalDataChangedProba     ();
-    SignalDataChangedObrazec   ();
+//    SignalReadedRecObject     ();
+//    SignalReadedRecSkvazhini  ();
+//    SignalReadedRecProba      ();
+//    SignalReadedRecObrazec    ();
+///*
+//    SignalTreeModelOpened (); ///< Сигнал о том, что была открыта (переоткрыта) древовидная модель
+//    SignalTreeModelClosed (); ///< Сигнал о том, что была закрыта               древовидная модель
+//*/
+//    SignalDataChangedObject    ();
+//    SignalDataChangedSkvazhini ();
+//    SignalDataChangedProba     ();
+//    SignalDataChangedObrazec   ();
 
-    SignalItemSelected ();
-    SignalItemSelectedObject    (const TDBTableRecordObject    &);
-    SignalItemSelectedSkvazhina (const TDBTableRecordSkvazhina &);
-    SignalItemSelectedProba     (const TDBTableRecordProba     &);
-    SignalItemSelectedObrazec   (const TDBTableRecordObrazec   &);
+//    SignalItemSelected ();
+//    SignalItemSelectedObject    (const TDBTableRecordObject    &);
+//    SignalItemSelectedSkvazhina (const TDBTableRecordSkvazhina &);
+//    SignalItemSelectedProba     (const TDBTableRecordProba     &);
+//    SignalItemSelectedObrazec   (const TDBTableRecordObrazec   &);
 
 private:
     int tmp;

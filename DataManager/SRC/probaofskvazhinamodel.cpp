@@ -1059,8 +1059,6 @@ QVariant TProbaOfSkvazhinaModel :: GetProbaDataValueByIdxAndColumn (int ProbaIdx
         return QVariant ();
     }
 }
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
 
 /*------------------------------------------------------------------*/
 /* SetProbaDataValueByIdxAndColumn                                  */

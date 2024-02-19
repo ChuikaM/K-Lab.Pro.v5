@@ -94,16 +94,6 @@ DialogProcessPrs3E50 :: DialogProcessPrs3E50 (QWidget *parent) :
     QObject :: connect (ui->pltSigmaEpsylon_2, SIGNAL(mousePress (QMouseEvent*)), this, SLOT(SlotPlotCalcEMouseClick (QMouseEvent*)));
     QObject :: connect (ui->pltSigmaEpsylon_2, SIGNAL(selectionChangedByUser ()), this, SLOT(SlotPlotCalcESelectChanged ()));
 
-#ifdef __DELETED_FRAGMENT__
-    // сделано для перерасчёта координат при изменении размера графика Кулона-Мора
-    // (чтобы круги продолжали выглядеть кругами)
-//  QObject :: connect (ui->pltCoulombMohr_2, SIGNAL (beforeReplot ()), this, SLOT(SlotRepaintAndRecalc ()));
-//  QObject :: connect (ui->pltCoulombMohr_0, SIGNAL (beforeReplot ()), this, SLOT(SlotShowProcessedData ()));
-    QObject :: connect (ui->pltCoulombMohr_2, SIGNAL (beforeReplot ()), this, SLOT(SlotSetRangeCoulombMohr_2 ()));
-    QObject :: connect (ui->pltCoulombMohr_0, SIGNAL (beforeReplot ()), this, SLOT(SlotSetRangeCoulombMohr_0 ()));
-    QObject :: connect (ui->pltReportCoulombMohr, SIGNAL (beforeReplot ()), this, SLOT(SlotSetRangeReportCoulombMohr ()));
-#endif /*__DELETED_FRAGMENT__*/
-
 //  SetFCE_FC_E (fce_fc_eMODE_FCE);
     SomePrepare ();
 
@@ -207,33 +197,6 @@ void DialogProcessPrs3E50 :: SomePrepare ()
     }
 }
 /*------------------------------------------------------------------*/
-#ifdef __DELETED_FRAGMENT__
-void DialogProcessPrs3E50 :: SetFCE_FC_E (TFCE_FC_E_Mode mode)
-{
-    FCE_FC_E_Mode = mode;
-
-    bool visible_fc = true;
-    bool visible_e  = true;
-    bool is_shear = (mode == fce_fc_eMODE_FC_SHEAR);
-
-    if      (mode == fce_fc_eMODE_FC) visible_e  = false;
-    else if (is_shear               ) visible_e  = false;
-    else if (mode == fce_fc_eMODE_E ) visible_fc = false;
-
-    ui->lblTitleFi->setVisible (visible_fc);    ui->spnFi->setVisible (visible_fc);    ui->lblUnitsFi->setVisible (visible_fc);
-    ui->lblTitleC ->setVisible (visible_fc);    ui->spnC ->setVisible (visible_fc);    ui->lblUnitsC ->setVisible (visible_fc);
-    ui->lblTitleE ->setVisible (visible_e );    ui->spnE ->setVisible (visible_e );    ui->lblUnitsE ->setVisible (visible_e );
-
-    ui->grpSigmaEpsylon_3->setVisible (visible_e );
-    ui->grpShear         ->setVisible (is_shear);
-
-    if (ui->tableWidget->columnCount() > 3)
-    {
-        ui->tableWidget->setColumnHidden (1, !visible_fc);
-        ui->tableWidget->setColumnHidden (2, !visible_e );
-    }
-}
-#endif /*__DELETED_FRAGMENT__*/
 /*------------------------------------------------------------------*/
 void DialogProcessPrs3E50 :: SetProbaDataModel (QAbstractItemModel *pModel)
 {
@@ -313,9 +276,6 @@ void DialogProcessPrs3E50 :: SetProbaDataModel (QAbstractItemModel *pModel)
     // первоначально очищаем таблицу данных
 //  ui->tableWidget->clear ();
     ui->tableWidget->setRowCount (0);
-
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
 
     // заполнение таблицы данными по образцам
     for (int i=0; i<Obrazcy.count(); i++)
@@ -974,36 +934,6 @@ BEGIN:
 
             ui->pltSigmaEpsylon_0->replot ();
         }
-#ifdef __DELETED_FRAGMENT__
-        // если при нахождении модуля упругости рассчитывалась величина Etangent
-        else
-        {
-//          double k_a = -ProcessData.Get_Old_E_E50 () * 1000.0;
-            double k_a = ProcessData.Get_Etangent () * 1000.0;
-            double k_b = 0.0;
-            if (!FlagCalcEtangentCoefB_IsUnknown) k_b = CalcEtangentCoefB;
-            double epsylon_min = ui->pltSigmaEpsylon_0->xAxis->range ().lower;
-            double epsylon_max = ui->pltSigmaEpsylon_0->xAxis->range ().upper / 1.5;
-            QVector <double> e_tangent_x;
-            QVector <double> e_tangent_y;
-            int j_max = 20;
-            double d_epsylon = (epsylon_max - epsylon_min) / j_max;
-            for (int j=0; j<j_max; j++)
-            {
-                double curr_epsylon1 = epsylon_min + d_epsylon * j;
-                double curr_sigma1   = curr_epsylon1 * k_a + k_b;
-                e_tangent_x.append (curr_epsylon1);
-                e_tangent_y.append (curr_sigma1  );
-            }
-            if (GraphETangent  ) ui->pltSigmaEpsylon_0->removeGraph (GraphETangent  );
-            GraphETangent   = ui->pltSigmaEpsylon_0->addGraph ();
-            GraphETangent  ->setData (e_tangent_x, e_tangent_y);
-            GraphETangent  ->setPen (QColor(Qt::darkRed));
-
-            ui->pltSigmaEpsylon_0->replot ();
-        }
-#endif /*__DELETED_FRAGMENT__*/
-
     }
 
     ui->pltSigmaEpsylon_2->setInteractions (QCP::iRangeDrag | QCP::iRangeZoom | QCP::iSelectPlottables);
@@ -1472,78 +1402,7 @@ void DialogProcessPrs3E50 :: on_btnDiagramm0_clicked()
 {
     SetCalcModeNone ();
 }
-
 /*------------------------------------------------------------------*/
-#ifdef __DELETED_FRAGMENT__
-void DialogProcessPrs3E50 :: on_btnCalcFicOk_clicked ()
-{
-    // первоначальный сброс в структуре расчёта всех данных,
-    // касающихся Fi, C
-/*
-    ProcessData.Fi = 0.0;
-    ProcessData.C  = 0.0;
-    ProcessData.Calculated_Fi = false;
-    ProcessData.Calculated_C  = false;
-*/
-    TVoidValueWork :: SetNoValue (ProcessData.Fi );
-    TVoidValueWork :: SetNoValue (ProcessData.C  );
-//  TVoidValueWork :: SetNoValue (ProcessData.E50);
-    ProcessData.USED_EXP_ID_FC01 = -1;
-    ProcessData.USED_EXP_ID_FC02 = -1;
-    ProcessData.USED_EXP_ID_FC03 = -1;
-    ProcessData.USED_EXP_ID_FC04 = -1;
-    ProcessData.USED_EXP_ID_FC05 = -1;
-    ProcessData.USED_EXP_ID_FC06 = -1;
-    ProcessData.USED_EXP_ID_FC07 = -1;
-    ProcessData.USED_EXP_ID_FC08 = -1;
-    ProcessData.USED_EXP_ID_FC09 = -1;
-    ProcessData.USED_EXP_ID_FC10 = -1;
-
-    // внесение значений Fi, C в структуру расчёта
-    ProcessData.Fi = NewCalcVal_Fi;
-    ProcessData.C  = NewCalcVal_C ;
-/*
-    ProcessData.Calculated_Fi = true ;
-    ProcessData.Calculated_C  = true ;
-*/
-    // проход по всем образцам и по тем из них, которые
-    // выделены, внесение данных в структуру расчёта
-    int j = 0;
-    for (int i=0; i<Obrazcy.count(); i++)
-    {
-        QTableWidgetItem *p_item = ui->tableWidget->item (i, 3);
-        if (!ui->tableWidget->isItemSelected (p_item)) continue;
-
-        j ++ ;
-        int obr_idx = Obrazcy[i].ID;
-        switch (j)
-        {
-            case  1: ProcessData.USED_EXP_ID_FC01 = obr_idx; break;
-            case  2: ProcessData.USED_EXP_ID_FC02 = obr_idx; break;
-            case  3: ProcessData.USED_EXP_ID_FC03 = obr_idx; break;
-            case  4: ProcessData.USED_EXP_ID_FC04 = obr_idx; break;
-            case  5: ProcessData.USED_EXP_ID_FC05 = obr_idx; break;
-            case  6: ProcessData.USED_EXP_ID_FC06 = obr_idx; break;
-            case  7: ProcessData.USED_EXP_ID_FC07 = obr_idx; break;
-            case  8: ProcessData.USED_EXP_ID_FC08 = obr_idx; break;
-            case  9: ProcessData.USED_EXP_ID_FC09 = obr_idx; break;
-            case 10: ProcessData.USED_EXP_ID_FC10 = obr_idx; break;
-        }
-    }
-
-    // сброс выделения образцов в таблице
-    for (int i=0; i<Obrazcy.count(); i++)
-    {
-        QTableWidgetItem *p_item = ui->tableWidget->item (i, 3);
-        ui->tableWidget->setItemSelected (p_item, false);
-    }
-
-    // переход в режим отображения рассчитанных значений
-    // и перерисовка
-    SetCalcModeNone ();
-    SlotShowProcessedData ();
-}
-#endif /*__DELETED_FRAGMENT__*/
 
 void DialogProcessPrs3E50 :: on_btnCalcEOk_clicked ()
 {
@@ -1933,16 +1792,6 @@ void DialogProcessPrs3E50 :: SaveGraphForCalcE (TGraphForCalcE &Graph, QVector <
 /*------------------------------------------------------------------*/
 void DialogProcessPrs3E50 :: SlotPlotCalcEMouseClick (QMouseEvent *Event)
 {
-#ifdef __DELETED_FRAGMENT__
-
-    // Event
-    QList <QCPGraph *> sel_graphs = ui->pltSigmaEpsylon_2->selectedGraphs ();
-//  qDebug () << "Mouse Event * * * * * * * *, selected graphs count = " << sel_graphs.count ();
-
-    Q_UNUSED (Event)
-
-#endif /*__DELETED_FRAGMENT__*/
-
     // если сейчас не установлен режим выбора мышкой точки на графике, то выход
     if ((MouseClickOnGraphMode != 1) && (MouseClickOnGraphMode != 2)) return;
 
@@ -1993,47 +1842,6 @@ void DialogProcessPrs3E50 :: SlotPlotCalcEMouseClick (QMouseEvent *Event)
 
 //  ui->lblCalcEtangent->setText (QString("расчёт"));
     CalcEtangent ();
-
-#ifdef __DELETED_FRAGMENT__
-    /* поиск точки в массиве данных, которую выбрал пользователь */
-    int sel_idx = 0;
-    while (sel_idx >= 0)
-    {
-        sel_idx = m_data->TimeMinSQRT.indexOf (coord_xg, sel_idx);
-        if (sel_idx < 0) break;
-        if (m_data->Epsylon.at(sel_idx) == coord_yg) break;
-        sel_idx ++ ;
-    }
-
-    if (sel_idx < 0) return;
-
-    /* если идёт процесс выбора 1-ой точки */
-    if (PointOnGraphSelectMode == 1)
-    {
-        double SecLine_p0_x = m_data->TimeMinSQRT.at (sel_idx);
-        double SecLine_p0_y = m_data->Epsylon    .at (sel_idx);
-        m_data->Meth1ABLineSetLimLow  (SecLine_p0_x, SecLine_p0_y);
-//      m_data->Meth1Calc ();
-        Meth1CalcAndApply ();
-        this->RedrawPlot ();
-    }
-
-
-    /* если идёт процесс выбора 2-ой точки */
-    else if (PointOnGraphSelectMode == 2)
-    {
-        double SecLine_p1_x = m_data->TimeMinSQRT.at (sel_idx);
-        double SecLine_p1_y = m_data->Epsylon    .at (sel_idx);
-        m_data->Meth1ABLineSetLimHigh (SecLine_p1_x, SecLine_p1_y);
-//      m_data->Meth1Calc ();
-        Meth1CalcAndApply ();
-        this->RedrawPlot ();
-    }
-#endif /*__DELETED_FRAGMENT__*/
-
-
-
-
 }
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
@@ -2340,182 +2148,6 @@ bool DialogProcessPrs3E50 :: CalcE50 ()
 bool DialogProcessPrs3E50 :: CalcEtangent ()
 {
     bool result = false;
-#ifdef __DELETED_FRAGMENT__
-    double k_a, k_b;
-    TMathMethods math_methods;
-
-//  ui->lblCalcEtangent->setText (QString("идёт расчёт"));
-
-/*
-    if (GraphCalcEMaxSigma1  ) ui->pltSigmaEpsylon_2->removeGraph (GraphCalcEMaxSigma1  );
-    if (GraphCalcESigma1_50  ) ui->pltSigmaEpsylon_2->removeGraph (GraphCalcESigma1_50  );
-    if (GraphCalcEMinSigma1  ) ui->pltSigmaEpsylon_2->removeGraph (GraphCalcEMinSigma1  );
-    if (GraphCalcEEpsylon1_50) ui->pltSigmaEpsylon_2->removeGraph (GraphCalcEEpsylon1_50);
-    if (GraphCalcESecant     ) ui->pltSigmaEpsylon_2->removeGraph (GraphCalcESecant     );
-    GraphCalcEMaxSigma1   = 0;
-    GraphCalcESigma1_50   = 0;
-    GraphCalcEMinSigma1   = 0;
-    GraphCalcEEpsylon1_50 = 0;
-    GraphCalcESecant      = 0;
-*/
-    if ((SelectedGraphForCalcE < 0) || (SelectedGraphForCalcE >= GparhsForCalcE.count()))
-    {
-        return false;
-    }
-
-    int sel_idx = GparhsForCalcE[SelectedGraphForCalcE].ObrazecIdxInList;
-    if (sel_idx <  0                            ) return false;
-    if (sel_idx >= ProcessDataForObrazcy.count()) return false;
-
-    // сброс результата перед началом расчёта
-    NewCalcVal_Etangent = -1.0;
-
-    // ----- расчёт E(tangent) в автоматическом режиме ----- //
-    if (CalcModeEtangent == etancalcmodeAUTO)
-    {
-
-        int n = ProcessDataForObrazcy[sel_idx].Epsylon1.count ();
-        if (ProcessDataForObrazcy[sel_idx].Sigma1.count () < n) n = ProcessDataForObrazcy[sel_idx].Sigma1.count ();
-
-        // поиск 1-ой точки, относящейся к основной фазе эксперимента
-        int first_act_point = ProcessDataForObrazcy[sel_idx].FirstCTCPoint;
-        if (first_act_point  < 0) first_act_point = 0;
-        if (first_act_point >= n) first_act_point = 0;
-
-        double epsylon1 [n];
-        double sigma1   [n];
-        int j = 0;
-        for (int i=first_act_point; i<n; i++)
-        {
-            epsylon1 [j] = ProcessDataForObrazcy[sel_idx].Epsylon1 [i];
-            sigma1   [j] = ProcessDataForObrazcy[sel_idx].Sigma1   [i];
-            j ++ ;
-        }
-        int calc_points_count = j;
-/*
-        CalcEtangentManual_Point1_Epsylon1 = epsylon1 [0];
-        CalcEtangentManual_Point1_Sigma1   = sigma1   [0];
-        CalcEtangentManual_Point2_Epsylon1 = epsylon1 [calc_points_count-1];
-        CalcEtangentManual_Point2_Sigma1   = sigma1   [calc_points_count-1];
-*/
-        // собственно автоматический расчёт
-        math_methods.SetDataPointArray (epsylon1, sigma1, calc_points_count);
-        result = math_methods.LongestLinePartOfDataPointArray (&k_a, &k_b);
-        NewCalcVal_Etangent = (k_a) / 1000.0; // значение переводится из кПа в МПа
-        CalcEtangentCoefB = k_b;
-        FlagCalcEtangentCoefB_IsUnknown = false;
-    }
-
-    // ----- расчёт E(tangent) в ручном режиме ----- //
-    else if (CalcModeEtangent == etancalcmodeMANUAL)
-    {
-        // если 2-ая точка левее 1-ой, то меняем их местами
-        if (CalcEtangentManual_Point2_Epsylon1 <= CalcEtangentManual_Point1_Epsylon1)
-        {
-            double tmp1_x, tmp1_y;
-            tmp1_x = CalcEtangentManual_Point1_Epsylon1;
-            tmp1_y = CalcEtangentManual_Point1_Sigma1  ;
-            CalcEtangentManual_Point1_Epsylon1 = CalcEtangentManual_Point2_Epsylon1;
-            CalcEtangentManual_Point1_Sigma1   = CalcEtangentManual_Point2_Sigma1  ;
-            CalcEtangentManual_Point2_Epsylon1 = tmp1_x;
-            CalcEtangentManual_Point2_Sigma1   = tmp1_y;
-        }
-
-        double dx = (CalcEtangentManual_Point2_Epsylon1 - CalcEtangentManual_Point1_Epsylon1);
-        double dy = (CalcEtangentManual_Point2_Sigma1   - CalcEtangentManual_Point1_Sigma1  );
-
-        // если точки не отличаются по координате x (epsylon1), то
-        // расчёт невозможен
-        if (dx <= 1.0e-5)
-        {
-            result = false;
-        }
-        else
-        {
-            k_a =  dy / dx;
-            NewCalcVal_Etangent = (k_a) / 1000.0; // значение переводится из кПа в МПа
-            k_b = CalcEtangentManual_Point1_Sigma1   - CalcEtangentManual_Point1_Epsylon1 * k_a;
-            CalcEtangentCoefB = k_b;
-            FlagCalcEtangentCoefB_IsUnknown = false;
-
-            result = true ;
-        }
-    }
-
-    // отрисовка/скрытие линий построений для расчётов на графике
-
-    if (ui->chkShowCalcLines_Etangent->isChecked ())
-    {
-        // если стоит галочка "отображать построения для расчёта E", то
-        // находим координаты и отрисовываем касательную линию
-
-        double epsylon_min = ui->pltSigmaEpsylon_2->xAxis->range ().lower;
-        double epsylon_max = ui->pltSigmaEpsylon_2->xAxis->range ().upper / 1.5;
-        QVector <double> e_tangent_x;
-        QVector <double> e_tangent_y;
-        int j_max = 20;
-        double d_epsylon = (epsylon_max - epsylon_min) / j_max;
-        for (int j=0; j<j_max; j++)
-        {
-            double curr_epsylon1 = epsylon_min + d_epsylon * j;
-            double curr_sigma1   = curr_epsylon1 * k_a + k_b;
-            e_tangent_x.append (curr_epsylon1);
-            e_tangent_y.append (curr_sigma1  );
-        }
-        if (GraphCalcETangent  ) ui->pltSigmaEpsylon_2->removeGraph (GraphCalcETangent  );
-        GraphCalcETangent   = ui->pltSigmaEpsylon_2->addGraph ();
-        GraphCalcETangent  ->setData (e_tangent_x, e_tangent_y);
-        GraphCalcETangent  ->setPen (QColor(Qt::darkRed));
-
-        ui->pltSigmaEpsylon_2->replot ();
-
-    }
-    else
-    {
-        // если галочка "отобразить построения для расчёта E" снята, то
-        // график касательной убирается
-
-        if (GraphCalcETangent  ) ui->pltSigmaEpsylon_2->removeGraph (GraphCalcETangent  );
-        GraphCalcETangent = 0;
-        ui->pltSigmaEpsylon_2->replot ();
-    }
-
-    // отрисовка значений точек 1 и 2 для ручного расчёта E
-    ui->lblCalcParamsE_Point1_x->setText (QString::number (CalcEtangentManual_Point1_Epsylon1));
-    ui->lblCalcParamsE_Point1_y->setText (QString::number (CalcEtangentManual_Point1_Sigma1  ));
-    ui->lblCalcParamsE_Point2_x->setText (QString::number (CalcEtangentManual_Point2_Epsylon1));
-    ui->lblCalcParamsE_Point2_y->setText (QString::number (CalcEtangentManual_Point2_Sigma1  ));
-
-    // отрисовка выбора режима расчёта ручной/автоматический
-    if ((!flagIn_on_rbtCalcParamsE_Auto_clicked) && (!flagIn_on_rbtCalcParamsE_Manual_clicked))
-    {
-        if (CalcModeEtangent == etancalcmodeMANUAL)
-        {
-            ui->rbtCalcParamsE_Auto  ->setChecked (false);
-            ui->rbtCalcParamsE_Manual->setChecked (true );
-        }
-        else
-        {
-            ui->rbtCalcParamsE_Auto  ->setChecked (true );
-            ui->rbtCalcParamsE_Manual->setChecked (false);
-        }
-    }
-
-    // вывод значения в текстовом виде
-    if (result)
-    {
-//      ui->lblEtangent->setText (QString("E = ") + QString::number(NewCalcVal_Etangent) + QString(" (МПа)"));
-//      ui->rbtCalcEtangent->setText (QString("E = ") + QString::number(NewCalcVal_Etangent) + QString(" (МПа)"));
-        ui->lblCalcEtangent->setText (QString::number(NewCalcVal_Etangent));
-    }
-    else
-    {
-//      ui->lblEtangent->setText ("E = ??? (МПа)");
-//      ui->rbtCalcEtangent->setText (QString("E = ") + QString("???") + QString(" (МПа)"));
-        ui->lblCalcEtangent->setText (QString("???"));
-    }
-#endif /*__DELETED_FRAGMENT__*/
-
     return result;
 }
 
@@ -2681,16 +2313,6 @@ if (ProcessType != "PRS3")
         ui->stkDiagramms->setCurrentIndex (cur_opened_page_index);
         }
 */
-#ifdef __DELETED_FRAGMENT__
-        // отображение рассчитанных значений Fi, C, E
-        TDataManager :: ReportParams_OLD.Fi  = ProcessData.Fi ;
-        TDataManager :: ReportParams_OLD.C   = ProcessData.C  ;
-//      TDataManager :: ReportParams_OLD.E50 = ProcessData.Get_Old_E_E50 ();
-        TDataManager :: ReportParams_OLD.E50      = ProcessData.Get_E50      ();
-        TDataManager :: ReportParams_OLD.Etangent = ProcessData.Get_Etangent ();
-        TDataManager :: ReportParams_OLD.Puasson  = ProcessData.Puasson;
-        TDataManager :: ReportParams_OLD.Dilatan  = ProcessData.Dilatan;
-#endif /*__DELETED_FRAGMENT__*/
         // отображение рассчитанных значений E50
         TDataManager :: ReportParams_OLD.E50      = ProcessData.Get_E50      ();
 
@@ -2998,26 +2620,10 @@ void DialogProcessPrs3E50::on_btnCalcParamsE_Point2_clicked()
 
 void DialogProcessPrs3E50::on_rbtCalcParamsE_Auto_clicked()
 {
-#ifdef __DELETED_FRAGMENT__
-    CalcModeEtangent = etancalcmodeAUTO  ;
-    ui->lblCalcEtangent->setText (QString("расчёт"));
-
-    flagIn_on_rbtCalcParamsE_Auto_clicked   = true ;
-    CalcEtangent ();
-    flagIn_on_rbtCalcParamsE_Auto_clicked   = false;
-#endif /*__DELETED_FRAGMENT__*/
 }
 
 void DialogProcessPrs3E50::on_rbtCalcParamsE_Manual_clicked()
 {
-#ifdef __DELETED_FRAGMENT__
-    CalcModeEtangent = etancalcmodeMANUAL;
-    ui->lblCalcEtangent->setText (QString("расчёт"));
-
-    flagIn_on_rbtCalcParamsE_Manual_clicked = true ;
-    CalcEtangent ();
-    flagIn_on_rbtCalcParamsE_Manual_clicked = false;
-#endif /*__DELETED_FRAGMENT__*/
 }
 
 void DialogProcessPrs3E50::on_chkShowCalcLines_E50_clicked()

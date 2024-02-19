@@ -22,20 +22,6 @@ DialogExperimentDataPrepareConfig :: DialogExperimentDataPrepareConfig (QWidget 
     QObject :: connect (ui->buttonBox, SIGNAL(accepted()), this, SLOT(SaveAndExit()));
     QObject :: connect (ui->buttonBox, SIGNAL(rejected()), this, SLOT(       Exit()));
 
-#ifdef __DELETED_FRAGMENT__
-    Permissions = "0";
-    QSettings settings(QDir(qApp->applicationDirPath()).filePath("options.ini"));
-    if (settings.contains ("ExperimentDataPermissions"))
-    {
-        Permissions = settings.value("ExperimentDataPermissions").toString();
-    }
-/*
-    if (Permissions == "A")
-    {
-    }
-*/
-#endif /*__DELETED_FRAGMENT__*/
-
     QMetaObject :: invokeMethod (this, "SlotAdjustSize"    , Qt::QueuedConnection);
 }
 
@@ -118,3 +104,9 @@ void DialogExperimentDataPrepareConfig::on_btnDefaultValues_clicked()
     // значения отображаются
     ShowCurrentSettings ();
 }
+
+void DialogExperimentDataPrepareConfig::on_buttonBox_clicked(QAbstractButton *button)
+{
+
+}
+

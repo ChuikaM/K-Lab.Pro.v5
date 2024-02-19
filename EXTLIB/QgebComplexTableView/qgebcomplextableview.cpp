@@ -401,68 +401,7 @@ HierarchicalHeaderView :: ~HierarchicalHeaderView ()
         delete _pd;
 }
 
-
 /*------------------------------------------------------------------*/
-#ifdef __DELETED_FRAGMENT__
-QStyleOptionHeader HierarchicalHeaderView :: styleOptionForCell (int logicalInd) const
-{
-        QStyleOptionHeader opt;
-        initStyleOption(&opt);
-        if (window()->isActiveWindow())
-                opt.state |= QStyle::State_Active;
-        opt.textAlignment = Qt::AlignCenter;
-        opt.iconAlignment = Qt::AlignVCenter;
-        opt.section = logicalInd;
-
-        int visual = visualIndex(logicalInd);
-
-        if (count() == 1)
-                opt.position = QStyleOptionHeader::OnlyOneSection;
-        else
-        {
-                if (visual == 0)
-                        opt.position = QStyleOptionHeader::Beginning;
-                else
-                        opt.position=(visual==count()-1 ? QStyleOptionHeader::End : QStyleOptionHeader::Middle);
-        }
-
-//  if(isClickable())
-    if(true)
-        {
-                {
-                        if(highlightSections() && selectionModel())
-                        {
-                                if(selectionModel()->columnIntersectsSelection(logicalInd, rootIndex()))
-                                        opt.state |= QStyle::State_On;
-                                if(selectionModel()->isColumnSelected(logicalInd, rootIndex()))
-                                        opt.state |= QStyle::State_Sunken;
-                        }
-        }
-    }
-        if(selectionModel())
-        {
-            bool previousSelected = selectionModel()->isColumnSelected(logicalIndex(visual - 1), rootIndex());
-                bool nextSelected =  selectionModel()->isColumnSelected(logicalIndex(visual + 1), rootIndex());
-                if (previousSelected && nextSelected)
-                        opt.selectedPosition = QStyleOptionHeader::NextAndPreviousAreSelected;
-                else
-                {
-                        if (previousSelected)
-                                opt.selectedPosition = QStyleOptionHeader::PreviousIsSelected;
-                        else
-                        {
-                                if (nextSelected)
-                                        opt.selectedPosition = QStyleOptionHeader::NextIsSelected;
-                                else
-                                        opt.selectedPosition = QStyleOptionHeader::NotAdjacent;
-                        }
-                }
-        }
-        return opt;
-}
-
-#endif /*__DELETED_FRAGMENT__*/
-
 QStyleOptionHeader HierarchicalHeaderView::styleOptionForCell(int logicalInd) const
 {
     QStyleOptionHeader opt;
@@ -992,31 +931,6 @@ void        QgebComplexTableView :: scrollTo    (const QModelIndex & index, Scro
 /*------------------------------------------------------------------*/
  void QgebComplexTableView :: printTable ()
  {
-#ifdef __DELETED_FRAGMENT__
-#ifndef QT_NO_PRINTDIALOG
-     QString s;
-     if ( textHtml.isEmpty() )
-     {
-         out.setString(&s, QIODevice::ReadWrite);
-         createHtmlDocument();
-     }
-     else
-         s = textHtml;
-     QWebView *webView = new QWebView(this);
-     webView->setVisible(false);
-//   webView->setHtml(s.toAscii());
-     webView->setHtml(s.toLatin1());
-
-    QPrinter printer;
-    QPrintPreviewDialog *prevDlg = new QPrintPreviewDialog(&printer, this);
-    QIcon icon(this->windowIcon());
-    prevDlg->setWindowIcon(icon);
-    connect(prevDlg, SIGNAL(paintRequested(QPrinter*)), webView, SLOT(print(QPrinter*)));
-    prevDlg->exec();
-    delete webView;
-#endif
-#endif /*__DELETED_FRAGMENT__*/
-
  }
 
 /*------------------------------------------------------------------*/

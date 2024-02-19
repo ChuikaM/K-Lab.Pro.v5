@@ -867,9 +867,6 @@ bool DialogExperimentSlump :: SaveEditedExperimentDataToArchieveFile ()
 
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
-#ifdef __DELETED_FRAGMENT__
-void DialogExperimentSlump :: SetOriginalExperimentData (QVector <DataPoint_Slump> *pData)
-#endif /*__DELETED_FRAGMENT__*/
 void DialogExperimentSlump :: SetOriginalExperimentData (QVector <DataPoint_Universal> *pData)
 {
     OriginalData.ClearData ();
@@ -917,9 +914,6 @@ void DialogExperimentSlump :: SetOriginalExperimentData (QVector <DataPoint_Univ
 }
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
-#ifdef __DELETED_FRAGMENT__
-void DialogExperimentSlump :: GetPreparedExperimentData (QVector <DataPoint_Slump> *pData)
-#endif /*__DELETED_FRAGMENT__*/
 void DialogExperimentSlump :: GetPreparedExperimentData (QVector <DataPoint_Universal> *pData)
 {
     pData->clear ();
@@ -1309,219 +1303,7 @@ void DialogExperimentSlump :: CalcPlotLimits_e_p ()
 
     return;
 }
-#ifdef __DELETED_FRAGMENT__
-/*------------------------------------------------------------------*/
-/*------------------------------------------------------------------*/
-void DialogExperimentSlump :: TableWidgetFill ()
-{
-    int row_idx = 0;
-    int col_idx = 0;
 
-    QTableWidget *pTable = ui->tableWidget;
-
-
-
-    /* -- создание столбцов в таблице -- */
-
-    pTable->setColumnCount (DataPoint_FrozenOedCompr::columnsCOUNT);
-
-    /* -- формирование заголовков таблицы -- */
-
-    {
-        QString val;
-        QTableWidgetItem *p_items [DataPoint_FrozenOedCompr::columnsCOUNT];
-
-//      // заполнение заголовка столбца "Время измерения в секундах"
-        // заполнение столбца "Время измерения в минутах"
-        col_idx = DataPoint_FrozenOedCompr::colidxTIME;
-//      p_items[col_idx] = new QTableWidgetItem (QString("Время"));
-        p_items[col_idx] = new QTableWidgetItem (QString("Время (мин)"));
-        pTable->setHorizontalHeaderItem (col_idx, p_items[col_idx]);
-/*
-        // заполнение заголовка столбца "Action"
-        col_idx = DataPoint_FrozenOedCompr::colidxACTION;
-        p_items[col_idx] = new QTableWidgetItem (QString("Действие"));
-        pTable->setHorizontalHeaderItem (col_idx, p_items[col_idx]);
-
-        // заполнение заголовка столбца "признак Action_Changed"
-        col_idx = DataPoint_FrozenOedCompr::colidxACTION_CHANGED;
-        p_items[col_idx] = new QTableWidgetItem (QString("Смена действ."));
-        pTable->setHorizontalHeaderItem (col_idx, p_items[col_idx]);
-*/
-        // заполнение заголовка столбца "Высота образца в мм"
-        col_idx = DataPoint_FrozenOedCompr::colidxSAMPLE_HEIGHT;
-        p_items[col_idx] = new QTableWidgetItem (QString("h обр. мм"));
-        pTable->setHorizontalHeaderItem (col_idx, p_items[col_idx]);
-
-        // заполнение заголовка столбца "Диаметр образца в мм"
-        col_idx = DataPoint_FrozenOedCompr::colidxSAMPLE_DIAMETER;
-        p_items[col_idx] = new QTableWidgetItem (QString("D обр. мм"));
-        pTable->setHorizontalHeaderItem (col_idx, p_items[col_idx]);
-/*
-        // заполнение заголовка столбца "Девиатор напряжения в кПа"
-        col_idx = DataPoint_FrozenOedCompr::colidxDEVIATOR;
-        p_items[col_idx] = new QTableWidgetItem (QString("Ϭ1-Ϭ3 кПа"));
-        pTable->setHorizontalHeaderItem (col_idx, p_items[col_idx]);
-*/
-        // заполнение заголовка столбца "Вертикальная деформация в мм"
-        col_idx = DataPoint_FrozenOedCompr::colidxVERTICAL_DEFORMATION;
-        p_items[col_idx] = new QTableWidgetItem (QString("Δh мм"));
-        pTable->setHorizontalHeaderItem (col_idx, p_items[col_idx]);
-/*
-        // заполнение заголовка столбца "CellPress в кПа"
-        col_idx = DataPoint_FrozenOedCompr::colidxCELL_PRESS;
-        p_items[col_idx] = new QTableWidgetItem (QString("Pкамер кПа"));
-        pTable->setHorizontalHeaderItem (col_idx, p_items[col_idx]);
-
-        // заполнение заголовка столбца "CellVolume в мм3"
-        col_idx = DataPoint_FrozenOedCompr::colidxCELL_VOLUME;
-        p_items[col_idx] = new QTableWidgetItem (QString("Vкамер мм3"));
-        pTable->setHorizontalHeaderItem (col_idx, p_items[col_idx]);
-
-        // заполнение заголовка столбца "Поровое давление в кПа"
-        col_idx = DataPoint_FrozenOedCompr::colidxPORE_PRESS;
-        p_items[col_idx] = new QTableWidgetItem (QString("Pпор кПа"));
-        pTable->setHorizontalHeaderItem (col_idx, p_items[col_idx]);
-
-        // заполнение заголовка столбца "PoreVolume в мм3"
-        col_idx = DataPoint_FrozenOedCompr::colidxPORE_VOLUME;
-        p_items[col_idx] = new QTableWidgetItem (QString("Vпор мм3"));
-        pTable->setHorizontalHeaderItem (col_idx, p_items[col_idx]);
-*/
-        // заполнение заголовка столбца "Вертикальное напряжение в кПа"
-        col_idx = DataPoint_FrozenOedCompr::colidxVERTICAL_PRESS;
-        p_items[col_idx] = new QTableWidgetItem (QString("Ϭ1 кПа"));
-        pTable->setHorizontalHeaderItem (col_idx, p_items[col_idx]);
-/*
-        // заполнение заголовка столбца "Trajectory"
-        col_idx = DataPoint_FrozenOedCompr::colidxTRAJECTORY;
-        p_items[col_idx] = new QTableWidgetItem (QString("Траектория"));
-        pTable->setHorizontalHeaderItem (col_idx, p_items[col_idx]);
-*/
-        // заполнение заголовка столбца "Относительная деформация"
-        col_idx = DataPoint_FrozenOedCompr::colidxEPSYLON1;
-        p_items[col_idx] = new QTableWidgetItem (QString("ε1"));
-        pTable->setHorizontalHeaderItem (col_idx, p_items[col_idx]);
-
-        // заполнение заголовка столбца "№ шага нагружения"
-        col_idx = DataPoint_FrozenOedCompr::colidxSTEP_NO;
-        p_items[col_idx] = new QTableWidgetItem (QString("Ступень"));
-        pTable->setHorizontalHeaderItem (col_idx, p_items[col_idx]);
-    }
-
-
-    /* -- заполнение tableWidget-а подготовленными данными -- */
-
-    pTable->setRowCount (0);
-
-
-    for (int i=0; i<PreparedData.GetData()->size (); i++)
-    {
-        QString val;
-        QTableWidgetItem *p_items [DataPoint_FrozenOedCompr::columnsCOUNT];
-
-        // добавляем строчку
-        pTable->insertRow (row_idx);
-
-        DataPoint_FrozenOedCompr data_point = PreparedData.GetData()->at (row_idx);
-
-//      // заполнение столбца "Время измерения в секундах"
-//      val = QString::number (data_point.TimeSec);
-        // заполнение столбца "Время измерения в минутах"
-        val = QString::number (data_point.TimeSec / 60.0);
-        col_idx = DataPoint_FrozenOedCompr::colidxTIME;
-        p_items[col_idx] = new QTableWidgetItem (val);
-        pTable->setItem (row_idx, col_idx, p_items[col_idx]);
-/*
-        // заполнение столбца "Action"
-        val = data_point.ActionString ();
-        col_idx = DataPoint_FrozenOedCompr::colidxACTION;
-        p_items[col_idx] = new QTableWidgetItem (val);
-        pTable->setItem (row_idx, col_idx, p_items[col_idx]);
-
-        // заполнение столбца "признак Action_Changed"
-        val = data_point.Action_ChangedString ();
-        col_idx = DataPoint_FrozenOedCompr::colidxACTION_CHANGED;
-        p_items[col_idx] = new QTableWidgetItem (val);
-        pTable->setItem (row_idx, col_idx, p_items[col_idx]);
-*/
-        // заполнение столбца "Высота образца в мм"
-        val = QString::number (data_point.SampleHeight_mm);
-        col_idx = DataPoint_FrozenOedCompr::colidxSAMPLE_HEIGHT;
-        p_items[col_idx] = new QTableWidgetItem (val);
-        pTable->setItem (row_idx, col_idx, p_items[col_idx]);
-
-        // заполнение столбца "Диаметр образца в мм"
-        val = QString::number (data_point.SampleDiameter_mm);
-        col_idx = DataPoint_FrozenOedCompr::colidxSAMPLE_DIAMETER;
-        p_items[col_idx] = new QTableWidgetItem (val);
-        pTable->setItem (row_idx, col_idx, p_items[col_idx]);
-/*
-        // заполнение столбца "Девиатор напряжения в кПа"
-        val = QString::number (data_point.Deviator_kPa);
-        col_idx = DataPoint_FrozenOedCompr::colidxDEVIATOR;
-        p_items[col_idx] = new QTableWidgetItem (val);
-        pTable->setItem (row_idx, col_idx, p_items[col_idx]);
-*/
-        // заполнение столбца "Вертикальная деформация в мм"
-        val = QString::number (data_point.VerticalDeformation_mm);
-        col_idx = DataPoint_FrozenOedCompr::colidxVERTICAL_DEFORMATION;
-        p_items[col_idx] = new QTableWidgetItem (val);
-        pTable->setItem (row_idx, col_idx, p_items[col_idx]);
-/*
-        // заполнение столбца "CellPress в кПа"
-        val = QString::number (data_point.CellPress_kPa);
-        col_idx = DataPoint_FrozenOedCompr::colidxCELL_PRESS;
-        p_items[col_idx] = new QTableWidgetItem (val);
-        pTable->setItem (row_idx, col_idx, p_items[col_idx]);
-
-        // заполнение столбца "CellVolume в мм3"
-        val = QString::number (data_point.CellVolume_mm3);
-        col_idx = DataPoint_FrozenOedCompr::colidxCELL_VOLUME;
-        p_items[col_idx] = new QTableWidgetItem (val);
-        pTable->setItem (row_idx, col_idx, p_items[col_idx]);
-
-        // заполнение столбца "Поровое давление в кПа"
-        val = QString::number (data_point.PorePress_kPa);
-        col_idx = DataPoint_FrozenOedCompr::colidxPORE_PRESS;
-        p_items[col_idx] = new QTableWidgetItem (val);
-        pTable->setItem (row_idx, col_idx, p_items[col_idx]);
-
-        // заполнение столбца "PoreVolume в мм3"
-        val = QString::number (data_point.PoreVolume_mm3);
-        col_idx = DataPoint_FrozenOedCompr::colidxPORE_VOLUME;
-        p_items[col_idx] = new QTableWidgetItem (val);
-        pTable->setItem (row_idx, col_idx, p_items[col_idx]);
-*/
-        // заполнение столбца "Вертикальное напряжение в кПа"
-        val = QString::number (data_point.VerticalPress_kPa);
-        col_idx = DataPoint_FrozenOedCompr::colidxVERTICAL_PRESS;
-        p_items[col_idx] = new QTableWidgetItem (val);
-        pTable->setItem (row_idx, col_idx, p_items[col_idx]);
-/*
-        // заполнение столбца "Trajectory"
-        val = data_point.TrajectoryString ();
-        col_idx = DataPoint_FrozenOedCompr::colidxTRAJECTORY;
-        p_items[col_idx] = new QTableWidgetItem (val);
-        pTable->setItem (row_idx, col_idx, p_items[col_idx]);
-*/
-        // заполнение столбца "Относительная вертикальная деформация"
-        val = QString::number (data_point.Epsylon1);
-        col_idx = DataPoint_FrozenOedCompr::colidxEPSYLON1;
-        p_items[col_idx] = new QTableWidgetItem (val);
-        pTable->setItem (row_idx, col_idx, p_items[col_idx]);
-
-        // заполнение заголовка столбца "№ шага нагружения"
-//      val = QString::number (data_point.StepNo + 1);
-        val = QString::number (data_point.StepNo);
-        col_idx = DataPoint_FrozenOedCompr::colidxSTEP_NO;
-        p_items[col_idx] = new QTableWidgetItem (val);
-        pTable->setItem (row_idx, col_idx, p_items[col_idx]);
-
-        row_idx ++ ;
-    }
-}
-#endif /*__DELETED_FRAGMENT__*/
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
 void DialogExperimentSlump :: TableWidgetFill ()
@@ -2388,42 +2170,6 @@ void DialogExperimentSlump :: on_spnSigma3_editingFinished ()
 #include "dlg_exp_fromtable_cmprs.h"
 void DialogExperimentSlump::on_pushButton_clicked()
 {
-#ifdef __DELETED_FRAGMENT__
-
-Временно исключено, чтобы быстрее добавить новый тип эксперимента.
-Когда потребуется добавить для нового типа импорт данных из таблицы
-(например, Excel), нужно будет сделать диалог Dialog_ExpFromTable_XXXX
-и раскомментировать эту функцию
-
-    Dialog_ExpFromTable_Slump *p_dlg = new Dialog_ExpFromTable_Slump (this);
-    int dlg_result;
-    dlg_result = p_dlg->exec ();
-    if (dlg_result != QDialog::Accepted) return;
-
-    QVector <DataPoint_FrozenOedCompr> points_list;
-    p_dlg->GetPointsList (points_list);
-
-    // перед выборкой из файла Liga сначала задаются
-    // высота и диаметр образца, так как в самом
-    // файле эти данные не содержатся, а для расчёта
-    // удельных деформаций они требуются
-    pExperimentData->SetSampleHeight_mm   (CommonSampleHeight_mm  );
-    pExperimentData->SetSampleDiameter_mm (CommonSampleDiameter_mm);
-    // при выборе нового файла с данными эксперимента,
-    // производится попытка считывания этих данных.
-    pExperimentData->ReadFromPointsList (points_list);
-    if (pExperimentData->IsError())
-    {
-        QMessageBox :: warning (pMainObject->GetpCommonParentWidget(), "Ошибка!", pExperimentData->GetErrorString());
-//      return false;
-        return;
-    }
-
-    // установка считанных данных для представления в виде таблицы и графика
-    SetOriginalExperimentData (pExperimentData->GetData());
-
-//  return true ;
-#endif /*__DELETED_FRAGMENT__*/
     return;
 }
 

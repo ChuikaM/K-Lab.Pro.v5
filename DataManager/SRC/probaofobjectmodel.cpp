@@ -1058,8 +1058,6 @@ QVariant TProbaOfObjectModel :: GetProbaDataValueByIdxAndColumn (int ProbaIdx, i
         return QVariant ();
     }
 }
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
 
 /*------------------------------------------------------------------*/
 /* SetProbaDataValueByIdxAndColumn                                  */

@@ -269,12 +269,6 @@ public:
 
     /// @}
 
-#ifdef __DELETED_FRAGMENT__
-    int columnCount (const QModelIndex &parent = QModelIndex()) const;
-    QModelIndex parent (const QModelIndex &child) const;
-    QModelIndex index (int row, int column, const QModelIndex &parent) const;
-#endif /* __DELETED_FRAGMENT__ */
-
 protected:
     bool filterAcceptsRow (int sourceRow, const QModelIndex &sourceParent   ) const; ///< метод фильтрации, заменяющий стандартный
     bool lessThan         (const QModelIndex &left, const QModelIndex &right) const; ///< метод сортировки, заменяющий стандартный

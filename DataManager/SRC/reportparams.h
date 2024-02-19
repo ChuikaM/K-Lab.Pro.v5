@@ -347,57 +347,9 @@ public:
     QString    SKALN_SIGMA_RAST;    ///< предел прочности скального грунта, растяжение
 
     void ClearData ();
-
-#ifdef __DELETED_FRAGMENT__
-    void SetDefault ()
-    {
-        // Ro_s
-        GruntParam[0].Name     = "<p><b>&rho;</b><sub>S</sub>, г/см<sup>3</sup></p>";
-        GruntParam[0].Value    = 0.0;
-        GruntParam[0].ValueUse = true;
-        // Ro
-        GruntParam[1].Name     = "<b>&rho;</b><FONT size=\"+1\"></FONT>, г/см<sup>3</sup>";
-        GruntParam[1].Value    = 0.0;
-        GruntParam[1].ValueUse = true;
-        // Ro_d
-        GruntParam[2].Name     = "<p><b>&rho;</b><sub>d</sub>, г/см<sup>3</sup></p>";
-        GruntParam[2].Value    = 0.0;
-        GruntParam[2].ValueUse = true;
-        // n
-        GruntParam[3].Name     = "<FONT size=\"+1\"><b><pre> n,%</pre></b></FONT>";
-        GruntParam[3].Value    = 0.0;
-        GruntParam[3].ValueUse = true;
-        // e
-        GruntParam[4].Name     = "<FONT size=\"+1\"><b><pre> e</pre></b></FONT>";
-        GruntParam[4].Value    = 0.0;
-        GruntParam[4].ValueUse = true;
-        // W
-        GruntParam[5].Name     = "<FONT size=\"+1\"><b><pre> W, %</pre></b></FONT>";
-        GruntParam[5].Value    = 0.0;
-        GruntParam[5].ValueUse = true;
-        // S_r
-        GruntParam[6].Name     = "<b>S<sub> r</sub></b>, д.е.";
-        GruntParam[6].Value    = 0.0;
-        GruntParam[6].ValueUse = true;
-        // I_r
-        GruntParam[7].Name     = "<b>I<sub> r</sub>, % </b>";
-        GruntParam[7].Value    = 0.0;
-        GruntParam[7].ValueUse = true;
-        // I_L
-        GruntParam[8].Name     = "<b>I<sub> L</sub></b>";
-        GruntParam[8].Value    = 0.0;
-        GruntParam[8].ValueUse = true;
-        // I_om
-        GruntParam[9].Name     = "<b>I<sub> om</sub></b>, %";
-        GruntParam[9].Value    = 0.0;
-        GruntParam[9].ValueUse = true;
-    }
-#endif /*__DELETED_FRAGMENT__*/
-
 }
 //TReportParamsCommon;
 ;
-//void ClearReportParamsCommon (TReportParamsCommon *pParams);
 
 /*------------------------------------------------------------------*/
 /** @struct Структура данных, используемых в отчётах,
@@ -498,9 +450,7 @@ public:
 
     bool                      Legend_Plot   ;    ///< Показывать ли легенду на графиках в отчёте
     TReportPlotLegendPosition LegendPos_Plot;    ///< Положение егенды на графиках в отчёте
-}
-//TReportParamsPrs3;
-;
+};
 
 //void ClearReportParamsPrs3  (TReportParamsPrs3 *pParams);
 

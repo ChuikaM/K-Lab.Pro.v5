@@ -173,28 +173,6 @@ void TDialog_ReportParamsFileFormat::on_btnMSExcel_clicked()
 #include <QFileInfo>
 #include <QDir>
 
-#ifdef __DELETED_FRAGMENT__
-#ifdef IS_DEBUG
-/*
-  #define TEMPLATE_MSWORD_EDIT_PROGRAMM_NAME  "/DataManager/BIN/DEBUG/TemplateEdit_Prs3_MSWord.exe"
-  #define TEMPLATE_MSEXCEL_EDIT_PROGRAMM_NAME "/DataManager/BIN/DEBUG/TemplateEdit_Prs3_MSExcel.exe"
-*/
-  #define TEMPLATE_MSWORD_EDIT_PROGRAMM_NAME   "/DataManager/BIN/DEBUG/ReportTemplateEdit.exe --noopen --msword "
-  #define TEMPLATE_MSEXCEL_EDIT_PROGRAMM_NAME  "/DataManager/BIN/DEBUG/ReportTemplateEdit.exe --noopen --msexcel"
-
-#elif IS_RELEASE
-/*
-  #define TEMPLATE_MSWORD_EDIT_PROGRAMM_NAME "/DataManager/BIN/RELEASE/TemplateEdit_Prs3_MSWord.exe"
-  #define TEMPLATE_MSEXCEL_EDIT_PROGRAMM_NAME "/DataManager/BIN/RELEASE/TemplateEdit_Prs3_MSExcel.exe"
-*/
-  #define TEMPLATE_MSWORD_EDIT_PROGRAMM_NAME  "/DataManager/BIN/RELEASE/ReportTemplateEdit.exe --noopen --msword "
-  #define TEMPLATE_MSEXCEL_EDIT_PROGRAMM_NAME "/DataManager/BIN/RELEASE/ReportTemplateEdit.exe --noopen --msexcel"
-
-#endif /*IS_DEBUG*/
-#endif /*__DELETED_FRAGMENT__*/
-#ifdef __DELETED_FRAGMENT__
-#define TEMPLATE_MSWORD_EDIT_PROGRAMM_NAME   "/ReportTemplateEdit.exe --noopen --msword "
-#endif /*__DELETED_FRAGMENT__*/
 #define TEMPLATE_MSEXCEL_EDIT_PROGRAMM_NAME  "/ReportTemplateEdit.exe --noopen --msexcel"
 
 #define TEMPLATE_EDIT_PROGRAMM_NAME            "ReportTemplateEdit.exe"
@@ -249,29 +227,6 @@ void TDialog_ReportParamsFileFormat :: on_btnMSWord_EditTags_clicked ()
 
         QMessageBox :: critical (0, title, text);
     }
-
-#ifdef __DELETED_FRAGMENT__
-    QString programm_name = TEMPLATE_EDIT_PROGRAMM_NAME;
-    QString programm_path = GetPathToTemplateEditProgramm (programm_name); // нхождение пути по которому расположена программа редактирования шаблона
-    QString programm_full_name = programm_path + "/" + programm_name;
-    QString programm_options = QString (TEMPLATE_EDIT_PROGRAMM_OPTIONS_COMMON) + QString (" ") + QString (TEMPLATE_EDIT_PROGRAMM_OPTIONS_MSWORD );
-
-    QProcess template_edit_process;
-    QString  command_line = programm_full_name + QString (" ") + programm_options + QString (" ") + filename;
-//  qDebug() << "Starting process:";
-//  qDebug() << "    Command line is " << command_line;;
-    bool template_editor_start_result;
-    template_editor_start_result = template_edit_process.startDetached (command_line);
-    if (!template_editor_start_result)
-    {
-        QString title = QString::fromUtf8 ("Ошибка!");
-        QString text  = QString::fromUtf8 ("Не удалось запустить программу редактирования "
-                                           "шаблона отчёта\n") + filename + QString ("\n") +
-                                           template_edit_process.errorString ();
-
-        QMessageBox :: critical (0, title, text);
-    }
-#endif /*__DELETED_FRAGMENT__*/
 }
 /*------------------------------------------------------------------*/
 void TDialog_ReportParamsFileFormat :: on_btnMSExcel_EditTags_clicked ()
@@ -319,30 +274,6 @@ void TDialog_ReportParamsFileFormat :: on_btnMSExcel_EditTags_clicked ()
 
         QMessageBox :: critical (0, title, text);
     }
-
-#ifdef __DELETED_FRAGMENT__
-    QString programm_name = TEMPLATE_EDIT_PROGRAMM_NAME;
-    QString programm_path = GetPathToTemplateEditProgramm (programm_name); // нхождение пути по которому расположена программа редактирования шаблона
-    QString programm_full_name = programm_path + "/" + programm_name;
-    QString programm_options = QString (TEMPLATE_EDIT_PROGRAMM_OPTIONS_COMMON) + QString (" ") + QString (TEMPLATE_EDIT_PROGRAMM_OPTIONS_MSEXCEL);
-
-    QProcess template_edit_process;
-    QString  command_line = programm_full_name + QString (" ") + programm_options + QString (" ") + filename;
-//  qDebug() << "Starting process:";
-//  qDebug() << "    Command line is " << command_line;;
-    bool template_editor_start_result;
-    template_editor_start_result = template_edit_process.startDetached (command_line);
-    if (!template_editor_start_result)
-    {
-        QString title = QString::fromUtf8 ("Ошибка!");
-        QString text  = QString::fromUtf8 ("Не удалось запустить программу редактирования "
-                                           "шаблона отчёта\n") + filename + QString ("\n") +
-                                           template_edit_process.errorString ();
-
-        QMessageBox :: critical (0, title, text);
-    }
-#endif /*__DELETED_FRAGMENT__*/
-
 }
 /*------------------------------------------------------------------*/
 /*
@@ -423,58 +354,6 @@ bool TDialog_ReportParamsFileFormat :: SearchDirectoryPath (QString DirName, QSt
 
 bool TDialog_ReportParamsFileFormat :: SearchFilePath (QString StartDirAbsolutePath, QString FileNameToFind, QString &Path, bool IsStartSearch)
 {
-#ifdef __DELETED_FRAGMENT__
-    bool result = false;
-
-    QDir dir (StartDirAbsolutePath);
-
-    while (1)
-    {
-        // смотрим, есть ли в текущей директории
-        // подкаталог с искомым именем
-        QFileInfoList list = dir.entryInfoList ();
-        for (int i=0; i<list.count(); i++)
-        {
-            QFileInfo fileinfo = list[i];
-//          qDebug () << "File find: " << fileinfo.fileName();
-            if (!fileinfo.isDir())
-            {
-                if (fileinfo.fileName() == FileNameToFind)
-                {
-                    // если искомый подкаталог есть, то
-                    // переходим возвращаем его полный
-                    // путь и результат поиска true
-//                  dir.cd (FileNameToFind);
-                    Path = dir.absolutePath ();
-                    return true;
-                }
-            }
-            else if (fileinfo.fileName() == "." ) ;
-            else if (fileinfo.fileName() == "..") ;
-            else
-            {
-                bool result_in_subdir;
-                result_in_subdir = SearchFilePath (fileinfo.absoluteFilePath(), fileinfo.fileName(), Path, false);
-                if (result_in_subdir) return true;
-            }
-        }
-
-        // если это был проход по вложенной папке (подкаталогу,
-        // поддиректории), то на этом завершаем поиск
-        if (!IsStartSearch) return false;
-
-        // если в текущей директории нужный
-        // подкаталог не найден, то делаем
-        // переход на один уровень вверх
-        // (если это невозможно - дошли до
-        // корневого каталога, то результат
-        // поиска "false")
-        if (!dir.cdUp()) {Path = ""; return false;}
-    }
-
-    return result;
-#endif /*__DELETED_FRAGMENT__*/
-
     Q_UNUSED (IsStartSearch);
 
     QDir dir (StartDirAbsolutePath);
@@ -496,34 +375,6 @@ bool TDialog_ReportParamsFileFormat :: SearchFilePath (QString StartDirAbsoluteP
         else                  return false;
     }
 }
-
-#ifdef __DELETED_FRAGMENT__
-// Сама рекурсивная функция для поиска файлов и папок
-bool FindFileAndDir (QString szDir)
-{
-    int qnFileCount = 0;
-    QDir dir (szDir);
-    foreach (QFileInfo fi, dir.entryInfoList())
-    {
-        QString szFileName = fi.absoluteFilePath ();
-        if (fi.isDir ())
-        {
-            if ((fi.fileName () == ".") || (fi.fileName ()==".."))
-                continue;
-
-            FindFileAndDir (szFileName);
-        }
-
-        if (fi.isFile())
-        {
-            qnFileCount++;
-        }
-    }
-//  qDebug ("Dir: %s, File count: %d", qPrintable (szDir), qnFileCount);
-
-    return true;
-}
-#endif /*__DELETED_FRAGMENT__*/
 
 /*------------------------------------------------------------------*/
 QString TDialog_ReportParamsFileFormat :: GetExtensionFromFileFormat ()

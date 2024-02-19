@@ -127,59 +127,6 @@ bool TSoftwareRegistration :: GetRegistration ()
     }
 
     return Registered;
-
-
-#ifdef __DELETED_FRAGMENT__
-
-    // запрос на ввод регистрационного кода
-    msg = "Код Вашего компьютера:\n\n" +
-          comp_code + "\n\n"
-          "Сообщите его производителю ПСН для получения кода Активации\n\n" +
-          "Введите код активации:";
-
-    QString str = QInputDialog::getText
-    (
-        0,
-        "Регистрация",
-        msg,
-        QLineEdit::Normal,
-        "xxxx-xxxx-xxxx-xxxx-xxxx",
-        &bOk
-    );
-
-    if (!bOk)
-    {
-        // пользователь нажал Cancel
-        return false;
-    }
-    else if (str == REGISTRATION_STRING)
-    {
-        // регистрация пройдена успешно
-        QMessageBox msgBox;
-        msgBox.setText ("Регистрация пройдена успешно!");
-        msgBox.exec ();
-
-        // сохранение признака успешной регистрации
-        QSettings settings (QDir(qApp->applicationDirPath()).filePath("options.ini"));
-        settings.setValue ("LegalKey", (int)1);
-
-        Registered = true;
-
-        // возвращаем ответ "программа зарегистрирована"
-        return true;
-    }
-    else
-    {
-        // регистрация не пройдена
-        // регистрация пройдена успешно
-        QMessageBox msgBox;
-        msgBox.setText ("Введён неверный регистрационный код!");
-        msgBox.exec ();
-
-        return false;
-    }
-#endif /*__DELETED_FRAGMENT__*/
-
 }
 /*------------------------------------------------------------------*/
 /**

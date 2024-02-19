@@ -627,58 +627,6 @@ public:
     }
    ~TExperimentDataImportParam_Slump_Liga () {}
 };
-// TExperimentDataImportParam_Slump_Liga
-
-
-#ifdef __DELETED_FRAGMENT__
-/*------------------------------------------------------------------*/
-/**         @class TExperimentDataImportParam_Universal_Liga
- *  @brief класс параметров для импорта (в бездиалоговом режиме)
- *         данных произвольного эксперимента (универсальных данных
- *         эксперимента), представленных в формате Лига
-<!----------------------------------------------------------------->*/
-class TExperimentDataImportParam_Universal_Liga
-{
-public:
-    int ObrazecID;
-
-    QString FileName;
-
-    QDateTime DATE           ; ///< дата проведения данного эксперимента
-    QString   GRUNT_STATE    ; ///< состояние грунта
-    QString   EQUIPMENT      ; ///< оборудование, на котором проводился эксперимент
-    QString   DESCRIPTION    ; ///< пояснение
-
-    TPropertyContainerDouble ExtraParamsDouble;    ///< Дополнительные параметры типа double
-    TPropertyContainerString ExtraParamsString;    ///< Дополнительные параметры типа QString
-    TPropertyContainerInt    ExtraParamsInt   ;    ///< Дополнительные параметры типа int
-    TPropertyContainerBool   ExtraParamsBool  ;    ///< Дополнительные параметры типа bool
-
-    TExperimentDataImportParam_Universal_Liga () {ClearAll ();}
-   ~TExperimentDataImportParam_Universal_Liga () {ClearAll ();}
-
-    void ClearAll ()
-    {
-        ObrazecID = -1;
-        FileName = "";
-        DATE        = QDateTime(); ///< дата проведения данного эксперимента
-        GRUNT_STATE = ""; ///< состояние грунта
-        EQUIPMENT   = ""; ///< оборудование, на котором проводился эксперимент
-        DESCRIPTION = ""; ///< пояснение
-
-        ExtraParamsDouble.Clear ();    ///< Дополнительные параметры типа double
-        ExtraParamsString.Clear ();    ///< Дополнительные параметры типа QString
-        ExtraParamsInt   .Clear ();    ///< Дополнительные параметры типа int
-        ExtraParamsBool  .Clear ();    ///< Дополнительные параметры типа bool
-    }
-};
-// TExperimentDataImportParam_Universal_Liga
-#endif /*__DELETED_FRAGMENT__*/
-
-
-/*------------------------------------------------------------------*/
-/*------------------------------------------------------------------*/
-
 
 /*------------------------------------------------------------------*/
 #define GRUNT_ROLE (Qt::UserRole + 5)

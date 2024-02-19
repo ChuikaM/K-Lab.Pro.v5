@@ -260,16 +260,6 @@ void WidgetTreeView :: SlotElementView ()
     {
         pMainObject->ViewWithDialogObrazec (idx_main);
     }
-
-#ifdef __DELETED_FRAGMENT__
-    /* -- просмотр элементов типа "описатель эксперимента" -- */
-
-    else if (item_type == trndtypeEXPERIMENT_META_DATA)
-    {
-        pMainObject->ViewWithDialogExperimentMetaData (idx_main);
-    }
-#endif /*__DELETED_FRAGMENT__*/
-
 }
 
 /*------------------------------------------------------------------*/
@@ -338,19 +328,6 @@ void WidgetTreeView :: SlotElementEdit ()
     {
         pMainObject->EditWithDialogObrazec (idx_main);
     }
-
-#ifdef __DELETED_FRAGMENT__
-    /* -- редактирование элементов типа "описатель эксперимента" -- */
-
-    else if (item_type == trndtypeEXPERIMENT_META_DATA)
-    {
-        pMainObject->EditWithDialogExperimentMetaData (idx_main);
-    }
-#endif /*__DELETED_FRAGMENT__*/
-
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
-
 }
 
 /*------------------------------------------------------------------*/
@@ -420,20 +397,9 @@ void WidgetTreeView :: SlotElementDel ()
         pMainObject->DelWithDialogObrazec (idx_main);
     }
 
-#ifdef __DELETED_FRAGMENT__
-    /* -- удаление элементов типа "описатель эксперимента" -- */
-
-    else if (item_type == trndtypeEXPERIMENT_META_DATA)
-    {
-        pMainObject->DelWithDialogExperimentMetaData (idx_main);
-    }
-#endif /*__DELETED_FRAGMENT__*/
-
     /* обновление данных в перечне объектов */
 //  RefreshData ();
 
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
 }
 
 /*------------------------------------------------------------------*/
@@ -534,28 +500,12 @@ void WidgetTreeView :: SlotElementAdd (bool AddChild)
     {
         pMainObject->AddWithDialogObrazec (idx_main_parent, idx_main_new);
     }
-
-#ifdef __DELETED_FRAGMENT__
-    /* -- добавление элементов типа "описатель эксперимента" -- */
-
-    else if (item_type_new == trndtypeEXPERIMENT_META_DATA)
-    {
-        pMainObject->AddWithDialogExperimentMetaData (idx_main_parent, idx_main_new);
-    }
-#endif /*__DELETED_FRAGMENT__*/
-
-
     else
     {
     }
 
     idx_proxy_new = p_mod_proxy->mapFromSource (idx_main_new);
     ui->treeView->selectionModel()->setCurrentIndex (idx_proxy_new, QItemSelectionModel::ClearAndSelect);
-
-    /* обновление данных в перечне объектов */
-//  RefreshData ();
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
 }
 
 /*------------------------------------------------------------------*/
@@ -1105,31 +1055,6 @@ InLineButtons :: InLineButtons (const QModelIndex &index, QWidget *parent) : QWi
         pButtonL3AddObrazec->setMinimumWidth  (30);
         pLayout->addWidget (pButtonL3AddObrazec);
         QObject :: connect (pButtonL3AddObrazec, SIGNAL(clicked()), this, SLOT(SlotPressButtonObrazecAdd ()));
-/*
-        pButtonL3AddExperiment = new QToolButton ();
-        pButtonL3AddExperiment->setIcon     (QIcon(":/PICS/experiment_data_add_m.png"));
-        pButtonL3AddExperiment->setIconSize (QSize(30, 30));
-        pButtonL3AddExperiment->setMaximumWidth  (35);
-        pButtonL3AddExperiment->setMinimumWidth  (30);
-        pLayout->addWidget (pButtonL3AddExperiment);
-        QObject :: connect (pButtonL3AddExperiment, SIGNAL(clicked()), this, SLOT(SlotPressButtonExperimentDataAdd ()));
-
-        pButtonL3EditProba   = new QToolButton ();
-        pButtonL3EditProba->setIcon     (QIcon(":/PICS/Edit_m.png"));
-        pButtonL3EditProba->setIconSize (QSize(30, 30));
-        pButtonL3EditProba->setMaximumWidth  (35);
-        pButtonL3EditProba->setMinimumWidth  (30);
-        pLayout->addWidget (pButtonL3EditProba);
-        QObject :: connect (pButtonL3EditProba, SIGNAL(clicked()), this, SLOT(SlotPressButtonProbaEdit ()));
-
-        pButtonL3AddProba    = new QToolButton ();
-        pButtonL3AddProba->setIcon     (QIcon(":/PICS/Add_m.png"));
-        pButtonL3AddProba->setIconSize (QSize(30, 30));
-        pButtonL3AddProba->setMaximumWidth  (35);
-        pButtonL3AddProba->setMinimumWidth  (30);
-        pLayout->addWidget (pButtonL3AddProba);
-        QObject :: connect (pButtonL3AddProba, SIGNAL(clicked()), this, SLOT(SlotPressButtonProbaAdd  ()));
-*/
         pButtonL3DelProba    = new QToolButton ();
         pButtonL3DelProba->setIcon     (QIcon(":/PICS/Del_m.png"));
         pButtonL3DelProba->setIconSize (QSize(30, 30));
@@ -1138,52 +1063,6 @@ InLineButtons :: InLineButtons (const QModelIndex &index, QWidget *parent) : QWi
         pLayout->addWidget (pButtonL3DelProba);
         QObject :: connect (pButtonL3DelProba, SIGNAL(clicked()), this, SLOT(SlotPressButtonProbaDel  ()));
     }
-#ifdef __DELETED_FRAGMENT__
-    // если была выбрана строка, относящаяся к образцу
-    else if (node_type == trndtypeOBRAZEC)
-    {
-        // элементы для строки - образца
-        pButtonL3AddObrazec = new QToolButton ();
-        pButtonL3AddObrazec->setIcon     (QIcon(":/PICS/AddSub.png"));
-        pButtonL3AddObrazec->setIconSize (QSize(30, 30));
-        pButtonL3AddObrazec->setMaximumWidth  (35);
-        pButtonL3AddObrazec->setMinimumWidth  (30);
-        pLayout->addWidget (pButtonL3AddObrazec);
-        QObject :: connect (pButtonL3AddObrazec, SIGNAL(clicked()), this, SLOT(SlotPressButtonObrazecAdd ()));
-
-        pButtonL3AddExperiment = new QToolButton ();
-        pButtonL3AddExperiment->setIcon     (QIcon(":/PICS/experiment_data_add_m.png"));
-        pButtonL3AddExperiment->setIconSize (QSize(30, 30));
-        pButtonL3AddExperiment->setMaximumWidth  (35);
-        pButtonL3AddExperiment->setMinimumWidth  (30);
-        pLayout->addWidget (pButtonL3AddExperiment);
-        QObject :: connect (pButtonL3AddExperiment, SIGNAL(clicked()), this, SLOT(SlotPressButtonExperimentDataAdd ()));
-
-        pButtonL3EditProba   = new QToolButton ();
-        pButtonL3EditProba->setIcon     (QIcon(":/PICS/Edit_m.png"));
-        pButtonL3EditProba->setIconSize (QSize(30, 30));
-        pButtonL3EditProba->setMaximumWidth  (35);
-        pButtonL3EditProba->setMinimumWidth  (30);
-        pLayout->addWidget (pButtonL3EditProba);
-        QObject :: connect (pButtonL3EditProba, SIGNAL(clicked()), this, SLOT(SlotPressButtonProbaEdit ()));
-
-        pButtonL3AddProba    = new QToolButton ();
-        pButtonL3AddProba->setIcon     (QIcon(":/PICS/Add_m.png"));
-        pButtonL3AddProba->setIconSize (QSize(30, 30));
-        pButtonL3AddProba->setMaximumWidth  (35);
-        pButtonL3AddProba->setMinimumWidth  (30);
-        pLayout->addWidget (pButtonL3AddProba);
-        QObject :: connect (pButtonL3AddProba, SIGNAL(clicked()), this, SLOT(SlotPressButtonProbaAdd  ()));
-
-        pButtonL3DelProba    = new QToolButton ();
-        pButtonL3DelProba->setIcon     (QIcon(":/PICS/Del_m.png"));
-        pButtonL3DelProba->setIconSize (QSize(30, 30));
-        pButtonL3DelProba->setMaximumWidth  (35);
-        pButtonL3DelProba->setMinimumWidth  (30);
-        pLayout->addWidget (pButtonL3DelProba);
-        QObject :: connect (pButtonL3DelProba, SIGNAL(clicked()), this, SLOT(SlotPressButtonProbaDel  ()));
-    }
-#endif /*__DELETED_FRAGMENT__*/
     else
     {
         pEditButton = new QToolButton ();
@@ -1221,29 +1100,6 @@ InLineButtons :: InLineButtons (const QModelIndex &index, QWidget *parent) : QWi
         pDelButton->setSizePolicy (QSizePolicy::Fixed,QSizePolicy::Minimum);
         pLayout->addWidget (pDelButton );
     }
-
-#ifdef __DELETED_FRAGMENT__
-    QObject :: connect (pViewButton, SIGNAL(clicked()), this, SLOT(SlotPressButtonView ()));
-    QObject :: connect (pEditButton, SIGNAL(clicked()), this, SLOT(SlotPressButtonEdit ()));
-    QObject :: connect (pAddButton , SIGNAL(clicked()), this, SLOT(SlotPressButtonAdd  ()));
-    QObject :: connect (pDelButton , SIGNAL(clicked()), this, SLOT(SlotPressButtonDel  ()));
-
-//  this->setMinimumHeight (35);
-
-#endif /*__DELETED_FRAGMENT__*/
-#ifdef __DELETED_FRAGMENT__
-    pViewButton = new QToolButton ();
-    pViewButton->setText ("View");
-    pViewButton->setIcon (QIcon(":/PICS/View_m.png"));
-//  pViewButton->setIconSize (QSize(30, 30));
-//  pViewButton->setMinimumHeight (35);
-//  pViewButton->setMinimumHeight (20);
-    pViewButton->setMaximumWidth  (30);
-    pViewButton->setSizePolicy (QSizePolicy::Fixed,QSizePolicy::Minimum);
-    pLayout->addWidget (pViewButton);
-
-//  pLabel->setSizePolicy( QSizePolicy::Preferred,QSizePolicy::Preferred);
-#endif /*__DELETED_FRAGMENT__*/
 
     // добавление метки, содержащей исходный текст строки
     pLabel = new QLabel ();
@@ -1344,64 +1200,5 @@ void CChoicePathDelegate :: setModelData (QWidget *editor, QAbstractItemModel *m
     Q_UNUSED (editor)
     Q_UNUSED (model )
     Q_UNUSED (index )
-/*
-    // сюда попадаем когда редактор делегата теряем фокус/закрывается
-    TmpLineEdit *fileDialog = static_cast <TmpLineEdit*> (editor);
-    if (!fileDialog->getChoice().isEmpty())
-    model->setData (index, fileDialog->getChoice()); // устанавливаем новое значение в модель
-*/
 }
-/*
-void  CChoicePathDelegate :: updateEditorGeometry (QWidget *editor, const QStyleOptionViewItem &option, const QModelIndex &index) const
-{
-}
-*/
-/*------------------------------------------------------------------*/
-// Теперь в классе представления осталось указать что при редактировании определенной ячейки/строки/столбца будет использован делегат:
-/*
-    view = new QTreeView (this);
-    view->setSelectionMode (QAbstractItemView::ExtendedSelection);
-    view->setDragEnabled (true);
-    view->setAcceptDrops (true);
-    view->setDropIndicatorShown (true);
-    CChoicePathDelegate *delegate = new CChoicePathDelegate (this);
-    view->setItemDelegateForColumn (4, delegate); // вот собственно установка делегата
-*/
-/*------------------------------------------------------------------*/
 
-
-// Пример конечно самый простой, более сложный, но и более интересный - это в приложении работающий с БД,
-// когда нужно вызвать из представления одной таблицы/объекта представление другой, пример, для установки
-// основной единицы измерения номенклатуры из формы номенклатуры нужно вызвать форму подбора единиц измерения.
-
-#ifdef __DELETED_FRAGMENT__
-void CChoicePathDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option,
-                           const QModelIndex &index) const
-{
-/*
-    QStyleOptionComboBox t_style_option_combo_box;
-    t_style_option_combo_box.currentText = QString("text");
-    t_style_option_combo_box.rect = option.rect;
-
-    QApplication::style()->drawComplexControl(QStyle::CC_ComboBox, &t_style_option_combo_box, painter);
-    QApplication::style()->drawItemText(painter,
-                                        t_style_option_combo_box.rect,
-                                        Qt::AlignCenter,
-                                        QApplication::palette(),
-                                        true,
-                                        t_style_option_combo_box.currentText);
-*/
-    QStyleOptionToolButton btn;
-    btn.text = " + ";
-//  btn.resize (option.rect.width(), option.rect.height());
-    btn.rect = option.rect;
-
-    QApplication::style()->drawComplexControl(QStyle::CC_ToolButton, &btn, painter);
-    QApplication::style()->drawItemText(painter,
-                                        btn.rect,
-                                        Qt::AlignCenter,
-                                        QApplication::palette(),
-                                        true,
-                                        btn.text);
-}
-#endif /*__DELETED_FRAGMENT__*/

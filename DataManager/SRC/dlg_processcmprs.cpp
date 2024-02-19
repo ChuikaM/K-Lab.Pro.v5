@@ -72,45 +72,6 @@ stk idx | содержимое
 /*------------------------------------------------------------------*/
 static TDataForEoedPowerFunApprox DataForEoedPowerFunApprox;
 
-#ifdef __DELETED_FRAGMENT__
-// вариант функции, рассчитывающей отклонение по разности
-// площадей под участками графика Eoed и апроксимирующей
-// степенной функции (то есть, между произведениями Eoed_i
-// на ширину i-го интервала и интегралом от степенной
-// ф-ции на этих интервалах)
-static double EoedPowerFunDeviation (double PowerCoef_m)
-{
-    double delta_s = 0.0;
-
-    int n;
-    n = DataForEoedPowerFunApprox.Intervals.size ();
-
-    for (int i=0; i<n; i++)
-    {
-        double p_i   = DataForEoedPowerFunApprox.Intervals.at(i).P_curr;
-        double p_i_1 = DataForEoedPowerFunApprox.Intervals.at(i).P_prev;
-        double e_oed = DataForEoedPowerFunApprox.Intervals.at(i).E_oed ;
-
-        double p_ref     = DataForEoedPowerFunApprox.Pref    ;
-        double e_oed_ref = DataForEoedPowerFunApprox.Eoed_ref;
-
-        double s_original_i    = e_oed * (p_i - p_i_1);
-        double s_approximate_i;
-
-        double m_plus_1 = PowerCoef_m + 1.0;
-        double divider1 = pow (p_ref, PowerCoef_m);
-        double divider2 = m_plus_1;
-        if (fabs(divider1) < 1.0e-10) continue;
-        if (fabs(divider2) < 1.0e-10) continue;
-        s_approximate_i = e_oed_ref / divider1 * (pow (p_i, m_plus_1) - pow (p_i_1, m_plus_1)) / m_plus_1;
-
-        delta_s = delta_s + fabs (s_approximate_i - s_original_i);
-    }
-
-    return -delta_s; /* возвращается минус сумма разниц площадей, так как нам надо найти её минимум, а используем для этого алгоритм максимизации */
-}
-#endif /*__DELETED_FRAGMENT__*/
-
 // вариант 2 функции, рассчитывающей отклонение по
 // квадрату разности значений Eoed на границах интервалов
 // и значений аппроксимирующей степенной функции в этих
@@ -453,9 +414,6 @@ void DialogProcessCmprs :: SetProbaDataModel (QAbstractItemModel *pModel)
 //  ui->tableWidget->clear ();
     ui->tableWidget->setRowCount (0);
 
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
-
     // заполнение таблицы данными по образцам
     for (int i=0; i<Obrazcy.count(); i++)
     {
@@ -521,46 +479,6 @@ void DialogProcessCmprs :: SetProbaDataModel (QAbstractItemModel *pModel)
 //                                                       Qt::ItemIsUserTristate |
 //                                                       Qt::NoItemFlags        );
             }
-
-#ifdef __DELETED_FRAGMENT__
-            // столбец 2 - чекбокс, показывающий, используется ли данный
-            //             образец в расчёте значения E
-            else if (col == 2)
-            {
-/*
-                val = QString::number (0);
-                p_item[col] = new QTableWidgetItem (val);
-                ui->tableWidget->setItem (i, col, p_item[col]);
-*/
-                // Создаём виджет, который будет содержать в себе чекбокс
-                QWidget   *e_checkbox_widget = new QWidget ();
-                QCheckBox *e_checkbox = new QCheckBox ();           // объявляем и инициализируем чекбокс
-                QLabel    *e_label    = new QLabel    ();           // объявляем и инициализируем метку (для вывода изображения - галочки)
-                e_checkbox->setEnabled (false);
-                e_label   ->setText    (" "  );
-//              QLabel    *e_label    = new QLabel    ();           // объявляем и инициализируем текст
-                QHBoxLayout *e_layout_checkbox = new QHBoxLayout (e_checkbox_widget); // создаём слой с привязкой к виджету
-//              e_layout_checkbox->addWidget (e_checkbox);        // Устанавливаем чекбокс в слой
-                e_layout_checkbox->addWidget (e_label   );        // Устанавливаем метку   в слой
-//              e_layout_checkbox->addWidget (e_label   );        // Устанавливаем текст   в слой
-                e_layout_checkbox->setAlignment (Qt::AlignCenter);  // Отцентровываем
-                e_layout_checkbox->setContentsMargins (0,0,0,0);    // Устанавливаем нулевые отступы
-//              e_label->setText ("E = ###");
-
-//              QObject :: connect (e_checkbox, SIGNAL(clicked()), this, SLOT(SlotOnEChkBox()));
-
-                // Устанавливаем виджет в соответствующую колонку
-                ui->tableWidget->setCellWidget (i, col, e_checkbox_widget);
-                // При необходимости, устанавливаем чекбоксу нужные флаги
-//              ui->tableWidget->item(i, col)->setFlags(Qt::ItemIsDragEnabled|Qt::ItemIsUserCheckable|Qt::ItemIsSelectable);
-
-/*
-                p_item[col] = new QTableWidgetItem ("");
-                p_item[col]->setFlags(Qt::ItemIsDragEnabled|Qt::ItemIsUserCheckable|Qt::ItemIsSelectable);
-                ui->tableWidget->setItem (i, col, p_item[col]);
-*/
-            }
-#endif /*__DELETED_FRAGMENT__*/
 
             // столбец 2 - краткое обозначение образца
             else if (col == 2)
@@ -2489,94 +2407,10 @@ void DialogProcessCmprs :: SetCalcModeNone ()
 }
 void DialogProcessCmprs :: SetCalcModeE ()
 {
-#ifdef __DELETED_FRAGMENT__
-    // вход в режим расчёта E
-
-    CalcMode = calcmodeE;
-
-    // скрываем столбцы с галочками
-//  ui->tableWidget->setColumnHidden (1, true );
-//  ui->tableWidget->setColumnHidden (2, true );
-    ui->tableWidget->setColumnHidden (1, true );
-
-    // Устанавливаем режим выделения нескольких строк в таблице
-    ui->tableWidget->setSelectionMode (QAbstractItemView::MultiSelection);
-    // открываем панель с графиками расчёта E
-    ui->stkDiagramms->setCurrentIndex (2);
-
-    // показываем кнопки перехода к расчётам Fi, C и E
-    CalcButtonsSetVisible ();
-    // скрываем кнопки отчёта и выхода
-    MainButtonsHide ();
-
-    // проходим по всем образцам и выделяем строчки тех,
-    // которые сейчас используются для расчёта E
-    /* проходим по всем выделенным образцам (экспериментам) */
-    for (int i=0; i<Obrazcy.count(); i++)
-    {
-/*
-        QWidget *fic_item = ui->tableWidget->cellWidget (i, 2);
-        if (!fic_item) continue;
-        QCheckBox *fic_checkbox = qobject_cast <QCheckBox*> (fic_item->layout()->itemAt(0)->widget());
-        if (!fic_checkbox) continue;
-
-        QTableWidgetItem *p_item = ui->tableWidget->item (i, 3);
-        ui->tableWidget->setItemSelected (p_item, fic_checkbox->isChecked ());
-*/
-        bool use_flag = false;
-        if (i <= UsingForE.count()) use_flag = UsingForE[i];
-//      QTableWidgetItem *p_item = ui->tableWidget->item (i, 3);
-        QTableWidgetItem *p_item = ui->tableWidget->item (i, 2);
-        ui->tableWidget->setItemSelected (p_item, use_flag);
-    }
-    ui->tableWidget->setFocus ();
-#endif /*__DELETED_FRAGMENT__*/
     SetCalcModeALL ();
 }
 void DialogProcessCmprs :: SetCalcModeFIC ()
 {
-#ifdef __DELETED_FRAGMENT__
-    // вход в режим расчёта Fi, C
-
-    CalcMode = calcmodeFIC;
-
-    // скрываем столбцы с галочками
-//  ui->tableWidget->setColumnHidden (1, true );
-//  ui->tableWidget->setColumnHidden (2, true );
-    ui->tableWidget->setColumnHidden (1, true );
-
-    // Устанавливаем режим выделения нескольких строк в таблице
-    ui->tableWidget->setSelectionMode (QAbstractItemView::MultiSelection);
-    // открываем панель с графиками расчёта Fi, C
-    ui->stkDiagramms->setCurrentIndex (3);
-
-    // показываем кнопки перехода к расчётам Fi, C и E
-    CalcButtonsSetVisible ();
-    // скрываем кнопки отчёта и выхода
-    MainButtonsHide ();
-
-    // проходим по всем образцам и выделяем строчки тех,
-    // которые сейчас используются для расчёта Fi, C
-    /* проходим по всем выделенным образцам (экспериментам) */
-    for (int i=0; i<Obrazcy.count(); i++)
-    {
-/*
-        QWidget *fic_item = ui->tableWidget->cellWidget (i, 1);
-        if (!fic_item) continue;
-        QCheckBox *fic_checkbox = qobject_cast <QCheckBox*> (fic_item->layout()->itemAt(0)->widget());
-        if (!fic_checkbox) continue;
-
-        QTableWidgetItem *p_item = ui->tableWidget->item (i, 3);
-        ui->tableWidget->setItemSelected (p_item, fic_checkbox->isChecked ());
-*/
-        bool use_flag = false;
-        Q_UNUSED (use_flag)
-        if (i <= UsingForFiC.count()) use_flag = UsingForFiC[i];
-        QTableWidgetItem *p_item = ui->tableWidget->item (i, 3);
-        ui->tableWidget->setItemSelected (p_item, UsingForFiC[i]);
-    }
-    ui->tableWidget->setFocus ();
-#endif /*__DELETED_FRAGMENT__*/
 }
 void DialogProcessCmprs :: SetCalcModeALL ()
 {
@@ -2619,10 +2453,6 @@ void DialogProcessCmprs :: CalcButtonsSetVisible ()
     // скрываем неиспользуемые кнопки
     ui->btnDiagramm0 ->setVisible (false);
     ui->btnDiagramm1 ->setVisible (false);
-#ifdef __DELETED_FRAGMENT__
-    ui->btnDiagramm2 ->setVisible (false);
-    ui->label_9      ->setVisible (false);
-#endif /*__DELETED_FRAGMENT__*/
     ui->label_10     ->setVisible (false);
 
     if (false);
@@ -2630,14 +2460,6 @@ void DialogProcessCmprs :: CalcButtonsSetVisible ()
     else if (CalcMode == calcmodeNone)
     {
         // скрываем кнопки применения и отмены результатов расчётов
-#ifdef __DELETED_FRAGMENT__
-        ui->btnCalcFicOk     ->setVisible (false);
-        ui->btnCalcFicCancel ->setVisible (false);
-        ui->btnCalcFicClose  ->setVisible (false);
-        ui->btnCalcEOk       ->setVisible (false);
-        ui->btnCalcECancel   ->setVisible (false);
-        ui->btnCalcEClose    ->setVisible (false);
-#endif /*__DELETED_FRAGMENT__*/
         ui->btnCalcAllOk       ->setVisible (false);
         ui->btnCalcAllCancel   ->setVisible (false);
         ui->btnCalcAllClose    ->setVisible (false);
@@ -2645,72 +2467,36 @@ void DialogProcessCmprs :: CalcButtonsSetVisible ()
 //      ui->btnDiagramm3 ->setVisible (main_editable);
 //      ui->btnDiagramm4 ->setVisible (main_editable);
         ui->btnDiagramm3 ->setVisible (true );
-#ifdef __DELETED_FRAGMENT__
-        ui->btnDiagramm4 ->setVisible (true );
-#endif /*__DELETED_FRAGMENT__*/
         ui->btnIntervals       ->setVisible (false);
     }
     else if (CalcMode == calcmodeE)
     {
         // скрываем кнопки применения и отмены результатов расчётов
-#ifdef __DELETED_FRAGMENT__
-        ui->btnCalcFicOk     ->setVisible (false);
-        ui->btnCalcFicCancel ->setVisible (false);
-        ui->btnCalcFicClose  ->setVisible (false);
-        ui->btnCalcEOk       ->setVisible ( main_editable);
-        ui->btnCalcECancel   ->setVisible ( main_editable);
-        ui->btnCalcEClose    ->setVisible (!main_editable);
-#endif /*__DELETED_FRAGMENT__*/
         ui->btnCalcAllOk       ->setVisible ( main_editable);
         ui->btnCalcAllCancel   ->setVisible ( main_editable);
         ui->btnCalcAllClose    ->setVisible (!main_editable);
         // показываем кнопки перехода к расчётам Fi, C и E
         ui->btnDiagramm3 ->setVisible (false);
-#ifdef __DELETED_FRAGMENT__
-        ui->btnDiagramm4 ->setVisible (false);
-#endif /*__DELETED_FRAGMENT__*/
         ui->btnIntervals       ->setVisible ( main_editable);
     }
     else if (CalcMode == calcmodeFIC)
     {
         // скрываем кнопки применения и отмены результатов расчётов
-#ifdef __DELETED_FRAGMENT__
-        ui->btnCalcFicOk     ->setVisible ( main_editable);
-        ui->btnCalcFicCancel ->setVisible ( main_editable);
-        ui->btnCalcFicClose  ->setVisible (!main_editable);
-        ui->btnCalcEOk       ->setVisible (false);
-        ui->btnCalcECancel   ->setVisible (false);
-        ui->btnCalcEClose    ->setVisible (false);
-#endif /*__DELETED_FRAGMENT__*/
         ui->btnCalcAllOk       ->setVisible (false);
         ui->btnCalcAllCancel   ->setVisible (false);
         ui->btnCalcAllClose    ->setVisible (false);
         // показываем кнопки перехода к расчётам Fi, C и E
         ui->btnDiagramm3 ->setVisible (false);
-#ifdef __DELETED_FRAGMENT__
-        ui->btnDiagramm4 ->setVisible (false);
-#endif /*__DELETED_FRAGMENT__*/
         ui->btnIntervals       ->setVisible (false);
     }
     else if (CalcMode == calcmodeALL)
     {
         // скрываем кнопки применения и отмены результатов расчётов
-#ifdef __DELETED_FRAGMENT__
-        ui->btnCalcFicOk     ->setVisible (false);
-        ui->btnCalcFicCancel ->setVisible (false);
-        ui->btnCalcFicClose  ->setVisible (false);
-        ui->btnCalcEOk       ->setVisible ( main_editable);
-        ui->btnCalcECancel   ->setVisible ( main_editable);
-        ui->btnCalcEClose    ->setVisible (!main_editable);
-#endif /*__DELETED_FRAGMENT__*/
         ui->btnCalcAllOk       ->setVisible ( main_editable);
         ui->btnCalcAllCancel   ->setVisible ( main_editable);
         ui->btnCalcAllClose    ->setVisible (!main_editable);
         // показываем кнопки перехода к расчётам Fi, C и E
         ui->btnDiagramm3 ->setVisible (false);
-#ifdef __DELETED_FRAGMENT__
-        ui->btnDiagramm4 ->setVisible (false);
-#endif /*__DELETED_FRAGMENT__*/
         ui->btnIntervals       ->setVisible ( main_editable);
     }
 }
@@ -3624,272 +3410,6 @@ void DialogProcessCmprs :: ShowEoedKCalcValues ()
     ui->lblEoedKCalcVal_EoedK    ->setText (QString :: number (NewCalcVal_EoedK     ));
 }
 
-#ifdef __DELETED_FRAGMENT__
-/*------------------------------------------------------------------*/
-/*   нахождение значений расчётных параметров, то есть, собственно  */
-/*  обработка, а также подсчёт различных координат для отображения  */
-/*  результатов на графиках                                         */
-/*------------------------------------------------------------------*/
-bool DialogProcessCmprs :: CalcParams ()
-{
-    bool result = false;
-
-//  NewCalcVal_Eoed = -1.0;
-    TVoidValueWork :: SetNoValue (NewCalcVal_Pi  );
-    TVoidValueWork :: SetNoValue (NewCalcVal_Pi_1);
-    TVoidValueWork :: SetNoValue (NewCalcVal_Eoed);
-
-    if (GraphCalcEoed) ui->pltCalc_EpsylonEoed->removeGraph (GraphCalcEoed);
-    GraphCalcEoed = 0;
-    ui->pltCalc_EpsylonEoed->replot ();
-
-    if ((SelectedGraphForCalcAll < 0) || (SelectedGraphForCalcAll >= GparhsForCalcAll.count()))
-    {
-        return false;
-    }
-
-    int sel_idx = GparhsForCalcAll[SelectedGraphForCalcAll].ObrazecIdxInList;
-    if (sel_idx <  0                            ) return false;
-    if (sel_idx >= ProcessDataForObrazcy.count()) return false;
-
-    int n = ProcessDataForObrazcy[sel_idx].Epsylon.count ();
-    if (ProcessDataForObrazcy[sel_idx].Pressure.count () < n) n = ProcessDataForObrazcy[sel_idx].Pressure.count ();
-    if (ProcessDataForObrazcy[sel_idx].Eoed    .count () < n) n = ProcessDataForObrazcy[sel_idx].Eoed    .count ();
-/*
-    ESecLine_X1 = 0.0;
-    ESecLine_Y1 = 0.0;
-*/
-    // Заполнение таблицы данных по интервалам
-//  ui->tblCalc->setSelectionMode (QAbstractItemView::NoSelection);
-    ui->tblCalc->setSelectionMode (QAbstractItemView::SingleSelection);
-    ui->tblCalc->resizeColumnsToContents ();
-    ui->tblCalc->setEditTriggers (QAbstractItemView::NoEditTriggers);
-    ui->tblCalc->horizontalHeader()->setStretchLastSection (true);
-    // создание столбцов в таблице данных
-    ui->tblCalc->setColumnCount (10);
-    // формирование заголовков таблицы данных
-    QTableWidgetItem *newItem0 = new QTableWidgetItem(QString("№"));
-    ui->tblCalc->setHorizontalHeaderItem (0, newItem0);
-    QTableWidgetItem *newItem1 = new QTableWidgetItem(QString("P i-1 (кПа)"));
-    ui->tblCalc->setHorizontalHeaderItem (1, newItem1);
-    QTableWidgetItem *newItem2 = new QTableWidgetItem(QString("P i (кПа)"));
-    ui->tblCalc->setHorizontalHeaderItem (2, newItem2);
-    QTableWidgetItem *newItem3 = new QTableWidgetItem(QString("ε i-1 (д.е.)"));
-    ui->tblCalc->setHorizontalHeaderItem (3, newItem3);
-    QTableWidgetItem *newItem4 = new QTableWidgetItem(QString("ε i (д.е.)"));
-    ui->tblCalc->setHorizontalHeaderItem (4, newItem4);
-    QTableWidgetItem *newItem5 = new QTableWidgetItem(QString("Eoed (кПа)"));
-    ui->tblCalc->setHorizontalHeaderItem (5, newItem5);
-    QTableWidgetItem *newItem6 = new QTableWidgetItem(QString("e (порист.) (д.е.)"));
-    ui->tblCalc->setHorizontalHeaderItem (6, newItem6);
-    QTableWidgetItem *newItem7 = new QTableWidgetItem(QString("Ek (кПа)"));
-    ui->tblCalc->setHorizontalHeaderItem (7, newItem7);
-    QTableWidgetItem *newItem8 = new QTableWidgetItem(QString("m0 (кПа-1)"));
-    ui->tblCalc->setHorizontalHeaderItem (8, newItem8);
-    // скрываем вертикальный заголовок
-    ui->tblCalc->verticalHeader()->setHidden (true);
-    // делаем первые три столбца минимальной ширины
-    ui->tblCalc->horizontalHeader()->resizeSection (0, 40);
-//  ui->tblCalc->horizontalHeader()->resizeSection (1, 40);
-//  ui->tblCalc->horizontalHeader()->resizeSection (2, 40);
-    // первоначально очищаем таблицу данных
-//  ui->tableWidget->clear ();
-    ui->tblCalc->setRowCount (0);
-
-    // заполнение таблицы данными по образцам
-    for (int i=1; i<n; i++)
-    {
-        QString val;
-        QTableWidgetItem *p_item[20];
-        int col;
-
-        // добавление новой строки в таблицу
-        ui->tblCalc->insertRow (i-1);
-        col = 0;
-
-        for (col=0; col<20; col++)
-        {
-            if (false); // просто для удобства форматирования
-
-            // столбец 0 - порядковый номер строки в таблице и индикатор цвета,
-            //             которым будет выводиться график соответствующего образца
-            else if (col == 0)
-            {
-                val = QString::number (i);
-                p_item[col] = new QTableWidgetItem (val);
-                ui->tblCalc->setItem (i-1, col, p_item[col]);
-//              ui->tblCalc->item(i-1, col)->setFlags(Qt::ItemIsDragEnabled|Qt::ItemIsUserCheckable|Qt::ItemIsSelectable);
-            }
-
-            // столбец 1 - P i-1
-            else if (col == 1)
-            {
-                val = QString::number (ProcessDataForObrazcy.at(sel_idx).Pressure.at(i-1));
-                p_item[col] = new QTableWidgetItem (val);
-                ui->tblCalc->setItem (i-1, col, p_item[col]);
-//              ui->tblCalc->item(i-1, col)->setFlags(Qt::ItemIsDragEnabled|Qt::ItemIsUserCheckable|Qt::ItemIsSelectable);
-            }
-
-            // столбец 2 - P i
-            else if (col == 2)
-            {
-                val = QString::number (ProcessDataForObrazcy.at(sel_idx).Pressure.at(i));
-                p_item[col] = new QTableWidgetItem (val);
-                ui->tblCalc->setItem (i-1, col, p_item[col]);
-//              ui->tblCalc->item(i-1, col)->setFlags(Qt::ItemIsDragEnabled|Qt::ItemIsUserCheckable|Qt::ItemIsSelectable);
-            }
-
-            // столбец 3 - Epsylon i-1
-            else if (col == 3)
-            {
-                val = QString::number (ProcessDataForObrazcy.at(sel_idx).Epsylon.at(i-1));
-                p_item[col] = new QTableWidgetItem (val);
-                ui->tblCalc->setItem (i-1, col, p_item[col]);
-//              ui->tblCalc->item(i-1, col)->setFlags(Qt::ItemIsDragEnabled|Qt::ItemIsUserCheckable|Qt::ItemIsSelectable);
-            }
-
-            // столбец 4 - Epsylon i
-            else if (col == 4)
-            {
-                val = QString::number (ProcessDataForObrazcy.at(sel_idx).Epsylon.at(i));
-                p_item[col] = new QTableWidgetItem (val);
-                ui->tblCalc->setItem (i-1, col, p_item[col]);
-//              ui->tblCalc->item(i-1, col)->setFlags(Qt::ItemIsDragEnabled|Qt::ItemIsUserCheckable|Qt::ItemIsSelectable);
-            }
-
-            // столбец 5 - Eoed
-            else if (col == 5)
-            {
-                val = QString::number (ProcessDataForObrazcy.at(sel_idx).Eoed.at(i));
-                p_item[col] = new QTableWidgetItem (val);
-                ui->tblCalc->setItem (i-1, col, p_item[col]);
-//              ui->tblCalc->item(i-1, col)->setFlags(Qt::ItemIsDragEnabled|Qt::ItemIsUserCheckable|Qt::ItemIsSelectable);
-            }
-
-            // столбец 6 - e (коэффициент пористости)
-            else if (col == 6)
-            {
-                val = QString::number (ProcessDataForObrazcy.at(sel_idx).KPorist.at(i));
-                p_item[col] = new QTableWidgetItem (val);
-                ui->tblCalc->setItem (i-1, col, p_item[col]);
-//              ui->tblCalc->item(i-1, col)->setFlags(Qt::ItemIsDragEnabled|Qt::ItemIsUserCheckable|Qt::ItemIsSelectable);
-            }
-
-            // столбец 7 - Ek (компрессионный модуль деформации)
-            else if (col == 7)
-            {
-                val = QString::number (ProcessDataForObrazcy.at(sel_idx).Ek.at(i));
-                p_item[col] = new QTableWidgetItem (val);
-                ui->tblCalc->setItem (i-1, col, p_item[col]);
-//              ui->tblCalc->item(i-1, col)->setFlags(Qt::ItemIsDragEnabled|Qt::ItemIsUserCheckable|Qt::ItemIsSelectable);
-            }
-
-            // столбец 8 - m0 (коэффициент сжимаемости)
-            else if (col == 8)
-            {
-                val = QString::number (ProcessDataForObrazcy.at(sel_idx).m0.at(i));
-                p_item[col] = new QTableWidgetItem (val);
-                ui->tblCalc->setItem (i-1, col, p_item[col]);
-//              ui->tblCalc->item(i-1, col)->setFlags(Qt::ItemIsDragEnabled|Qt::ItemIsUserCheckable|Qt::ItemIsSelectable);
-            }
-
-            else break;
-
-        } // end for col
-
-    } // end for row
-
-
-
-
-    // создание графиков диаграмм
-    QVector <double> e_oed_x;
-    QVector <double> e_oed_y;
-    for (int i=1; i<n; i++)
-    {
-        double x_1 = ProcessDataForObrazcy.at(sel_idx).Pressure.at(i-1);
-        double x   = ProcessDataForObrazcy.at(sel_idx).Pressure.at(i  );
-        double y_1 = ProcessDataForObrazcy.at(sel_idx).Eoed    .at(i-1);
-        double y   = ProcessDataForObrazcy.at(sel_idx).Eoed    .at(i  );
-
-        Q_UNUSED (y_1)
-/*
-        e_oed_x.append (x_1 + (x - x_1) * 0.001);
-        e_oed_y.append (y   - (y - y_1) * 0.001);
-
-        e_oed_x.append (x);
-        e_oed_y.append (y);
-*/
-/*
-        e_oed_x.append (x_1);
-        e_oed_y.append (0.0);
-
-        e_oed_x.append (x_1 + (x - x_1) * 0.001);
-        e_oed_y.append (y  );
-
-        e_oed_x.append (x   - (x - x_1) * 0.001);
-        e_oed_y.append (y);
-
-        e_oed_x.append (x  );
-        e_oed_y.append (0.0);
-*/
-        if (x_1 >= x) continue;
-
-        if (i == 1)
-        {
-            e_oed_x.append (x_1);
-            e_oed_y.append (y  );
-        }
-
-        e_oed_x.append (x);
-        e_oed_y.append (y);
-    }
-
-    GraphCalcEoed = ui->pltCalc_EpsylonEoed->addGraph (ui->pltCalc_EpsylonEoed->xAxis, ui->pltCalc_EpsylonEoed->yAxis2);
-//  GraphCalcEoed ->setData (ProcessDataForObrazcy.at(sel_idx).Pressure, ProcessDataForObrazcy.at(sel_idx).Eoed);
-    GraphCalcEoed ->setData (e_oed_x, e_oed_y);
-    GraphCalcEoed->setPen (QColor(Qt::darkGray));
-//  GraphCalcEoed->setLineStyle (QCPGraph::lsStepLeft);
-    GraphCalcEoed->setLineStyle (QCPGraph::lsStepRight);
-//  GraphCalcEoed->setLineStyle (QCPGraph::lsImpulse);
-    GraphCalcEoed->setName ("Eoed(p)");
-    ui->pltCalc_EpsylonEoed->yAxis2->setRange (0.0, (ProcessDataForObrazcy.at(sel_idx).EoedMax * 1.5));
-
-    // move bars above graphs and grid below bars:
-    ui->pltCalc_EpsylonEoed->addLayer("abovemain", ui->pltCalc_EpsylonEoed->layer("main"), QCustomPlot::limAbove);
-    ui->pltCalc_EpsylonEoed->addLayer("belowmain", ui->pltCalc_EpsylonEoed->layer("main"), QCustomPlot::limBelow);
-    GraphCalcEoed->setLayer("abovemain");
-    ui->pltCalc_EpsylonEoed->xAxis->grid()->setLayer("belowmain");
-    ui->pltCalc_EpsylonEoed->yAxis->grid()->setLayer("belowmain");
-
-
-    // поиск интервала, имеющего границы 100..200 кПа и,
-    // если такой есть, то отметка этого интервала
-    // в таблице, чтобы был рассчитан Eoed
-    int interval_100_200 = 0;
-    for (int i=1; i<n; i++)
-    {
-        double x_1 = ProcessDataForObrazcy.at(sel_idx).Pressure.at(i-1);
-        double x   = ProcessDataForObrazcy.at(sel_idx).Pressure.at(i  );
-        double delta = 5.0;
-        if ((x_1 >= (100.0 - delta)) && (x_1 <= (100.0 + delta)) &&    // нижняя  граница - 100 кПа и
-            (x   >= (200.0 - delta)) && (x   <= (200.0 + delta))  )    // верхняя граница - 200 кПа
-        {
-            interval_100_200 = i - 1;
-            break;
-        }
-    }
-    // отметка в таблице интервала 100-200 кПа, если такой был найден
-    if ((interval_100_200 >= 0) && (interval_100_200 < ui->tblCalc->rowCount()))
-    {
-        ui->tblCalc->selectRow (interval_100_200);
-    }
-
-    return result;
-}
-
-#endif /*__DELETED_FRAGMENT__*/
-
 /*------------------------------------------------------------------*/
 /* Обсчёт параметров, зависящих от Pref при изменении его значения  */
 /*------------------------------------------------------------------*/
@@ -3942,9 +3462,6 @@ bool DialogProcessCmprs :: CalcParamsRef ()
 
     bool approx_result = ApproximateEpsylonByPoynomNearPointP (NewCalcVal_Pref);
     if (!approx_result) return false;
-
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
 
     // Расчёт Eoed по Pref с использованием найденного аппроксимирующего полинома
     double deriv = PolynomDeriv (NewCalcVal_Pref);
@@ -4463,154 +3980,6 @@ void DialogProcessCmprs :: on_btnReportCreate_clicked ()
 
     pMainObject->MakeWithDialogReportOfProcess_Cmprs (pProbaDataModel, ProcessData);
     ShowReportPanel ();
-
-#ifdef __DELETED_FRAGMENT__
-    int obrazec_idx_for_common_data = 0; // образец, из данных которого будут взяты некоторые общие данные для отчёта
-
-    // выбираем образец, из данных которого будут взяты некоторые общие данные для отчёта
-    // находим первый образец, используемый в вычислениях
-    for (int i=0; i<ProcessDataForObrazcy.count(); i++)
-    {
-        if (ProcessDataForObrazcy[i].UsedFlagAll) {obrazec_idx_for_common_data = i; break;}
-    }
-
-//  if ((FCE_FC_E_Mode == fce_fc_eMODE_FCE) || (FCE_FC_E_Mode == fce_fc_eMODE_FC) || (FCE_FC_E_Mode == fce_fc_eMODE_E))
-    {
-#ifdef __DELETED_FRAGMENT__
-/*
-        TDataManager :: ReportParamsCommon.LaborNo       = Proba.PROBA_NAME;
-        TDataManager :: ReportParamsCommon.Zakazchik     = Proba.SKVAZHINA_DATA.OBJECT_DATA.DESCRIPTION; // !!!ATT!!! временно вместо названия Заказчика по умолчанию используется описание объекта
-//      TDataManager :: ReportParamsCommon.ObjectName    = Proba.SKVAZHINA_DATA.OBJECT_DATA.NAME;
-//      TDataManager :: ReportParamsCommon.SkvazhinaName = Proba.SKVAZHINA_DATA.NAME;
-        TDataManager :: ReportParamsCommon.ObjectName    = Proba.SKVAZHINA_DATA.OBJECT_DATA.NAME + "    " + Proba.SKVAZHINA_DATA.OBJECT_DATA.DESCRIPTION;
-        TDataManager :: ReportParamsCommon.SkvazhinaName = Proba.SKVAZHINA_DATA.NAME             + "    " + Proba.SKVAZHINA_DATA.DESCRIPTION;
-        TDataManager :: ReportParamsCommon.Deep          = Proba.DEEP;
-        TDataManager :: ReportParamsCommon.GruntName     = Soil::nameByTypeID (Proba.GRUNT_TYPE);
-        TDataManager :: ReportParamsCommon.GruntState    = ProcessDataForObrazcy[0].GruntState;
-        TDataManager :: ReportParamsCommon.IGE           = QString::number (Proba.IGE_NO);
-*/
-        TDataManager :: ReportParamsCommon.ExperimentMode   = ProcessDataForObrazcy[obrazec_idx_for_common_data].ExperimentMode ;
-        TDataManager :: ReportParamsCommon.ObrazecDiameter  = ProcessDataForObrazcy[obrazec_idx_for_common_data].ObrazecDiameter * 1000.0; // перевод из м в мм
-        TDataManager :: ReportParamsCommon.ObrazecHeight    = ProcessDataForObrazcy[obrazec_idx_for_common_data].ObrazecHeight   * 1000.0; // перевод из м в мм
-//      TDataManager :: ReportParamsCommon.ConsPressMpa  = 0.0;
-        TDataManager :: ReportParamsCommon.EquipmentName    = ProcessDataForObrazcy[obrazec_idx_for_common_data].Equipment;
-/*
-        TDataManager :: ReportParamsCommon.GruntParam[0].Value    = QString::number (Proba.RO_S);    // Ro_s
-        TDataManager :: ReportParamsCommon.GruntParam[1].Value    = QString::number (Proba.RO  );    // Ro
-        TDataManager :: ReportParamsCommon.GruntParam[2].Value    = QString::number (Proba.RO_D);    // Ro_d
-        TDataManager :: ReportParamsCommon.GruntParam[3].Value    = QString::number (Proba.PORIST_N);    // n
-        TDataManager :: ReportParamsCommon.GruntParam[4].Value    = QString::number (Proba.PORIST_E);    // e
-        TDataManager :: ReportParamsCommon.GruntParam[5].Value    = QString::number (Proba.WLAZHN_W);    // W
-//      TDataManager :: ReportParamsCommon.GruntParam[6].Value    = "";    // S_r
-        TDataManager :: ReportParamsCommon.GruntParam[6].Value    = QString::number (Proba.GetS_r());    // S_r
-        TDataManager :: ReportParamsCommon.GruntParam[7].Value    = QString::number (Proba.PLAST_IP);    // I_r
-        TDataManager :: ReportParamsCommon.GruntParam[8].Value    = QString::number (Proba.PLAST_IL);    // I_L
-        TDataManager :: ReportParamsCommon.GruntParam[9].Value    = "";    // I_om
-*/
-/*
-        TDataManager :: ReportParamsCommon.RO   = QString::number (Proba.RO  );    // Ro
-        TDataManager :: ReportParamsCommon.RO_D = QString::number (Proba.RO_D);    // Ro_d
-        TDataManager :: ReportParamsCommon.RO_S = QString::number (Proba.RO_S);    // Ro_s
-
-        TDataManager :: ReportParamsCommon.PORIST_N = QString::number (Proba.PORIST_N);    // PORIST_N
-        TDataManager :: ReportParamsCommon.PORIST_E = QString::number (Proba.PORIST_E);    // PORIST_E
-
-        TDataManager :: ReportParamsCommon.WLAZHN_NATUR  = QString::number (0.0); // QString::number (Proba.WLAZHN_G);    ///< Влажность (%) природная
-        TDataManager :: ReportParamsCommon.WLAZHN_TEKUCH = QString::number (0.0); // QString::number (Proba.WLAZHN_W);    ///< Влажность (%) на границе текучести
-        TDataManager :: ReportParamsCommon.WLAZHN_RASKAT = QString::number (0.0); // QString::number (Proba.WLAZHN_W);    ///< Влажность (%) на границе раскатывания
-
-        TDataManager :: ReportParamsCommon.PLAST_IP = QString::number (Proba.PLAST_IP);    // число пластичности Ip
-        TDataManager :: ReportParamsCommon.PLAST_IP = QString::number (Proba.PLAST_IL);    // показатель текучести IL
-
-        TDataManager :: ReportParamsCommon.SKALN_SIGMA_SZH  = QString::number (Proba.SKALN_SIGMA_SZH );    // предел прочности скального грунта, сжатие
-        TDataManager :: ReportParamsCommon.SKALN_SIGMA_RAST = QString::number (Proba.SKALN_SIGMA_RAST);    // предел прочности скального грунта, растяжение
-
-        TDataManager :: ReportParamsCommon.AfterExperiment_W_NATUR  = QString::number (0.0);    // после эксперимента: влажность природная
-        TDataManager :: ReportParamsCommon.AfterExperiment_W_WATER  = QString::number (0.0);    // после эксперимента: влажность водонасыщ.
-        TDataManager :: ReportParamsCommon.AfterExperiment_RO_NATUR = QString::number (0.0);    // после эксперимента: влажность природная
-        TDataManager :: ReportParamsCommon.AfterExperiment_RO_WATER = QString::number (0.0);    // после эксперимента: влажность водонасыщ.
-
-        TDataManager :: ReportParamsCommon.GRAN_P10      = QString::number (Proba.GRAN_P10     );    // Гранулометрический состав (в %): > 10 мм
-        TDataManager :: ReportParamsCommon.GRAN_10_5     = QString::number (Proba.GRAN_10_5    );    // Гранулометрический состав (в %): 10 - 5 мм
-        TDataManager :: ReportParamsCommon.GRAN_5_2      = QString::number (Proba.GRAN_5_2     );    // Гранулометрический состав (в %): 5 - 2 мм
-        TDataManager :: ReportParamsCommon.GRAN_2_1      = QString::number (Proba.GRAN_2_1     );    // Гранулометрический состав (в %): 2 - 1 мм
-        TDataManager :: ReportParamsCommon.GRAN_1_05     = QString::number (Proba.GRAN_1_05    );    // Гранулометрический состав (в %): 1 - 0,5 мм
-        TDataManager :: ReportParamsCommon.GRAN_05_025   = QString::number (Proba.GRAN_05_025  );    // Гранулометрический состав (в %): 0,5 - 0,25 мм
-        TDataManager :: ReportParamsCommon.GRAN_025_01   = QString::number (Proba.GRAN_025_01  );    // Гранулометрический состав (в %): 0,25 - 0,10 мм
-        TDataManager :: ReportParamsCommon.GRAN_01_005   = QString::number (Proba.GRAN_01_005  );    // Гранулометрический состав (в %): 0,10 - 0,05 мм
-        TDataManager :: ReportParamsCommon.GRAN_005_001  = QString::number (Proba.GRAN_005_001 );    // Гранулометрический состав (в %): 0,05 - 0,01 мм
-        TDataManager :: ReportParamsCommon.GRAN_001_0005 = QString::number (Proba.GRAN_001_0005);    // Гранулометрический состав (в %): 0,01-0,005 мм
-        TDataManager :: ReportParamsCommon.GRAN_m0005    = QString::number (Proba.GRAN_m0005   );    // Гранулометрический состав (в %): < 0,005 мм
-*/
-
-        // чтобы в отчёт передать изображение графика для отчёта (который в окне расчётов обычно не виден)
-        // сначала делаем его видимым, потом копируем, потом снова скрываем
-        {
-        int cur_opened_page_index = ui->stkDiagramms->currentIndex();
-
-        ui->stkDiagramms->setCurrentIndex (5);
-        TDataManager :: ReportParamsCmprs.PlotEpsylonEoed = ui->pltReport_EpsylonEoed->toPixmap (ui->pltReport_EpsylonEoed->viewport().width(), ui->pltReport_EpsylonEoed->viewport().height(), 2.0);
-        ui->stkDiagramms->setCurrentIndex (cur_opened_page_index);
-
-        ui->stkDiagramms->setCurrentIndex (0);
-        TDataManager :: ReportParamsCmprs.PlotKPoristSigma = ui->pltReport_KPoristSigma->toPixmap (ui->pltReport_KPoristSigma->viewport().width(), ui->pltReport_KPoristSigma->viewport().height(), 2.0);
-
-        ui->stkDiagramms->setCurrentIndex (cur_opened_page_index);
-        }
-
-        // Занесение конкретных данных по расчёту в отчётную структуру по компрессионному сжатию
-
-        ClearReportParamsCmprs (&(TDataManager :: ReportParamsCmprs));    // первоначальная очистка отчётной структуры
-
-        int sel_idx = -1;
-        for (int i=0; i<UsingForCalc.count(); i++) { if (UsingForCalc[i]) {sel_idx = i; break;} }
-        if (sel_idx <  0                            ) return;
-        if (sel_idx >= ProcessDataForObrazcy.count()) return;
-
-        TProcessDataForOneObrazec pr_data = ProcessDataForObrazcy.at (sel_idx);
-        int n = pr_data.Pressure.count();
-        if (n > pr_data.Epsylon .count()) n = pr_data.Epsylon .count();
-        if (n > pr_data.Eoed    .count()) n = pr_data.Eoed    .count();
-        for (int i=0; i<n; i++)
-        {
-            TDataManager::ReportParamsCmprs.Pressure.append (pr_data.Pressure.at(i));
-            TDataManager::ReportParamsCmprs.Epsylon .append (pr_data.Epsylon .at(i));
-            TDataManager::ReportParamsCmprs.Eoed    .append (pr_data.Eoed    .at(i));
-        }
-
-        TDataManager::ReportParamsCmprs.Pressure_i_1 = ProcessData.Pi_1;
-        TDataManager::ReportParamsCmprs.Pressure_i   = ProcessData.Pi  ;
-        TDataManager::ReportParamsCmprs.Eoed_i       = ProcessData.Eoed;
-        TDataManager::ReportParamsCmprs.Pref         = ProcessData.Pref;
-        TDataManager::ReportParamsCmprs.Eoed_ref     = ProcessData.Eoed_ref;
-        TDataManager::ReportParamsCmprs.m            = ProcessData.m   ;
-
-//      pMainObject->ReportDialog ();
-
-        ReportParamsDialog_v2 p_dlg (0);
-        p_dlg.SetReportDir (pMainObject->GetReportsDir());
-        int dlg_result;
-        dlg_result = p_dlg.exec ();
-        if (dlg_result != QDialog::Accepted)
-        {
-//          ReportFileName = "";
-            return;
-        }
-//      ReportFileName = p_dlg.GetReportFileName ();
-        ProcessData.ReportFileName = p_dlg.GetReportFileName ();
-        pMainObject->DBUpdReportFileName_Cmprs (&ProcessData);
-
-        // здесь производится сохранение пути к каталогу отчётов.
-        // SetLastReportDirPath занесёт путь в TDataManager::ReportParams.DefaultReportDir,
-        // то есть, получится сохранение значения самого в себя. Но кроме этого метод также
-        // сохранит значение в базе данных, благодаря чему путь восстановится при следующих
-        // открытиях базы данных
-//      pMainObject->SetLastReportDirPath (TDataManager::ReportParams.DefaultReportDir);
-#endif /*__DELETED_FRAGMENT__*/
-
-        ShowReportPanel ();
-    }
-#endif /*__DELETED_FRAGMENT__*/
 }
 /*------------------------------------------------------------------*/
 void DialogProcessCmprs::on_btnReportView_clicked()
@@ -4670,24 +4039,6 @@ bool DialogProcessCmprs :: WasReportMade (QString &argReportFileName)
 }
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
-
-
-#ifdef __DELETED_FRAGMENT__
-/*------------------------------------------------------------------*/
-double TRound :: y (double x)
-{
-    double result;
-    double radius = Diameter / 2.0;
-    double center = BeginPoint + radius;
-
-    double d = x - center;
-    if      (d >=  radius) result = 0.0;
-    else if (d <= -radius) result = 0.0;
-    else                   result = sqrt ((radius*radius) - (d*d));
-
-    return result;
-}
-#endif /*__DELETED_FRAGMENT__*/
 /*------------------------------------------------------------------*/
 
 

@@ -104,17 +104,10 @@ TDataManager :: TDataManager ()
     pTreeModel      = NULL;
     pTreeProxyModel = NULL;
 
-#ifdef __DELETED_FRAGMENT__
-    pExperimentMetaDataModel = NULL;
-#endif /*__DELETED_FRAGMENT__*/
     pProbaOfObjectModel      = NULL;
     pProbaOfSkvazhinaModel   = NULL;
 
 //  pProbaDataHeader = TProbaDataModel :: MakeProbaDataHeaderModel (this);
-
-#ifdef __DELETED_FRAGMENT__
-    pProcessFCEModel = NULL;
-#endif /*__DELETED_FRAGMENT__*/
 
     pCommonParentWidget = 0;
 
@@ -699,12 +692,6 @@ bool TDataManager :: DBStructureUpdate (QString CommandFileName, QString &ErrTex
 {
     if (DebugCfg::LevelReaches (1)) qDebug () << " -- DataManager -- : DBStructureUpdate: begin";
 
-#ifdef __DELETED_FRAGMENT__
-//  return DB.StructureUpdate (CommandFileName);
-    Q_UNUSED (CommandFileName);
-    return DB.StructureUpdateFromV1toV2 ();
-#endif /*__DELETED_FRAGMENT__*/
-
     int user_choice = QMessageBox::Cancel;
     bool question_result = false;
     QMessageBox *p_msg_box = new QMessageBox (pCommonParentWidget);
@@ -1212,13 +1199,6 @@ bool TDataManager :: DBRestoreFromBackup (QString &BackupDBName, QString &ErrTex
         {
             bool backup_copy_result = false;
 
-#ifdef __DELETED_FRAGMENT__
-            // формирование расширения файла таким же, как и в исходном файле
-            QString original_ext = "";
-            original_ext = DB.GetFileName ().mid (DB.GetFileName ().lastIndexOf (".") + 1);
-            backup_filename = file_info_backup.absolutePath () + QDir::separator () + file_info_backup.completeBaseName () + "." + original_ext;
-#endif /*__DELETED_FRAGMENT__*/
-
             // отсоединение от текущей базы данных
             DisconnectDB ();
 
@@ -1698,80 +1678,6 @@ bool TDataManager :: AddWithDialogObrazec (QModelIndex ParentIdx, QModelIndex &I
 
     return false;
 }
-#ifdef __DELETED_FRAGMENT__
-/*------------------------------------------------------------------*/
-/* \brief AddWithDialogExperimentMetaData -                         */
-/*        добавление нового описателя эксперимента с выдачей        */
-/*        диалога                                                   */
-/*        редактирования его записи. Если в диалоге пользователь    */
-/*        выберет отмену, то запись добавляться не будет.           */
-/* \param ParentIdx - индекс в древовидной модели пробы, к          */
-/*        которой относится эксперимент                             */
-/* \param Idx - индекс в древовидной модели добавленной записи      */
-/* \return true если запись произведена, false в противном случае   */
-/*------------------------------------------------------------------*/
-bool TDataManager :: AddWithDialogExperimentMetaData (QModelIndex ParentIdx, QModelIndex &Idx)
-{
-    // проверка того, что соединение с БД установлено
-    if (!IsConnectedDB ()) return false;
-
-    QAbstractItemModel *p_mod_main  ; // основная модель древовидной структуры
-    QModelIndex         idx_main_new; // индекс добавленного элемента в основной модели
-    bool        void_record_result ;
-    bool        model_insert_result;
-    int         new_record_row     ;
-
-    TDBTableRecordExperimentMetaData rec;
-    void_record_result = NewVoidRecordExperimentMetaData (ParentIdx, rec);
-    if (!void_record_result)
-    {
-        ShowErr ("Ошибка при формировании новой записи!\nКод ошибки E0A50");
-        return false;
-    }
-
-    // вызов диалога добавления элемента типа описатель эксперимента
-    DialogOneRecExperimentMetaData dlg (pCommonParentWidget);
-    dlg.setWindowTitle ("Описание эксперимента");
-    dlg.SetMainTitle ("Добавление описания эксперимента");
-    dlg.SetModeEdit ();
-    dlg.SetMainObject (this);
-    dlg.SetData (&rec);
-
-    if (dlg.exec () == QDialog :: Accepted)
-    {
-        // если пользователь ввёл данные для нового элемента, то
-        // записываем их в модель (при этом они бужут записаны и
-        // в базу данных)
-        // для этого сначала считываем введённые данные
-        dlg.GetData (&rec);
-        // дальше они добавляются в модель, причём, в 2 этапа:
-        // 1 - создаём новую пустую запись
-        p_mod_main = GetpTreeModel ();
-        new_record_row      = p_mod_main->rowCount (ParentIdx);
-        model_insert_result = p_mod_main->insertRows (new_record_row, 1, ParentIdx);
-        if (!model_insert_result)
-        {
-            ShowErr ("Ошибка при добавлении записи!\nКод ошибки E0A51");
-            return false;
-        }
-        // 2 - заносим в эту новую запись введённые данные
-        QVariant v;
-        v.setValue (rec);
-        idx_main_new = p_mod_main->index (new_record_row, 0, ParentIdx);
-        if (idx_main_new == QModelIndex())
-        {
-            ShowErr ("Ошибка при добавлении записи!\nКод ошибки E0A52");
-            return false;
-        }
-        p_mod_main->setData (idx_main_new, v);
-        Idx = idx_main_new;
-
-        return true;
-    }
-
-    return false;
-}
-#endif /*__DELETED_FRAGMENT__*/
 
 /*------------------------------------------------------------------*/
 /* \brief ImportWithDialogDataOfExperiment_Prs3 -                   */
@@ -2178,8 +2084,6 @@ END:
     return result;
 }
 
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
 /*------------------------------------------------------------------*/
 /* \brief ImportWithDialogDataOfExperiment_Slump -                  */
 /*        импорт данных эксперимента определения свойств            */
@@ -2251,8 +2155,6 @@ END:
 //  return false;
     return result;
 }
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
 
 /*------------------------------------------------------------------*/
 /* \brief AddWithDialogProcess_Prs3_FCE - добавление расчёта        */
@@ -2272,49 +2174,6 @@ END:
 bool TDataManager :: AddWithDialogProcess_Prs3_FCE (QAbstractItemModel *pProbaDataModel, TDBTableProcess_Prs3 &ProcessData)
 {
     return AddWithDialogProcess_Prs3_FCE_FC_E (pProbaDataModel, ProcessData, true, true);
-#ifdef __DELETED_FRAGMENT__
-//  ShowMsg ("Добавление расчёта Fi, C и E по экспериментам трёхосного сжатия");
-
-    bool void_record_result;
-    TDBTableProcess_Prs3 proc_data;
-    void_record_result = NewVoidRecordProcess_Prs3_FCE (/*proba,*/ proc_data);
-    if (!void_record_result)
-    {
-        ShowErr ("Ошибка при формировании новой записи!\nКод ошибки E0A70");
-        return false;
-    }
-
-    // вызов диалога обработки результатов экспериментов
-    int dlg_result;
-    DialogProcessPrs3FCE *p_dlg = new DialogProcessPrs3FCE (pCommonParentWidget);
-    p_dlg->SetMainObject (this);
-//  p_dlg->SetData (pProbaDataModel);
-    p_dlg->SetProbaDataModel (pProbaDataModel);
-    p_dlg->SetData (proc_data);
-    p_dlg->SetModeNew ();
-    // собственно вызов диалога
-    dlg_result = p_dlg->exec ();
-    // запись обработки в БД если пользователь так решил
-    if (dlg_result == QDialog :: Accepted)
-    {
-        // если пользователь ввёл данные для нового элемента, то
-        // записываем их в базу данных
-        // для этого сначала считываем введённые данные
-        p_dlg->GetData (proc_data);
-        // делаем запись описателя в базу данных
-        bool db_result = false;
-        db_result = DB.AddRecProcess_Prs3_FCE (&proc_data);
-        if (!db_result)
-        {
-            ShowErr ("Ошибка при добавлении записи!\nКод ошибки E0A71");
-            return false;
-        }
-        ProcessData = proc_data;
-        return true;
-    }
-
-    return false;
-#endif /*__DELETED_FRAGMENT__*/
 }
 bool TDataManager :: AddWithDialogProcess_Prs3_FC (QAbstractItemModel *pProbaDataModel, TDBTableProcess_Prs3 &ProcessData)
 {
@@ -3143,20 +3002,6 @@ bool TDataManager :: MakeWithDialogReportOfProcess_Prs3_FCE_FC_E (QAbstractItemM
         return false;
     }
 
-#ifdef __DELETED_FRAGMENT__
-    // !!!ATT!!! Внимание! В текущей временной версии обработка экспериментов
-    //           одноплоскостного среза хранится в той же таблице БД, что и
-    //           расчёт Fi и C для экспериментов трёхосного сжатия.
-    //           Признаком того, что обработка относится именно к срезу,
-    //           является число 7777.7, записанное в неиспользуемом поле E
-    bool is_shear_experiment = false;
-    if (FC && (!E) && (proc_data.E50 == 7777.7)) is_shear_experiment = true;
-
-    // вызов диалога обработки результатов экспериментов
-    if (!is_shear_experiment)    // если это штатный эксперимент - трёхосное сжатие
-    {
-#endif /*__DELETED_FRAGMENT__*/
-
     int dlg_result;
     DialogProcessPrs3FCE *p_dlg = new DialogProcessPrs3FCE (pCommonParentWidget);
     p_dlg->SetMainObject (this);
@@ -3200,43 +3045,6 @@ bool TDataManager :: MakeWithDialogReportOfProcess_Prs3_FCE_FC_E (QAbstractItemM
 //      return true;
         result = true;
     }
-
-#ifdef __DELETED_FRAGMENT__
-    }
-    else // if (is_shear_experiment)
-    {
-
-    int dlg_result;
-    DialogProcessShear *p_dlg = new DialogProcessShear (pCommonParentWidget);
-    p_dlg->SetMainObject (this);
-    p_dlg->SetProbaDataModel (pProbaDataModel);
-    p_dlg->SetData (proc_data);
-    p_dlg->SetFCE_FC_E (DialogProcessShear::fce_fc_eMODE_FC );
-    p_dlg->SetModeView ();
-    // собственно вызов диалога
-//  dlg_result = p_dlg->exec ();
-    p_dlg->ShowWithCallMakeReport ();
-    Q_UNUSED (dlg_result)
-    // запись обработки в БД если пользователь не только просмотрел данные, но и создал отчёт
-    QString report_filename;
-    if (p_dlg->WasReportMade (report_filename))
-    {
-        // если пользователь сформировал отчёт для элемента, то
-        // записываем имя отчёта в базу данных
-        proc_data.ReportFileName = report_filename;
-        bool db_result = false;
-        db_result = DB.UpdRecProcess_Prs3_FC  (&proc_data);
-        if (!db_result)
-        {
-            ShowErr ("Ошибка при записи данных в БД!\nКод ошибки E0U72");
-            return false;
-        }
-        return true;
-    }
-
-    }
-#endif /*__DELETED_FRAGMENT__*/
-
 
 END:
     delete (p_dlg);
@@ -3514,8 +3322,6 @@ bool TDataManager :: MakeWithDialogReportOfProcess_Shear (QAbstractItemModel *pP
 
     return true;
 }
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
 
 /*------------------------------------------------------------------*/
 /* \brief MakeWithDialogReportOfProcess_FrozenCmprs -               */
@@ -3836,49 +3642,6 @@ bool TDataManager :: DelWithDialogObrazec (QModelIndex Idx)
 
     return true;
 }
-#ifdef __DELETED_FRAGMENT__
-/*------------------------------------------------------------------*/
-/* \brief DelWithDialogExperimentMetaData -                         */
-/*        удаление описания эксперимента с выдачей запроса на       */
-/*        подтверждение.                                            */
-/* \param Idx - индекс в древовидной модели удаляемой записи        */
-/* \return true если удаление произведено успешно,                  */
-/*         false в противном случае                                 */
-/*------------------------------------------------------------------*/
-bool TDataManager :: DelWithDialogExperimentMetaData (QModelIndex Idx)
-{
-    // проверка того, что соединение с БД установлено
-    if (!IsConnectedDB ()) return false;
-
-    QAbstractItemModel *p_mod_main; // основная модель древовидной структуры
-    p_mod_main = GetpTreeModel ();
-
-    // считывание типа записи и проверка на соответствие желаемому типу
-    int type = p_mod_main->data (Idx, trrltypeTYPE).toInt();
-    if (type != trndtypeEXPERIMENT_META_DATA) return false;
-
-    // считывание текущих значений для выделенной записи
-    QVariant v = p_mod_main->data (Idx, trrltypePDATA); // получение данных происходит не через индекс с соответствующим столбцом (почему-то не работает), а через роль
-    TDBTableRecordExperimentMetaData rec = v.value<TDBTableRecordExperimentMetaData>();
-
-    // запрос пользователю на удаление записи
-    QMessageBox msgBox;
-    QString     wrn;
-    wrn = "Внимание!\nВы уверены, что хотите удалить описание эксперимента \"" + rec.NAME + "\" (дата эксперимента " + rec.DATE.toString() + ")" + "?";
-    msgBox.setText (wrn);
-//  msgBox.setInformativeText ("Ок - удалить\nCancel - отказаться");
-    msgBox.setStandardButtons (QMessageBox::Ok | QMessageBox::Cancel);
-    msgBox.setIcon            (QMessageBox::Question);
-    msgBox.setDefaultButton   (QMessageBox::Cancel);
-    int res = msgBox.exec(); // собственно выполнение запроса пользователю
-    if (res != QMessageBox::Ok) return false;
-
-    // собственно удаление записи
-    p_mod_main->removeRows (Idx.row(), 1, Idx.parent());
-
-    return true;
-}
-#endif /*__DELETED_FRAGMENT__*/
 
 /*------------------------------------------------------------------*/
 /* \brief DelWithDialogDataOfExperiment_Prs3 -                      */
@@ -4269,35 +4032,6 @@ bool TDataManager :: DelWithDialogDataOfExperiment_Slump (TDBTableRecordObrazec 
 bool TDataManager :: DelWithDialogProcess_Prs3_FCE (int ProbaID)
 {
     return DelWithDialogProcess_Prs3_FCE_FC_E  (ProbaID, true, true);
-#ifdef __DELETED_FRAGMENT__
-    // проверка того, что соединение с БД установлено
-    if (!IsConnectedDB ()) return false;
-
-    // запрос пользователю на удаление записи
-    QMessageBox msgBox;
-    QString     wrn;
-    wrn = "Внимание!\nВы уверены, что хотите удалить результаты обработки данных эксперимента?";
-    msgBox.setText (wrn);
-//  msgBox.setInformativeText ("Ок - удалить\nCancel - отказаться");
-    msgBox.setStandardButtons (QMessageBox::Ok | QMessageBox::Cancel);
-    msgBox.setIcon            (QMessageBox::Question);
-    msgBox.setDefaultButton   (QMessageBox::Cancel);
-    int res = msgBox.exec(); // собственно выполнение запроса пользователю
-    if (res != QMessageBox::Ok) return false;
-
-    // собственно удаление записи
-    int db_result = false;
-    TDBTableRecordProba proba;
-    proba.ID = ProbaID;
-    db_result = DB.DelProcessByProba_Prs3_FCE (proba);
-    if (!db_result)
-    {
-        ShowErr ("Ошибка при удалении результатов обработки данных эксперимента!\nКод ошибки E0D71");
-        return false;
-    }
-
-    return true;
-#endif /*__DELETED_FRAGMENT__*/
 }
 bool TDataManager :: DelWithDialogProcess_Prs3_FC (int ProbaID)
 {
@@ -4515,29 +4249,6 @@ bool TDataManager :: DelWithDialogProcess_Prs3_Combined  (QAbstractItemModel *pP
 //  TDBTableProcess_Prs3 proc_data;
 //  proc_data = all_process.GetProcess_PRS3_FromCombined (ParamShortName);
     TDBAllProcessOfProba :: TProcType proc_type = all_process.GetProcType_PRS3_FromCombined (ParamShortName);
-
-#ifdef __DELETED_FRAGMENT__
-// !!!ATT!!! РЕАЛИЗОВАТЬ работу с отчётами в случае COMBINED PRS3
-
-    bool flag_reported = false;
-    if      (FC && E) {flag_reported = proba.IsReported_Prs3_FCE (); /* if (proba.PRS3_FCE_ReportFileName != "") flag_reported = true ;*/}
-    else if (FC     ) {flag_reported = proba.IsReported_Prs3_FC  (); /* if (proba.PRS3_FC_ReportFileName  != "") flag_reported = true ;*/}
-    else if (      E) {flag_reported = proba.IsReported_Prs3_E   (); /* if (proba.PRS3_E_ReportFileName   != "") flag_reported = true ;*/}
-    if (flag_reported)
-    {
-        QMessageBox msgBox;
-        QString     wrn;
-        wrn = "Внимание!\nПо результатам обработки был сформирован отчёт.\n"
-              "При удалении результатов расчёта также будет удалена и информация об отчёте."
-              "Вы всё равно хотите удалить результаты обработки данных эксперимента?";
-        msgBox.setText (wrn);
-        msgBox.setStandardButtons (QMessageBox::Ok | QMessageBox::Cancel);
-        msgBox.setIcon            (QMessageBox::Warning);
-        msgBox.setDefaultButton   (QMessageBox::Cancel);
-        int res = msgBox.exec(); // собственно выполнение запроса пользователю
-        if (res != QMessageBox::Ok) return false;
-    }
-#endif /*__DELETED_FRAGMENT__*/
 
     // вызов метода удаления обработки данных экспериментов
     if (0);
@@ -5403,52 +5114,7 @@ bool TDataManager :: EditWithDialogObrazec (QModelIndex Idx)
     }
     return false;
 }
-#ifdef __DELETED_FRAGMENT__
-/*------------------------------------------------------------------*/
-/* \brief EditWithDialogExperimentMetaData -                        */
-/*        редактирование описателя эксперимента с выдачей соответ-  */
-/*        ствующего диалога.                                        */
-/* \param Idx - индекс в древовидной модели редактируемой записи    */
-/* \return true если редактирование произведено успешно,            */
-/*         false в противном случае                                 */
-/*------------------------------------------------------------------*/
-bool TDataManager :: EditWithDialogExperimentMetaData (QModelIndex Idx)
-{
-    // проверка того, что соединение с БД установлено
-    if (!IsConnectedDB ()) return false;
 
-    QAbstractItemModel *p_mod_main; // основная модель древовидной структуры
-    p_mod_main = GetpTreeModel ();
-
-    // считывание типа записи и проверка на соответствие желаемому типу
-    int type = p_mod_main->data (Idx, trrltypeTYPE).toInt();
-    if (type != trndtypeEXPERIMENT_META_DATA) return false;
-
-    // считывание текущих значений для выделенной записи
-    QVariant v = p_mod_main->data (Idx, trrltypePDATA); // получение данных происходит не через индекс с соответствующим столбцом (почему-то не работает), а через роль
-    TDBTableRecordExperimentMetaData rec = v.value <TDBTableRecordExperimentMetaData> ();
-
-    // запись текущих значений в диалог просмотра и его открытие
-    DialogOneRecExperimentMetaData dlg (pCommonParentWidget);
-    dlg.setWindowTitle ("Описание эксперимента");
-    dlg.SetMainTitle ("Редактирование описания эксперимента");
-    dlg.SetMainObject (this);
-    dlg.SetData (&rec);
-    dlg.SetModeEdit ();
-    if (dlg.exec () == QDialog :: Accepted)
-    {
-        // если пользователь подтвердил сохранение изменений, то
-        // считываем отредактированную запись
-        dlg.GetData (&rec);
-        // и заносим её в базу данных
-        v.setValue (rec);
-        p_mod_main->setData (Idx, v);
-
-        return true;
-    }
-    return false;
-}
-#endif /*__DELETED_FRAGMENT__*/
 /*------------------------------------------------------------------*/
 /* \brief EditWithDialogDataOfExperiment_Prs3 -                     */
 /*        редактирование описателя данных эксперимента трёхосного   */
@@ -5828,55 +5494,6 @@ END:
 bool TDataManager :: EditWithDialogProcess_Prs3_FCE (QAbstractItemModel *pProbaDataModel)
 {
     return EditWithDialogProcess_Prs3_FCE_FC_E (pProbaDataModel, true, true);
-#ifdef __DELETED_FRAGMENT__
-//  ShowMsg ("Редактирование расчёта Fi, C и E по экспериментам трёхосного сжатия");
-
-    // считывание из модели данных по пробе (монолиту)
-    TDBTableRecordProba proba;
-    QVariant v = pProbaDataModel->data (QModelIndex(), pdrltypeGET_PROBA_DATA);
-    proba = v.value <TDBTableRecordProba> ();
-
-    // считывание текущей обработки для указанной пробы
-    bool curr_record_result;
-    TDBTableProcess_Prs3 proc_data;
-    curr_record_result = DB.GetProcessByProba_Prs3_FCE (proba, &proc_data);
-    if (!curr_record_result)
-    {
-//      ShowErr ("Ошибка при считывании записи из БД!\nКод ошибки E0U70");
-//      return false;
-        return AddWithDialogProcess_Prs3_FCE (pProbaDataModel, proc_data);
-    }
-
-    // вызов диалога обработки результатов экспериментов
-    int dlg_result;
-    DialogProcessPrs3FCE *p_dlg = new DialogProcessPrs3FCE (pCommonParentWidget);
-    p_dlg->SetMainObject (this);
-    p_dlg->SetProbaDataModel (pProbaDataModel);
-    p_dlg->SetData (proc_data);
-    p_dlg->SetModeEdit ();
-    // собственно вызов диалога
-    dlg_result = p_dlg->exec ();
-    // запись обработки в БД если пользователь так решил
-    if (dlg_result == QDialog :: Accepted)
-    {
-        // если пользователь ввёл данные для нового элемента, то
-        // записываем их в базу данных
-        // для этого сначала считываем введённые данные
-        p_dlg->GetData (proc_data);
-        // делаем запись описателя в базу данных
-        bool db_result = false;
-        db_result = DB.UpdRecProcess_Prs3_FCE (&proc_data);
-        if (!db_result)
-        {
-            ShowErr ("Ошибка при добавлении записи!\nКод ошибки E0U71");
-            return false;
-        }
-//      ProcessData = proc_data;
-        return true;
-    }
-
-    return false;
-#endif /*__DELETED_FRAGMENT__*/
 }
 bool TDataManager :: EditWithDialogProcess_Prs3_FC (QAbstractItemModel *pProbaDataModel)
 {
@@ -5918,21 +5535,6 @@ bool TDataManager :: EditWithDialogProcess_Prs3_FCE_FC_E (QAbstractItemModel *pP
     // сформировать отчёт). Поэтому возможность ручного выбора
     // используемых страниц сбрасывается
     ReportParams_OLD.PagesByUserChoice = false;
-
-#ifdef __DELETED_FRAGMENT__
-    // !!!ATT!!! Внимание! В текущей временной версии обработка экспериментов
-    //           одноплоскостного среза хранится в той же таблице БД, что и
-    //           расчёт Fi и C для экспериментов трёхосного сжатия.
-    //           Признаком того, что обработка относится именно к срезу,
-    //           является число 7777.7, записанное в неиспользуемом поле E
-    bool is_shear_experiment = false;
-    if (FC && (!E) && (proc_data.E50 == 7777.7)) is_shear_experiment = true;
-
-
-    // вызов диалога обработки результатов экспериментов
-    if (!is_shear_experiment)    // если это штатный эксперимент - трёхосное сжатие
-    {
-#endif /*__DELETED_FRAGMENT__*/
 
     int dlg_result;
     DialogProcessPrs3FCE *p_dlg = new DialogProcessPrs3FCE (pCommonParentWidget);
@@ -5977,44 +5579,6 @@ bool TDataManager :: EditWithDialogProcess_Prs3_FCE_FC_E (QAbstractItemModel *pP
 //      return true;
         result = true;
     }
-
-#ifdef __DELETED_FRAGMENT__
-    }
-    else // if (is_shear_experiment)
-    {
-
-    int dlg_result;
-    DialogProcessShear *p_dlg = new DialogProcessShear (pCommonParentWidget);
-    p_dlg->SetMainObject (this);
-    p_dlg->SetProbaDataModel (pProbaDataModel);
-    p_dlg->SetData (proc_data);
-    p_dlg->SetFCE_FC_E (DialogProcessShear::fce_fc_eMODE_FC );
-    p_dlg->SetModeEdit ();
-    // собственно вызов диалога
-    dlg_result = p_dlg->exec ();
-    // запись обработки в БД если пользователь так решил
-    if (dlg_result == QDialog :: Accepted)
-    {
-        // если пользователь ввёл данные для нового элемента, то
-        // записываем их в базу данных
-        // для этого сначала считываем введённые данные
-        p_dlg->GetData (proc_data);
-        // делаем запись описателя в базу данных
-        bool db_result = false;
-        db_result = DB.UpdRecProcess_Prs3_FC  (&proc_data);
-        if (!db_result)
-        {
-            ShowErr ("Ошибка при добавлении записи!\nКод ошибки E0U71");
-            return false;
-        }
-//      ProcessData = proc_data;
-        return true;
-    }
-
-
-    }
-#endif /*__DELETED_FRAGMENT__*/
-
 END:
     delete (p_dlg);
     p_dlg = 0;
@@ -7315,43 +6879,6 @@ bool TDataManager :: ViewWithDialogObrazec (QModelIndex Idx)
 
     return true;
 }
-#ifdef __DELETED_FRAGMENT__
-/*------------------------------------------------------------------*/
-/* \brief ViewWithDialogExperimentMetaData -                        */
-/*        просмотр описателя образца в виде отдельного диалога.     */
-/* \param Idx - индекс в древовидной модели просматриваемой         */
-/*        записи                                                    */
-/* \return true если просмотр произведен успешно,                   */
-/*         false в противном случае                                 */
-/*------------------------------------------------------------------*/
-bool TDataManager :: ViewWithDialogExperimentMetaData (QModelIndex Idx)
-{
-    // проверка того, что соединение с БД установлено
-    if (!IsConnectedDB ()) return false;
-
-    QAbstractItemModel *p_mod_main; // основная модель древовидной структуры
-    p_mod_main = GetpTreeModel ();
-
-    // считывание типа записи и проверка на соответствие желаемому типу
-    int type = p_mod_main->data (Idx, trrltypeTYPE).toInt();
-    if (type != trndtypeEXPERIMENT_META_DATA) return false;
-
-    // считывание текущих значений для выделенной записи
-    QVariant v = p_mod_main->data (Idx, trrltypePDATA); // получение данных происходит не через индекс с соответствующим столбцом (почему-то не работает), а через роль
-    TDBTableRecordExperimentMetaData rec = v.value <TDBTableRecordExperimentMetaData> ();
-
-    // запись текущих значений в диалог просмотра и его открытие
-    DialogOneRecExperimentMetaData dlg (pCommonParentWidget);
-    dlg.setWindowTitle ("Описание эксперимента");
-    dlg.SetMainTitle ("Просмотр описания эксперимента");
-    dlg.SetMainObject (this);
-    dlg.SetData (&rec);
-    dlg.SetModeView ();
-    dlg.exec ();
-
-    return true;
-}
-#endif /*__DELETED_FRAGMENT__*/
 
 /*------------------------------------------------------------------*/
 /* \brief ViewWithDialogDataOfExperiment_Prs3 -                     */
@@ -7602,58 +7129,6 @@ bool TDataManager :: ViewWithDialogProcess_Prs3_FCE (QAbstractItemModel *pProbaD
 {
 //  return ViewWithDialogProcess_Prs3_FCE_FC_E (pProbaDataModel, true, true, UsePrs3Common);
     return ViewWithDialogProcess_Prs3_FCE_FC_E (pProbaDataModel, true, true );
-#ifdef __DELETED_FRAGMENT__
-//  ShowMsg ("Просмотр расчёта Fi, C и E по экспериментам трёхосного сжатия");
-
-    // считывание из модели данных по пробе (монолиту)
-    TDBTableRecordProba proba;
-    QVariant v = pProbaDataModel->data (QModelIndex(), pdrltypeGET_PROBA_DATA);
-    proba = v.value <TDBTableRecordProba> ();
-
-    // считывание текущей обработки для указанной пробы
-    bool curr_record_result;
-    TDBTableProcess_Prs3 proc_data;
-    curr_record_result = DB.GetProcessByProba_Prs3_FCE (proba, &proc_data);
-    if (!curr_record_result)
-    {
-        ShowErr ("Ошибка при считывании записи из БД!\nКод ошибки E0R70");
-        return false;
-//      return AddWithDialogProcess_Prs3_FCE (pProbaDataModel, proc_data);
-    }
-
-    // вызов диалога обработки результатов экспериментов
-    int dlg_result;
-    DialogProcessPrs3FCE *p_dlg = new DialogProcessPrs3FCE (pCommonParentWidget);
-    p_dlg->SetMainObject (this);
-    p_dlg->SetProbaDataModel (pProbaDataModel);
-    p_dlg->SetData (proc_data);
-    p_dlg->SetModeView ();
-    // собственно вызов диалога
-    dlg_result = p_dlg->exec ();
-    // запись обработки в БД если пользователь так решил
-/*
-    if (dlg_result == QDialog :: Accepted)
-    {
-        // если пользователь ввёл данные для нового элемента, то
-        // записываем их в базу данных
-        // для этого сначала считываем введённые данные
-        p_dlg->GetData (proc_data);
-        // делаем запись описателя в базу данных
-        bool db_result = false;
-        db_result = DB.UpdRecProcess_Prs3_FCE (&proc_data);
-        if (!db_result)
-        {
-            ShowErr ("Ошибка при добавлении записи!\nКод ошибки E0R71");
-            return false;
-        }
-//      ProcessData = proc_data;
-        return true;
-    }
-
-    return false;
-*/
-    return true ;
-#endif /*__DELETED_FRAGMENT__*/
 }
 //bool TDataManager :: ViewWithDialogProcess_Prs3_FC (QAbstractItemModel *pProbaDataModel, bool UsePrs3Common)
 bool TDataManager :: ViewWithDialogProcess_Prs3_FC (QAbstractItemModel *pProbaDataModel)
@@ -7714,21 +7189,6 @@ bool TDataManager :: ViewWithDialogProcess_Prs3_FCE_FC_E (QAbstractItemModel *pP
     // используемых страниц сбрасывается
     ReportParams_OLD.PagesByUserChoice = false;
 
-#ifdef __DELETED_FRAGMENT__
-    // !!!ATT!!! Внимание! В текущей временной версии обработка экспериментов
-    //           одноплоскостного среза хранится в той же таблице БД, что и
-    //           расчёт Fi и C для экспериментов трёхосного сжатия.
-    //           Признаком того, что обработка относится именно к срезу,
-    //           является число 7777.7, записанное в неиспользуемом поле E
-    bool is_shear_experiment = false;
-    if (FC && (!E) && (proc_data.E50 == 7777.7)) is_shear_experiment = true;
-
-
-    // вызов диалога обработки результатов экспериментов
-    if (!is_shear_experiment)    // если это штатный эксперимент - трёхосное сжатие
-    {
-#endif /*__DELETED_FRAGMENT__*/
-
     int dlg_result;
     DialogProcessPrs3FCE *p_dlg = new DialogProcessPrs3FCE (pCommonParentWidget);
     p_dlg->SetMainObject (this);
@@ -7773,42 +7233,6 @@ bool TDataManager :: ViewWithDialogProcess_Prs3_FCE_FC_E (QAbstractItemModel *pP
         }
         return true;
     }
-
-#ifdef __DELETED_FRAGMENT__
-    }
-    else // if (is_shear_experiment)
-    {
-
-    int dlg_result;
-    DialogProcessShear *p_dlg = new DialogProcessShear (pCommonParentWidget);
-    p_dlg->SetMainObject (this);
-    p_dlg->SetProbaDataModel (pProbaDataModel);
-    p_dlg->SetData (proc_data);
-    p_dlg->SetFCE_FC_E (DialogProcessShear::fce_fc_eMODE_FC );
-    p_dlg->SetModeView ();
-    // собственно вызов диалога
-    dlg_result = p_dlg->exec ();
-    Q_UNUSED (dlg_result)
-    // запись обработки в БД если пользователь не только просмотрел данные, но и создал отчёт
-    QString report_filename;
-    if (p_dlg->WasReportMade (report_filename))
-    {
-        // если пользователь сформировал отчёт для элемента, то
-        // записываем имя отчёта в базу данных
-        proc_data.ReportFileName = report_filename;
-        bool db_result = false;
-        db_result = DB.UpdRecProcess_Prs3_FC  (&proc_data);
-        if (!db_result)
-        {
-            ShowErr ("Ошибка при записи данных в БД!\nКод ошибки E0U72");
-            return false;
-        }
-        return true;
-    }
-
-    }
-#endif /*__DELETED_FRAGMENT__*/
-
     return true ;
 }
 //bool TDataManager :: ViewWithDialogProcess_Prs3_CU (QAbstractItemModel *pProbaDataModel, bool UsePrs3Common)
@@ -7941,24 +7365,6 @@ bool TDataManager :: ViewWithDialogProcess_Prs3 (QAbstractItemModel *pProbaDataM
         p_dlg = 0;
         if (was_report_made)
         {
-#ifdef __DELETED_FRAGMENT__
-// !!!ATT!!! РЕАЛИЗОВАТЬ работу с отчётами в случае COMBINED PRS3
-
-            // если пользователь сформировал отчёт для элемента, то
-            // записываем имя отчёта в базу данных
-            proc_data.ReportFileName = report_filename;
-            bool db_result = false;
-
-            if      (FC && E) db_result = DB.UpdRecProcess_Prs3_FCE (&proc_data);
-            else if (FC     ) db_result = DB.UpdRecProcess_Prs3_FC  (&proc_data);
-            else if (      E) db_result = DB.UpdRecProcess_Prs3_E   (&proc_data);
-            if (!db_result)
-            {
-                ShowErr ("Ошибка при записи данных в БД!\nКод ошибки E0U72");
-                return false;
-            }
-            return true;
-#endif /*__DELETED_FRAGMENT__*/
         }
     }
 //  else if (/*(ParamShortName == PARAM_SHORT_NAME_PRS3_E) || */(ParamShortName == PARAM_SHORT_NAME_PRS3_E50))
@@ -7986,24 +7392,6 @@ bool TDataManager :: ViewWithDialogProcess_Prs3 (QAbstractItemModel *pProbaDataM
         p_dlg = 0;
         if (was_report_made)
         {
-#ifdef __DELETED_FRAGMENT__
-
-!!!ATT!!! РЕАЛИЗОВАТЬ работу с отчётами в случае COMBINED PRS3
-
-            // если пользователь сформировал отчёт для элемента, то
-            // записываем имя отчёта в базу данных
-            proc_data.ReportFileName = report_filename;
-            bool db_result = false;
-            if      (FC && E) db_result = DB.UpdRecProcess_Prs3_FCE (&proc_data);
-            else if (FC     ) db_result = DB.UpdRecProcess_Prs3_FC  (&proc_data);
-            else if (      E) db_result = DB.UpdRecProcess_Prs3_E   (&proc_data);
-            if (!db_result)
-            {
-                ShowErr ("Ошибка при записи данных в БД!\nКод ошибки E0U72");
-                return false;
-            }
-            return true;
-#endif /*__DELETED_FRAGMENT__*/
         }
     }
     else if ((ParamShortName == PARAM_SHORT_NAME_PRS3_CU))
@@ -8030,22 +7418,6 @@ bool TDataManager :: ViewWithDialogProcess_Prs3 (QAbstractItemModel *pProbaDataM
         p_dlg = 0;
         if (was_report_made)
         {
-#ifdef __DELETED_FRAGMENT__
-
-!!!ATT!!! РЕАЛИЗОВАТЬ работу с отчётами в случае COMBINED PRS3
-
-            // если пользователь сформировал отчёт для элемента, то
-            // записываем имя отчёта в базу данных
-            proc_data.ReportFileName = report_filename;
-            bool db_result = false;
-            db_result = DB.UpdRecProcess_Prs3_CU  (&proc_data);
-            if (!db_result)
-            {
-                ShowErr ("Ошибка при записи данных в БД!\nКод ошибки E0U72");
-                return false;
-            }
-            return true;
-#endif /*__DELETED_FRAGMENT__*/
         }
     }
     else if ((ParamShortName == PARAM_SHORT_NAME_PRS3_E) || (ParamShortName == PARAM_SHORT_NAME_PRS3_PUASSON))
@@ -8076,24 +7448,6 @@ bool TDataManager :: ViewWithDialogProcess_Prs3 (QAbstractItemModel *pProbaDataM
         p_dlg = 0;
         if (was_report_made)
         {
-#ifdef __DELETED_FRAGMENT__
-
-!!!ATT!!! РЕАЛИЗОВАТЬ работу с отчётами в случае COMBINED PRS3
-
-            // если пользователь сформировал отчёт для элемента, то
-            // записываем имя отчёта в базу данных
-            proc_data.ReportFileName = report_filename;
-            bool db_result = false;
-            if      (FC && E) db_result = DB.UpdRecProcess_Prs3_FCE (&proc_data);
-            else if (FC     ) db_result = DB.UpdRecProcess_Prs3_FC  (&proc_data);
-            else if (      E) db_result = DB.UpdRecProcess_Prs3_E   (&proc_data);
-            if (!db_result)
-            {
-                ShowErr ("Ошибка при записи данных в БД!\nКод ошибки E0U72");
-                return false;
-            }
-            return true;
-#endif /*__DELETED_FRAGMENT__*/
         }
     }
 
@@ -8125,24 +7479,6 @@ bool TDataManager :: ViewWithDialogProcess_Prs3 (QAbstractItemModel *pProbaDataM
         p_dlg = 0;
         if (was_report_made)
         {
-#ifdef __DELETED_FRAGMENT__
-
-!!!ATT!!! РЕАЛИЗОВАТЬ работу с отчётами в случае COMBINED PRS3
-
-            // если пользователь сформировал отчёт для элемента, то
-            // записываем имя отчёта в базу данных
-            proc_data.ReportFileName = report_filename;
-            bool db_result = false;
-            if      (FC && E) db_result = DB.UpdRecProcess_Prs3_FCE (&proc_data);
-            else if (FC     ) db_result = DB.UpdRecProcess_Prs3_FC  (&proc_data);
-            else if (      E) db_result = DB.UpdRecProcess_Prs3_E   (&proc_data);
-            if (!db_result)
-            {
-                ShowErr ("Ошибка при записи данных в БД!\nКод ошибки E0U72");
-                return false;
-            }
-            return true;
-#endif /*__DELETED_FRAGMENT__*/
         }
     }
 
@@ -8174,24 +7510,6 @@ bool TDataManager :: ViewWithDialogProcess_Prs3 (QAbstractItemModel *pProbaDataM
         p_dlg = 0;
         if (was_report_made)
         {
-#ifdef __DELETED_FRAGMENT__
-
-!!!ATT!!! РЕАЛИЗОВАТЬ работу с отчётами в случае COMBINED PRS3
-
-            // если пользователь сформировал отчёт для элемента, то
-            // записываем имя отчёта в базу данных
-            proc_data.ReportFileName = report_filename;
-            bool db_result = false;
-            if      (FC && E) db_result = DB.UpdRecProcess_Prs3_FCE (&proc_data);
-            else if (FC     ) db_result = DB.UpdRecProcess_Prs3_FC  (&proc_data);
-            else if (      E) db_result = DB.UpdRecProcess_Prs3_E   (&proc_data);
-            if (!db_result)
-            {
-                ShowErr ("Ошибка при записи данных в БД!\nКод ошибки E0U72");
-                return false;
-            }
-            return true;
-#endif /*__DELETED_FRAGMENT__*/
         }
     }
 
@@ -8269,24 +7587,6 @@ bool TDataManager :: ViewWithDialogProcess_Prs3_Combined (QAbstractItemModel *pP
         p_dlg = 0;
         if (was_report_made)
         {
-#ifdef __DELETED_FRAGMENT__
-// !!!ATT!!! РЕАЛИЗОВАТЬ работу с отчётами в случае COMBINED PRS3
-
-            // если пользователь сформировал отчёт для элемента, то
-            // записываем имя отчёта в базу данных
-            proc_data.ReportFileName = report_filename;
-            bool db_result = false;
-
-            if      (FC && E) db_result = DB.UpdRecProcess_Prs3_FCE (&proc_data);
-            else if (FC     ) db_result = DB.UpdRecProcess_Prs3_FC  (&proc_data);
-            else if (      E) db_result = DB.UpdRecProcess_Prs3_E   (&proc_data);
-            if (!db_result)
-            {
-                ShowErr ("Ошибка при записи данных в БД!\nКод ошибки E0U72");
-                return false;
-            }
-            return true;
-#endif /*__DELETED_FRAGMENT__*/
         }
     }
 //  else if (/*(ParamShortName == PARAM_SHORT_NAME_COMBINED_PRS3_E) ||*/ (ParamShortName == PARAM_SHORT_NAME_COMBINED_PRS3_E50))
@@ -8314,24 +7614,6 @@ bool TDataManager :: ViewWithDialogProcess_Prs3_Combined (QAbstractItemModel *pP
         p_dlg = 0;
         if (was_report_made)
         {
-#ifdef __DELETED_FRAGMENT__
-
-!!!ATT!!! РЕАЛИЗОВАТЬ работу с отчётами в случае COMBINED PRS3
-
-            // если пользователь сформировал отчёт для элемента, то
-            // записываем имя отчёта в базу данных
-            proc_data.ReportFileName = report_filename;
-            bool db_result = false;
-            if      (FC && E) db_result = DB.UpdRecProcess_Prs3_FCE (&proc_data);
-            else if (FC     ) db_result = DB.UpdRecProcess_Prs3_FC  (&proc_data);
-            else if (      E) db_result = DB.UpdRecProcess_Prs3_E   (&proc_data);
-            if (!db_result)
-            {
-                ShowErr ("Ошибка при записи данных в БД!\nКод ошибки E0U72");
-                return false;
-            }
-            return true;
-#endif /*__DELETED_FRAGMENT__*/
         }
     }
     else if ((ParamShortName == PARAM_SHORT_NAME_COMBINED_PRS3_CU))
@@ -8358,22 +7640,6 @@ bool TDataManager :: ViewWithDialogProcess_Prs3_Combined (QAbstractItemModel *pP
         p_dlg = 0;
         if (was_report_made)
         {
-#ifdef __DELETED_FRAGMENT__
-
-!!!ATT!!! РЕАЛИЗОВАТЬ работу с отчётами в случае COMBINED PRS3
-
-            // если пользователь сформировал отчёт для элемента, то
-            // записываем имя отчёта в базу данных
-            proc_data.ReportFileName = report_filename;
-            bool db_result = false;
-            db_result = DB.UpdRecProcess_Prs3_CU  (&proc_data);
-            if (!db_result)
-            {
-                ShowErr ("Ошибка при записи данных в БД!\nКод ошибки E0U72");
-                return false;
-            }
-            return true;
-#endif /*__DELETED_FRAGMENT__*/
         }
     }
     else if ((ParamShortName == PARAM_SHORT_NAME_COMBINED_PRS3_E) || (ParamShortName == PARAM_SHORT_NAME_COMBINED_PRS3_PUASSON))
@@ -8404,24 +7670,6 @@ bool TDataManager :: ViewWithDialogProcess_Prs3_Combined (QAbstractItemModel *pP
         p_dlg = 0;
         if (was_report_made)
         {
-#ifdef __DELETED_FRAGMENT__
-
-!!!ATT!!! РЕАЛИЗОВАТЬ работу с отчётами в случае COMBINED PRS3
-
-            // если пользователь сформировал отчёт для элемента, то
-            // записываем имя отчёта в базу данных
-            proc_data.ReportFileName = report_filename;
-            bool db_result = false;
-            if      (FC && E) db_result = DB.UpdRecProcess_Prs3_FCE (&proc_data);
-            else if (FC     ) db_result = DB.UpdRecProcess_Prs3_FC  (&proc_data);
-            else if (      E) db_result = DB.UpdRecProcess_Prs3_E   (&proc_data);
-            if (!db_result)
-            {
-                ShowErr ("Ошибка при записи данных в БД!\nКод ошибки E0U72");
-                return false;
-            }
-            return true;
-#endif /*__DELETED_FRAGMENT__*/
         }
     }
 
@@ -8449,24 +7697,6 @@ bool TDataManager :: ViewWithDialogProcess_Prs3_Combined (QAbstractItemModel *pP
         p_dlg = 0;
         if (was_report_made)
         {
-#ifdef __DELETED_FRAGMENT__
-
-!!!ATT!!! РЕАЛИЗОВАТЬ работу с отчётами в случае COMBINED PRS3
-
-            // если пользователь сформировал отчёт для элемента, то
-            // записываем имя отчёта в базу данных
-            proc_data.ReportFileName = report_filename;
-            bool db_result = false;
-            if      (FC && E) db_result = DB.UpdRecProcess_Prs3_FCE (&proc_data);
-            else if (FC     ) db_result = DB.UpdRecProcess_Prs3_FC  (&proc_data);
-            else if (      E) db_result = DB.UpdRecProcess_Prs3_E   (&proc_data);
-            if (!db_result)
-            {
-                ShowErr ("Ошибка при записи данных в БД!\nКод ошибки E0U72");
-                return false;
-            }
-            return true;
-#endif /*__DELETED_FRAGMENT__*/
         }
     }
 
@@ -8494,24 +7724,6 @@ bool TDataManager :: ViewWithDialogProcess_Prs3_Combined (QAbstractItemModel *pP
         p_dlg = 0;
         if (was_report_made)
         {
-#ifdef __DELETED_FRAGMENT__
-
-!!!ATT!!! РЕАЛИЗОВАТЬ работу с отчётами в случае COMBINED PRS3
-
-            // если пользователь сформировал отчёт для элемента, то
-            // записываем имя отчёта в базу данных
-            proc_data.ReportFileName = report_filename;
-            bool db_result = false;
-            if      (FC && E) db_result = DB.UpdRecProcess_Prs3_FCE (&proc_data);
-            else if (FC     ) db_result = DB.UpdRecProcess_Prs3_FC  (&proc_data);
-            else if (      E) db_result = DB.UpdRecProcess_Prs3_E   (&proc_data);
-            if (!db_result)
-            {
-                ShowErr ("Ошибка при записи данных в БД!\nКод ошибки E0U72");
-                return false;
-            }
-            return true;
-#endif /*__DELETED_FRAGMENT__*/
         }
     }
 
@@ -9196,55 +8408,6 @@ bool TDataManager :: TreeReadAllObjects (TDataBaseTreeNode *pParent)
         // считывание данных из таблицы "skvazhina" для данного объекта
         TreeReadAllSkvazhina (pTreeNode);
     }
-#ifdef __DELETED_FRAGMENT__
-    // проверка наличия связи с базою данных
-    if (DB.IsConnected () != true) return false;
-
-    // проверка того, что Родительский элемент создан
-    if (pParent == NULL) return false;
-
-    // считывание данных из таблицы "objects"
-    QSqlQuery *p_query = new QSqlQuery (DB.GetDB());
-    QString query_string = "SELECT * FROM objects";
-    bool result = p_query->exec (query_string);
-    if (result == false) {return false;}
-
-    // подсчитываем количество записей в таблице
-    int query_size = 0;
-    if (p_query->last ())
-    {
-        query_size = p_query->at() + 1;
-    }
-//  if (query_size <= 0) {return false;}
-    if (query_size <  0) {return false;}
-
-    // становимся на первую запись
-    p_query->first ();
-
-    // цикл считывания записей и занесения их в модель
-    for (int i=0; i<query_size; i++)
-    {
-        TDBTableRecordObject rec;
-        rec.ID          = p_query->value(TDataBase::fldidxOBJECT_ID         ).toInt ();
-        DB.GetRecObject (&rec);
-
-        QVariant value;
-        value.setValue (rec);
-
-        // создаём новый элемент в древовидной модели и заносим в него считанные данные
-        TDataBaseTreeNode *pTreeNode = new TDataBaseTreeNode (rec.ID, trndtypeOBJECT);
-        pParent->AddChild (pTreeNode);
-        pTreeNode->SetData (value);
-
-        // считывание данных из таблицы "skvazhina" для данного объекта
-        TreeReadAllSkvazhina (pTreeNode);
-
-        // переходим на следующую запись
-        p_query->next ();
-    }
-//END:
-#endif /*__DELETED_FRAGMENT__*/
-
     return true;
 }
 /*------------------------------------------------------------------*/
@@ -9278,69 +8441,6 @@ bool TDataManager :: TreeReadAllSkvazhina (TDataBaseTreeNode *pParent)
         // считывание данных из таблицы "proba" для данной скважины
         TreeReadAllProba (pTreeNode);
     }
-
-
-#ifdef __DELETED_FRAGMENT__
-    // проверка наличия связи с базою данных
-    if (DB.IsConnected () != true) return false;
-
-    // проверка того, что Родительский элемент создан
-    if (pParent == NULL) return false;
-
-    // получаем ID Родительского объекта
-    int ParentID = pParent->GetID ();
-
-    // считывание данных из таблицы "skvazhina" для данного объекта
-    QSqlQuery *p_query = new QSqlQuery (DB.GetDB());
-    QString query_string = "SELECT * FROM skvazhini WHERE OBJECT_ID=" + QString::number (ParentID);
-    bool result = p_query->exec (query_string);
-    if (result == false) {return false;}
-
-    // подсчитываем количество записей в таблице
-    int query_size = 0;
-    if (p_query->last ())
-    {
-        query_size = p_query->at() + 1;
-    }
-    if (query_size <= 0) {return false;}
-
-    // становимся на первую запись
-    p_query->first ();
-
-    // цикл считывания записей и занесения их в модель
-    for (int i=0; i<query_size; i++)
-    {
-#endif /*__DELETED_FRAGMENT__*/
-#ifdef __DELETED_FRAGMENT__
-        // запись считанных данных в структуру данных
-        TDBTableRecordSkvazhina rec;
-        rec.ID             = p_query->value(TDataBase::fldidxSKVAZHINA_ID         ).toInt    ();
-//      rec.OBJECT_ID      = p_query->value(TDataBase::fldidxSKVAZHINA_OBJECT_ID  ).toInt    ();
-        rec.NAME           = p_query->value(TDataBase::fldidxSKVAZHINA_NAME       ).toString ();
-        rec.DESCRIPTION    = p_query->value(TDataBase::fldidxSKVAZHINA_DESCRIPTION).toString ();
-        rec.OBJECT_DATA.ID = p_query->value(TDataBase::fldidxSKVAZHINA_OBJECT_ID  ).toInt    ();
-#endif /*__DELETED_FRAGMENT__*/
-#ifdef __DELETED_FRAGMENT__
-        TDBTableRecordSkvazhina rec;
-        rec.ID             = p_query->value(TDataBase::fldidxSKVAZHINA_ID         ).toInt    ();
-        DB.GetRecSkvazhina (&rec);
-
-        QVariant value;
-        value.setValue (rec);
-
-        // создаём новый элемент в древовидной модели и заносим в него считанные данные
-        TDataBaseTreeNode *pTreeNode = new TDataBaseTreeNode (rec.ID, trndtypeSKVAZHINA);
-        pParent->AddChild (pTreeNode);
-        pTreeNode->SetData (value);
-
-        // считывание данных из таблицы "proba" для данной скважины
-        TreeReadAllProba (pTreeNode);
-
-        // переходим на следующую запись
-        p_query->next ();
-    }
-//END:
-#endif /*__DELETED_FRAGMENT__*/
 
     return true;
 }
@@ -9383,243 +8483,11 @@ bool TDataManager :: TreeReadAllProba     (TDataBaseTreeNode *pParent)
         }
     }
 
-#ifdef __DELETED_FRAGMENT__
-    // проверка наличия связи с базою данных
-    if (DB.IsConnected () != true) return false;
-
-    // проверка того, что Родительский элемент создан
-    if (pParent == NULL) return false;
-
-    // получаем ID Родительского объекта
-    int ParentID = pParent->GetID ();
-
-    // считывание данных из таблицы "proba" для данной скважины
-    QSqlQuery *p_query = new QSqlQuery (DB.GetDB());
-    QString query_string = "SELECT * FROM proba WHERE SKVAZHINA_ID=" + QString::number (ParentID);
-    bool result = p_query->exec (query_string);
-    if (result == false) {return false;}
-
-    // подсчитываем количество записей в таблице
-    int query_size = 0;
-    if (p_query->last ())
-    {
-        query_size = p_query->at() + 1;
-    }
-    if (query_size <= 0) {return false;}
-
-    // становимся на первую запись
-    p_query->first ();
-
-    // цикл считывания записей и занесения их в модель
-    for (int i=0; i<query_size; i++)
-    {
-        // запись считанных данных в структуру данных
-        TDBTableRecordProba rec;
-
-#ifdef __DELETED_FRAGMENT__
-        // Общие данные
-        rec.ID            = p_query->value(TDataBase::fldidxPROBA_ID            ).toInt ();
-//      rec.VEDOMOST_ID   = p_query->value(TDataBase::fldidxPROBA_VEDOMOST_ID   ).toInt ();
-//      rec.VEDOMOST_NAME = p_query->value(TDataBase::fldidxPROBA_VEDOMOSTI_NAME).toString ();
-//      rec.SKVAZHINA_ID  = p_query->value(TDataBase::fldidxPROBA_SKVAZHINA_ID  ).toInt ();
-//      rec.SKVAZHINA_NAME= p_query->value(TDataBase::fldidxPROBA_SKVAZHINI_NAME).toString ();
-        rec.PROBA_NAME    = p_query->value(TDataBase::fldidxPROBA_PROBA_NAME    ).toString ();
-//      rec.GRUNT_NAME    = p_query->value(TDataBase::fldidxPROBA_GRUNT_NAME    ).toString ();
-        rec.GRUNT_TYPE    = p_query->value(TDataBase::fldidxPROBA_GRUNT_TYPE    ).toInt ();
-        rec.GRUNT_NAME    = TGrunts::Name (rec.GRUNT_TYPE);
-        rec.SHURF_NAME    = p_query->value(TDataBase::fldidxPROBA_SHURF_NAME    ).toString ();
-        rec.DEEP          = p_query->value(TDataBase::fldidxPROBA_DEEP          ).toDouble ();
-
-        // Гранулометрический состав
-        rec.GRAN_P10      = p_query->value(TDataBase::fldidxPROBA_GRAN_P10     ).toDouble ();
-        rec.GRAN_10_5     = p_query->value(TDataBase::fldidxPROBA_GRAN_10_5    ).toDouble ();
-        rec.GRAN_5_2      = p_query->value(TDataBase::fldidxPROBA_GRAN_5_2     ).toDouble ();
-        rec.GRAN_2_1      = p_query->value(TDataBase::fldidxPROBA_GRAN_2_1     ).toDouble ();
-        rec.GRAN_1_05     = p_query->value(TDataBase::fldidxPROBA_GRAN_1_05    ).toDouble ();
-        rec.GRAN_05_025   = p_query->value(TDataBase::fldidxPROBA_GRAN_05_025  ).toDouble ();
-        rec.GRAN_025_01   = p_query->value(TDataBase::fldidxPROBA_GRAN_025_01  ).toDouble ();
-        rec.GRAN_01_005   = p_query->value(TDataBase::fldidxPROBA_GRAN_01_005  ).toDouble ();
-        rec.GRAN_005_001  = p_query->value(TDataBase::fldidxPROBA_GRAN_005_001 ).toDouble ();
-        rec.GRAN_001_0005 = p_query->value(TDataBase::fldidxPROBA_GRAN_001_0005).toDouble ();
-        rec.GRAN_m0005    = p_query->value(TDataBase::fldidxPROBA_GRAN_M0005   ).toDouble ();
-
-        // Плотность (г/см3)
-        rec.RO_S = p_query->value(TDataBase::fldidxPROBA_RO_S).toDouble ();
-        rec.RO   = p_query->value(TDataBase::fldidxPROBA_RO  ).toDouble ();
-        rec.RO_D = p_query->value(TDataBase::fldidxPROBA_RO_D).toDouble ();
-
-        // Прочие физ. параметры
-        rec.PORIST_N = p_query->value(TDataBase::fldidxPROBA_PORIST_N).toDouble ();
-        rec.PORIST_E = p_query->value(TDataBase::fldidxPROBA_PORIST_E).toDouble ();
-        rec.WLAZHN_W = p_query->value(TDataBase::fldidxPROBA_WLAZHN_W).toDouble ();
-        rec.WLAZHN_G = p_query->value(TDataBase::fldidxPROBA_WLAZHN_G).toDouble ();
-
-        // Пластичность/Текучесть
-        rec.PLAST_GR_TEK = p_query->value(TDataBase::fldidxPROBA_PLAST_GR_TEK).toDouble ();
-        rec.PLAST_GR_RAS = p_query->value(TDataBase::fldidxPROBA_PLAST_GR_RAS).toDouble ();
-        rec.PLAST_IP     = p_query->value(TDataBase::fldidxPROBA_PLAST_IP    ).toDouble ();
-        rec.PLAST_IL     = p_query->value(TDataBase::fldidxPROBA_PLAST_IL    ).toDouble ();
-
-        // доп. геологические параметры
-        rec.ORG_CONT     = p_query->value(TDataBase::fldidxPROBA_ORG_CONT    ).toDouble ();
-        rec.STRAT_IDX    = p_query->value(TDataBase::fldidxPROBA_STRAT_IDX   ).toDouble ();
-        rec.IGE_NO       = p_query->value(TDataBase::fldidxPROBA_IGE_NO      ).toDouble ();
-        rec.GRWATER_DEEP = p_query->value(TDataBase::fldidxPROBA_GRWATER_DEEP).toDouble ();
-        rec.BUILD_PRESS  = p_query->value(TDataBase::fldidxPROBA_BUILD_PRESS ).toDouble ();
-        rec.COTL_DEEP    = p_query->value(TDataBase::fldidxPROBA_COTL_DEEP   ).toDouble ();
-
-        // Результаты обработки
-        rec.PRS3_FCE_C  = p_query->value(TDataBase::fldidxPROBA_PRS3_FCE_C ).toDouble ();
-        rec.PRS3_FCE_FI = p_query->value(TDataBase::fldidxPROBA_PRS3_FCE_FI).toDouble ();
-        rec.PRS3_FCE_E  = p_query->value(TDataBase::fldidxPROBA_PRS3_FCE_E ).toDouble ();
-        rec.PRS3_FC_C   = p_query->value(TDataBase::fldidxPROBA_PRS3_FC_C  ).toDouble ();
-        rec.PRS3_FC_FI  = p_query->value(TDataBase::fldidxPROBA_PRS3_FC_FI ).toDouble ();
-        rec.PRS3_FC_E   = p_query->value(TDataBase::fldidxPROBA_PRS3_FC_E  ).toDouble ();
-        rec.PRS3_E_C    = p_query->value(TDataBase::fldidxPROBA_PRS3_E_C   ).toDouble ();
-        rec.PRS3_E_FI   = p_query->value(TDataBase::fldidxPROBA_PRS3_E_FI  ).toDouble ();
-        rec.PRS3_E_E    = p_query->value(TDataBase::fldidxPROBA_PRS3_E_E   ).toDouble ();
-
-        rec.SKVAZHINA_DATA.ID  = p_query->value(TDataBase::fldidxPROBA_SKVAZHINA_ID  ).toInt ();
-#endif /*__DELETED_FRAGMENT__*/
-
-        rec.ID = p_query->value(TDataBase::fldidxPROBA_ID).toInt ();
-        DB.GetRecProba (&rec);
-
-        QVariant value;
-        value.setValue (rec);
-
-        // создаём новый элемент в древовидной модели и заносим в него считанные данные
-        TDataBaseTreeNode *pTreeNode = new TDataBaseTreeNode (rec.ID, trndtypePROBA);
-        pParent->AddChild (pTreeNode);
-        pTreeNode->SetData (value);
-
-        // !!!ATT!!! в настоящий момент показ образцов и данных экспериментов
-        //           древовидном представлении может быть включен или отключен
-
-        // считывание данных из таблицы образцов для данной пробы
-        if (ShowInTree_Obrazec)
-        {
-            TreeReadAllObrazec (pTreeNode);
-        }
-#ifdef __DELETED_FRAGMENT__
-        // считывание данных из таблицы описателей экспериментов для данной пробы
-        if (ShowInTree_ExperimentMetaData)
-        {
-            TreeReadAllExperimentMetaData (pTreeNode);
-        }
-#endif /*__DELETED_FRAGMENT__*/
-
-        // переходим на следующую запись
-        p_query->next ();
-    }
-//END:
-#endif /*__DELETED_FRAGMENT__*/
     return true;
 }
 /*------------------------------------------------------------------*/
 bool TDataManager :: TreeReadAllObrazec   (TDataBaseTreeNode *pParent)
 {
-#ifdef __DELETED_FRAGMENT__
-    // проверка наличия связи с базою данных
-    if (DB.IsConnected () != true) return false;
-
-    // проверка того, что Родительский элемент создан
-    if (pParent == NULL) return false;
-
-    // получаем ID Родительского объекта
-    int ParentID = pParent->GetID ();
-
-    // считывание данных из таблицы "exp_obrazcy" для данной пробы
-    QSqlQuery *p_query = new QSqlQuery (DB.GetDB());
-    QString query_string = "SELECT * FROM exp_obrazcy WHERE PROBA_ID=" + QString::number (ParentID);
-    bool result = p_query->exec (query_string);
-    if (result == false) {return false;}
-
-    // подсчитываем количество записей в таблице
-    int query_size = 0;
-    if (p_query->last ())
-    {
-        query_size = p_query->at() + 1;
-    }
-    if (query_size <= 0) {return false;}
-
-    // становимся на первую запись
-    p_query->first ();
-
-    // цикл считывания записей и занесения их в модель
-    for (int i=0; i<query_size; i++)
-    {
-        // запись считанных данных в структуру данных
-        TDBTableRecordObrazec rec;
-
-        rec.ID              = p_query->value(TDataBase::fldidxOBRAZCY_ID             ).toInt      ();
-//      rec.PROBA_ID        = p_query->value(TDataBase::fldidxOBRAZCY_PROBA_ID       ).toInt      ();
-        rec.OBRAZEC_NO      = p_query->value(TDataBase::fldidxOBRAZCY_OBRAZEC_NO     ).toInt      ();
-        rec.BEGIN_SIZE_H    = p_query->value(TDataBase::fldidxOBRAZCY_BEGIN_SIZE_H   ).toDouble   ();
-        rec.BEGIN_SIZE_DIAM = p_query->value(TDataBase::fldidxOBRAZCY_BEGIN_SIZE_DIAM).toDouble   ();
-        rec.DESCRIPTION     = p_query->value(TDataBase::fldidxOBRAZCY_DESCRIPTION    ).toString   ();
-//      rec.SIGMA3          = p_query->value(TDataBase::fldidxOBRAZCY_SIGMA3         ).toDouble   ();
-        rec.EXPERIMENT_TYPE = p_query->value(TDataBase::fldidxOBRAZCY_EXPERIMENT_TYPE).toInt      ();
-        rec.DATE            = p_query->value(TDataBase::fldidxOBRAZCY_DATE           ).toDateTime ();
-
-        // Гранулометрический состав
-        rec.GRAN_P10      = p_query->value(TDataBase::fldidxOBRAZCY_GRAN_P10     ).toDouble ();
-        rec.GRAN_10_5     = p_query->value(TDataBase::fldidxOBRAZCY_GRAN_10_5    ).toDouble ();
-        rec.GRAN_5_2      = p_query->value(TDataBase::fldidxOBRAZCY_GRAN_5_2     ).toDouble ();
-        rec.GRAN_2_1      = p_query->value(TDataBase::fldidxOBRAZCY_GRAN_2_1     ).toDouble ();
-        rec.GRAN_1_05     = p_query->value(TDataBase::fldidxOBRAZCY_GRAN_1_05    ).toDouble ();
-        rec.GRAN_05_025   = p_query->value(TDataBase::fldidxOBRAZCY_GRAN_05_025  ).toDouble ();
-        rec.GRAN_025_01   = p_query->value(TDataBase::fldidxOBRAZCY_GRAN_025_01  ).toDouble ();
-        rec.GRAN_01_005   = p_query->value(TDataBase::fldidxOBRAZCY_GRAN_01_005  ).toDouble ();
-        rec.GRAN_005_001  = p_query->value(TDataBase::fldidxOBRAZCY_GRAN_005_001 ).toDouble ();
-        rec.GRAN_001_0005 = p_query->value(TDataBase::fldidxOBRAZCY_GRAN_001_0005).toDouble ();
-        rec.GRAN_m0005    = p_query->value(TDataBase::fldidxOBRAZCY_GRAN_M0005   ).toDouble ();
-
-        // Плотность (г/см3)
-        rec.RO_S = p_query->value(TDataBase::fldidxOBRAZCY_RO_S).toDouble ();
-        rec.RO   = p_query->value(TDataBase::fldidxOBRAZCY_RO  ).toDouble ();
-        rec.RO_D = p_query->value(TDataBase::fldidxOBRAZCY_RO_D).toDouble ();
-
-        // Прочие физ. параметры
-        rec.PORIST_N = p_query->value(TDataBase::fldidxOBRAZCY_PORIST_N).toDouble ();
-        rec.PORIST_E = p_query->value(TDataBase::fldidxOBRAZCY_PORIST_E).toDouble ();
-        rec.WLAZHN_W = p_query->value(TDataBase::fldidxOBRAZCY_WLAZHN_W).toDouble ();
-        rec.WLAZHN_G = p_query->value(TDataBase::fldidxOBRAZCY_WLAZHN_G).toDouble ();
-
-        // Пластичность/Текучесть
-        rec.PLAST_GR_TEK = p_query->value(TDataBase::fldidxOBRAZCY_PLAST_GR_TEK).toDouble ();
-        rec.PLAST_GR_RAS = p_query->value(TDataBase::fldidxOBRAZCY_PLAST_GR_RAS).toDouble ();
-        rec.PLAST_IP     = p_query->value(TDataBase::fldidxOBRAZCY_PLAST_IP    ).toDouble ();
-        rec.PLAST_IL     = p_query->value(TDataBase::fldidxOBRAZCY_PLAST_IL    ).toDouble ();
-
-        // доп. геологические параметры
-        rec.ORG_CONT     = p_query->value(TDataBase::fldidxOBRAZCY_ORG_CONT    ).toDouble ();
-        rec.STRAT_IDX    = p_query->value(TDataBase::fldidxOBRAZCY_STRAT_IDX   ).toDouble ();
-        rec.IGE_NO       = p_query->value(TDataBase::fldidxOBRAZCY_IGE_NO      ).toDouble ();
-        rec.GRWATER_DEEP = p_query->value(TDataBase::fldidxOBRAZCY_GRWATER_DEEP).toDouble ();
-        rec.BUILD_PRESS  = p_query->value(TDataBase::fldidxOBRAZCY_BUILD_PRESS ).toDouble ();
-        rec.COTL_DEEP    = p_query->value(TDataBase::fldidxOBRAZCY_COTL_DEEP   ).toDouble ();
-/*
-        // Результаты обработки
-        rec.PRS3_FCE_C  = p_query->value(TDataBase::fldidxOBRAZCY_PRS3_FCE_C ).toDouble ();
-        rec.PRS3_FCE_FI = p_query->value(TDataBase::fldidxOBRAZCY_PRS3_FCE_FI).toDouble ();
-        rec.PRS3_FCE_E  = p_query->value(TDataBase::fldidxOBRAZCY_PRS3_FCE_E ).toDouble ();
-*/
-        rec.PROBA_DATA.ID   = p_query->value(TDataBase::fldidxOBRAZCY_PROBA_ID       ).toInt ();
-
-        QVariant value;
-        value.setValue (rec);
-
-        // создаём новый элемент в древовидной модели и заносим в него считанные данные
-        TDataBaseTreeNode *pTreeNode = new TDataBaseTreeNode (rec.ID, trndtypeOBRAZEC);
-        pParent->AddChild (pTreeNode);
-        pTreeNode->SetData (value);
-
-        // переходим на следующую запись
-        p_query->next ();
-    }
-#endif /*__DELETED_FRAGMENT__*/
-
     // проверка того, что Родительский элемент создан
     if (pParent == NULL) return false;
 
@@ -9728,10 +8596,6 @@ bool TDataManager :: ProbaOfObjectModelSaveData (QAbstractItemModel *pModel)
     {
         if (!DB.UpdRecProba (&(proba[i]))) return false;
     }
-
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
-
     return true;
 }
 /*------------------------------------------------------------------*/
@@ -9831,10 +8695,6 @@ bool TDataManager :: ProbaOfSkvazhinaModelSaveData (QAbstractItemModel *pModel)
     {
         if (!DB.UpdRecProba (&(proba[i]))) return false;
     }
-
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
-
     return true;
 }
 /*------------------------------------------------------------------*/
@@ -9952,9 +8812,6 @@ bool TDataManager :: ProbaDataModelSaveData (QAbstractItemModel *pModel)
     {
         if (!DB.UpdRecObrazec (&(obrazcy[i]))) return false;
     }
-
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
 
     p_model->setData (QModelIndex(), "", pdrltypeWARNED_FLAG_RESET);
 
@@ -10396,47 +9253,6 @@ bool TDataManager :: NewVoidRecordExperimentMetaData_FrozenCmprs   (TDBTableReco
 }
 
 /*------------------------------------------------------------------*/
-#ifdef __DELETED_FRAGMENT__
-bool TDataManager :: NewVoidRecordExperimentMetaData_Slump   (TDBTableRecordObrazec &Obrazec, TDBTableExperimentMetaData_Slump &Data)
-{
-    if (!DB.IsConnected ()) return false;
-
-    // получаем индекс для новой записи
-    int new_rec_idx = DB.GetIdxForNewExperimentMetaData_Slump ();
-    if (new_rec_idx <= 0) return false;
-
-    // заполняем данные, относящиеся к новой записи
-    Data.CDATA.ID        = new_rec_idx; ///< ID - внутренний уникальный идентификатор образца
-    Data.CDATA.DATE      = QDateTime::currentDateTime (); ///< дата проведения эксперимента
-    Data.CDATA.DESCRIPTION     = ""         ; ///< пояснение
-    Data.CDATA.GRUNT_STATE     = ""         ; ///< состояние грунта
-    Data.CDATA.EQUIPMENT       = ""         ; ///< оборудование, на котором проводился эксперимент
-
-    Data.CDATA.DATASOURCE_TYPE       = TDBTableExperimentMetaData_Common::dstStub;
-    Data.CDATA.DATASOURCE_SETTINGS01 = "";
-    Data.CDATA.DATASOURCE_SETTINGS02 = "";
-    Data.CDATA.DATASOURCE_SETTINGS03 = "";
-    Data.CDATA.DATASOURCE_SETTINGS04 = "";
-    Data.CDATA.DATASOURCE_SETTINGS05 = "";
-
-    // записываем данные Родительского элемента в новую запись
-    Data.CDATA.OBRAZEC_DATA = Obrazec; ///< Данные образца, к которому относятся данные эксперимента
-
-    // заполнение данных, специфичных для экспериментов компрессионного сжатия мерзлых грунтов
-    /// @todo Эти вещи нужно инкапсулировать внутри класса TDBTableExperimentMetaData_Slump
-    ///       Аналогично сделать и для других типов экспериментов
-//  Data.DREN_TYPE  = 0;
-//  Data.PRESS_TYPE = 0;
-    Data.BETA = 0.8;    // В соответствии с ГОСТ 12248.10 (на 2021 г.) Beta, используемое при расчёте Ek всегда равно 0.8
-    Data.IS_THAWING = false;
-    Data.Temperature = "";
-
-    return true;
-}
-#endif /*__DELETED_FRAGMENT__*/
-
-
-/*------------------------------------------------------------------*/
 bool TDataManager :: NewVoidRecordExperimentMetaData_Universal (TDBTableRecordObrazec &Obrazec, TDBTableExperimentMetaData_Universal &Data)
 {
     if (!DB.IsConnected ()) return false;
@@ -10491,34 +9307,6 @@ bool TDataManager :: NewVoidRecordProcess_Prs3_FCE (/*TDBTableRecordProba &Proba
     // заполняем данные, относящиеся к новой записи
     Process.ID           = new_rec_idx; ///< ID - внутренний уникальный идентификатор обработки данных
 
-#ifdef __DELETED_FRAGMENT__
-/*
-    Process.Fi  = -1.0;
-    Process.C   = -1.0;
-    Process.E50 = -1.0;
-
-    Process.Calculated_Fi  = false;
-    Process.Calculated_C   = false;
-    Process.Calculated_E50 = false;
-*/
-    TVoidValueWork :: SetNoValue (Process.Fi );
-    TVoidValueWork :: SetNoValue (Process.C  );
-    TVoidValueWork :: SetNoValue (Process.Old_E50);
-
-    Process.USED_EXP_ID_FC01 = -1;
-    Process.USED_EXP_ID_FC02 = -1;
-    Process.USED_EXP_ID_FC03 = -1;
-    Process.USED_EXP_ID_FC04 = -1;
-    Process.USED_EXP_ID_FC05 = -1;
-    Process.USED_EXP_ID_FC06 = -1;
-    Process.USED_EXP_ID_FC07 = -1;
-    Process.USED_EXP_ID_FC08 = -1;
-    Process.USED_EXP_ID_FC09 = -1;
-    Process.USED_EXP_ID_FC10 = -1;
-
-    Process.USED_EXP_ID_OLD_E_E50 = -1;
-#endif /*__DELETED_FRAGMENT__*/
-
     Process.DATE            = QDateTime::currentDateTime (); ///< дата проведения расчёта
 /*
     // считываем данные Родительского элемента
@@ -10546,37 +9334,6 @@ bool TDataManager :: NewVoidRecordProcess_Prs3_FCE_CU (/*TDBTableRecordProba &Pr
 
     // заполняем данные, относящиеся к новой записи
     Process.ID           = new_rec_idx; ///< ID - внутренний уникальный идентификатор обработки данных
-
-#ifdef __DELETED_FRAGMENT__
-/*
-    Process.Fi  = -1.0;
-    Process.C   = -1.0;
-    Process.E50 = -1.0;
-
-    Process.Calculated_Fi  = false;
-    Process.Calculated_C   = false;
-    Process.Calculated_E50 = false;
-*/
-    TVoidValueWork :: SetNoValue (Process.Fi );
-    TVoidValueWork :: SetNoValue (Process.C  );
-    TVoidValueWork :: SetNoValue (Process.Old_E50);
-    TVoidValueWork :: SetNoValue (Process.Cu );
-
-    Process.USED_EXP_ID_FC01 = -1;
-    Process.USED_EXP_ID_FC02 = -1;
-    Process.USED_EXP_ID_FC03 = -1;
-    Process.USED_EXP_ID_FC04 = -1;
-    Process.USED_EXP_ID_FC05 = -1;
-    Process.USED_EXP_ID_FC06 = -1;
-    Process.USED_EXP_ID_FC07 = -1;
-    Process.USED_EXP_ID_FC08 = -1;
-    Process.USED_EXP_ID_FC09 = -1;
-    Process.USED_EXP_ID_FC10 = -1;
-
-    Process.USED_EXP_ID_OLD_E_E50 = -1;
-
-    Process.USED_EXP_ID_CU = -1;
-#endif /*__DELETED_FRAGMENT__*/
 
     Process.DATE            = QDateTime::currentDateTime (); ///< дата проведения расчёта
 /*
@@ -10839,19 +9596,6 @@ bool TDataManager :: ObrazecSelectButton_IsVisible  (QWidget *pWidgetTwoPanels)
     return p_widget_two_panels->ObrazecSelectButton_IsVisible ();
 }
 /*------------------------------------------------------------------*/
-
-/*------------------------------------------------------------------*/
-/*------------------------------------------------------------------*/
-#ifdef __DELETED_FRAGMENT__
-
-QWidget * TDataManager :: MakeWidgetDataEnter   (QWidget *pParent, QModelIndex SelectedElement)
-{
-    DialogDataEnter *p_dlg = new DialogDataEnter (pParent);
-    p_dlg->SetDataManager (this);
-    p_dlg->SetAndLockTreeElement (SelectedElement);
-    return p_dlg;
-}
-#endif /*__DELETED_FRAGMENT__*/
 
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
@@ -11217,15 +9961,6 @@ bool TDataManager :: NeedConfirmToDelete_Proba     (TDBTableRecordProba     &Pro
     {
         // проверка на наличие у пробы расчётов (обработок)
         QString tmp_str = "";
-
-#ifdef __DELETED_FRAGMENT__
-
-переделано 18.06.2020 г.
-
-        if (Proba.IsProcessed_Prs3_FCE_Fi () || Proba.IsProcessed_Prs3_FCE_C () || Proba.IsProcessed_Prs3_FCE_E ()) tmp_str = tmp_str + " (φ, c, E)";
-        if (Proba.IsProcessed_Prs3_FC_Fi  () || Proba.IsProcessed_Prs3_FC_C  () || Proba.IsProcessed_Prs3_FC_E  ()) tmp_str = tmp_str + " (φ, c)"   ;
-        if (Proba.IsProcessed_Prs3_E_Fi   () || Proba.IsProcessed_Prs3_E_C   () || Proba.IsProcessed_Prs3_E_E   ()) tmp_str = tmp_str + " (E)"      ;
-#endif /*__DELETED_FRAGMENT__*/
 
         TDBAllProcessOfProba proba_proc;
         DB.GetAllProcessOfProba (Proba, proba_proc);

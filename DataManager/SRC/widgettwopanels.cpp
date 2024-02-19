@@ -89,11 +89,6 @@ WidgetTwoPanels :: WidgetTwoPanels (QWidget *parent) :
     ui->btnTest06->setVisible (false);
     ui->pushButton->setVisible (false);
 
-#ifdef __DELETED_FRAGMENT__
-    ProbaDataPrevSelectTimer.stop ();
-    QObject :: connect (&ProbaDataPrevSelectTimer, SIGNAL(timeout()), this, SLOT(SlotProbaDataPrevSelectTimer()));
-#endif /*__DELETED_FRAGMENT__*/
-
     HideFlag_CMPRS = false;
     HideFlag_PRS3_NonCombined = true ;
 //  HideFlag_PRS3_NonCombined = false;
@@ -1147,29 +1142,6 @@ void WidgetTwoPanels :: SlotProbaDataContextMenu ()
             flag_processed = proc_data.IsProcess_ByParamName (selected_param_name);
             flag_reported  = proc_data.IsReport_ByParamName  (selected_param_name);
 
-#ifdef __DELETED_FRAGMENT__
-            if (0);
-
-            else if (is_fce)
-            {
-//              if (proba.PRS3_FCE_ReportFileName != "")                                                                       flag_reported  = true ;
-                if (proba.IsReported_Prs3_FCE ())                                                                              flag_reported  = true ;
-            }
-            else if (is_fc )
-            {
-//              if (proba.PRS3_FC_ReportFileName  != "")                                                                       flag_reported  = true ;
-                if (proba.IsReported_Prs3_FC  ())                                                                              flag_reported  = true ;
-            }
-            else if (is_e  )
-            {
-//              if (proba.PRS3_E_ReportFileName   != "")                                                                       flag_reported  = true ;
-                if (proba.IsReported_Prs3_E   ())                                                                              flag_reported  = true ;
-            }
-            else if (is_cu )
-            {
-                if (proba.IsReported_Prs3_CU  ())                                                                              flag_reported  = true ;
-            }
-#endif /*__DELETED_FRAGMENT__*/
             if (proba.PRS3_EXPERIMENT_DATA_CNT > 0) flag_exp_data = true;
 
             if (flag_reported)
@@ -1556,78 +1528,8 @@ void WidgetTwoPanels :: SlotProbaDataDoubleClickAction ()
                 else if (selected_param_name == PARAM_SHORT_NAME_COMBINED_PRS3_DILATAN) flag_sel_prs3_param_processed = process_prs3.IsProcessed_Dilatan   ();
             }
 
-#ifdef __DELETED_FRAGMENT__
-
-переделано 19.06.2020 г.
-
-            if      (is_fce)
-            {
-                if (proba.PRS3_FCE_ReportFileName != "")                                                                       flag_reported  = true ;
-                if ((proba.IsProcessed_Prs3_FCE_Fi()) || (proba.IsProcessed_Prs3_FCE_C()) || (proba.IsProcessed_Prs3_FCE_E())) flag_processed = true ;
-            }
-            else if (is_fc )
-            {
-                if (proba.PRS3_FC_ReportFileName  != "")                                                                       flag_reported  = true ;
-                if ((proba.IsProcessed_Prs3_FC_Fi ()) || (proba.IsProcessed_Prs3_FC_C ()) || (proba.IsProcessed_Prs3_FC_E ())) flag_processed = true ;
-            }
-            else if (is_e  )
-            {
-                if (proba.PRS3_E_ReportFileName   != "")                                                                       flag_reported  = true ;
-                if ((proba.IsProcessed_Prs3_E_Fi  ()) || (proba.IsProcessed_Prs3_E_C  ()) || (proba.IsProcessed_Prs3_E_E  ())) flag_processed = true ;
-            }
-            else if (is_cu )
-            {
-                if (proba.PRS3_CU_ReportFileName  != "")                                                                       flag_reported  = true ;
-                if ((proba.IsProcessed_Prs3_CU    ())                                                                        ) flag_processed = true ;
-            }
-#endif /*__DELETED_FRAGMENT__*/
-
-#ifdef __DELETED_FRAGMENT__
-            if      (is_fce)
-            {
-                if (proba.IsReported_Prs3_FCE ())                                                                                     flag_reported  = true ;
-                if ((proc_data.HasValue_PRS3_FCE_FI()) || (proc_data.HasValue_PRS3_FCE_C()) || (proc_data.HasValue_PRS3_FCE_E_E50())) flag_processed = true ;
-            }
-            else if (is_fc )
-            {
-                if (proba.IsReported_Prs3_FC  ())                                                                                     flag_reported  = true ;
-                if ((proc_data.HasValue_PRS3_FC_FI()) || (proc_data.HasValue_PRS3_FC_C()) || (proc_data.HasValue_PRS3_FC_E_E50()))    flag_processed = true ;
-            }
-            else if (is_e  )
-            {
-                if (proba.IsReported_Prs3_E   ())                                                                                     flag_reported  = true ;
-                if ((proc_data.HasValue_PRS3_E_FI()) || (proc_data.HasValue_PRS3_E_C()) || (proc_data.HasValue_PRS3_E_E_E50()))       flag_processed = true ;
-            }
-            else if (is_cu )
-            {
-                if (proba.IsReported_Prs3_CU  ())                                                                                     flag_reported  = true ;
-                if ((proc_data.HasValue_PRS3_CU_Old())                                                                        )       flag_processed = true ;
-            }
-            if (proba.PRS3_EXPERIMENT_DATA_CNT > 0) flag_exp_data = true;
-#endif /*__DELETED_FRAGMENT__*/
-
-#ifdef __DELETED_FRAGMENT__
-            if (0);
-
-            else if (is_fce)
-            {
-                if (proba.IsReported_Prs3_FCE ()) flag_reported  = true ;
-            }
-            else if (is_fc )
-            {
-                if (proba.IsReported_Prs3_FC  ()) flag_reported  = true ;
-            }
-            else if (is_e  )
-            {
-                if (proba.IsReported_Prs3_E   ()) flag_reported  = true ;
-            }
-            else if (is_cu )
-            {
-                if (proba.IsReported_Prs3_CU  ()) flag_reported  = true ;
-            }
-#endif /*__DELETED_FRAGMENT__*/
-            if (proba.PRS3_EXPERIMENT_DATA_CNT > 0) flag_exp_data = true;
-
+            if (proba.PRS3_EXPERIMENT_DATA_CNT > 0)
+                flag_exp_data = true;
 
             if (flag_reported)
             {
@@ -3261,261 +3163,6 @@ void WidgetTwoPanels :: SlotCorrectDataOfExperiment_Slump ()
 }
 
 /*------------------------------------------------------------------*/
-#ifdef __DELETED_FRAGMENT__
-void WidgetTwoPanels :: SlotMakeProcessOfExperiment_Prs3_FC_E    ()
-{
-    if (!pMainObject) return;
-
-    // на всякий случай проверяем, что в модели pProbaDataModel выбрана действительно
-    // проба, а в ней параметр, относящийся к экспериментам трёхосного сжатию
-    QModelIndex index = pProbaDataTableView->selectionModel()->currentIndex ();
-    TProbaDataNodeType row_type = (TProbaDataNodeType) pProbaDataModel->data(index, pdrltypeTYPE).toInt();
-    if (row_type != pdrectypePROBA) return;
-    if (!pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_PRS3).toBool()) return;
-
-    // считываем содержимое ячейки
-    QVariant v = pProbaDataModel->data (index, pdrltypePDATA);
-    TDBTableRecordProba proba = v.value <TDBTableRecordProba> ();
-
-    bool is_fce = pProbaDataModel->data (index, pdrltypeIS_PRS3_FCE).toBool();
-    bool is_fc  = pProbaDataModel->data (index, pdrltypeIS_PRS3_FC ).toBool();
-    bool is_e   = pProbaDataModel->data (index, pdrltypeIS_PRS3_E  ).toBool();
-    bool is_cu  = pProbaDataModel->data (index, pdrltypeIS_PRS3_CU ).toBool();
-
-    bool is_combined_fc      = pProbaDataModel->data (index, pdrltypeIS_PRS3_COMBINED_FC     ).toBool();
-    bool is_combined_e       = pProbaDataModel->data (index, pdrltypeIS_PRS3_COMBINED_E      ).toBool();
-    bool is_combined_e50     = pProbaDataModel->data (index, pdrltypeIS_PRS3_COMBINED_E50    ).toBool();
-    bool is_combined_eur     = pProbaDataModel->data (index, pdrltypeIS_PRS3_COMBINED_EUR    ).toBool();
-    bool is_combined_cu      = pProbaDataModel->data (index, pdrltypeIS_PRS3_COMBINED_CU     ).toBool();
-    bool is_combined_puasson = pProbaDataModel->data (index, pdrltypeIS_PRS3_COMBINED_PUASSON).toBool();
-    bool is_combined_dilatan = pProbaDataModel->data (index, pdrltypeIS_PRS3_COMBINED_DILATAN).toBool();
-
-
-    bool tmp_result = false;
-    TDBTableProcess_Prs3 process_data;
-
-//  tmp_result = pMainObject->AddWithDialogProcess_Prs3_FCE (pProbaDataModel, process_data);
-    if (0);
-/*
-    else if (is_combined_fc ) tmp_result = pMainObject->AddWithDialogProcess_Prs3_Combined (pProbaDataModel, process_data, "fc" );
-    else if (is_combined_e  ) tmp_result = pMainObject->AddWithDialogProcess_Prs3_Combined (pProbaDataModel, process_data, "e"  );
-    else if (is_combined_e50) tmp_result = pMainObject->AddWithDialogProcess_Prs3_Combined (pProbaDataModel, process_data, "e50");
-    else if (is_combined_cu ) tmp_result = pMainObject->AddWithDialogProcess_Prs3_Combined (pProbaDataModel, process_data, "cu" );
-*/
-    else if (is_fce) tmp_result = pMainObject->AddWithDialogProcess_Prs3_FCE (pProbaDataModel, process_data);
-    else if (is_fc ) tmp_result = pMainObject->AddWithDialogProcess_Prs3_FC  (pProbaDataModel, process_data);
-    else if (is_e  ) tmp_result = pMainObject->AddWithDialogProcess_Prs3_E   (pProbaDataModel, process_data);
-    else if (is_cu ) tmp_result = pMainObject->AddWithDialogProcess_Prs3_CU  (pProbaDataModel, process_data);
-
-    Q_UNUSED (tmp_result)
-
-    ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
-    pProbaDataTableView->selectionModel()->setCurrentIndex (index, QItemSelectionModel::Select);
-}
-#endif /*__DELETED_FRAGMENT__*/
-
-#ifdef __DELETED_FRAGMENT__
-void WidgetTwoPanels :: SlotViewProcessOfExperiment_Prs3_FC_E    ()
-{
-    if (!pMainObject) return;
-
-    // на всякий случай проверяем, что в модели pProbaDataModel выбрана действительно
-    // проба, а в ней параметр, относящийся к экспериментам трёхосного сжатию
-    QModelIndex index = pProbaDataTableView->selectionModel()->currentIndex ();
-    TProbaDataNodeType row_type = (TProbaDataNodeType) pProbaDataModel->data(index, pdrltypeTYPE).toInt();
-    if (row_type != pdrectypePROBA) return;
-    if (!pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_PRS3).toBool()) return;
-
-    // считываем содержимое ячейки
-    QVariant v = pProbaDataModel->data (index, pdrltypePDATA);
-    TDBTableRecordProba proba = v.value <TDBTableRecordProba> ();
-
-    bool is_fce = pProbaDataModel->data (index, pdrltypeIS_PRS3_FCE).toBool();
-    bool is_fc  = pProbaDataModel->data (index, pdrltypeIS_PRS3_FC ).toBool();
-    bool is_e   = pProbaDataModel->data (index, pdrltypeIS_PRS3_E  ).toBool();
-    bool is_cu  = pProbaDataModel->data (index, pdrltypeIS_PRS3_CU ).toBool();
-
-    // могут быть два варианта отображения параметров трёхосного сжатия - старый и новый
-    // старый - когда есть отдельно fce, fc, e, cu
-    // новый  - когда есть вместе f,c,e,e50,eur,cu,puasson,dilatan
-    // нужно понять, какой вариант сейчас выбран и, в зависимости от этого,
-    // вызывать соотвествующую функцию из DataManager
-    bool is_prs3_common = pProbaDataModel->data (index, pdrltypeIS_PRS3_COMBINED).toBool();
-
-
-    bool tmp_result = false;
-    TDBTableProcess_Prs3 process_data;
-    if (! is_prs3_common)
-    {
-        // старый вариант - когда есть отдельно fce, fc, e, cu
-
-//      tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
-        if (is_fce) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
-        if (is_fc ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FC  (pProbaDataModel/*, process_data*/);
-        if (is_e  ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_E   (pProbaDataModel/*, process_data*/);
-        if (is_cu ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_CU  (pProbaDataModel/*, process_data*/);
-    }
-    else
-    {
-        // новый вариант - когда есть вместе f,c,e,e50,eur,cu,puasson,dilatan
-
-        QString param_short_name = pProbaDataModel->data (index, pdrltypePARAM_SHORT_NAME).toString ();
-
-        if (param_short_name == "C"      ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel);
-        if (param_short_name == "FI"     ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel);
-        if (param_short_name == "E"      ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel);
-        if (param_short_name == "E50"    ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel);
-        if (param_short_name == "EUR"    ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel);
-        if (param_short_name == "CU"     ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_CU  (pProbaDataModel);
-        if (param_short_name == "PUASSON") tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel);
-        if (param_short_name == "DILATAN") tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel);
-    }
-    Q_UNUSED (tmp_result)
-
-    ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
-    pProbaDataTableView->selectionModel()->setCurrentIndex (index, QItemSelectionModel::Select);
-}
-#endif /*__DELETED_FRAGMENT__*/
-
-#ifdef __DELETED_FRAGMENT__
-void WidgetTwoPanels :: SlotCorrectProcessOfExperiment_Prs3_FC_E ()
-{
-    if (!pMainObject) return;
-
-    // на всякий случай проверяем, что в модели pProbaDataModel выбрана действительно
-    // проба, а в ней параметр, относящийся к экспериментам трёхосного сжатию
-    QModelIndex index = pProbaDataTableView->selectionModel()->currentIndex ();
-    TProbaDataNodeType row_type = (TProbaDataNodeType) pProbaDataModel->data(index, pdrltypeTYPE).toInt();
-    if (row_type != pdrectypePROBA) return;
-    if (!pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_PRS3).toBool()) return;
-
-    // считываем содержимое ячейки
-    QVariant v = pProbaDataModel->data (index, pdrltypePDATA);
-    TDBTableRecordProba proba = v.value <TDBTableRecordProba> ();
-
-    bool is_fce = pProbaDataModel->data (index, pdrltypeIS_PRS3_FCE).toBool();
-    bool is_fc  = pProbaDataModel->data (index, pdrltypeIS_PRS3_FC ).toBool();
-    bool is_e   = pProbaDataModel->data (index, pdrltypeIS_PRS3_E  ).toBool();
-    bool is_cu  = pProbaDataModel->data (index, pdrltypeIS_PRS3_CU ).toBool();
-
-    bool tmp_result = false;
-    TDBTableProcess_Prs3 process_data;
-//  tmp_result = pMainObject->EditWithDialogProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
-    if (is_fce) tmp_result = pMainObject->EditWithDialogProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
-    if (is_fc ) tmp_result = pMainObject->EditWithDialogProcess_Prs3_FC  (pProbaDataModel/*, process_data*/);
-    if (is_e  ) tmp_result = pMainObject->EditWithDialogProcess_Prs3_E   (pProbaDataModel/*, process_data*/);
-    if (is_cu ) tmp_result = pMainObject->EditWithDialogProcess_Prs3_CU  (pProbaDataModel/*, process_data*/);
-    Q_UNUSED (tmp_result)
-
-    ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
-    pProbaDataTableView->selectionModel()->setCurrentIndex (index, QItemSelectionModel::Select);
-}
-#endif /*__DELETED_FRAGMENT__*/
-
-#ifdef __DELETED_FRAGMENT__
-void WidgetTwoPanels :: SlotDeleteProcessOfExperiment_Prs3_FC_E  ()
-{
-//  qDebug() << "Delete";
-
-    if (!pMainObject) return;
-
-    // на всякий случай проверяем, что в модели pProbaDataModel выбрана действительно
-    // проба, а в ней параметр, относящийся к экспериментам трёхосного сжатию
-    QModelIndex index = pProbaDataTableView->selectionModel()->currentIndex ();
-    TProbaDataNodeType row_type = (TProbaDataNodeType) pProbaDataModel->data(index, pdrltypeTYPE).toInt();
-    if (row_type != pdrectypePROBA) return;
-    if (!pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_PRS3).toBool()) return;
-
-    // считываем содержимое ячейки
-    QVariant v = pProbaDataModel->data (index, pdrltypePDATA);
-    TDBTableRecordProba proba = v.value <TDBTableRecordProba> ();
-
-    bool is_fce = pProbaDataModel->data (index, pdrltypeIS_PRS3_FCE).toBool();
-    bool is_fc  = pProbaDataModel->data (index, pdrltypeIS_PRS3_FC ).toBool();
-    bool is_e   = pProbaDataModel->data (index, pdrltypeIS_PRS3_E  ).toBool();
-    bool is_cu  = pProbaDataModel->data (index, pdrltypeIS_PRS3_CU ).toBool();
-
-    bool tmp_result = false;
-//  tmp_result = pMainObject->DelWithDialogProcess_Prs3_FCE (proba.ID);
-    if (is_fce) tmp_result = pMainObject->DelWithDialogProcess_Prs3_FCE (proba.ID);
-    if (is_fc ) tmp_result = pMainObject->DelWithDialogProcess_Prs3_FC  (proba.ID);
-    if (is_e  ) tmp_result = pMainObject->DelWithDialogProcess_Prs3_E   (proba.ID);
-    if (is_cu ) tmp_result = pMainObject->DelWithDialogProcess_Prs3_CU  (proba.ID);
-    Q_UNUSED (tmp_result)
-
-    ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
-    pProbaDataTableView->selectionModel()->setCurrentIndex (index, QItemSelectionModel::Select);
-}
-#endif /*__DELETED_FRAGMENT__*/
-
-#ifdef __DELETED_FRAGMENT__
-void WidgetTwoPanels :: SlotDeleteReportOfProcess_Prs3_FCE_FC_FC_E ()
-{
-    if (!pMainObject) return;
-
-    // на всякий случай проверяем, что в модели pProbaDataModel выбрана действительно
-    // проба, а в ней параметр, относящийся к экспериментам трёхосного сжатию
-    QModelIndex index = pProbaDataTableView->selectionModel()->currentIndex ();
-    TProbaDataNodeType row_type = (TProbaDataNodeType) pProbaDataModel->data(index, pdrltypeTYPE).toInt();
-    if (row_type != pdrectypePROBA) return;
-    if (!pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_PRS3).toBool()) return;
-
-    // считываем содержимое ячейки
-    QVariant v = pProbaDataModel->data (index, pdrltypePDATA);
-    TDBTableRecordProba proba = v.value <TDBTableRecordProba> ();
-
-    bool is_fce = pProbaDataModel->data (index, pdrltypeIS_PRS3_FCE).toBool();
-    bool is_fc  = pProbaDataModel->data (index, pdrltypeIS_PRS3_FC ).toBool();
-    bool is_e   = pProbaDataModel->data (index, pdrltypeIS_PRS3_E  ).toBool();
-    bool is_cu  = pProbaDataModel->data (index, pdrltypeIS_PRS3_CU ).toBool();
-
-    bool tmp_result = false;
-    if (is_fce) tmp_result = pMainObject->DelWithDialogReportOfProcess_Prs3_FCE (pProbaDataModel);
-    if (is_fc ) tmp_result = pMainObject->DelWithDialogReportOfProcess_Prs3_FC  (pProbaDataModel);
-    if (is_e  ) tmp_result = pMainObject->DelWithDialogReportOfProcess_Prs3_E   (pProbaDataModel);
-    if (is_cu ) tmp_result = pMainObject->DelWithDialogReportOfProcess_Prs3_CU  (pProbaDataModel);
-    Q_UNUSED (tmp_result)
-
-    ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
-    pProbaDataTableView->selectionModel()->setCurrentIndex (index, QItemSelectionModel::Select);
-}
-
-void WidgetTwoPanels :: SlotMakeReportOfProcess_Prs3_FCE_FC_FC_E   ()
-{
-    if (!pMainObject) return;
-
-    // на всякий случай проверяем, что в модели pProbaDataModel выбрана действительно
-    // проба, а в ней параметр, относящийся к экспериментам трёхосного сжатию
-    QModelIndex index = pProbaDataTableView->selectionModel()->currentIndex ();
-    TProbaDataNodeType row_type = (TProbaDataNodeType) pProbaDataModel->data(index, pdrltypeTYPE).toInt();
-    if (row_type != pdrectypePROBA) return;
-    if (!pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_PRS3).toBool()) return;
-
-    // считываем содержимое ячейки
-    QVariant v = pProbaDataModel->data (index, pdrltypePDATA);
-    TDBTableRecordProba proba = v.value <TDBTableRecordProba> ();
-
-    bool is_fce = pProbaDataModel->data (index, pdrltypeIS_PRS3_FCE).toBool();
-    bool is_fc  = pProbaDataModel->data (index, pdrltypeIS_PRS3_FC ).toBool();
-    bool is_e   = pProbaDataModel->data (index, pdrltypeIS_PRS3_E  ).toBool();
-    bool is_cu  = pProbaDataModel->data (index, pdrltypeIS_PRS3_CU ).toBool();
-
-    bool tmp_result = false;
-    TDBTableProcess_Prs3 process_data;
-//  tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
-    if (is_fce) tmp_result = pMainObject->MakeWithDialogReportOfProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
-    if (is_fc ) tmp_result = pMainObject->MakeWithDialogReportOfProcess_Prs3_FC  (pProbaDataModel/*, process_data*/);
-    if (is_e  ) tmp_result = pMainObject->MakeWithDialogReportOfProcess_Prs3_E   (pProbaDataModel/*, process_data*/);
-    if (is_cu ) tmp_result = pMainObject->MakeWithDialogReportOfProcess_Prs3_CU  (pProbaDataModel/*, process_data*/);
-    Q_UNUSED (tmp_result)
-
-    ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
-    pProbaDataTableView->selectionModel()->setCurrentIndex (index, QItemSelectionModel::Select);
-}
-#endif /*__DELETED_FRAGMENT__*/
-
-
-
 void WidgetTwoPanels :: SlotDeleteReportOfProcess_Prs3_All ()
 {
     if (!pMainObject) return;
@@ -3697,34 +3344,6 @@ void WidgetTwoPanels :: SlotEditReportOfProcess_Prs3_All ()
 }
 
 /*------------------------------------------------------------------*/
-#ifdef __DELETED_FRAGMENT__
-void WidgetTwoPanels :: SlotMakeProcessOfExperiment_Prs3    ()
-{
-    if (!pMainObject) return;
-
-    // на всякий случай проверяем, что в модели pProbaDataModel выбрана действительно
-    // проба, а в ней параметр, относящийся к экспериментам трёхосного сжатию
-    QModelIndex index = pProbaDataTableView->selectionModel()->currentIndex ();
-    TProbaDataNodeType row_type = (TProbaDataNodeType) pProbaDataModel->data(index, pdrltypeTYPE).toInt();
-    if (row_type != pdrectypePROBA) return;
-    if (!pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_PRS3).toBool()) return;
-
-    // считываем содержимое ячейки
-    QVariant v = pProbaDataModel->data (index, pdrltypePDATA);
-    TDBTableRecordProba proba = v.value <TDBTableRecordProba> ();
-
-#ifdef __DELETED_FRAGMENT__
-    bool tmp_result = false;
-    TDBTableProcess_Prs3 process_data;
-    tmp_result = pMainObject->AddWithDialogProcess_Prs3 (pProbaDataModel, process_data);
-    Q_UNUSED (tmp_result)
-#endif /*__DELETED_FRAGMENT__*/
-
-    ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
-    pProbaDataTableView->selectionModel()->setCurrentIndex (index, QItemSelectionModel::Select);
-}
-#endif /*__DELETED_FRAGMENT__*/
-
 void WidgetTwoPanels :: SlotMakeProcessOfExperiment_Prs3_All    ()
 {
     if (!pMainObject) return;
@@ -4199,13 +3818,6 @@ void WidgetTwoPanels :: SlotViewProcessOfExperiment_Shear    ()
 */
     bool tmp_result = false;
     TDBTableProcess_Shear process_data;
-#ifdef __DELETED_FRAGMENT__
-//  tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
-    if (is_fce) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
-    if (is_fc ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FC  (pProbaDataModel/*, process_data*/);
-    if (is_e  ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_E   (pProbaDataModel/*, process_data*/);
-    if (is_cu ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_CU  (pProbaDataModel/*, process_data*/);
-#endif /*__DELETED_FRAGMENT__*/
     Q_UNUSED (tmp_result)
     tmp_result = pMainObject->ViewWithDialogProcess_Shear (pProbaDataModel/*, process_data*/);
 
@@ -4235,13 +3847,6 @@ void WidgetTwoPanels :: SlotCorrectProcessOfExperiment_Shear ()
 */
     bool tmp_result = false;
     TDBTableProcess_Shear process_data;
-#ifdef __DELETED_FRAGMENT__
-//  tmp_result = pMainObject->EditWithDialogProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
-    if (is_fce) tmp_result = pMainObject->EditWithDialogProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
-    if (is_fc ) tmp_result = pMainObject->EditWithDialogProcess_Prs3_FC  (pProbaDataModel/*, process_data*/);
-    if (is_e  ) tmp_result = pMainObject->EditWithDialogProcess_Prs3_E   (pProbaDataModel/*, process_data*/);
-    if (is_cu ) tmp_result = pMainObject->EditWithDialogProcess_Prs3_CU  (pProbaDataModel/*, process_data*/);
-#endif /*__DELETED_FRAGMENT__*/
     tmp_result = pMainObject->EditWithDialogProcess_Shear (pProbaDataModel/*, process_data*/);
     Q_UNUSED (tmp_result)
 
@@ -4342,13 +3947,6 @@ void WidgetTwoPanels :: SlotMakeReportOfProcess_Shear   ()
 */
     bool tmp_result = false;
     TDBTableProcess_Shear process_data;
-#ifdef __DELETED_FRAGMENT__
-//  tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
-    if (is_fce) tmp_result = pMainObject->MakeWithDialogReportOfProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
-    if (is_fc ) tmp_result = pMainObject->MakeWithDialogReportOfProcess_Prs3_FC  (pProbaDataModel/*, process_data*/);
-    if (is_e  ) tmp_result = pMainObject->MakeWithDialogReportOfProcess_Prs3_E   (pProbaDataModel/*, process_data*/);
-    if (is_cu ) tmp_result = pMainObject->MakeWithDialogReportOfProcess_Prs3_CU  (pProbaDataModel/*, process_data*/);
-#endif /*__DELETED_FRAGMENT__*/
     tmp_result = pMainObject->MakeWithDialogReportOfProcess_Shear (pProbaDataModel, process_data);
     Q_UNUSED (tmp_result)
 

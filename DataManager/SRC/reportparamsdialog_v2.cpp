@@ -50,6 +50,8 @@ ReportParamsDialog_v2 :: ReportParamsDialog_v2 (QWidget *parent) :
 {
     ui->setupUi(this);
 
+    qDebug() << Q_FUNC_INFO << "***************";
+
     setWindowTitle ("Параметы отчёта");
 
 //  QObject :: connect (ui->btnMakeReport          , SIGNAL(clicked()), this, SLOT(SlotMakeReport     ()));
@@ -89,18 +91,7 @@ ReportParamsDialog_v2 :: ReportParamsDialog_v2 (QWidget *parent) :
     ui->spnGruntParamValue08->setVisible (false);
     ui->spnGruntParamValue09->setVisible (false);
     ui->spnGruntParamValue10->setVisible (false);
-/*
-    ui->lblGruntParamValue01->setVisible (false);
-    ui->lblGruntParamValue02->setVisible (false);
-    ui->lblGruntParamValue03->setVisible (false);
-    ui->lblGruntParamValue04->setVisible (false);
-    ui->lblGruntParamValue05->setVisible (false);
-    ui->lblGruntParamValue06->setVisible (false);
-    ui->lblGruntParamValue07->setVisible (false);
-    ui->lblGruntParamValue08->setVisible (false);
-    ui->lblGruntParamValue09->setVisible (false);
-    ui->lblGruntParamValue10->setVisible (false);
-*/
+
     ui->edtSkvazhinaName   ->setVisible (false);
     ui->spnDeep            ->setVisible (false);
     ui->edtGruntName       ->setVisible (false);
@@ -114,21 +105,7 @@ ReportParamsDialog_v2 :: ReportParamsDialog_v2 (QWidget *parent) :
     ui->spnVolumePressMpa_FiC->setVisible (false);
     ui->spnVolumePressMpa_E50->setVisible (false);
     ui->edtEquipmentName   ->setVisible (false);
-/*
-    ui->lblSkvazhinaName   ->setVisible (false);
-    ui->lblDeep            ->setVisible (false);
-    ui->lblGruntName       ->setVisible (false);
-    ui->lblGruntState      ->setVisible (false);
-    ui->lblIGE             ->setVisible (false);
-    ui->lblExperimentSchema->setVisible (false);
-    ui->lblExperimentMode  ->setVisible (false);
-    ui->lblObrazecDiameter ->setVisible (false);
-    ui->lblObrazecHeight   ->setVisible (false);
-//  ui->lblVolumePressMpa  ->setVisible (false);
-    ui->lblVolumePressMpa_FiC->setVisible (false);
-    ui->lblVolumePressMpa_E50->setVisible (false);
-    ui->lblEquipmentName   ->setVisible (false);
-*/
+
     ui->edtLaborNo         ->setVisible (false);
 //  ui->edtZakazchik       ->setVisible (false);
     ui->edtObjectName      ->setVisible (false);
@@ -146,54 +123,6 @@ ReportParamsDialog_v2 :: ReportParamsDialog_v2 (QWidget *parent) :
     ui->spnVolumePressMpa_FiC->setVisible (false);
     ui->spnVolumePressMpa_E50->setVisible (false);
 
-#ifdef __DELETED_FRAGMENT__
-    // Ro_s
-    TDataManager :: ReportParamsCommon.GruntParam[0].Name     = "<p><b>&rho;</b><sub>S</sub>, г/см<sup>3</sup></p>";
-//  TDataManager :: ReportParamsCommon.GruntParam[0].Value    = 0.0;
-    TDataManager :: ReportParamsCommon.GruntParam[0].ValueUse = true;
-    // Ro
-    TDataManager :: ReportParamsCommon.GruntParam[1].Name     = "<b>&rho;</b><FONT size=\"+1\"></FONT>, г/см<sup>3</sup>";
-//  TDataManager :: ReportParamsCommon.GruntParam[1].Value    = 0.0;
-    TDataManager :: ReportParamsCommon.GruntParam[1].ValueUse = true;
-    // Ro_d
-    TDataManager :: ReportParamsCommon.GruntParam[2].Name     = "<p><b>&rho;</b><sub>d</sub>, г/см<sup>3</sup></p>";
-//  TDataManager :: ReportParamsCommon.GruntParam[2].Value    = 0.0;
-    TDataManager :: ReportParamsCommon.GruntParam[2].ValueUse = true;
-    // n
-    TDataManager :: ReportParamsCommon.GruntParam[3].Name     = "<FONT size=\"+1\"><b><pre> n,%</pre></b></FONT>";
-//  TDataManager :: ReportParamsCommon.GruntParam[3].Value    = 0.0;
-    TDataManager :: ReportParamsCommon.GruntParam[3].ValueUse = true;
-    // e
-    TDataManager :: ReportParamsCommon.GruntParam[4].Name     = "<FONT size=\"+1\"><b><pre> e</pre></b></FONT>";
-//  TDataManager :: ReportParamsCommon.GruntParam[4].Value    = 0.0;
-    TDataManager :: ReportParamsCommon.GruntParam[4].ValueUse = true;
-    // W
-    TDataManager :: ReportParamsCommon.GruntParam[5].Name     = "<FONT size=\"+1\"><b><pre> W, %</pre></b></FONT>";
-//  TDataManager :: ReportParamsCommon.GruntParam[5].Value    = 0.0;
-    TDataManager :: ReportParamsCommon.GruntParam[5].ValueUse = true;
-    // S_r
-    TDataManager :: ReportParamsCommon.GruntParam[6].Name     = "<b>S<sub> r</sub></b>, д.е.";
-//  TDataManager :: ReportParamsCommon.GruntParam[6].Value    = 0.0;
-    TDataManager :: ReportParamsCommon.GruntParam[6].ValueUse = true;
-    // I_r
-    TDataManager :: ReportParamsCommon.GruntParam[7].Name     = "<b>I<sub> r</sub>, % </b>";
-//  TDataManager :: ReportParamsCommon.GruntParam[7].Value    = 0.0;
-    TDataManager :: ReportParamsCommon.GruntParam[7].ValueUse = true;
-    // I_L
-    TDataManager :: ReportParamsCommon.GruntParam[8].Name     = "<b>I<sub> L</sub></b>";
-//  TDataManager :: ReportParamsCommon.GruntParam[8].Value    = 0.0;
-    TDataManager :: ReportParamsCommon.GruntParam[8].ValueUse = true;
-    // I_om
-    TDataManager :: ReportParamsCommon.GruntParam[9].Name     = "<b>I<sub> om</sub></b>, %";
-//  TDataManager :: ReportParamsCommon.GruntParam[9].Value    = 0.0;
-    TDataManager :: ReportParamsCommon.GruntParam[9].ValueUse = true;
-#endif /*__DELETED_FRAGMENT__*/
-/*
-    SetDataCommon (TDataManager :: ReportParamsCommon);
-    SetData_Prs3  (TDataManager :: ReportParamsPrs3  );
-    SetData_Cmprs (TDataManager :: ReportParamsCmprs );
-    SetData_Shear (TDataManager :: ReportParamsShear );
-*/
     ShowDataCommon ();
 
     // в новом варианте название имени файла отчёта формируется автоматически, а не выбирается пользователем
@@ -842,184 +771,10 @@ void ReportParamsDialog_v2::on_btnOpen_clicked()
                     if (attr.name().toString() == "msexcel_template_file") {ParamsShear.FileFormat_MSExcelTemplateFile = attr.value().toString ();}
                 }
             }
-
-
-#ifdef __DELETED_FRAGMENT__
-            // Считывается тег с номером протокола
-            else if (xmlReader.name () == "ProtocolNo")
-            {
-                // считываются все атрибуты и перебираются для выделения тех, которые нужны
-                foreach (const QXmlStreamAttribute &attr, xmlReader.attributes())
-                {
-                    // получение значений, когда найдены нужные атрибуты
-                    if (attr.name().toString() == "value") {ui->edtProtocolNo->setText (attr.value().toString ());}
-                }
-            }
-            // Считывается тег с лабораторным номером
-            else if (xmlReader.name () == "LaborNo")
-            {
-                // считываются все атрибуты и перебираются для выделения тех, которые нужны
-                foreach (const QXmlStreamAttribute &attr, xmlReader.attributes())
-                {
-                    // получение значений, когда найдены нужные атрибуты
-                    if (attr.name().toString() == "value") {ui->edtLaborNo->setText (attr.value().toString ());}
-                }
-            }
-            // Считывается тег с наименованием заказчика
-            else if (xmlReader.name () == "Zakazchik")
-            {
-                // считываются все атрибуты и перебираются для выделения тех, которые нужны
-                foreach (const QXmlStreamAttribute &attr, xmlReader.attributes())
-                {
-                    // получение значений, когда найдены нужные атрибуты
-                    if (attr.name().toString() == "value") {ui->edtZakazchik->setText (attr.value().toString ());}
-                }
-            }
-            // Считывается тег с названием объекта
-            else if (xmlReader.name () == "ObjectName")
-            {
-                // считываются все атрибуты и перебираются для выделения тех, которые нужны
-                foreach (const QXmlStreamAttribute &attr, xmlReader.attributes())
-                {
-                    // получение значений, когда найдены нужные атрибуты
-                    if (attr.name().toString() == "value") {ui->edtObjectName->setText (attr.value().toString ());}
-                }
-            }
-            // Считывается тег с названием скважины
-            else if (xmlReader.name () == "SkvazhinaName")
-            {
-                // считываются все атрибуты и перебираются для выделения тех, которые нужны
-                foreach (const QXmlStreamAttribute &attr, xmlReader.attributes())
-                {
-                    // получение значений, когда найдены нужные атрибуты
-                    if (attr.name().toString() == "value") {ui->edtSkvazhinaName->setText (attr.value().toString ());}
-                }
-            }
-            // Считывается тег с названием типа грунта
-            else if (xmlReader.name () == "GruntName")
-            {
-                // считываются все атрибуты и перебираются для выделения тех, которые нужны
-                foreach (const QXmlStreamAttribute &attr, xmlReader.attributes())
-                {
-                    // получение значений, когда найдены нужные атрибуты
-                    if (attr.name().toString() == "value") {ui->edtGruntName->setText (attr.value().toString ());}
-                }
-            }
-            // Считывается тег с описанием состояния грунта
-            else if (xmlReader.name () == "GruntState")
-            {
-                // считываются все атрибуты и перебираются для выделения тех, которые нужны
-                foreach (const QXmlStreamAttribute &attr, xmlReader.attributes())
-                {
-                    // получение значений, когда найдены нужные атрибуты
-                    if (attr.name().toString() == "value") {ui->edtGruntState->setText (attr.value().toString ());}
-                }
-            }
-            // Считывается тег с названием оборудования
-            else if (xmlReader.name () == "EquipmentName")
-            {
-                // считываются все атрибуты и перебираются для выделения тех, которые нужны
-                foreach (const QXmlStreamAttribute &attr, xmlReader.attributes())
-                {
-                    // получение значений, когда найдены нужные атрибуты
-                    if (attr.name().toString() == "value") {ui->edtEquipmentName->setText (attr.value().toString ());}
-                }
-            }
-            // Считывается тег со значением давления консолидации
-            else if (xmlReader.name () == "ConsPressMpa")
-            {
-                // считываются все атрибуты и перебираются для выделения тех, которые нужны
-                foreach (const QXmlStreamAttribute &attr, xmlReader.attributes())
-                {
-                    // получение значений, когда найдены нужные атрибуты
-                    if (attr.name().toString() == "value") {ui->spnVolumePressMpa->setValue (attr.value().toString ().toDouble());}
-                }
-            }
-            // Считывается тег со значением глубины взятия пробы
-            else if (xmlReader.name () == "Deep")
-            {
-                // считываются все атрибуты и перебираются для выделения тех, которые нужны
-                foreach (const QXmlStreamAttribute &attr, xmlReader.attributes())
-                {
-                    // получение значений, когда найдены нужные атрибуты
-                    if (attr.name().toString() == "value") {ui->spnDeep->setValue (attr.value().toString ().toDouble());}
-                }
-            }
-#endif /*__DELETED_FRAGMENT__*/
             else
             {
                 already_found = false;
             }
-
-
-#ifdef __DELETED_FRAGMENT__
-            if (!already_found)
-            {
-                // Считываются теги числовых параметров грунта (всего 10 параметров в отчёте)
-                for (int i=0; i<10; i++)
-                {
-                    if (xmlReader.name () == (QString ("GruntParam") + QString::number(i)))
-                    {
-                        already_found = true;
-
-                        // считываются все атрибуты и перебираются для выделения тех, которые нужны
-                        foreach (const QXmlStreamAttribute &attr, xmlReader.attributes())
-                        {
-                            // получение значений, когда найдены нужные атрибуты
-                            if (attr.name().toString() == "name")
-                            {
-                                switch (i)
-                                {
-                                    case 0: ui->lblGruntParamName01->setText (attr.value().toString ()); break;
-                                    case 1: ui->lblGruntParamName02->setText (attr.value().toString ()); break;
-                                    case 2: ui->lblGruntParamName03->setText (attr.value().toString ()); break;
-                                    case 3: ui->lblGruntParamName04->setText (attr.value().toString ()); break;
-                                    case 4: ui->lblGruntParamName05->setText (attr.value().toString ()); break;
-                                    case 5: ui->lblGruntParamName06->setText (attr.value().toString ()); break;
-                                    case 6: ui->lblGruntParamName07->setText (attr.value().toString ()); break;
-                                    case 7: ui->lblGruntParamName08->setText (attr.value().toString ()); break;
-                                    case 8: ui->lblGruntParamName09->setText (attr.value().toString ()); break;
-                                    case 9: ui->lblGruntParamName10->setText (attr.value().toString ()); break;
-                                }
-                            }
-                            else if (attr.name().toString() == "value")
-                            {
-                                switch (i)
-                                {
-                                    case 0: ui->spnGruntParamValue01->setValue (attr.value().toString ().toDouble()); break;
-                                    case 1: ui->spnGruntParamValue02->setValue (attr.value().toString ().toDouble()); break;
-                                    case 2: ui->spnGruntParamValue03->setValue (attr.value().toString ().toDouble()); break;
-                                    case 3: ui->spnGruntParamValue04->setValue (attr.value().toString ().toDouble()); break;
-                                    case 4: ui->spnGruntParamValue05->setValue (attr.value().toString ().toDouble()); break;
-                                    case 5: ui->spnGruntParamValue06->setValue (attr.value().toString ().toDouble()); break;
-                                    case 6: ui->spnGruntParamValue07->setValue (attr.value().toString ().toDouble()); break;
-                                    case 7: ui->spnGruntParamValue08->setValue (attr.value().toString ().toDouble()); break;
-                                    case 8: ui->spnGruntParamValue09->setValue (attr.value().toString ().toDouble()); break;
-                                    case 9: ui->spnGruntParamValue10->setValue (attr.value().toString ().toDouble()); break;
-                                }
-                            }
-                            else if (attr.name().toString() == "value_use")
-                            {
-                                switch (i)
-                                {
-                                    case 0: ui->chkGruntParamValue01->setChecked ((attr.value().toString () == "true")); break;
-                                    case 1: ui->chkGruntParamValue02->setChecked ((attr.value().toString () == "true")); break;
-                                    case 2: ui->chkGruntParamValue03->setChecked ((attr.value().toString () == "true")); break;
-                                    case 3: ui->chkGruntParamValue04->setChecked ((attr.value().toString () == "true")); break;
-                                    case 4: ui->chkGruntParamValue05->setChecked ((attr.value().toString () == "true")); break;
-                                    case 5: ui->chkGruntParamValue06->setChecked ((attr.value().toString () == "true")); break;
-                                    case 6: ui->chkGruntParamValue07->setChecked ((attr.value().toString () == "true")); break;
-                                    case 7: ui->chkGruntParamValue08->setChecked ((attr.value().toString () == "true")); break;
-                                    case 8: ui->chkGruntParamValue09->setChecked ((attr.value().toString () == "true")); break;
-                                    case 9: ui->chkGruntParamValue10->setChecked ((attr.value().toString () == "true")); break;
-                                }
-                            }
-                        }
-
-                    } // end if GruntParam
-                } // end for 1..10
-            }
-#endif /*__DELETED_FRAGMENT__*/
 
             if (!already_found)
             {

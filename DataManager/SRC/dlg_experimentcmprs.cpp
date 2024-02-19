@@ -2002,38 +2002,11 @@ void DialogExperimentCmprs :: SlotPrepUndoAll           ()
 /*------------------------------------------------------------------*/
 void DialogExperimentCmprs :: SlotPrepCombo ()
 {
-#ifdef __DELETED_FRAGMENT__
-    // защита от повторного вызова в процессе исполнения
-    static int procedure_now_is_running = 0;
-
-    if (procedure_now_is_running) return;
-    procedure_now_is_running = true;
-
-    // если нет обрабатываемых данных - выход
-    if (PreparedData.GetData()->count() <= 0) return;
-
-    QProgressDialog* progress_dialog = 0;
-
-    /* ----- ЭТАП 1 ----- */
-
-    /* ----- поиск точек, являющихся выбросами и их удаление. В данном случае - ----- */
-    /* ----- поиск точек, в которых отн. вертикальная деформация меньше чем     ----- */
-    /* ----- её значения на предыдущих точках и удаление этих точек             ----- */
-#endif /*__DELETED_FRAGMENT__*/
-/*
-    if (ui->chkDebugDataToFile->isChecked()) PreparedData.SetDebugFlag (true );
-    else                                     PreparedData.SetDebugFlag (false);
-*/
     PreparedData.SetParentWidget (this);
 
     bool result = false;
     result = PreparedData.Prepare_Combo001 ();
-/*
-    bool is_shear_experiment = (ui->tabExperimentType->currentIndex() == 1);
 
-    if (!is_shear_experiment) result = PreparedData.Prepare_Combo001 ();    // normal prs3 experiment
-    else                      result = PreparedData.Prepare_Combo002 ();    // shear       experiment
-*/
     if (!result) SlotPrepUndoAll ();
 
     // переотрисовка графиков
@@ -2193,81 +2166,6 @@ void DialogExperimentCmprs :: on_btnExperimentDataPanel_clicked ()
 
 void DialogExperimentCmprs :: on_spnSigma3_editingFinished ()
 {
-#ifdef __DELETED_FRAGMENT__
-
-    static bool reenter_flag = false;
-
-    // когда пользователь вручную изменил значение sigma3, производится следующее:
-    // - если установлен режим просмотра, то никакие изменения не допускаются
-    // - если источник данных эксперимента ещё не был указан, то ничего не проис-
-    //   ходит - значение применится при выборе источника данных (если источник
-    //   сам не содержит sigma3, как, например, Liga) или будет перезатёрто если
-    //   внутри источника уже есть своё значение (как, например, GeoTek)
-    // - если источник уже указан, то пользователю предлагается выбор:
-    //   a) применить изменения sigma3 и пересчитать в данных эксперимента все значения sigma1
-    //   b) применить изменения sigma3 и пересчитать в данных эксперимента все значения девиатора
-    //   c) отменить изменение sigma3
-    double sigma3 = ui->spnSigma3->value ();
-    if (sigma3 == PrevSigma3) return;
-
-    // защита от повторного вызова данного метода
-    if (reenter_flag) return;
-    reenter_flag = true ;
-
-    if (Mode == modeView)
-    {
-        ui->spnSigma3->setValue (PrevSigma3);
-    }
-    else if ((Mode == modeImport) || (Mode == modeEdit))
-    {
-        // в режиме импорта если данные уже считаны, то запрашиваем
-        // пользователя о том, как их пересчитывать
-        if (pExperimentData->GetData()->count() > 0)
-        {
-            DialogMetaDataPrs3_Sigma3Question *p_dlg = new DialogMetaDataPrs3_Sigma3Question (this);
-            p_dlg->exec ();
-            if (p_dlg->GetChoice() == DialogMetaDataPrs3_Sigma3Question::choiceCANCEL)
-            {
-                ui->spnSigma3->setValue (PrevSigma3);
-            }
-            else if (p_dlg->GetChoice() == DialogMetaDataPrs3_Sigma3Question::choiceRECALC_DEVIATOR)
-            {
-//              pMainObject->ShowMsg ("Выбран пересчёт девиатора");
-                pExperimentData->SetCTCSigma3AndRecalcDeviator (sigma3);
-                OriginalData.SetCTCSigma3AndRecalcDeviator (sigma3);
-                PreparedData.SetCTCSigma3AndRecalcDeviator (sigma3);
-                PrevSigma3 = sigma3;
-                // переотрисовка графиков
-                SlotPaintRefresh ();
-            }
-            else if (p_dlg->GetChoice() == DialogMetaDataPrs3_Sigma3Question::choiceRECALC_SIGMA1)
-            {
-//              pMainObject->ShowMsg ("Выбран пересчёт sigma1");
-                pExperimentData->SetCTCSigma3AndRecalcSigma1 (sigma3);
-                OriginalData.SetCTCSigma3AndRecalcSigma1 (sigma3);
-                PreparedData.SetCTCSigma3AndRecalcSigma1 (sigma3);
-                PrevSigma3 = sigma3;
-                // переотрисовка графиков
-                SlotPaintRefresh ();
-                PrevSigma3 = sigma3;
-            }
-        }
-        // если (в режиме импорта) данные ещё не считаны, то ничего не делаем,
-        // просто запоминаем новое введённое значение sigma3. Применится оно
-        // при считывании
-        else
-        {
-            PrevSigma3 = sigma3;
-        }
-    }
-    else
-    {
-        ui->spnSigma3->setValue (PrevSigma3);
-    }
-
-    reenter_flag = false;
-#endif /*__DELETED_FRAGMENT__*/
-
     return;
 }
 

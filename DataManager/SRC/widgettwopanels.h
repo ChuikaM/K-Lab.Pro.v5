@@ -223,11 +223,6 @@ private:
     void ProbaOfSkvazhinaModelSetSkvazhinaID (QAbstractItemModel *pModel, int SkvazhinaID);
     void ProbaDataModelSetProbaID            (QAbstractItemModel *pModel, int ProbaID    );
 
-#ifdef __DELETED_FRAGMENT__
-    QModelIndex ProbaDataPrevSelectedIdx;
-    QTimer      ProbaDataPrevSelectTimer;
-#endif /*__DELETED_FRAGMENT__*/
-
     QMenu *TestconsoleMenu;
 
     bool HideFlag_PRS3_NonCombined; ///< флаг, позволяющий срыть в ведомостях столбцы трёхосного сжатия, не относящиеся к единому объединённому представлению
@@ -273,11 +268,6 @@ private slots:
 
     void SlotPRS3_NonCombined_Hide ();
     void SlotPRS3_NonCombined_Show ();
-
-#ifdef __DELETED_FRAGMENT__
-    void SlotProbaDataCurrentControl (QModelIndex const &CurrIdx, QModelIndex const &PrevIdx);
-    void SlotProbaDataPrevSelectTimer ();
-#endif /*__DELETED_FRAGMENT__*/
 
     void SlotProbaDataContextMenu ();
     void SlotProbaDataDoubleClickAction ();

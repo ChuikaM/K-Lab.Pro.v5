@@ -391,10 +391,6 @@ void WidgetTreeView :: SlotElementEdit ()
             p_mod_main->setData (idx_main, v);
         }
     }
-
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
-
 }
 
 /*------------------------------------------------------------------*/
@@ -531,12 +527,6 @@ void WidgetTreeView :: SlotElementDel ()
         // собственно удаление записи
         p_mod_main->removeRows (idx_main.row(), 1, idx_main.parent());
     }
-
-    /* обновление данных в перечне объектов */
-//  RefreshData ();
-
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
 }
 
 /*------------------------------------------------------------------*/
@@ -810,11 +800,6 @@ void WidgetTreeView :: SlotElementAdd (bool AddChild)
 
     idx_proxy_new = p_mod_proxy->mapFromSource (idx_main_new);
     ui->treeView->selectionModel()->setCurrentIndex (idx_proxy_new, QItemSelectionModel::ClearAndSelect);
-
-    /* обновление данных в перечне объектов */
-//  RefreshData ();
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
 }
 
 /*------------------------------------------------------------------*/

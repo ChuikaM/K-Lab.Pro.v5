@@ -22,33 +22,9 @@ int main (int argc, char *argv[])
         QMessageBox :: information (0, title, text);
     }
 
-#ifdef __DELETED_FRAGMENT__
-    char filename [1000] {""};
-#endif /*__DELETED_FRAGMENT__*/
     bool noopen  = false;
     bool msword  = false;
     bool msexcel = false;
-
-#ifdef __DELETED_FRAGMENT__
-/*
-    if (argc > 1) strcpy (filename, argv[1]);
-    else          strcpy (filename, ""     );
-*/
-    if (argc > 1)
-    {
-        for (int i=1; i<argc; i++)
-        {
-            QString arg = argv [i];
-            if (arg == "-noopen" ) noopen  = true;
-            if (arg == "-msword" ) msword  = true;
-            if (arg == "-msexcel") msexcel = true;
-            if (arg.at(0) != '-' ) strcpy (filename, argv[i]);
-qDebug () << "***** ReportTemplateEdit: argv [" << i << "] is " << argv[i];
-        }
-    }
-
-qDebug () << "***** ReportTemplateEdit: FileName is " << filename;
-#endif /*__DELETED_FRAGMENT__*/
 
     /* example of working with QCommandLineParser was taken in https://doc.qt.io/QT-5/qcommandlineparser.html */
 
@@ -70,19 +46,6 @@ qDebug () << "***** ReportTemplateEdit: FileName is " << filename;
     parser.addOption (option_msword );
     QCommandLineOption option_msexcel ("msexcel", QCoreApplication::translate("main", "File format MS Excel"));
     parser.addOption (option_msexcel);
-
-#ifdef __DELETED_FRAGMENT__
-    // A boolean option with multiple names (-f, --force)
-    QCommandLineOption forceOption(QStringList() << "f" << "force",
-            QCoreApplication::translate("main", "Overwrite existing files."));
-    parser.addOption(forceOption);
-
-    // An option with a value
-    QCommandLineOption targetDirectoryOption(QStringList() << "t" << "target-directory",
-            QCoreApplication::translate("main", "Copy all source files into <directory>."),
-            QCoreApplication::translate("main", "directory"));
-    parser.addOption(targetDirectoryOption);
-#endif /*__DELETED_FRAGMENT__*/
 
     // Process the actual command line arguments given by the user
     parser.process (a);

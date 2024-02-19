@@ -84,14 +84,6 @@ public:
     /// @name методы работы с древовидною моделью представления данных
     /// @{
 
-#ifdef __DELETED_FRAGMENT__
-    /// @brief OpenTreeModel - открытие древовидной модели представления данных
-    /// @return true если модель открылась, false в противоположном случае
-    bool OpenTreeModel  () {return DB.OpenTreeModel();}
-    /// @brief CloseTreeModel - закрытие древовидной модели представления данных
-    /// @return true если модель закрылась, false в противоположном случае
-    bool CloseTreeModel () {return DB.CloseTreeModel ();}
-#endif /*__DELETED_FRAGMENT__*/
     /// @brief GetpTreeModel - получение ссылки на древовидную модель данных
     /// @return ссылка на древовидную модель данных
     QAbstractItemModel * GetpTreeModel      () {return DM.GetTreeModel ();}
@@ -132,10 +124,6 @@ public:
 
     /// @}
     /*------------------------------------------------------------------*/
-
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
-
 
     /// @brief NewVoidRecordObject, NewVoidRecordSkvazhina, NewVoidRecordProba, NewVoidRecordObrazec
     ///        Готовит данные для нового пустого

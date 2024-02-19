@@ -56,6 +56,7 @@ ReportParamsDialog_v3 :: ReportParamsDialog_v3 (QWidget *parent) :
     ui(new Ui::ReportParamsDialog_v3)
 {
     ui->setupUi(this);
+    qDebug() << Q_FUNC_INFO << "***************";
 
     setWindowTitle ("Параметы отчёта");
 

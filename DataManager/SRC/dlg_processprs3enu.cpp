@@ -272,9 +272,6 @@ void DialogProcessPrs3ENU :: SetProbaDataModel (QAbstractItemModel *pModel)
 //  ui->tableWidget->clear ();
     ui->tableWidget->setRowCount (0);
 
-#ifdef __DELETED_FRAGMENT__
-#endif /*__DELETED_FRAGMENT__*/
-
     // заполнение таблицы данными по образцам
     for (int i=0; i<Obrazcy.count(); i++)
     {
@@ -1114,71 +1111,6 @@ BEGIN:
 
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
-#ifdef __DELETED_FRAGMENT__
-void DialogProcessPrs3ENU :: SlotSetRangeCoulombMohr_2 ()
-{
-    double sigma_0 = 0.0, sigma_k = 0.0;
-    double tau_0   = 0.0, tau_k   = 0.0;
-/*
-    sigma_0 = ui->pltCoulombMohr_2->xAxis->range().lower;
-    sigma_k = ui->pltCoulombMohr_2->xAxis->range().upper;
-    tau_0   = ui->pltCoulombMohr_2->yAxis->range().lower;
-    tau_k   = ui->pltCoulombMohr_2->yAxis->range().upper;
-*/
-    // признаки выделения образцов для отображения на графиках
-    QList <bool> obrazcy_using;
-
-    // заполняем признаки использования образцов (признаки того, что они
-    // выделены в списке)
-    for (int i=0; i<Obrazcy.count(); i++) {obrazcy_using.append(false);}
-    int count = ui->tableWidget->selectionModel()->selectedIndexes().count();
-    for (int i = 0; i < count; i++)
-    {
-        int row = ui->tableWidget->selectionModel()->selectedIndexes().at(i).row();
-        if (row < 0) continue;
-        if (row >= Obrazcy.count()) continue;
-        obrazcy_using[row] = true;
-    }
-
-    // нахождение расчётных границ (проход по
-    // всем используемым графикам и нахождение
-    // их максимальных значений
-    for (int i=0; i<Obrazcy.count(); i++)
-    {
-        bool used_flag = obrazcy_using[i];
-        if (!used_flag) continue;
-
-        double x_begin  = ProcessDataForObrazcy.at(i).Sigma3;
-        double diameter = (ProcessDataForObrazcy.at(i).Sigma1Max - x_begin);
-        if ((x_begin + diameter) > sigma_k) sigma_k = x_begin + diameter;
-        if ((diameter / 2      ) > tau_k  ) tau_k   = diameter / 2      ;
-    }
-    // коррекция границ в соответствии с актуальным размером
-    // графика на экране, с тем, чтобы размеры единиц по вертикали и
-    // по горизонтали совпадали и круги Кулона-Мора выглядели
-    // именно кругами, а не эллипсами
-    int size_horizontal = ui->pltCoulombMohr_2->width    ();
-    int size_vertical   = ui->pltCoulombMohr_2->height   ();
-    double k_tau_sigma = (double) size_vertical / (double) size_horizontal;
-    if      (tau_k   < (sigma_k * k_tau_sigma)) tau_k   = sigma_k * k_tau_sigma;
-    else if (sigma_k < (tau_k   / k_tau_sigma)) sigma_k = tau_k   / k_tau_sigma;
-
-    ui->pltCoulombMohr_2->xAxis->setRange (sigma_0, (sigma_k*1.5));
-    ui->pltCoulombMohr_2->yAxis->setRange (tau_0  , (tau_k  *1.5));
-//  ui->pltCoulombMohr_2->replot ();
-}
-#endif /*__DELETED_FRAGMENT__*/
-
-#ifdef __DELETED_FRAGMENT__
-/*------------------------------------------------------------------*/
-/*------------------------------------------------------------------*/
-void DialogProcessPrs3ENU :: SlotSetRangeCoulombMohr_0 () {return;}
-/*------------------------------------------------------------------*/
-/*------------------------------------------------------------------*/
-void DialogProcessPrs3ENU :: SlotSetRangeReportCoulombMohr () {return;}
-
-#endif /*__DELETED_FRAGMENT__*/
-
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
 void DialogProcessPrs3ENU :: SetModeNew ()
@@ -1316,46 +1248,6 @@ void DialogProcessPrs3ENU :: SetCalcModeE ()
 }
 void DialogProcessPrs3ENU :: SetCalcModeFIC ()
 {
-#ifdef __DELETED_FRAGMENT__
-    // вход в режим расчёта Fi, C
-
-    CalcMode = calcmodeFIC;
-
-    // скрываем столбцы с галочками
-    ui->tableWidget->setColumnHidden (1, true );
-    ui->tableWidget->setColumnHidden (2, true );
-    // Устанавливаем режим выделения нескольких строк в таблице
-    ui->tableWidget->setSelectionMode (QAbstractItemView::MultiSelection);
-    // открываем панель с графиками расчёта Fi, C
-    ui->stkDiagramms->setCurrentIndex (3);
-
-    // показываем кнопки перехода к расчётам Fi, C и E
-    CalcButtonsSetVisible ();
-    // скрываем кнопки отчёта и выхода
-    MainButtonsHide ();
-
-    // проходим по всем образцам и выделяем строчки тех,
-    // которые сейчас используются для расчёта Fi, C
-    /* проходим по всем выделенным образцам (экспериментам) */
-    for (int i=0; i<Obrazcy.count(); i++)
-    {
-/*
-        QWidget *fic_item = ui->tableWidget->cellWidget (i, 1);
-        if (!fic_item) continue;
-        QCheckBox *fic_checkbox = qobject_cast <QCheckBox*> (fic_item->layout()->itemAt(0)->widget());
-        if (!fic_checkbox) continue;
-
-        QTableWidgetItem *p_item = ui->tableWidget->item (i, 3);
-        ui->tableWidget->setItemSelected (p_item, fic_checkbox->isChecked ());
-*/
-        bool use_flag = false;
-        Q_UNUSED (use_flag)
-        if (i <= UsingForFiC.count()) use_flag = UsingForFiC[i];
-        QTableWidgetItem *p_item = ui->tableWidget->item (i, 3);
-        ui->tableWidget->setItemSelected (p_item, UsingForFiC[i]);
-    }
-    ui->tableWidget->setFocus ();
-#endif /*__DELETED_FRAGMENT__*/
 }
 
 void DialogProcessPrs3ENU :: CalcButtonsSetVisible ()
@@ -1768,16 +1660,6 @@ void DialogProcessPrs3ENU :: SlotOnTableClicked (int Row, int Column)
 /*------------------------------------------------------------------*/
 void DialogProcessPrs3ENU :: SlotPlotCalcEMouseClick (QMouseEvent *Event)
 {
-#ifdef __DELETED_FRAGMENT__
-
-    // Event
-    QList <QCPGraph *> sel_graphs = ui->pltSigmaEpsylon_2->selectedGraphs ();
-//  qDebug () << "Mouse Event * * * * * * * *, selected graphs count = " << sel_graphs.count ();
-
-    Q_UNUSED (Event)
-
-#endif /*__DELETED_FRAGMENT__*/
-
     // если сейчас не установлен режим выбора мышкой точки на графике, то выход
     if ((MouseClickOnGraphMode != 1) && (MouseClickOnGraphMode != 2)) return;
 
@@ -1858,24 +1740,6 @@ void DialogProcessPrs3ENU :: SlotPlotCalcEMouseClick (QMouseEvent *Event)
         CalcEtangentManual_Point2_Epsylon1 = coord_xg;
         CalcEtangentManual_Point2_Sigma1   = coord_yg;
     }
-
-#ifdef __DELETED_FRAGMENT__
-    // расчёт значений EpsylonV для выбранных точек
-    int sel_idx = GparhsForCalcE[SelectedGraphForCalcE].ObrazecIdxInList;
-    if (sel_idx <  0                            ) return;
-    if (sel_idx >= ProcessDataForObrazcy.count()) return;
-
-    CalcEtangentManual_Point1_EpsylonV = TMathMethods :: FindInVectorsYByXWithY2 (ProcessDataForObrazcy[sel_idx].Epsylon1,
-                                                                                  ProcessDataForObrazcy[sel_idx].EpsylonV,
-                                                                                  ProcessDataForObrazcy[sel_idx].Sigma1  ,
-                                                                                  CalcEtangentManual_Point1_Epsylon1     ,
-                                                                                  CalcEtangentManual_Point1_Sigma1       );
-    CalcEtangentManual_Point2_EpsylonV = TMathMethods :: FindInVectorsYByXWithY2 (ProcessDataForObrazcy[sel_idx].Epsylon1,
-                                                                                  ProcessDataForObrazcy[sel_idx].EpsylonV,
-                                                                                  ProcessDataForObrazcy[sel_idx].Sigma1  ,
-                                                                                  CalcEtangentManual_Point2_Epsylon1     ,
-                                                                                  CalcEtangentManual_Point2_Sigma1       );
-#endif /*__DELETED_FRAGMENT__*/
 
     ui->lblCalcEtangent->setText (QString("расчёт"));
     CalcEtangent ();
@@ -2463,15 +2327,6 @@ if (ProcessType != "PRS3")
         ui->stkDiagramms->setCurrentIndex (cur_opened_page_index);
         }
 */
-#ifdef __DELETED_FRAGMENT__
-        // отображение рассчитанных значений Fi, C, E
-        TDataManager :: ReportParams_OLD.Fi  = ProcessData.Fi ;
-        TDataManager :: ReportParams_OLD.C   = ProcessData.C  ;
-//      TDataManager :: ReportParams_OLD.E50 = ProcessData.Get_Old_E_E50 ();
-        TDataManager :: ReportParams_OLD.E50      = ProcessData.Get_E50      ();
-        TDataManager :: ReportParams_OLD.Etangent = ProcessData.Get_Etangent ();
-        TDataManager :: ReportParams_OLD.Puasson = ProcessData.Puasson;
-#endif /*__DELETED_FRAGMENT__*/
         // отображение рассчитанных значений Etangent, Puasson
         TDataManager :: ReportParams_OLD.Etangent = ProcessData.Get_Etangent ();
         TDataManager :: ReportParams_OLD.Puasson = ProcessData.Puasson;

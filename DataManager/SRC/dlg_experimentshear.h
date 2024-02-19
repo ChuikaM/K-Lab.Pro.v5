@@ -13,37 +13,6 @@
 
 #include "softwareregistration.h"
 
-#ifdef __DELETED_FRAGMENT__
-/*------------------------------------------------------------------*/
-class one_interval_data
-{
-  public:
-
-    int begin;
-    int end  ;
-    double max_dev;
-    double mid_dev;
-
-    bool wybros;
-
-    bool deleted;
-    double polynom_coef [POLYNOM_POWER+1];
-
-    one_interval_data ()
-    {
-        begin = -1;
-        end   = -1;
-        max_dev = 0.0;
-        mid_dev = 0.0;
-
-        wybros = false;
-
-        deleted = false;
-        for (int i=0; i<=POLYNOM_POWER; i++) polynom_coef [i] = 0.0;
-    }
-};
-#endif /*__DELETED_FRAGMENT__*/
-
 /*------------------------------------------------------------------*/
 namespace Ui {
 class DialogExperimentShear;
@@ -185,25 +154,6 @@ private:
 //  QCPItemTracer *pGraphTracer_Shear;
 
     bool ShiftPressed;
-
-#ifdef __DELETED_FRAGMENT__
-    double PolynomCoef [POLYNOM_POWER+1];
-    double Polynom (double x);
-    double PolynomDeriv (double x);
-    double PolynomDerivDeriv (double x);
-    double LinearFromThetaAndRo (double x, double Theta, double Ro);
-    void   FluctuationRangeAboutPolynom (int Count, double *X, double *Y, double &FluctMin, double &FluctMax);
-/*
-    void PrepCTCSetSigma3AndRecalcDeviator (double Sigma3);
-    void PrepCTCSetSigma3AndRecalcSigma1   (double Sigma3);
-*/
-//  void IntervalPrepare_Delete (int RowFirst, int RowLast);
-    void IntervalPrepare_Smooth (int RowFirst, int RowLast);
-    void GetReferenceIntervalForApproximation (int FirstExcludedPoint, int LastExcludedPoint, QVector <DataPoint_TriaxialCompression> & ReferencePoints);
-    void DivideInterval (int IntervalBegin, int IntervalEnd, QVector <one_interval_data> &SubIntervals, double BoundaryValue);
-    void ApproximateAllByLinearIntervals (QVector <one_interval_data> &intervals, double MaxDeviationLimit);
-    bool ApproximateOneIntervalByLine (double &Theta, double &R, double &CoefA, double &CoefB);
-#endif /*__DELETED_FRAGMENT__*/
 
     QCPCurve *pCurveMain;
     QCPCurve *pCurvePrep;
