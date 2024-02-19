@@ -6930,11 +6930,15 @@ BEGIN:
             // Предварительно прописываем в первую точку шага действие LoadStage и признак Action_Changed,
             // а в остальные - действие Stabilization
             Data[prvstep_idx+1].Action = DataPoint_Universal::actLoadStage;
-            if ((prvstep_idx+1) > 0) Data[prvstep_idx+1].Action_Changed = true ;
+            if ((prvstep_idx+1) > 0)
+                Data[prvstep_idx+1].Action_Changed = true ;
             for (int j=prvstep_idx+2; j<=i; j++)
             {
-                if (Data.at(j).Stage != DataPoint_Universal::stageVerticalLoading) Data[j].Action = DataPoint_Universal::actStabilization;
-                else                                                               Data[j].Action = DataPoint_Universal::actWait         ;
+                if (Data.at(j).Stage != DataPoint_Universal::stageVerticalLoading)
+//                    Data[j].Action = DataPoint_Universal::actStabilization;   //TODO
+                    Data[j].Action = DataPoint_Universal::actWaitLimit;
+                else
+                    Data[j].Action = DataPoint_Universal::actWait;
             }
 
             // новыми начальными значениями (для шага, который теперь начинается) будут

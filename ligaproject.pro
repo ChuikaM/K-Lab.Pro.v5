@@ -13,7 +13,8 @@ SUBDIRS += \
         ReportTemplateEdit \
         DataManager \
 	DBUpdater \
-        ligaproc
+        ligaproc \
+        DataConverter
 
 #    EXTRA_BINFILES += \
 #        $${THIRDPARTY_PATH}/glib-2.0/win32/bin/libgmodule-2.0.dll
