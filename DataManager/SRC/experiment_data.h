@@ -173,6 +173,7 @@ public:
         actCyclicUnloading = 6,
         actCyclicLoading   = 7,
         actUnload          = 8,
+        actCIDLoadStage    = 9,
 
         actStub = 0
     };
@@ -188,6 +189,7 @@ public:
         else if (Action == actCyclicUnloading) return QString ("CyclicUnloading");
         else if (Action == actCyclicLoading  ) return QString ("CyclicLoading"  );
         else if (Action == actUnload         ) return QString ("Unload"         );
+        else if (Action == actCIDLoadStage   ) return QString ("CIDLoadStage"   );
         else                                   return QString (""               );
     }
 
@@ -760,7 +762,7 @@ public:
         else if (Mode == modeStaticShear         ) return QString ("StaticShear"         );
         else if (Mode == modeFrozenCompression   ) return QString ("FrozenCompression"   );
         else if (Mode == modeThawedCompression   ) return QString ("ThawedCompression"   );
-        else if (Mode == modeRelaxedCompression  ) return QString ("RelaxedCompression"  );
+        else if (Mode == modeRelaxedCompression  ) return QString ("RelaxationCompression"  );
         else if (Mode == modeSoakedCompression   ) return QString ("SoakedCompression"   );
         else                                       return QString (""                    );
     }
@@ -1534,6 +1536,9 @@ double CFG_FillUnloadParts_LoRatio;
         s.name = "Stage"                 ;    s.caption = "Стадия испытания"                                    ;    s.csType = "System.String" ;    s.formatString = "";    GeoTekExportFields_Test.append  (s);
         s.name = "FiltrationType"        ;    s.caption = "Тип фильтрации (1 - односторонняя, 2 - двусторонняя)";    s.csType = "System.Single" ;    s.formatString = "";    GeoTekExportFields_Test.append  (s);
         s.name = "VolumeDeformation_cm3" ;    s.caption = "Объемная деформация образца, см3"                    ;    s.csType = "System.Single" ;    s.formatString = "";    GeoTekExportFields_Test.append  (s);
+        s.name = "ShearDeformation_mm"   ;    s.caption = "Абсолютная деформация среза в мм"                    ;    s.csType = "System.Single" ;    s.formatString = "";    GeoTekExportFields_Test.append  (s);
+        s.name = "ShearPress_kPa"        ;    s.caption = "Напряжение среза в кПа"                              ;    s.csType = "System.Single" ;    s.formatString = "";    GeoTekExportFields_Test.append  (s);
+        s.name = "ShearPress_MPa"        ;    s.caption = "Напряжение среза, МПа"                               ;    s.csType = "System.Single" ;    s.formatString = "";    GeoTekExportFields_Test.append  (s);
     }
     QList <TCSVFileColumn> GeoTekExportFields_General;
     void StoreGeoTekExportFields_General ()

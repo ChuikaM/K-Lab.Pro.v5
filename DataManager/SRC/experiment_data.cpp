@@ -14,6 +14,41 @@
 
 #define TMP_DIR_PREFIX "TMP_"
 
+static QString GeoTekXMLAttrib =  QString("&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-16&quot;?&gt;&lt;Root&gt;"
+                                          "&lt;e name=&quot;Root&quot; type=&quot;Geotek.ASIS.Triaxial.Disperse.A.EM.EM_3.BlowerASchema&quot;"
+                                          "&gt;&lt;e name=&quot;BackPressureSaturationSchema&quot; type=&quot;"
+                                          "Geotek.ASIS.Core.LoadSchema.CommonSchemas.BackPressureSaturationSchema&quot;"
+                                          " /&gt;&lt;e name=&quot;CellConsolidationTime&quot; type=&quot;System.TimeSpan&quot;"
+                                          " value=&quot;00:00:01&quot; /&gt;&lt;e name=&quot;CellMaxPress&quot; type=&quot;"
+                                          "System.Single&quot; value=&quot;450&quot; /&gt;&lt;e name=&quot;CellMaxPressConsolidationTime&quot;"
+                                          " type=&quot;System.TimeSpan&quot; value=&quot;00:00:01&quot; /&gt;&lt;e name=&quot;"
+                                          "CellMaxPressStage&quot; type=&quot;System.Single&quot; value=&quot;450&quot; /&gt;&lt;e name=&quot;"
+                                          "CellPress&quot; type=&quot;System.Single&quot; value=&quot;1&quot; /&gt;&lt;"
+                                          "e name=&quot;CountOfVerticalUnloadingCycles&quot; type=&quot;System.Int32&quot; value=&quot;1&quot;"
+                                          " /&gt;&lt;e name=&quot;DomesticUnloadPress&quot; type=&quot;System.Single&quot; value=&quot;1350&quot;"
+                                          " /&gt;&lt;e name=&quot;HasByStageVerticalLoad&quot; type=&quot;System.Boolean&quot;"
+                                          " value=&quot;False&quot; /&gt;&lt;e name=&quot;HasContinuousVerticalLoad&quot; type=&quot;"
+                                          "System.Boolean&quot; value=&quot;True&quot; /&gt;&lt;e name=&quot;HasRPSEnabled&quot; type=&quot;"
+                                          "System.Boolean&quot; value=&quot;False&quot; /&gt;&lt;e name=&quot;HasRwoDrainEnabled&quot;"
+                                          " type=&quot;System.Boolean&quot; value=&quot;True&quot; /&gt;&lt;e name=&quot;"
+                                          "HasVerticalLoadSpeedDefined&quot; type=&quot;System.Boolean&quot; value=&quot;False&quot;"
+                                          " /&gt;&lt;e name=&quot;HasVerticalUnloading&quot; type=&quot;System.Boolean&quot;"
+                                          " value=&quot;True&quot; /&gt;&lt;e name=&quot;RPSStage&quot; type=&quot;System.Single&quot;"
+                                          " value=&quot;1&quot; /&gt;&lt;e name=&quot;VerticalDeformationLimit&quot; type=&quot;"
+                                          "System.Single&quot; value=&quot;19&quot; /&gt;&lt;e name=&quot;VerticalDeformationSpeed&quot;"
+                                          " type=&quot;System.Single&quot; value=&quot;0,005&quot; /&gt;&lt;e name=&quot;VerticalPressLimit&quot;"
+                                          " type=&quot;System.Single&quot; value=&quot;3500&quot; /&gt;&lt;e name=&quot;VerticalPressLimitEnabled&quot;"
+                                          " type=&quot;System.Boolean&quot; value=&quot;False&quot; /&gt;&lt;e name=&quot;VerticalStabilizationSchema&quot;"
+                                          " type=&quot;Geotek.ASIS.Core.LoadSchema.CommonSchemas.StabilizationSchema&quot;&gt;&lt;"
+                                          "e name=&quot;Speed&quot; type=&quot;System.Single&quot; value=&quot;0,038&quot; /&gt;&lt;"
+                                          "e name=&quot;Time&quot; type=&quot;System.TimeSpan&quot; value=&quot;1.00:00:00&quot; /&gt;"
+                                          "&lt;/e&gt;&lt;e name=&quot;VerticalStage&quot; type=&quot;System.Single&quot; value=&quot;15&quot;"
+                                          " /&gt;&lt;e name=&quot;VolumeStabilizationSchema&quot; type=&quot;"
+                                          "Geotek.ASIS.Core.LoadSchema.CommonSchemas.StabilizationSchema&quot;&gt;&lt;e name=&quot;"
+                                          "Speed&quot; type=&quot;System.Single&quot; value=&quot;0,9&quot; /&gt;&lt;e name=&quot;Time&quot;"
+                                          " type=&quot;System.TimeSpan&quot; value=&quot;06:00:00&quot; /&gt;&lt;/e&gt;&lt;/e&gt;&lt;/Root&gt;");
+
+
 //static TExperimentDataPrepareConfig ExperimentDataPrepareConfig;
          TExperimentDataPrepareConfig ExperimentDataPrepareConfig;
 
@@ -712,7 +747,7 @@ bool TExperimentData_Prs3 :: WriteDataToFileWithFormatGeoTekXML (QString XMLFile
         // свойство LoadSchema
         xmlWriter.writeStartElement  ("Property");
         xmlWriter.writeAttribute     ("name", QString("LoadSchema"));
-        xmlWriter.writeAttribute     ("value",  QString("&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-16&quot;?&gt;&lt;Root&gt;&lt;e name=&quot;Root&quot; type=&quot;Geotek.ASIS.Triaxial.Disperse.A.EM.EM_3.BlowerASchema&quot;&gt;&lt;e name=&quot;BackPressureSaturationSchema&quot; type=&quot;Geotek.ASIS.Core.LoadSchema.CommonSchemas.BackPressureSaturationSchema&quot; /&gt;&lt;e name=&quot;CellConsolidationTime&quot; type=&quot;System.TimeSpan&quot; value=&quot;00:00:01&quot; /&gt;&lt;e name=&quot;CellMaxPress&quot; type=&quot;System.Single&quot; value=&quot;450&quot; /&gt;&lt;e name=&quot;CellMaxPressConsolidationTime&quot; type=&quot;System.TimeSpan&quot; value=&quot;00:00:01&quot; /&gt;&lt;e name=&quot;CellMaxPressStage&quot; type=&quot;System.Single&quot; value=&quot;450&quot; /&gt;&lt;e name=&quot;CellPress&quot; type=&quot;System.Single&quot; value=&quot;1&quot; /&gt;&lt;e name=&quot;CountOfVerticalUnloadingCycles&quot; type=&quot;System.Int32&quot; value=&quot;1&quot; /&gt;&lt;e name=&quot;DomesticUnloadPress&quot; type=&quot;System.Single&quot; value=&quot;1350&quot; /&gt;&lt;e name=&quot;HasByStageVerticalLoad&quot; type=&quot;System.Boolean&quot; value=&quot;False&quot; /&gt;&lt;e name=&quot;HasContinuousVerticalLoad&quot; type=&quot;System.Boolean&quot; value=&quot;True&quot; /&gt;&lt;e name=&quot;HasRPSEnabled&quot; type=&quot;System.Boolean&quot; value=&quot;False&quot; /&gt;&lt;e name=&quot;HasRwoDrainEnabled&quot; type=&quot;System.Boolean&quot; value=&quot;True&quot; /&gt;&lt;e name=&quot;HasVerticalLoadSpeedDefined&quot; type=&quot;System.Boolean&quot; value=&quot;False&quot; /&gt;&lt;e name=&quot;HasVerticalUnloading&quot; type=&quot;System.Boolean&quot; value=&quot;True&quot; /&gt;&lt;e name=&quot;RPSStage&quot; type=&quot;System.Single&quot; value=&quot;1&quot; /&gt;&lt;e name=&quot;VerticalDeformationLimit&quot; type=&quot;System.Single&quot; value=&quot;19&quot; /&gt;&lt;e name=&quot;VerticalDeformationSpeed&quot; type=&quot;System.Single&quot; value=&quot;0,005&quot; /&gt;&lt;e name=&quot;VerticalPressLimit&quot; type=&quot;System.Single&quot; value=&quot;3500&quot; /&gt;&lt;e name=&quot;VerticalPressLimitEnabled&quot; type=&quot;System.Boolean&quot; value=&quot;False&quot; /&gt;&lt;e name=&quot;VerticalStabilizationSchema&quot; type=&quot;Geotek.ASIS.Core.LoadSchema.CommonSchemas.StabilizationSchema&quot;&gt;&lt;e name=&quot;Speed&quot; type=&quot;System.Single&quot; value=&quot;0,038&quot; /&gt;&lt;e name=&quot;Time&quot; type=&quot;System.TimeSpan&quot; value=&quot;1.00:00:00&quot; /&gt;&lt;/e&gt;&lt;e name=&quot;VerticalStage&quot; type=&quot;System.Single&quot; value=&quot;15&quot; /&gt;&lt;e name=&quot;VolumeStabilizationSchema&quot; type=&quot;Geotek.ASIS.Core.LoadSchema.CommonSchemas.StabilizationSchema&quot;&gt;&lt;e name=&quot;Speed&quot; type=&quot;System.Single&quot; value=&quot;0,9&quot; /&gt;&lt;e name=&quot;Time&quot; type=&quot;System.TimeSpan&quot; value=&quot;06:00:00&quot; /&gt;&lt;/e&gt;&lt;/e&gt;&lt;/Root&gt;"));
+        xmlWriter.writeAttribute     ("value", GeoTekXMLAttrib);
         xmlWriter.writeEndElement ();
 
         // свойство measurerArticul
@@ -890,7 +925,7 @@ bool TExperimentData_Prs3 :: WriteDataToFileWithFormatGeoTekCSV_Test (QString CS
             else if (GeoTekExportFields_Test.at (j).name == QString("VerticalPress_kPa"     )) value = QString::number(Data.at(i).VerticalPress_kPa         ).replace (".", ",");   // 12 "VerticalPress_kPa"
             else if (GeoTekExportFields_Test.at (j).name == QString("Trajectory"            )) value = Data.at(i).TrajectoryString ()                                           ;   // 13 "Trajectory"
             else if (GeoTekExportFields_Test.at (j).name == QString("Deviator_MPa"          )) value = QString::number(Data.at(i).Deviator_kPa / 1000.0     ).replace (".", ",");   // 14 "Deviator_MPa"
-            else if (GeoTekExportFields_Test.at (j).name == QString("VerticalPress_MPa"     )) value = QString::number(Data.at(i).VerticalPress_kPa / 1000.0).replace (".", ",");   // 15 "VerticalPress_kPa"
+            else if (GeoTekExportFields_Test.at (j).name == QString("VerticalPress_MPa"     )) value = QString::number(Data.at(i).VerticalPress_kPa / 1000.0).replace (".", ",");   // 15 "VerticalPress_MPa"
             else if (GeoTekExportFields_Test.at (j).name == QString("CellPress_MPa"         )) value = QString::number(Data.at(i).CellPress_kPa / 1000.0    ).replace (".", ",");   // 15 "CellPress_MPa"
             else if (GeoTekExportFields_Test.at (j).name == QString("PorePress_MPa"         )) value = QString::number(Data.at(i).PorePress_kPa / 1000.0    ).replace (".", ",");   // 15 "PorePress_MPa"
             else continue;
@@ -5853,6 +5888,9 @@ bool TExperimentData_Universal :: WriteDataToFileWithInternalFormat  (QString Fi
             else if (InternalFormatFileFields.at (j).name == QString("FiltrationType"        )) value = QString::number(Data.at(i).FiltrationType            ).replace (".", ",");   // "FiltrationType"
             else if (InternalFormatFileFields.at (j).name == QString("VolumeDeformation_cm3" )) value = QString::number(Data.at(i).CellVolume_mm3 / -1000.0  ).replace (".", ",");   // "VolumeDeformation_cm3"
 
+            else if (InternalFormatFileFields.at (j).name == QString("ShearDeformation_mm"   )) value = QString::number(Data.at(i).ShearDeform_mm            ).replace (".", ",");   // "ShearDeformation_mm"
+            else if (InternalFormatFileFields.at (j).name == QString("ShearPress_kPa"        )) value = QString::number(Data.at(i).ShearPressure_kPa         ).replace (".", ",");   // "ShearPress_kPa"
+
             else if (InternalFormatFileFields.at (j).name == QString("Epsilon1"              )) value = QString::number(Data.at(i).Epsylon1                  ).replace (".", ",");   // "Epsylon1"
             else if (InternalFormatFileFields.at (j).name == QString("EpsilonV"              )) value = QString::number(Data.at(i).EpsylonV                  ).replace (".", ",");   // "EpsylonV"
 //          else continue;
@@ -5922,7 +5960,7 @@ bool TExperimentData_Universal :: WriteDataToFileWithFormatGeoTekXML (QString XM
         // свойство LoadSchema
         xmlWriter.writeStartElement  ("Property");
         xmlWriter.writeAttribute     ("name", QString("LoadSchema"));
-        xmlWriter.writeAttribute     ("value",  QString("&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-16&quot;?&gt;&lt;Root&gt;&lt;e name=&quot;Root&quot; type=&quot;Geotek.ASIS.Triaxial.Disperse.A.EM.EM_3.BlowerASchema&quot;&gt;&lt;e name=&quot;BackPressureSaturationSchema&quot; type=&quot;Geotek.ASIS.Core.LoadSchema.CommonSchemas.BackPressureSaturationSchema&quot; /&gt;&lt;e name=&quot;CellConsolidationTime&quot; type=&quot;System.TimeSpan&quot; value=&quot;00:00:01&quot; /&gt;&lt;e name=&quot;CellMaxPress&quot; type=&quot;System.Single&quot; value=&quot;450&quot; /&gt;&lt;e name=&quot;CellMaxPressConsolidationTime&quot; type=&quot;System.TimeSpan&quot; value=&quot;00:00:01&quot; /&gt;&lt;e name=&quot;CellMaxPressStage&quot; type=&quot;System.Single&quot; value=&quot;450&quot; /&gt;&lt;e name=&quot;CellPress&quot; type=&quot;System.Single&quot; value=&quot;1&quot; /&gt;&lt;e name=&quot;CountOfVerticalUnloadingCycles&quot; type=&quot;System.Int32&quot; value=&quot;1&quot; /&gt;&lt;e name=&quot;DomesticUnloadPress&quot; type=&quot;System.Single&quot; value=&quot;1350&quot; /&gt;&lt;e name=&quot;HasByStageVerticalLoad&quot; type=&quot;System.Boolean&quot; value=&quot;False&quot; /&gt;&lt;e name=&quot;HasContinuousVerticalLoad&quot; type=&quot;System.Boolean&quot; value=&quot;True&quot; /&gt;&lt;e name=&quot;HasRPSEnabled&quot; type=&quot;System.Boolean&quot; value=&quot;False&quot; /&gt;&lt;e name=&quot;HasRwoDrainEnabled&quot; type=&quot;System.Boolean&quot; value=&quot;True&quot; /&gt;&lt;e name=&quot;HasVerticalLoadSpeedDefined&quot; type=&quot;System.Boolean&quot; value=&quot;False&quot; /&gt;&lt;e name=&quot;HasVerticalUnloading&quot; type=&quot;System.Boolean&quot; value=&quot;True&quot; /&gt;&lt;e name=&quot;RPSStage&quot; type=&quot;System.Single&quot; value=&quot;1&quot; /&gt;&lt;e name=&quot;VerticalDeformationLimit&quot; type=&quot;System.Single&quot; value=&quot;19&quot; /&gt;&lt;e name=&quot;VerticalDeformationSpeed&quot; type=&quot;System.Single&quot; value=&quot;0,005&quot; /&gt;&lt;e name=&quot;VerticalPressLimit&quot; type=&quot;System.Single&quot; value=&quot;3500&quot; /&gt;&lt;e name=&quot;VerticalPressLimitEnabled&quot; type=&quot;System.Boolean&quot; value=&quot;False&quot; /&gt;&lt;e name=&quot;VerticalStabilizationSchema&quot; type=&quot;Geotek.ASIS.Core.LoadSchema.CommonSchemas.StabilizationSchema&quot;&gt;&lt;e name=&quot;Speed&quot; type=&quot;System.Single&quot; value=&quot;0,038&quot; /&gt;&lt;e name=&quot;Time&quot; type=&quot;System.TimeSpan&quot; value=&quot;1.00:00:00&quot; /&gt;&lt;/e&gt;&lt;e name=&quot;VerticalStage&quot; type=&quot;System.Single&quot; value=&quot;15&quot; /&gt;&lt;e name=&quot;VolumeStabilizationSchema&quot; type=&quot;Geotek.ASIS.Core.LoadSchema.CommonSchemas.StabilizationSchema&quot;&gt;&lt;e name=&quot;Speed&quot; type=&quot;System.Single&quot; value=&quot;0,9&quot; /&gt;&lt;e name=&quot;Time&quot; type=&quot;System.TimeSpan&quot; value=&quot;06:00:00&quot; /&gt;&lt;/e&gt;&lt;/e&gt;&lt;/Root&gt;"));
+        xmlWriter.writeAttribute     ("value", GeoTekXMLAttrib);
         xmlWriter.writeEndElement ();
 
         // свойство measurerArticul
@@ -6084,13 +6122,16 @@ bool TExperimentData_Universal :: WriteDataToFileWithFormatGeoTekCSV_Test (QStri
             else if (GeoTekExportFields_Test.at (j).name == QString("VerticalPress_kPa"     )) value = QString::number(Data.at(i).VerticalPress_kPa         ).replace (".", ",");   // 12 "VerticalPress_kPa"
             else if (GeoTekExportFields_Test.at (j).name == QString("Trajectory"            )) value = Data.at(i).TrajectoryString ()                                           ;   // 13 "Trajectory"
             else if (GeoTekExportFields_Test.at (j).name == QString("Deviator_MPa"          )) value = QString::number(Data.at(i).Deviator_kPa / 1000.0     ).replace (".", ",");   // 14 "Deviator_MPa"
-            else if (GeoTekExportFields_Test.at (j).name == QString("VerticalPress_MPa"     )) value = QString::number(Data.at(i).VerticalPress_kPa / 1000.0).replace (".", ",");   // 15 "VerticalPress_kPa"
+            else if (GeoTekExportFields_Test.at (j).name == QString("VerticalPress_MPa"     )) value = QString::number(Data.at(i).VerticalPress_kPa / 1000.0).replace (".", ",");   // 15 "VerticalPress_MPa"
             else if (GeoTekExportFields_Test.at (j).name == QString("CellPress_MPa"         )) value = QString::number(Data.at(i).CellPress_kPa / 1000.0    ).replace (".", ",");   // 15 "CellPress_MPa"
             else if (GeoTekExportFields_Test.at (j).name == QString("PorePress_MPa"         )) value = QString::number(Data.at(i).PorePress_kPa / 1000.0    ).replace (".", ",");   // 15 "PorePress_MPa"
             else if (GeoTekExportFields_Test.at (j).name == QString("TarDeformation_mm"     )) value = QString::number(Data.at(i).TarDeformation_mm         ).replace (".", ",");   // 15 "TarDeformation_mm"
             else if (GeoTekExportFields_Test.at (j).name == QString("Stage"                 )) value = Data.at(i).StageString ()                                                ;   // 13 "Stage"
             else if (GeoTekExportFields_Test.at (j).name == QString("FiltrationType"        )) value = QString::number(Data.at(i).FiltrationType            ).replace (".", ",");   // 15 "FiltrationType"
             else if (GeoTekExportFields_Test.at (j).name == QString("VolumeDeformation_cm3" )) value = QString::number(Data.at(i).CellVolume_mm3 / -1000.0  ).replace (".", ",");   // 7  "VolumeDeformation_cm3"
+            else if (GeoTekExportFields_Test.at (j).name == QString("ShearDeformation_mm"   )) value = QString::number(Data.at(i).ShearDeform_mm            ).replace (".", ",");   //    "ShearDeformation_mm"
+            else if (GeoTekExportFields_Test.at (j).name == QString("ShearPress_kPa"        )) value = QString::number(Data.at(i).ShearPressure_kPa         ).replace (".", ",");   //    "ShearPress_kPa"
+            else if (GeoTekExportFields_Test.at (j).name == QString("ShearPress_MPa"        )) value = QString::number(Data.at(i).ShearPressure_kPa / 1000.0).replace (".", ",");   // 15 "ShearPress_MPa"
 //          else continue;
             else                                                                               value = QString ("");
 
@@ -6226,10 +6267,10 @@ VAR: */
 */
     int col_no_cell_volume_cm3    = -1;    ///< значение поля CellVolume_cm3
     int col_no_pore_volume_cm3    = -1;    ///< значение поля PoreVolume_cm3
-/*
+
     int col_no_shear_deform_mm = -1;    ///< Абсолютная деформация среза в мм
     int col_no_shear_press_kpa = -1;    ///< Напряжение среза в кПа
-*/
+
     int col_no = -1;
 
 BEGIN:
@@ -6295,10 +6336,10 @@ BEGIN:
             else if (strcmp (substr, "CellVolume_mm3"        ) == 0) col_no_cell_volume    = i;
             else if (strcmp (substr, "PoreVolume_mm3"        ) == 0) col_no_pore_volume    = i;
             else if (strcmp (substr, "Epsilon3"              ) == 0) col_no_epsylon3 = i;
-/*
+
             else if (strcmp (substr, "ShearDeform_mm"        ) == 0) col_no_shear_deform_mm = i;
             else if (strcmp (substr, "ShearPressure_kPa"     ) == 0) col_no_shear_press_kpa = i;
-*/
+
             else if (strcmp (substr, "CellVolume_cm3"        ) == 0) col_no_cell_volume_cm3 = i;
             else if (strcmp (substr, "PoreVolume_cm3"        ) == 0) col_no_pore_volume_cm3 = i;
         }
@@ -6490,7 +6531,7 @@ BEGIN:
                 err_code = DataFile_GetNumberValue (p_liga_file, col_no, &val);
                 if (!err_code) rec.PoreVolume_mm3 = val;
             }
-            // значение поля PoreVolume_cm3
+/*            // значение поля PoreVolume_cm3
 //          col_no = col_no_pore_volume_cm3;
             col_no = (col_no_pore_volume > 0) ? -1 : col_no_pore_volume_cm3;
             if (col_no > 0)
@@ -6498,6 +6539,25 @@ BEGIN:
                 val = 0.0;
                 err_code = DataFile_GetNumberValue (p_liga_file, col_no, &val);
                 if (!err_code) rec.PoreVolume_mm3 = val * 1000.0;
+            }
+
+*/
+            // значение поля ShearDeform_mm
+            col_no = col_no_shear_deform_mm;
+            if (col_no > 0)
+            {
+                val = 0.0;
+                err_code = DataFile_GetNumberValue (p_liga_file, col_no, &val);
+                if (!err_code) rec.ShearDeform_mm = val;
+            }
+
+            // значение поля ShearPressure_kPa
+            col_no = col_no_shear_press_kpa;
+            if (col_no > 0)
+            {
+                val = 0.0;
+                err_code = DataFile_GetNumberValue (p_liga_file, col_no, &val);
+                if (!err_code) rec.ShearPressure_kPa = val;
             }
             // значения полей SampleHeight_mm и SampleDiameter_mm - в файле такие столбцы отсутствуют,
             // поэтому берутся единые значения для образца, которые должны быть установлены заранее
