@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>1138</width>
-    <height>725</height>
+    <height>728</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -128,12 +128,9 @@
       </widget>
      </item>
      <item>
-      <widget class="QToolButton" name="tlBtLine">
-       <property name="toolTip">
-        <string>Задать φ и С</string>
-       </property>
+      <widget class="QToolButton" name="toolButChooseRadius">
        <property name="text">
-        <string>L</string>
+        <string>L1</string>
        </property>
       </widget>
      </item>
@@ -2185,7 +2182,6 @@
   </customwidget>
  </customwidgets>
  <resources>
-  <include location="pics.qrc"/>
   <include location="pics.qrc"/>
  </resources>
  <connections>

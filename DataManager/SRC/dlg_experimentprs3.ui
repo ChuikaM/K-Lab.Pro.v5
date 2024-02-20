@@ -1164,7 +1164,7 @@
           <item>
            <widget class="QToolButton" name="btnPrepareSmooth">
             <property name="toolTip">
-             <string>Сгладить между двумя выделенными точкам(выброс)</string>
+             <string>Сгладить между двумя выделенными точкам</string>
             </property>
             <property name="toolTipDuration">
              <number>0</number>
@@ -1191,7 +1191,7 @@
           <item>
            <widget class="QToolButton" name="btnPrepareScale">
             <property name="toolTip">
-             <string>Масштабирование (для отдела разработки)</string>
+             <string>Масштабирование </string>
             </property>
             <property name="toolTipDuration">
              <number>0</number>

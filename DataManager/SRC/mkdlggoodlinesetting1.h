@@ -17,6 +17,17 @@ public:
 
 private:
     Ui::MKDlgGoodLineSetting1 *ui;
+signals:
+//    signalCalcRound(double ,double,double*)
+    int signalCalcRound(double c,double fi,double* pkR);
+    void sigLineCalcUsingKR(double* KR1,double* pfi,double* c);
+    void signalSave(double* KR1,int kRCoint);
+private slots:
+    void on_pushButtonCalcRound_clicked();
+//    void on_toolButtonNext_clicked();
+    void on_pushButton_NewCalc_clicked();
+
+    void on_pushButton_Save_clicked();
 };
 
 #endif // MKDLGGOODLINESETTING1_H

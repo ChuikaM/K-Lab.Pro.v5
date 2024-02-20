@@ -401,6 +401,7 @@ void ReportParamsDialog_v3 :: ShowDataCommon (/*TReportParamsCommon &argParams*/
 /*------------------------------------------------------------------*/
 bool ReportParamsDialog_v3 :: MakeReport ()
 {
+
 #if 0
 
 //  qDebug () << "ReportParamsDialog_v3 / MakeReport / 1.0.0";
