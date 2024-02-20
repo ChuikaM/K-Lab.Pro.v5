@@ -712,7 +712,50 @@ bool TExperimentData_Prs3 :: WriteDataToFileWithFormatGeoTekXML (QString XMLFile
         // свойство LoadSchema
         xmlWriter.writeStartElement  ("Property");
         xmlWriter.writeAttribute     ("name", QString("LoadSchema"));
-        xmlWriter.writeAttribute     ("value",  QString("&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-16&quot;?&gt;&lt;Root&gt;&lt;e name=&quot;Root&quot; type=&quot;Geotek.ASIS.Triaxial.Disperse.A.EM.EM_3.BlowerASchema&quot;&gt;&lt;e name=&quot;BackPressureSaturationSchema&quot; type=&quot;Geotek.ASIS.Core.LoadSchema.CommonSchemas.BackPressureSaturationSchema&quot; /&gt;&lt;e name=&quot;CellConsolidationTime&quot; type=&quot;System.TimeSpan&quot; value=&quot;00:00:01&quot; /&gt;&lt;e name=&quot;CellMaxPress&quot; type=&quot;System.Single&quot; value=&quot;450&quot; /&gt;&lt;e name=&quot;CellMaxPressConsolidationTime&quot; type=&quot;System.TimeSpan&quot; value=&quot;00:00:01&quot; /&gt;&lt;e name=&quot;CellMaxPressStage&quot; type=&quot;System.Single&quot; value=&quot;450&quot; /&gt;&lt;e name=&quot;CellPress&quot; type=&quot;System.Single&quot; value=&quot;1&quot; /&gt;&lt;e name=&quot;CountOfVerticalUnloadingCycles&quot; type=&quot;System.Int32&quot; value=&quot;1&quot; /&gt;&lt;e name=&quot;DomesticUnloadPress&quot; type=&quot;System.Single&quot; value=&quot;1350&quot; /&gt;&lt;e name=&quot;HasByStageVerticalLoad&quot; type=&quot;System.Boolean&quot; value=&quot;False&quot; /&gt;&lt;e name=&quot;HasContinuousVerticalLoad&quot; type=&quot;System.Boolean&quot; value=&quot;True&quot; /&gt;&lt;e name=&quot;HasRPSEnabled&quot; type=&quot;System.Boolean&quot; value=&quot;False&quot; /&gt;&lt;e name=&quot;HasRwoDrainEnabled&quot; type=&quot;System.Boolean&quot; value=&quot;True&quot; /&gt;&lt;e name=&quot;HasVerticalLoadSpeedDefined&quot; type=&quot;System.Boolean&quot; value=&quot;False&quot; /&gt;&lt;e name=&quot;HasVerticalUnloading&quot; type=&quot;System.Boolean&quot; value=&quot;True&quot; /&gt;&lt;e name=&quot;RPSStage&quot; type=&quot;System.Single&quot; value=&quot;1&quot; /&gt;&lt;e name=&quot;VerticalDeformationLimit&quot; type=&quot;System.Single&quot; value=&quot;19&quot; /&gt;&lt;e name=&quot;VerticalDeformationSpeed&quot; type=&quot;System.Single&quot; value=&quot;0,005&quot; /&gt;&lt;e name=&quot;VerticalPressLimit&quot; type=&quot;System.Single&quot; value=&quot;3500&quot; /&gt;&lt;e name=&quot;VerticalPressLimitEnabled&quot; type=&quot;System.Boolean&quot; value=&quot;False&quot; /&gt;&lt;e name=&quot;VerticalStabilizationSchema&quot; type=&quot;Geotek.ASIS.Core.LoadSchema.CommonSchemas.StabilizationSchema&quot;&gt;&lt;e name=&quot;Speed&quot; type=&quot;System.Single&quot; value=&quot;0,038&quot; /&gt;&lt;e name=&quot;Time&quot; type=&quot;System.TimeSpan&quot; value=&quot;1.00:00:00&quot; /&gt;&lt;/e&gt;&lt;e name=&quot;VerticalStage&quot; type=&quot;System.Single&quot; value=&quot;15&quot; /&gt;&lt;e name=&quot;VolumeStabilizationSchema&quot; type=&quot;Geotek.ASIS.Core.LoadSchema.CommonSchemas.StabilizationSchema&quot;&gt;&lt;e name=&quot;Speed&quot; type=&quot;System.Single&quot; value=&quot;0,9&quot; /&gt;&lt;e name=&quot;Time&quot; type=&quot;System.TimeSpan&quot; value=&quot;06:00:00&quot; /&gt;&lt;/e&gt;&lt;/e&gt;&lt;/Root&gt;"));
+        xmlWriter.writeAttribute     ("value",  QString("&lt;?xml version=&quot;"
+                                                        "1.0&quot; encoding=&quot;"
+                                                        "utf-16&quot;?&gt;&lt;Root&gt;&lt;"
+                                                        "e name=&quot;Root&quot; type=&quot;"
+                                                        "Geotek.ASIS.Triaxial.Disperse.A.EM.EM_3.BlowerASchema&quot;"
+                                                        "&gt;&lt;e name=&quot;BackPressureSaturationSchema&quot;"
+                                                        " type=&quot;Geotek.ASIS.Core.LoadSchema.CommonSchemas.BackPressureSaturationSchema&quot;"
+                                                        " /&gt;&lt;e name=&quot;CellConsolidationTime&quot; type=&quot;System.TimeSpan&quot;"
+                                                        " value=&quot;00:00:01&quot; /&gt;&lt;e name=&quot;"
+                                                        "CellMaxPress&quot; type=&quot;System.Single&quot;"
+                                                        " value=&quot;450&quot; /&gt;&lt;e name=&quot;CellMaxPressConsolidationTime&quot;"
+                                                        " type=&quot;System.TimeSpan&quot; value=&quot;00:00:01&quot;"
+                                                        " /&gt;&lt;e name=&quot;CellMaxPressStage&quot; type=&quot;System.Single&quot;"
+                                                        " value=&quot;450&quot; /&gt;&lt;e name=&quot;CellPress&quot;"
+                                                        " type=&quot;System.Single&quot; value=&quot;1&quot; /&gt;&lt;e name=&quot;"
+                                                        "CountOfVerticalUnloadingCycles&quot; type=&quot;System.Int32&quot;"
+                                                        " value=&quot;1&quot; /&gt;&lt;e name=&quot;DomesticUnloadPress&quot;"
+                                                        " type=&quot;System.Single&quot; value=&quot;1350&quot; /&gt;&lt;"
+                                                        "e name=&quot;HasByStageVerticalLoad&quot; type=&quot;System.Boolean&quot;"
+                                                        " value=&quot;False&quot; /&gt;&lt;e name=&quot;HasContinuousVerticalLoad&quot;"
+                                                        " type=&quot;System.Boolean&quot; value=&quot;True&quot; /&gt;&lt;e name=&quot;"
+                                                        "HasRPSEnabled&quot; type=&quot;System.Boolean&quot; value=&quot;False&quot;"
+                                                        " /&gt;&lt;e name=&quot;HasRwoDrainEnabled&quot; type=&quot;System.Boolean&quot;"
+                                                        " value=&quot;True&quot; /&gt;&lt;e name=&quot;HasVerticalLoadSpeedDefined&quot;"
+                                                        " type=&quot;System.Boolean&quot; value=&quot;False&quot; /&gt;&lt;e name=&quot;"
+                                                        "HasVerticalUnloading&quot; type=&quot;System.Boolean&quot; value=&quot;True&quot;"
+                                                        " /&gt;&lt;e name=&quot;RPSStage&quot; type=&quot;System.Single&quot; value=&quot;"
+                                                        "1&quot; /&gt;&lt;e name=&quot;VerticalDeformationLimit&quot; type=&quot;"
+                                                        "System.Single&quot; value=&quot;19&quot; /&gt;&lt;e name=&quot;"
+                                                        "VerticalDeformationSpeed&quot; type=&quot;System.Single&quot;"
+                                                        " value=&quot;0,005&quot; /&gt;&lt;e name=&quot;VerticalPressLimit&quot;"
+                                                        " type=&quot;System.Single&quot; value=&quot;3500&quot; /&gt;&lt;e name=&quot;"
+                                                        "VerticalPressLimitEnabled&quot; type=&quot;System.Boolean&quot; value=&quot;"
+                                                        "False&quot; /&gt;&lt;e name=&quot;VerticalStabilizationSchema&quot;"
+                                                        " type=&quot;Geotek.ASIS.Core.LoadSchema.CommonSchemas.StabilizationSchema&quot;"
+                                                        "&gt;&lt;e name=&quot;Speed&quot; type=&quot;System.Single&quot;"
+                                                        " value=&quot;0,038&quot; /&gt;&lt;e name=&quot;Time&quot; type=&quot;"
+                                                        "System.TimeSpan&quot; value=&quot;1.00:00:00&quot; /&gt;&lt;/e&gt;&lt;"
+                                                        "e name=&quot;VerticalStage&quot; type=&quot;System.Single&quot; value=&quot;"
+                                                        "15&quot; /&gt;&lt;e name=&quot;VolumeStabilizationSchema&quot; type=&quot;"
+                                                        "Geotek.ASIS.Core.LoadSchema.CommonSchemas.StabilizationSchema&quot;&gt;&lt;"
+                                                        "e name=&quot;Speed&quot; type=&quot;System.Single&quot; value=&quot;0,9&quot;"
+                                                        " /&gt;&lt;e name=&quot;Time&quot; type=&quot;System.TimeSpan&quot;"
+                                                        " value=&quot;06:00:00&quot; /&gt;&lt;/e&gt;&lt;/e&gt;&lt;/Root&gt;"));
         xmlWriter.writeEndElement ();
 
         // свойство measurerArticul
@@ -6606,7 +6649,39 @@ bool TExperimentData_Universal :: WriteDataToFileWithFormatGeoTekXML (QString XM
         // свойство LoadSchema
         xmlWriter.writeStartElement  ("Property");
         xmlWriter.writeAttribute     ("name", QString("LoadSchema"));
-        xmlWriter.writeAttribute     ("value",  QString("&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-16&quot;?&gt;&lt;Root&gt;&lt;e name=&quot;Root&quot; type=&quot;Geotek.ASIS.Triaxial.Disperse.A.EM.EM_3.BlowerASchema&quot;&gt;&lt;e name=&quot;BackPressureSaturationSchema&quot; type=&quot;Geotek.ASIS.Core.LoadSchema.CommonSchemas.BackPressureSaturationSchema&quot; /&gt;&lt;e name=&quot;CellConsolidationTime&quot; type=&quot;System.TimeSpan&quot; value=&quot;00:00:01&quot; /&gt;&lt;e name=&quot;CellMaxPress&quot; type=&quot;System.Single&quot; value=&quot;450&quot; /&gt;&lt;e name=&quot;CellMaxPressConsolidationTime&quot; type=&quot;System.TimeSpan&quot; value=&quot;00:00:01&quot; /&gt;&lt;e name=&quot;CellMaxPressStage&quot; type=&quot;System.Single&quot; value=&quot;450&quot; /&gt;&lt;e name=&quot;CellPress&quot; type=&quot;System.Single&quot; value=&quot;1&quot; /&gt;&lt;e name=&quot;CountOfVerticalUnloadingCycles&quot; type=&quot;System.Int32&quot; value=&quot;1&quot; /&gt;&lt;e name=&quot;DomesticUnloadPress&quot; type=&quot;System.Single&quot; value=&quot;1350&quot; /&gt;&lt;e name=&quot;HasByStageVerticalLoad&quot; type=&quot;System.Boolean&quot; value=&quot;False&quot; /&gt;&lt;e name=&quot;HasContinuousVerticalLoad&quot; type=&quot;System.Boolean&quot; value=&quot;True&quot; /&gt;&lt;e name=&quot;HasRPSEnabled&quot; type=&quot;System.Boolean&quot; value=&quot;False&quot; /&gt;&lt;e name=&quot;HasRwoDrainEnabled&quot; type=&quot;System.Boolean&quot; value=&quot;True&quot; /&gt;&lt;e name=&quot;HasVerticalLoadSpeedDefined&quot; type=&quot;System.Boolean&quot; value=&quot;False&quot; /&gt;&lt;e name=&quot;HasVerticalUnloading&quot; type=&quot;System.Boolean&quot; value=&quot;True&quot; /&gt;&lt;e name=&quot;RPSStage&quot; type=&quot;System.Single&quot; value=&quot;1&quot; /&gt;&lt;e name=&quot;VerticalDeformationLimit&quot; type=&quot;System.Single&quot; value=&quot;19&quot; /&gt;&lt;e name=&quot;VerticalDeformationSpeed&quot; type=&quot;System.Single&quot; value=&quot;0,005&quot; /&gt;&lt;e name=&quot;VerticalPressLimit&quot; type=&quot;System.Single&quot; value=&quot;3500&quot; /&gt;&lt;e name=&quot;VerticalPressLimitEnabled&quot; type=&quot;System.Boolean&quot; value=&quot;False&quot; /&gt;&lt;e name=&quot;VerticalStabilizationSchema&quot; type=&quot;Geotek.ASIS.Core.LoadSchema.CommonSchemas.StabilizationSchema&quot;&gt;&lt;e name=&quot;Speed&quot; type=&quot;System.Single&quot; value=&quot;0,038&quot; /&gt;&lt;e name=&quot;Time&quot; type=&quot;System.TimeSpan&quot; value=&quot;1.00:00:00&quot; /&gt;&lt;/e&gt;&lt;e name=&quot;VerticalStage&quot; type=&quot;System.Single&quot; value=&quot;15&quot; /&gt;&lt;e name=&quot;VolumeStabilizationSchema&quot; type=&quot;Geotek.ASIS.Core.LoadSchema.CommonSchemas.StabilizationSchema&quot;&gt;&lt;e name=&quot;Speed&quot; type=&quot;System.Single&quot; value=&quot;0,9&quot; /&gt;&lt;e name=&quot;Time&quot; type=&quot;System.TimeSpan&quot; value=&quot;06:00:00&quot; /&gt;&lt;/e&gt;&lt;/e&gt;&lt;/Root&gt;"));
+        xmlWriter.writeAttribute     ("value",  QString("&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-16&quot;?&gt;&lt;Root&gt;"
+                                                        "&lt;e name=&quot;Root&quot; type=&quot;Geotek.ASIS.Triaxial.Disperse.A.EM.EM_3.BlowerASchema&quot;"
+                                                        "&gt;&lt;e name=&quot;BackPressureSaturationSchema&quot; type=&quot;"
+                                                        "Geotek.ASIS.Core.LoadSchema.CommonSchemas.BackPressureSaturationSchema&quot;"
+                                                        " /&gt;&lt;e name=&quot;CellConsolidationTime&quot; type=&quot;System.TimeSpan&quot;"
+                                                        " value=&quot;00:00:01&quot; /&gt;&lt;e name=&quot;CellMaxPress&quot; type=&quot;"
+                                                        "System.Single&quot; value=&quot;450&quot; /&gt;&lt;e name=&quot;CellMaxPressConsolidationTime&quot;"
+                                                        " type=&quot;System.TimeSpan&quot; value=&quot;00:00:01&quot; /&gt;&lt;e name=&quot;"
+                                                        "CellMaxPressStage&quot; type=&quot;System.Single&quot; value=&quot;450&quot; /&gt;&lt;e name=&quot;"
+                                                        "CellPress&quot; type=&quot;System.Single&quot; value=&quot;1&quot; /&gt;&lt;"
+                                                        "e name=&quot;CountOfVerticalUnloadingCycles&quot; type=&quot;System.Int32&quot; value=&quot;1&quot;"
+                                                        " /&gt;&lt;e name=&quot;DomesticUnloadPress&quot; type=&quot;System.Single&quot; value=&quot;1350&quot;"
+                                                        " /&gt;&lt;e name=&quot;HasByStageVerticalLoad&quot; type=&quot;System.Boolean&quot;"
+                                                        " value=&quot;False&quot; /&gt;&lt;e name=&quot;HasContinuousVerticalLoad&quot; type=&quot;"
+                                                        "System.Boolean&quot; value=&quot;True&quot; /&gt;&lt;e name=&quot;HasRPSEnabled&quot; type=&quot;"
+                                                        "System.Boolean&quot; value=&quot;False&quot; /&gt;&lt;e name=&quot;HasRwoDrainEnabled&quot;"
+                                                        " type=&quot;System.Boolean&quot; value=&quot;True&quot; /&gt;&lt;e name=&quot;"
+                                                        "HasVerticalLoadSpeedDefined&quot; type=&quot;System.Boolean&quot; value=&quot;False&quot;"
+                                                        " /&gt;&lt;e name=&quot;HasVerticalUnloading&quot; type=&quot;System.Boolean&quot;"
+                                                        " value=&quot;True&quot; /&gt;&lt;e name=&quot;RPSStage&quot; type=&quot;System.Single&quot;"
+                                                        " value=&quot;1&quot; /&gt;&lt;e name=&quot;VerticalDeformationLimit&quot; type=&quot;"
+                                                        "System.Single&quot; value=&quot;19&quot; /&gt;&lt;e name=&quot;VerticalDeformationSpeed&quot;"
+                                                        " type=&quot;System.Single&quot; value=&quot;0,005&quot; /&gt;&lt;e name=&quot;VerticalPressLimit&quot;"
+                                                        " type=&quot;System.Single&quot; value=&quot;3500&quot; /&gt;&lt;e name=&quot;VerticalPressLimitEnabled&quot;"
+                                                        " type=&quot;System.Boolean&quot; value=&quot;False&quot; /&gt;&lt;e name=&quot;VerticalStabilizationSchema&quot;"
+                                                        " type=&quot;Geotek.ASIS.Core.LoadSchema.CommonSchemas.StabilizationSchema&quot;&gt;&lt;"
+                                                        "e name=&quot;Speed&quot; type=&quot;System.Single&quot; value=&quot;0,038&quot; /&gt;&lt;"
+                                                        "e name=&quot;Time&quot; type=&quot;System.TimeSpan&quot; value=&quot;1.00:00:00&quot; /&gt;"
+                                                        "&lt;/e&gt;&lt;e name=&quot;VerticalStage&quot; type=&quot;System.Single&quot; value=&quot;15&quot;"
+                                                        " /&gt;&lt;e name=&quot;VolumeStabilizationSchema&quot; type=&quot;"
+                                                        "Geotek.ASIS.Core.LoadSchema.CommonSchemas.StabilizationSchema&quot;&gt;&lt;e name=&quot;"
+                                                        "Speed&quot; type=&quot;System.Single&quot; value=&quot;0,9&quot; /&gt;&lt;e name=&quot;Time&quot;"
+                                                        " type=&quot;System.TimeSpan&quot; value=&quot;06:00:00&quot; /&gt;&lt;/e&gt;&lt;/e&gt;&lt;/Root&gt;"));
         xmlWriter.writeEndElement ();
 
         // свойство measurerArticul

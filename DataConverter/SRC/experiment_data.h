@@ -911,7 +911,7 @@ public:
         else if (Mode == modeConsolidationAlt    ) return QString ("ConsolidationAlt"    );
         else if (Mode == modeConsolidation       ) return QString ("Consolidation"       );
         else if (Mode == modeKinematicCompression) return QString ("KinematicCompression");
-        else if (Mode == modeKinematicDeviator   ) return QString ("KinematicDeviator"   );
+//        else if (Mode == modeKinematicDeviator   ) return QString ("KinematicDeviator"   );
         else if (Mode == modeKinematicShear      ) return QString ("KinematicShear"      );
         else if (Mode == modeStaticCompression   ) return QString ("StaticCompression"   );
         else if (Mode == modeStaticDeviator      ) return QString ("StaticDeviator"      );
