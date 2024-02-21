@@ -72,7 +72,7 @@ DialogProcessFrozenCmprs :: DialogProcessFrozenCmprs (QWidget *parent) :
     ui->setupUi(this);
 
 
-    setWindowTitle ("Обработка данных эксперимента");
+    setWindowTitle ("Обработка данных эксперимента3");
 
     pMainObject = 0;
     pProbaDataModel = 0;

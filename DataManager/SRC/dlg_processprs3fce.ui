@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>1138</width>
-    <height>725</height>
+    <height>728</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -124,6 +124,13 @@
        </property>
        <property name="scaledContents">
         <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="toolButChooseRadius">
+       <property name="text">
+        <string>L1</string>
        </property>
       </widget>
      </item>
@@ -2163,15 +2170,15 @@
  </widget>
  <customwidgets>
   <customwidget>
-   <class>QNumpadSpinBox</class>
-   <extends>QDoubleSpinBox</extends>
-   <header>qnumpadspinbox.h</header>
-  </customwidget>
-  <customwidget>
    <class>QCustomPlot</class>
    <extends>QWidget</extends>
    <header>qcustomplot.h</header>
    <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>QNumpadSpinBox</class>
+   <extends>QDoubleSpinBox</extends>
+   <header>qnumpadspinbox.h</header>
   </customwidget>
  </customwidgets>
  <resources>

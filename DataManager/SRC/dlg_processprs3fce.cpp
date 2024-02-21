@@ -1,9 +1,12 @@
+#include <qmessagebox.h>
+
 #include "dlg_processprs3fce.h"
 //#include "ui_dialogprocessprs3fce.h"
 #include "ui_dlg_processprs3fce.h"
 
 #include "math_methods.h"
 #include "reportparamsdialog.h"
+#include "mkdlggoodlinesetting1.h"
 
 #define BEGIN goto _BEGIN_LABEL; _BEGIN_LABEL
 
@@ -24,10 +27,22 @@ class TRound
     void SetBeginPoint (double argBeginpoint) {BeginPoint = argBeginpoint;}
     void SetDiameter   (double argDiameter  ) {Diameter   = argDiameter  ;}
     double y (double x);
+    double GetBeginPoint() {return BeginPoint;};
+    double GetDiameter() {return Diameter  ;};
   private:
     double BeginPoint;
     double Diameter  ;
 };
+class MkTRound : public TRound {
+ public:
+    void SetIndObrazcy(int ind) {i_Obrazcy=ind;}
+    int GetIndObrazcy() {return i_Obrazcy;}
+ private:
+    int i_Obrazcy; //3
+};
+
+//________________________________________________________________
+static QVector <MkTRound> MkSelectedCircles;
 
 
 /*------------------------------------------------------------------*/
@@ -96,7 +111,7 @@ DialogProcessPrs3FCE :: DialogProcessPrs3FCE (QWidget *parent) :
 {
     ui->setupUi(this);
 
-    setWindowTitle ("Обработка данных эксперимента");
+    setWindowTitle ("Обработка данных эксперимента10");
 
 //  setAttribute (Qt::WA_DeleteOnClose);
 
@@ -191,6 +206,9 @@ DialogProcessPrs3FCE :: DialogProcessPrs3FCE (QWidget *parent) :
     QObject :: connect (ui->pltCoulombMohr_2, SIGNAL (beforeReplot ()), this, SLOT(SlotSetRangeCoulombMohr_2 ()));
     QObject :: connect (ui->pltCoulombMohr_0, SIGNAL (beforeReplot ()), this, SLOT(SlotSetRangeCoulombMohr_0 ()));
     QObject :: connect (ui->pltReportCoulombMohr, SIGNAL (beforeReplot ()), this, SLOT(SlotSetRangeReportCoulombMohr ()));
+// MK
+    QObject :: connect (ui->toolButChooseRadius, SIGNAL (clicked()), this,  SLOT(MK_SlotDlgChooseRad ()));
+
 
     SetFCE_FC_E (fce_fc_eMODE_FCE);
 
@@ -272,6 +290,8 @@ void DialogProcessPrs3FCE :: SetMainObject (TDataManager *argpMainObject)
     pExperimentData = new TExperimentData_Prs3 (0);
 //  pExperimentData->SetDBDirName (pMainObject->GetDBDirPath());
     pExperimentData->SetFileArchieveDirName (pMainObject->GetFileArchieveDirPath());
+  //  QMessageBox::information(this,"",pMainObject->GetFileArchieveDirPath());
+
 }
 /*------------------------------------------------------------------*/
 void DialogProcessPrs3FCE :: SetMainTitle (QString s)
@@ -626,7 +646,8 @@ BEGIN:
     // отображение рассчитанных значений Fi, C, E
     ui->spnFi->setValue (ProcessData.Fi );
     ui->spnC ->setValue (ProcessData.C  );
-//  ui->spnE ->setValue (ProcessData.E50);
+
+    //  ui->spnE ->setValue (ProcessData.E50);
     // Значение ProcessData.E50 может быть отрицательным, это означает, что вместо E50
     // используется просто E (Etangent). В любом случае, отображаеться должно
     // положительное значение
@@ -654,10 +675,15 @@ BEGIN:
 
     for (int i=0; (i<Obrazcy.count()) && (i<UsingForFiC.count()); i++) {UsingForFiC[i] = false;}
     for (int i=0; (i<Obrazcy.count()) && (i<UsingForE  .count()); i++) {UsingForE  [i] = false;}
-
     // проход по всем образцам (экспериментам)
+
+
+
+
+
     for (int i=0; i<Obrazcy.count(); i++)
     {
+
         // простановка образцам галочек "использован при расчёте Fi, C и E"
         used_flag_fic = false;
         used_flag_e   = false;
@@ -782,7 +808,6 @@ BEGIN:
             }
 */
         }
-
         // создание графиков диаграмм
         if (used_flag_e)
         {
@@ -792,6 +817,8 @@ BEGIN:
             p_curve_epsylon1_sigma1->setData (ProcessDataForObrazcy.at(i).Epsylon1, ProcessDataForObrazcy.at(i).Sigma1);
 //          pCurveSigmaEpsylon_0.append (p_curve_epsylon1_sigma1);
         }
+
+
         if (used_flag_fic)
         {
 /*
@@ -810,12 +837,14 @@ BEGIN:
 */
             p_curve_rep_coulomb_mohr = new QCPCurve (ui->pltReportCoulombMohr->xAxis, ui->pltReportCoulombMohr->yAxis);
             ui->pltReportCoulombMohr->addPlottable (p_curve_rep_coulomb_mohr);
+
             p_curve_rep_coulomb_mohr->clearData ();
 //          p_curve_rep_coulomb_mohr->setData (ProcessDataForObrazcy.at(i).CoulombMohrRoundSigma, ProcessDataForObrazcy.at(i).CoulombMohrRoundTau);
             p_curve_rep_coulomb_mohr->setData (gr_scaled_data_sigma1, gr_scaled_data_tau);
 //          pCurveReportCoulombMohr.append (p_curve_rep_coulomb_mohr);
         }
-//      if (true)
+
+        //      if (true)
         if ( (used_flag_fic                  && (FCE_FC_E_Mode == fce_fc_eMODE_FC )) ||
              (used_flag_e                    && (FCE_FC_E_Mode == fce_fc_eMODE_E  )) ||
              ((used_flag_fic || used_flag_e) && (FCE_FC_E_Mode == fce_fc_eMODE_FCE))  )
@@ -858,6 +887,8 @@ BEGIN:
             }
         }
 
+
+
         // уточнение границ графика диаграммы Напряжение-Деформация
         if (used_flag_e)
         {
@@ -865,6 +896,7 @@ BEGIN:
             if (ProcessDataForObrazcy.at(i).DeviatorMax > deviator_k) deviator_k = ProcessDataForObrazcy.at(i).DeviatorMax;
             if (ProcessDataForObrazcy.at(i).Sigma1Max   > sigma1_k  ) sigma1_k   = ProcessDataForObrazcy.at(i).Sigma1Max  ;
         }
+
         // уточнение границ графика диаграммы Кулона-Мора
         if (used_flag_fic)
         {
@@ -896,6 +928,7 @@ BEGIN:
         QPen   pen (QBrush(), 2);
         QColor color = ui->tableWidget->item (i, 0)->backgroundColor ();
         pen.setColor (color);
+
 /*
         if (used_flag_e   && (gr_epsylon1_sigma1       != 0)) gr_epsylon1_sigma1      ->setPen (pen);
         if (used_flag_fic && (gr_coulomb_mohr          != 0)) gr_coulomb_mohr         ->setPen (pen);
@@ -927,7 +960,6 @@ BEGIN:
         else                             UsingForE  [i] = used_flag_e  ;
 
     } // конец цикла по всем выбранным экспериментам
-
     ui->pltSigmaEpsylon_0->xAxis->setRange (epsylon1_0, (epsylon1_k*1.5));
     ui->pltSigmaEpsylon_0->yAxis->setRange (sigma1_0  , (sigma1_k  *1.5));
     ui->pltSigmaEpsylon_0->replot ();
@@ -969,11 +1001,12 @@ BEGIN:
         ui->pltReportDeviatorEpsylon->yAxis->setLabelFont (f);
 */
     }
+
+
     ui->pltReportDeviatorEpsylon->replot ();
 
     SlotSetRangeReportCoulombMohr ();
     ui->pltReportCoulombMohr->replot ();
-
     // отрисовка аппроксимирующей прямой на диаграмме Кулона-Мора
     if (count_fic >= 2)
     {
@@ -1011,6 +1044,7 @@ BEGIN:
         // вывод значения в текстовом виде
 //      ui->lblFiAndC->setText ("?=" + QString::number(this->Fi)+" °,  c=" + QString::number(this->C)+" (кПа)");
     }
+
 
     /* отрисовка E и соответствующих построений на диаграмме */
     /* Напряжение - Деформация                               */
@@ -1106,7 +1140,6 @@ BEGIN:
         }
 
     }
-
     // отрисовка аппроксимирующей прямой на диаграмме Кулона-Мора, используемой для отчёта
     if (count_fic >= 2)
     {
@@ -1151,7 +1184,6 @@ BEGIN:
     ui->pltSigmaEpsylon_2->setInteractions (QCP::iRangeDrag | QCP::iRangeZoom | QCP::iSelectPlottables);
 //  ui->pltCoulombMohr  ->setInteractions (QCP::iRangeDrag | QCP::iRangeZoom);
     ui->pltCoulombMohr_2->setInteractions (QCP::iRangeDrag | QCP::iRangeZoom);
-
     ui->tableWidget->setColumnHidden (1, (FCE_FC_E_Mode == fce_fc_eMODE_E ));
     ui->tableWidget->setColumnHidden (2, (FCE_FC_E_Mode == fce_fc_eMODE_FC));
 }
@@ -1232,6 +1264,7 @@ BEGIN:
     SelectedCircles_Sigma1Ef.squeeze ();
     SelectedCircles_Sigma3Ef.squeeze ();
 
+
     // заполняем признаки использования образцов (признаки того, что они
     // выделены в списке)
     for (int i=0; i<Obrazcy.count(); i++) {obrazcy_using.append(false);}
@@ -1279,6 +1312,7 @@ BEGIN:
         double diameter = (ProcessDataForObrazcy.at(i).Sigma1Max - x_begin);
         double sigma1ef = ProcessDataForObrazcy.at(i).Sigma1Max;
         double sigma3ef = ProcessDataForObrazcy.at(i).Sigma3;
+
 
         /* !!!ATT!!! для экспериментов типа КН обработка выполняется в несколько измененном виде:
          *           круг Кулона/Мора смещается по оси X на величину dPpor, которая равна разнице
@@ -1351,6 +1385,7 @@ BEGIN:
         SelectedCircles_Radius .append ((diameter / 2));
         SelectedCircles_Sigma1Ef.append (sigma1ef);
         SelectedCircles_Sigma3Ef.append (sigma3ef);
+ //       qDebug() << "sigma1ef" << sigma1ef;
 
         // сохранение ссылок на графики напряжение-деформация, по которым будет считаться E
         // здесь же происходит сохранение самих данных эксперимента для участия в расчёте E.
@@ -1437,6 +1472,7 @@ BEGIN:
             QCPGraph *gr_approx_tangent = ui->pltCoulombMohr_2->addGraph ();
             gr_approx_tangent->setData (tangent_x, tangent_y);
             gr_approx_tangent->setPen (QColor(Qt::red));
+
             ui->pltCoulombMohr_2->replot ();
 
             // вывод значения в текстовом виде
@@ -1521,6 +1557,14 @@ void DialogProcessPrs3FCE :: SlotSetRangeCoulombMohr_2 ()
         double diameter = (ProcessDataForObrazcy.at(i).Sigma1Max - x_begin);
         if ((x_begin + diameter) > sigma_k) sigma_k = x_begin + diameter;
         if ((diameter / 2      ) > tau_k  ) tau_k   = diameter / 2      ;
+        if (MK_Flag_SetRange) {
+            double x_begin  = ProcessDataForObrazcy.at(i).Sigma3;
+            double diameter = (ProcessDataForObrazcy.at(i).MKSigma1Max - x_begin);
+            if ((x_begin + diameter) > sigma_k) sigma_k = x_begin + diameter;
+            if ((diameter / 2      ) > tau_k  ) tau_k   = diameter / 2      ;
+
+        }
+
     }
     // коррекция границ в соответствии с актуальным размером
     // графика на экране, с тем, чтобы размеры единиц по вертикали и
@@ -1620,23 +1664,38 @@ void DialogProcessPrs3FCE :: SlotSetRangeReportCoulombMohr ()
 }
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
+// Меню "Обработать данные экспериментов"
 void DialogProcessPrs3FCE :: SetModeNew ()
 {
     MainMode = mainmodeNew ;
 //  ui->lblMainTitle->setText ("Обработка данных экспериментов трёхосного сжатия: φ, c, E");
     MakeMainTitleText ();
     MainButtonsShow ();
-    SetCalcModeNone ();
+    //MK  25.12.23
+    // Сразу в режим вычисления
+
+////    SetCalcModeNone ();
+
+    SetCalcModeFIC ();
+
 }
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
+// Вызывается из меню "Правка обработки эксперимента"
 void DialogProcessPrs3FCE :: SetModeEdit ()
 {
     MainMode = mainmodeEdit;
 //  ui->lblMainTitle->setText ("Обработка данных экспериментов трёхосного сжатия: φ, c, E");
     MakeMainTitleText ();
     MainButtonsShow ();
-    SetCalcModeNone ();
+
+//MK  25.12.23
+// Сразу в режим вычисления
+
+   // SetCalcModeNone ();
+    SetCalcModeFIC ();
+
+
 }
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
@@ -1657,6 +1716,10 @@ void DialogProcessPrs3FCE :: MainButtonsShow ()
     ui->btnOk    ->setVisible ( editable);
     ui->btnCancel->setVisible ( editable);
     ui->btnClose ->setVisible (!editable);
+ //MK
+    if (SelectedCircles_Radius.count()!=3)
+        ui->toolButChooseRadius->setVisible(false);
+    else     ui->toolButChooseRadius->setVisible(editable);
 
 //  ui->btnReportCreate ->setVisible (!editable);
 
@@ -1689,10 +1752,14 @@ void DialogProcessPrs3FCE :: MainButtonsHide ()
 /*------------------------------------------------------------------*/
 void DialogProcessPrs3FCE :: SlotApply ()
 {
+  // Нажатие ОК
 }
 /*------------------------------------------------------------------*/
 void DialogProcessPrs3FCE :: SetCalcModeNone ()
 {
+//MK
+
+    ui->toolButChooseRadius->setVisible(false);
     // выход из режима расчёта
 
     CalcMode = calcmodeNone;
@@ -1759,6 +1826,8 @@ void DialogProcessPrs3FCE :: SetCalcModeE ()
 void DialogProcessPrs3FCE :: SetCalcModeFIC ()
 {
     // вход в режим расчёта Fi, C
+    //MK
+      ui->toolButChooseRadius->setVisible(true);
 
     CalcMode = calcmodeFIC;
 
@@ -1893,6 +1962,8 @@ void DialogProcessPrs3FCE :: on_btnCalcFicOk_clicked ()
     ProcessData.Calculated_Fi = false;
     ProcessData.Calculated_C  = false;
 */
+
+
     TVoidValueWork :: SetNoValue (ProcessData.Fi );
     TVoidValueWork :: SetNoValue (ProcessData.C  );
 //  TVoidValueWork :: SetNoValue (ProcessData.E50);
@@ -2090,7 +2161,7 @@ QColor DialogProcessPrs3FCE :: AutoColorForTrend ()
 /*------------------------------------------------------------------*/
 /*    считывание из БД данных эксперимента, относящихся к образцу   */
 /*------------------------------------------------------------------*/
-bool DialogProcessPrs3FCE :: GetExperimentDataForObrazec (int obrazcy_list_idx, TProcessDataForOneObrazec *pObrazec)
+bool DialogProcessPrs3FCE::GetExperimentDataForObrazec (int obrazcy_list_idx, TProcessDataForOneObrazec *pObrazec)
 {
     pObrazec->Epsylon1.clear ();
     pObrazec->Deviator.clear ();
@@ -2114,6 +2185,7 @@ bool DialogProcessPrs3FCE :: GetExperimentDataForObrazec (int obrazcy_list_idx, 
     }
     // в описателе эксперимента есть информация о величине Sigma3
     pObrazec->Sigma3 = metadata.SIGMA3;
+
     // попутно заносим в структуру значение ID образца
 //  pObrazec->ObrazecID =  Obrazcy[obrazcy_list_idx].ID;
     // также в описателе эксперимента есть информация о некоторых дополнительных параметрах, которые могут понадобиться, например, для отчёта
@@ -2127,6 +2199,7 @@ bool DialogProcessPrs3FCE :: GetExperimentDataForObrazec (int obrazcy_list_idx, 
 
     // считывание данных эксперимента из файла архива
     QString filename_in_db = metadata.CDATA.DATASOURCE_SETTINGS01;
+
     pExperimentData->SetSampleDiameter_mm (pObrazec->ObrazecDiameter * 1000.0);
     pExperimentData->SetSampleHeight_mm   (pObrazec->ObrazecHeight   * 1000.0);
     pExperimentData->ReadFromArchiveFile (filename_in_db);
@@ -2154,6 +2227,7 @@ bool DialogProcessPrs3FCE :: GetExperimentDataForObrazec (int obrazcy_list_idx, 
 
     Q_UNUSED (max_shear_press);
 
+
     for (int i=0; i<p_data->count(); i++)
     {
         double curr_val_epsylon1 = p_data->at(i).Epsylon1    ;
@@ -2161,7 +2235,8 @@ bool DialogProcessPrs3FCE :: GetExperimentDataForObrazec (int obrazcy_list_idx, 
         double curr_val_deviator = p_data->at(i).Deviator_kPa;
         double curr_val_sigma1   = p_data->at(i).VerticalPress_kPa;
         double curr_val_pore_press = p_data->at(i).PorePress_kPa;
-/*
+
+  /*
         double curr_val_shear_deform = p_data->at(i).ShearDeform_mm;
         double curr_val_shear_press  = p_data->at(i).ShearPressure_kPa;
 */
@@ -3846,4 +3921,478 @@ void DialogProcessPrs3FCE :: MakeMainTitleText ()
     }
 
     ui->lblMainTitle->setText (type_str + param_str);
+}
+
+// QCustomPlot *plt  - поверхность рисования
+// рисование  полукруга  в  MkSelectedCircles
+//
+void DialogProcessPrs3FCE::MK_ShowMohrRound(QCustomPlot *plt , double Start_point,double diameter , QColor color1 )
+
+{
+    QVector <double> MKCoulombMohrRoundSigma;
+    QVector <double> MKCoulombMohrRoundTau  ;
+
+
+   MkTRound r;
+   r.SetBeginPoint(Start_point);
+   r.SetDiameter(diameter);
+   // MkTRound r=MkSelectedCircles[i_MkSelectedCircle];
+
+    int    r_intervals = ROUND_INTERVALS; // число отрезков, из которых строится круг на графике
+
+    for (int j=0; j<=r_intervals; j++)
+    {
+        double x_curr = r.GetBeginPoint() + (r.GetDiameter() / r_intervals) * j;
+
+        double y_curr = r.y (x_curr);
+
+        MKCoulombMohrRoundSigma.append (x_curr);
+        MKCoulombMohrRoundTau .append (y_curr);
+    }
+
+    QCPGraph *MKgr_coulomb_mohr    = plt->addGraph ();
+    MKgr_coulomb_mohr   ->setData (MKCoulombMohrRoundSigma, MKCoulombMohrRoundTau);
+
+    // установка цвета графику
+    QPen   pen (QBrush(), 2);
+
+    pen.setColor (color1);
+
+    MKgr_coulomb_mohr->setPen (pen);
+
+}
+void DialogProcessPrs3FCE::closeEvent( QCloseEvent* event )
+{
+   // здесь удаляем немодальный диалог
+    event->accept();
+}
+// Нарисовать линию c fi
+// max_x - максимальное значение по х кПа
+void DialogProcessPrs3FCE::Mk_LinePainter(double c,double fi,double max_x)
+{
+    // вектор для рисования хорошей линии
+     QVector <double> tangent_x(2), tangent_y(2);
+
+     tangent_x[0]=0;   // в единицах шкалы  - горизонтальная ось
+     tangent_x[0]=ui->pltCoulombMohr_2->xAxis->range ().lower ;
+
+     tangent_y[0]=c;    //
+
+     tangent_x[1]=  max_x; //sigma3_max; //  ui->pltCoulombMohr_2->axisRectCount();
+     tangent_y[1]=c+tan(fi*M_PI/180)*tangent_x[1];
+
+
+
+ // Рисование хорошей линии
+     QCPGraph *gr_approx_tangent = ui->pltCoulombMohr_2->addGraph ();
+     gr_approx_tangent->setData (tangent_x, tangent_y);
+
+
+     QPen pen1;
+     pen1.setStyle(Qt::DashLine);
+     pen1.setColor(QColor(Qt::red ));
+     gr_approx_tangent->setPen (pen1);
+
+
+}
+// слот вызова диалога радиусов
+void DialogProcessPrs3FCE::MK_SlotDlgChooseRad()
+{
+// проверка трех отобранных кругов
+     if (SelectedCircles_Xcenter.size ()!=3)
+     {
+            QMessageBox::information(this,"Сообщение","Число кругов не равно 3");
+             return ;
+      }
+
+    MKDlgGoodLineSetting1* mk_pdlg = new MKDlgGoodLineSetting1(this);
+      connect (mk_pdlg, SIGNAL(signalCalcRound(double ,double,double*)), this, SLOT(Mk_SlotGoodLineShow1(double,double,double* )));
+
+      connect (mk_pdlg, SIGNAL(sigLineCalcUsingKR(double* ,double*,double*)), this,
+               SLOT(MK_SlotCalcLineUsingKR(double*,double*,double* )));
+
+      connect (mk_pdlg, SIGNAL(signalSave(double* ,int)), this,SLOT(MkSaveSlot(double*,int )));
+
+      mk_pdlg->exec();
+    delete mk_pdlg;
+
+    //// Mk_DlgGoodLineSetting* mk_pdlg_DlgGoodLineSetting = new Mk_DlgGoodLineSetting(this);
+
+    ///  connect (mk_pdlg_DlgGoodLineSetting, SIGNAL(signalShowGoodLine()), this, SLOT(Mk_SlotGoodLineShow()));
+
+
+    //// mk_pdlg_DlgGoodLineSetting->exec(); // Вызов модального диалога
+
+
+     ////delete mk_pdlg_DlgGoodLineSetting;
+
+}
+// Рисование хорошей линии и  расчёт коэффициентов
+//
+int DialogProcessPrs3FCE::Mk_SlotGoodLineShow1(double c,double fi,double* pkR)
+{
+
+   //    double kR[3];
+        MkSelectedCircles.clear(); // очистка кругов
+
+        MK_Flag_SetRange=true;
+        // первоначально очищаем графики
+        ui->pltCoulombMohr_2 ->clearGraphs ();
+
+        ui->pltCoulombMohr_2 ->clearPlottables ();
+
+
+//       if (SelectedCircles_Xcenter.size ()!=3)
+//       {
+//           MK_Flag_SetRange=false;   // не учитываем расчитанные круги
+
+//          return 1;
+//       }
+
+       double max_x=ui->pltCoulombMohr_2->xAxis->range ().upper / 1.5;     // максимальное значение по х
+        for (int i=0; i<SelectedCircles_Xcenter.size (); i++)
+            if (max_x < SelectedCircles_Xcenter.at(i)+SelectedCircles_Radius .at(i) )      max_x = SelectedCircles_Xcenter.at(i)+SelectedCircles_Radius .at(i);
+
+
+    //// Рисование хорошей линии
+
+        Mk_LinePainter( c, fi, max_x);
+        // Рисование круга
+        // признаки выделения образцов для отображения на графиках
+        QList <bool> obrazcy_using;
+        // заполняем признаки использования образцов (признаки того, что они
+        // выделены в списке)
+        for (int i=0; i<Obrazcy.count(); i++) {obrazcy_using.append(false);}
+       //
+        int count = ui->tableWidget->selectionModel()->selectedIndexes().count();
+        for (int i = 0; i < count; i++)
+        {
+            int row = ui->tableWidget->selectionModel()->selectedIndexes().at(i).row();
+            if (row < 0) continue;
+            if (row >= Obrazcy.count()) continue;
+            obrazcy_using[row] = true;
+        }
+
+
+        // проходим по всем образцам (экспериментам)
+       // воспроизводим старые круги
+       // i - номер образца и номер в таблице ui->tableWidget
+        for (int i=0; i<Obrazcy.count(); i++)
+        {
+            // если образец не выбран для использования, то он пропускается
+            if (!obrazcy_using[i]) continue;
+
+
+    ///////////////////////////////////////////////////////////////////////////////////
+            // Рисование старых кругов
+            QCPGraph *gr_coulomb_mohr_2    = ui->pltCoulombMohr_2->addGraph ();
+
+            gr_coulomb_mohr_2   ->setData (ProcessDataForObrazcy.at(i).CoulombMohrRoundSigma, ProcessDataForObrazcy.at(i).CoulombMohrRoundTau);
+
+
+            // установка цвета графикам текущего эксперимента на диаграммах Кулона-Мора и Напряжение-Деформация
+            QPen   pen (QBrush(), 2);
+            QColor color = ui->tableWidget->item (i, 0)->backgroundColor ();
+            pen.setColor (color);
+            gr_coulomb_mohr_2     ->setPen (pen);
+
+    ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // возможно, надо сдвинуть на поровое давление
+
+            double mk_sugma3=ProcessDataForObrazcy.at(i).Sigma3;
+ ///           double radius= (c/tan(fi*M_PI/180)+ProcessDataForObrazcy.at(i).Sigma3)*sin(fi*M_PI/180);
+          double radius= (c/tan(fi*M_PI/180)+mk_sugma3)*sin(fi*M_PI/180);
+
+           radius=radius/(1-sin(fi*M_PI/180));
+           // MKSigma1Max - используется для масштабирования картинки графика
+           ProcessDataForObrazcy[i].MKSigma1Max=ProcessDataForObrazcy.at(i).Sigma3+2*radius;
+           //kR[i]=
+
+     //  Установка "идеальных" кругов
+           MkTRound r;
+  //         MkbaseKr[]
+           r.SetBeginPoint(ProcessDataForObrazcy.at(i).Sigma3);
+
+           r.SetDiameter(2*radius);
+           r.SetIndObrazcy(i);
+
+           MkSelectedCircles.push_back(r);
+
+           int ind=MkSelectedCircles.count() -1;
+           MK_ShowMohrRound(ui->pltCoulombMohr_2 , MkSelectedCircles[ind].GetBeginPoint(),MkSelectedCircles[ind].GetDiameter() ,
+                    ui->tableWidget->item (MkSelectedCircles[ind].GetIndObrazcy(), 0)->backgroundColor ()         );
+           //kR[ind]=(radius*2)/(ProcessDataForObrazcy.at(i).Sigma3-ProcessDataForObrazcy.at(i).Sigma1Max);
+           *(pkR+ind)=(radius*2)/(ProcessDataForObrazcy.at(i).Sigma1Max-ProcessDataForObrazcy.at(i).Sigma3);
+        } // конец цикла по всем экспериментам
+        // Вывод новых кругов
+
+
+    // bad line
+        if (count >= 2)
+        {
+            /* численное нахождение минимума суммы квадратов отклонений */
+
+            bool fi_c_calc_result = false;
+
+    //      fi_c_calc_result = CalcFiAndC ();
+            fi_c_calc_result = CalcFiAndC_GOST ();
+            if (fi_c_calc_result && (NewCalcVal_FiCApproxA > 1.0e-5))
+            {
+                QVector <double> tangent_x(2), tangent_y(2);
+                double tangent_x_min = ui->pltCoulombMohr_2->xAxis->range ().lower ;
+                double tangent_y_min = ui->pltCoulombMohr_2->yAxis->range ().lower ;
+                double tangent_x_max = ui->pltCoulombMohr_2->xAxis->range ().upper / 1.5;
+                double tangent_y_max = ui->pltCoulombMohr_2->yAxis->range ().upper / 1.5;
+
+                Q_UNUSED (tangent_x_min)
+
+                tangent_x[0] = 0.0;
+                tangent_y[0] = NewCalcVal_FiCApproxB;
+                if (tangent_y[0] < tangent_y_min)
+                {
+                    tangent_y[0] = tangent_y_min;
+                    tangent_x[0] = (tangent_y[0] - NewCalcVal_FiCApproxB) / NewCalcVal_FiCApproxA;
+                }
+                tangent_x[1] = tangent_x_max;
+                tangent_y[1] = NewCalcVal_FiCApproxA * tangent_x[1] + NewCalcVal_FiCApproxB;
+                if (tangent_y[1] > tangent_y_max)
+                {
+                    tangent_y[1] = tangent_y_max;
+                    tangent_x[1] = (tangent_y[1] - NewCalcVal_FiCApproxB) / NewCalcVal_FiCApproxA;
+                }
+
+                QCPGraph *gr_approx_tangent = ui->pltCoulombMohr_2->addGraph ();
+                gr_approx_tangent->setData (tangent_x, tangent_y);
+                gr_approx_tangent->setPen (QColor(Qt::red));
+
+
+                // вывод значения в текстовом виде
+///                ui->lblFiAndC->setText ("φ1=" + QString::number(NewCalcVal_Fi)+" °,  c=" + QString::number(NewCalcVal_C)+" (кПа)");
+
+
+            }
+
+
+        }    // конец отрисовки линии ГОСТ
+
+
+    // установка границ графика  - происходит в setrange
+
+
+        ui->pltCoulombMohr_2->replot ();
+        MK_Flag_SetRange=false;   // не учитываем расчитанные круги
+        return 0;
+
+}
+void DialogProcessPrs3FCE::MK_SlotCalcLineUsingKR(double kR[],double* pfi,double* c)
+{
+    // первоначально очищаем графики
+  ui->pltCoulombMohr_2 ->clearGraphs ();
+
+  ui->pltCoulombMohr_2 ->clearPlottables ();
+
+ MK_Flag_SetRange=true;   // учитываем расчитанные круги
+
+ // здесь пересчёт и отображение своих кругов
+ MkRepaintSelectedCircles(3,kR);
+
+
+   // своя процедура работы со своим кругом
+   MKCalcFiAndC_GOST();
+
+   // рисование новой линии
+   double max_x=ui->pltCoulombMohr_2->xAxis->range ().upper / 1.5;     // максимальное значение по х
+    for (int i=0; i<SelectedCircles_Xcenter.size (); i++)
+        if (max_x < SelectedCircles_Xcenter.at(i)+SelectedCircles_Radius .at(i) )      max_x = SelectedCircles_Xcenter.at(i)+SelectedCircles_Radius .at(i);
+
+    Mk_LinePainter( NewCalcVal_C,NewCalcVal_Fi, max_x);
+
+   // перерисовка
+    ui->pltCoulombMohr_2->replot ();
+
+   *pfi = NewCalcVal_Fi;
+   *c= NewCalcVal_C;
+ MK_Flag_SetRange=false;   // не учитываем расчитанные круги
+}
+
+// Вычисление линии по Госту
+// Выход:
+//double NewCalcVal_Fi
+//double NewCalcVal_C
+bool DialogProcessPrs3FCE::MKCalcFiAndC_GOST ()
+{
+    int n=MkSelectedCircles.count();
+
+    double sum_sigma1ef          = 0.0;
+    double sum_sigma3ef          = 0.0;
+    double sum_sigma3ef_pow2     = 0.0;
+    double sum_sigma1ef_sigma3ef = 0.0;
+
+    for (int i=0; i<n; i++)
+    {
+        double sigma3ef = MkSelectedCircles[i].GetBeginPoint();
+
+        double sigma1ef = sigma3ef+MkSelectedCircles[i].GetDiameter();
+
+        sum_sigma1ef          += sigma1ef;
+        sum_sigma3ef          += sigma3ef;
+        sum_sigma3ef_pow2     += sigma3ef * sigma3ef;
+        sum_sigma1ef_sigma3ef += sigma1ef * sigma3ef;
+    }
+
+    double znam    = (n * sum_sigma3ef_pow2) - (sum_sigma3ef * sum_sigma3ef);                          // n*Σ(Ϭ3'^2) - (ΣϬ3')^2
+    double chisl_N = (n * sum_sigma1ef_sigma3ef) - (sum_sigma1ef * sum_sigma3ef);                      // n*Σ(Ϭ1' * Ϭ3') - ΣϬ1'*ΣϬ3'
+    double chisl_M = (sum_sigma1ef * sum_sigma3ef_pow2) - (sum_sigma3ef * sum_sigma1ef_sigma3ef);      // ΣϬ1'*Σ(Ϭ3'^2) - ΣϬ3'*Σ(Ϭ1' * Ϭ3')
+
+    if ((znam > -1.0e-5) && (znam < 1.0e-5)) return false;
+
+    double value_N = chisl_N / znam;
+    double value_M = chisl_M / znam;
+
+    if (value_N < 0.0) return false;
+
+    double znam2 = 2.0 * sqrt (value_N);
+
+    if ((znam2 > -1.0e-5) && (znam2 < 1.0e-5)) return false;
+
+    double tn_fi = (value_N - 1.0) / (znam2); // (N-1) / (2 * sqrt(N))
+    double fi    = atan (tn_fi) * 57.29578;
+    double c     = (value_M)       / (znam2); // M     / (2 * sqrt(N))
+
+    NewCalcVal_Fi = fi;
+    NewCalcVal_C  = c ;
+    NewCalcVal_FiCApproxA = tn_fi;
+    NewCalcVal_FiCApproxB = c    ;
+
+    return true;
+
+}
+void DialogProcessPrs3FCE::MkSaveSlot(double* kR, int kRCoint )
+{
+    if (kRCoint!=3) {
+        QMessageBox::information(this,"число кругов не равно 3","Ошибка ");
+        return;   // число кругов сейчас равно 3
+    }
+    MkRepaintSelectedCircles(kRCoint,kR);
+
+    // проходим по своим кругам (3)
+    for (int i=0;i<kRCoint;i++) {
+        int ind=MkSelectedCircles[i].GetIndObrazcy();
+        ProcessDataForObrazcy[ind].Sigma1Max= MkSelectedCircles[i].GetBeginPoint()+MkSelectedCircles[i].GetDiameter();
+
+        // подкорректировать график кулона для образца
+        ProcessDataForObrazcy[ind].CoulombMohrRoundSigma.clear ();
+        ProcessDataForObrazcy[ind].CoulombMohrRoundTau  .clear ();
+
+        double x_begin  = ProcessDataForObrazcy[ind].Sigma3;
+        double diameter = (ProcessDataForObrazcy[ind].Sigma1Max - ProcessDataForObrazcy[ind].Sigma3);
+
+        /* !!!ATT!!! для экспериментов типа КН обработка выполняется в несколько измененном виде:
+         *           круг Кулона/Мора смещается по оси X на величину dPpor, которая равна разнице
+         *           максимального и минимального порового давления во время эксперимента (на этапе
+         *           нагружения)
+         */
+        if (ProcessDataForObrazcy[ind].ExperimentSchema.GetValue () == TNN_KN_KD::KN)
+        {
+//          x_begin = x_begin * 0.5;
+            if ((ProcessDataForObrazcy[ind].PorePressMax > 0.0) && (ProcessDataForObrazcy[ind].PorePressMin > 0.0))
+            {
+//              double delta_pore_press = pObrazec->PorePressMax - pObrazec->PorePressMin;
+                double delta_pore_press = ProcessDataForObrazcy[ind].PorePressMax; // ещё один вариант - учёт абсолютного значения порового давления
+                x_begin = x_begin - delta_pore_press;
+            }
+        }
+
+        TRound r;
+        int    r_intervals = ROUND_INTERVALS; // число отрезков, из которых строится круг на графике
+
+        r.SetBeginPoint (x_begin );
+        r.SetDiameter   (diameter);
+        for (int j=0; j<=r_intervals; j++)
+        {
+            double x_curr = x_begin + (diameter / r_intervals) * j;
+            double y_curr = r.y (x_curr);
+            ProcessDataForObrazcy[ind].CoulombMohrRoundSigma.append (x_curr);
+            ProcessDataForObrazcy[ind].CoulombMohrRoundTau  .append (y_curr);
+        }
+        // Cохранение csv - файла
+
+        MkReplaceCSV(ind,kR[i]);
+
+    }
+    //double sigma1ef = ProcessDataForObrazcy.at(i).Sigma1Max;
+
+    // вызов старой процедуры расчёта и отображения
+    SlotRepaintAndRecalc ();
+
+}
+void DialogProcessPrs3FCE::MkRepaintSelectedCircles(int count,double* kR)
+{
+    for (int i=0;i<count;i++)
+    {
+        int ind=MkSelectedCircles[i].GetIndObrazcy();
+
+       double diameter=ProcessDataForObrazcy.at(ind).Sigma1Max-ProcessDataForObrazcy.at(ind).Sigma3;
+
+        MkSelectedCircles[i].SetDiameter(diameter*kR[i]);
+
+        MK_ShowMohrRound(ui->pltCoulombMohr_2 , MkSelectedCircles[i].GetBeginPoint(),MkSelectedCircles[i].GetDiameter() ,
+                 ui->tableWidget->item (MkSelectedCircles[i].GetIndObrazcy(), 0)->backgroundColor ()         );
+
+    }
+
+}
+// Замена csv - файла
+// kR- коэффициент радиуса
+//
+void   DialogProcessPrs3FCE::MkReplaceCSV(int obrazcy_list_idx,double kR)
+{
+    // считываем запись описателя эксперимента из базы данных
+    TDBTableExperimentMetaData_Prs3 metadata;
+    metadata.CDATA.OBRAZEC_DATA = Obrazcy[obrazcy_list_idx];
+
+    bool db_result = false;
+    db_result = pMainObject->DBGetRecExperimentMetaDataByObrazec_Prs3 (&metadata);
+    if (!db_result)
+    {
+//      pMainObject->ShowErr ("Ошибка при считывании данных!\nКод ошибки E2R61");
+        QMessageBox::information(this,"str","metadata.SIGMA3");
+
+        return ;
+    }
+    // в описателе эксперимента есть информация о величине Sigma3
+   // pObrazec->Sigma3 = metadata.SIGMA3;
+   // считывание данных эксперимента из файла архива
+   QString filename_in_db = metadata.CDATA.DATASOURCE_SETTINGS01;
+
+   pExperimentData->ReadFromArchiveFile (filename_in_db);
+   if (pExperimentData->IsError())
+   {
+       QMessageBox :: warning (pMainObject->GetpCommonParentWidget(), "Ошибка!", pExperimentData->GetErrorString());
+       return ;
+   }
+   QVector <DataPoint_TriaxialCompression> *p_data = pExperimentData->GetData ();
+
+//   double max_sigma1   = 0.0;
+//   for (int i=0; i<p_data->count(); i++)
+//   {
+//       double curr_val_sigma1   = p_data->at(i).VerticalPress_kPa;
+//       // !!!ATT!!! возможно, эти строки нужно будет также перенести под условие CTC
+//       if (curr_val_sigma1   > max_sigma1  ) max_sigma1   = curr_val_sigma1  ;
+//   }
+
+   auto a1=p_data->begin();
+   for (a1=p_data->begin();a1!=p_data->end();a1++)
+    {
+      double diameter;
+      diameter=a1->VerticalPress_kPa-a1->CellPress_kPa;
+      diameter*=kR;
+  ///    a1->VerticalPress_kPa=a1->CellPress_kPa+a1->Deviator_kPa;
+      a1->VerticalPress_kPa=a1->CellPress_kPa+diameter;
+//        a1->VerticalPress_kPa=a1->CellPress_kPa + kR*(a1->CellPress_kPa - a1->VerticalPress_kPa);
+   }
+   // запись в архивный файл
+   pExperimentData->WriteToArchiveFile(filename_in_db);
+
+
 }

@@ -105,7 +105,7 @@ DialogProcessCmprs2 :: DialogProcessCmprs2 (QWidget *parent) :
 {
     ui->setupUi(this);
 
-    setWindowTitle ("Обработка данных эксперимента");
+    setWindowTitle ("Обработка данных эксперимента2");
 
     pMainObject = 0;
     pProbaDataModel = 0;

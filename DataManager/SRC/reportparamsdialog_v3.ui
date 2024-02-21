@@ -14,10 +14,77 @@
    <string>Dialog</string>
   </property>
   <layout class="QGridLayout" name="gridLayout_5">
+   <item row="0" column="0">
+    <widget class="QLabel" name="label">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>Параметры формирования отчёта</string>
+     </property>
+     <property name="scaledContents">
+      <bool>false</bool>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="0">
+    <layout class="QHBoxLayout" name="horizontalLayout_4">
+     <item>
+      <widget class="QPushButton" name="btnTest">
+       <property name="enabled">
+        <bool>false</bool>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>2</width>
+         <height>16777215</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>Тест</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer_12">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QDialogButtonBox" name="buttonBox">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="standardButtons">
+        <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
    <item row="1" column="0">
     <widget class="QTabWidget" name="tabWidget">
      <property name="currentIndex">
-      <number>0</number>
+      <number>2</number>
      </property>
      <widget class="QWidget" name="tab">
       <attribute name="title">
@@ -27,50 +94,40 @@
        <item row="0" column="0">
         <widget class="QGroupBox" name="grpFile">
          <property name="title">
-          <string>Файл с отчётом (формат pdf)</string>
+          <string/>
          </property>
-         <layout class="QGridLayout" name="gridLayout_4">
-          <item row="4" column="0">
-           <layout class="QHBoxLayout" name="horizontalLayout_3">
-            <item>
-             <widget class="QPushButton" name="btnValueFormat">
-              <property name="text">
-               <string>Настройка вывода величин и графиков</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QPushButton" name="btnFileFormat">
-              <property name="text">
-               <string>Формат файла отчёта</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <spacer name="horizontalSpacer_11">
-              <property name="orientation">
-               <enum>Qt::Horizontal</enum>
-              </property>
-              <property name="sizeHint" stdset="0">
-               <size>
-                <width>40</width>
-                <height>20</height>
-               </size>
-              </property>
-             </spacer>
-            </item>
-           </layout>
-          </item>
-          <item row="2" column="0">
+         <layout class="QVBoxLayout" name="verticalLayout_5">
+          <item>
            <widget class="QGroupBox" name="groupBox">
             <property name="title">
              <string>Общие параметры</string>
             </property>
-            <layout class="QGridLayout" name="gridLayout_3">
-             <item row="9" column="2" colspan="3">
-              <layout class="QHBoxLayout" name="horizontalLayout_10">
+            <layout class="QGridLayout" name="gridLayout">
+             <item row="0" column="0">
+              <widget class="QLabel" name="label_21">
+               <property name="text">
+                <string>Протокол испытаний №</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <layout class="QHBoxLayout" name="horizontalLayout_18">
                <item>
-                <widget class="QLabel" name="lblGruntState">
+                <widget class="QLineEdit" name="edtProtocolNo"/>
+               </item>
+              </layout>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="label_22">
+               <property name="text">
+                <string>Лабораторный №</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <layout class="QHBoxLayout" name="horizontalLayout_16">
+               <item>
+                <widget class="QLabel" name="lblLaborNo">
                  <property name="font">
                   <font>
                    <weight>75</weight>
@@ -83,18 +140,31 @@
                 </widget>
                </item>
                <item>
-                <widget class="QLineEdit" name="edtGruntState"/>
+                <widget class="QLineEdit" name="edtLaborNo"/>
+               </item>
+               <item>
+                <spacer name="horizontalSpacer_6">
+                 <property name="orientation">
+                  <enum>Qt::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
                </item>
               </layout>
              </item>
-             <item row="4" column="1">
+             <item row="2" column="0">
               <widget class="QLabel" name="label_23">
                <property name="text">
                 <string>Заказчик</string>
                </property>
               </widget>
              </item>
-             <item row="4" column="2" colspan="3">
+             <item row="2" column="1">
               <layout class="QHBoxLayout" name="horizontalLayout_17">
                <item>
                 <widget class="QLabel" name="lblZakazchik">
@@ -114,7 +184,14 @@
                </item>
               </layout>
              </item>
-             <item row="5" column="2" colspan="3">
+             <item row="3" column="0">
+              <widget class="QLabel" name="label_24">
+               <property name="text">
+                <string>Объект</string>
+               </property>
+              </widget>
+             </item>
+             <item row="3" column="1">
               <layout class="QHBoxLayout" name="horizontalLayout_15">
                <item>
                 <widget class="QLabel" name="lblObjectName">
@@ -134,14 +211,14 @@
                </item>
               </layout>
              </item>
-             <item row="10" column="1">
-              <widget class="QLabel" name="lblExperimentMode_Title">
+             <item row="4" column="0">
+              <widget class="QLabel" name="label_25">
                <property name="text">
-                <string>Режим испытания</string>
+                <string>Наменование выработки</string>
                </property>
               </widget>
              </item>
-             <item row="6" column="2" colspan="3">
+             <item row="4" column="1">
               <layout class="QHBoxLayout" name="horizontalLayout_14">
                <item>
                 <widget class="QLabel" name="lblSkvazhinaName">
@@ -161,14 +238,178 @@
                </item>
               </layout>
              </item>
-             <item row="9" column="1">
+             <item row="5" column="1">
+              <layout class="QHBoxLayout" name="horizontalLayout_12">
+               <item>
+                <widget class="QLabel" name="label_27">
+                 <property name="text">
+                  <string>Глубина отбора (м)</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblDeep">
+                 <property name="font">
+                  <font>
+                   <weight>75</weight>
+                   <bold>true</bold>
+                  </font>
+                 </property>
+                 <property name="text">
+                  <string>TextLabel</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QNumpadSpinBox" name="spnDeep">
+                 <property name="minimum">
+                  <double>-100000.000000000000000</double>
+                 </property>
+                 <property name="maximum">
+                  <double>100000.000000000000000</double>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="horizontalSpacer_4">
+                 <property name="orientation">
+                  <enum>Qt::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_33">
+                 <property name="text">
+                  <string>ИГЭ</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblIGE">
+                 <property name="font">
+                  <font>
+                   <weight>75</weight>
+                   <bold>true</bold>
+                  </font>
+                 </property>
+                 <property name="text">
+                  <string>TextLabel</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="edtIGE"/>
+               </item>
+               <item>
+                <spacer name="horizontalSpacer_5">
+                 <property name="orientation">
+                  <enum>Qt::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </item>
+             <item row="6" column="0">
+              <widget class="QLabel" name="label_28">
+               <property name="text">
+                <string>Наменование грунта</string>
+               </property>
+              </widget>
+             </item>
+             <item row="6" column="1">
+              <layout class="QHBoxLayout" name="horizontalLayout_11">
+               <item>
+                <widget class="QLabel" name="lblGruntName">
+                 <property name="font">
+                  <font>
+                   <weight>75</weight>
+                   <bold>true</bold>
+                  </font>
+                 </property>
+                 <property name="text">
+                  <string>TextLabel</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="edtGruntName"/>
+               </item>
+              </layout>
+             </item>
+             <item row="7" column="0">
               <widget class="QLabel" name="lblGruntState_Title">
                <property name="text">
                 <string>Состояние грунта</string>
                </property>
               </widget>
              </item>
-             <item row="11" column="2" colspan="3">
+             <item row="7" column="1">
+              <layout class="QHBoxLayout" name="horizontalLayout_10">
+               <item>
+                <widget class="QLabel" name="lblGruntState">
+                 <property name="font">
+                  <font>
+                   <weight>75</weight>
+                   <bold>true</bold>
+                  </font>
+                 </property>
+                 <property name="text">
+                  <string>TextLabel</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="edtGruntState"/>
+               </item>
+              </layout>
+             </item>
+             <item row="8" column="0">
+              <widget class="QLabel" name="lblExperimentMode_Title">
+               <property name="text">
+                <string>Режим испытания</string>
+               </property>
+              </widget>
+             </item>
+             <item row="8" column="1">
+              <layout class="QHBoxLayout" name="horizontalLayout_8">
+               <item>
+                <widget class="QLabel" name="lblExperimentMode">
+                 <property name="font">
+                  <font>
+                   <weight>75</weight>
+                   <bold>true</bold>
+                  </font>
+                 </property>
+                 <property name="text">
+                  <string>TextLabel</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="edtExperimentMode"/>
+               </item>
+              </layout>
+             </item>
+             <item row="9" column="0">
+              <widget class="QLabel" name="lblSigma3">
+               <property name="text">
+                <string>Всестороннее давл. (МПа):</string>
+               </property>
+              </widget>
+             </item>
+             <item row="9" column="1">
               <layout class="QHBoxLayout" name="lytSigma3">
                <item>
                 <widget class="QLabel" name="lblSigma3_01">
@@ -258,423 +499,63 @@
                </item>
               </layout>
              </item>
-             <item row="0" column="1">
-              <widget class="QLabel" name="label_20">
-               <property name="text">
-                <string>Файл с логотипом</string>
-               </property>
-              </widget>
-             </item>
-             <item row="8" column="1">
-              <widget class="QLabel" name="label_28">
-               <property name="text">
-                <string>Наменование грунта</string>
-               </property>
-              </widget>
-             </item>
-             <item row="5" column="1">
-              <widget class="QLabel" name="label_24">
-               <property name="text">
-                <string>Объект</string>
-               </property>
-              </widget>
-             </item>
-             <item row="6" column="1">
-              <widget class="QLabel" name="label_25">
-               <property name="text">
-                <string>Наменование выработки</string>
-               </property>
-              </widget>
-             </item>
-             <item row="11" column="1">
-              <widget class="QLabel" name="lblSigma3">
-               <property name="text">
-                <string>Всестороннее давл. (МПа):</string>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="1">
-              <widget class="QLabel" name="label_21">
-               <property name="text">
-                <string>Протокол испытаний №</string>
-               </property>
-              </widget>
-             </item>
-             <item row="8" column="2" colspan="3">
-              <layout class="QHBoxLayout" name="horizontalLayout_11">
-               <item>
-                <widget class="QLabel" name="lblGruntName">
-                 <property name="font">
-                  <font>
-                   <weight>75</weight>
-                   <bold>true</bold>
-                  </font>
-                 </property>
-                 <property name="text">
-                  <string>TextLabel</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QLineEdit" name="edtGruntName"/>
-               </item>
-              </layout>
-             </item>
-             <item row="10" column="2" colspan="3">
-              <layout class="QHBoxLayout" name="horizontalLayout_8">
-               <item>
-                <widget class="QLabel" name="lblExperimentMode">
-                 <property name="font">
-                  <font>
-                   <weight>75</weight>
-                   <bold>true</bold>
-                  </font>
-                 </property>
-                 <property name="text">
-                  <string>TextLabel</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QLineEdit" name="edtExperimentMode"/>
-               </item>
-              </layout>
-             </item>
-             <item row="2" column="1">
-              <widget class="QLabel" name="label_22">
-               <property name="text">
-                <string>Лабораторный №</string>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="2" colspan="3">
-              <layout class="QHBoxLayout" name="horizontalLayout_16">
-               <item>
-                <widget class="QLabel" name="lblLaborNo">
-                 <property name="font">
-                  <font>
-                   <weight>75</weight>
-                   <bold>true</bold>
-                  </font>
-                 </property>
-                 <property name="text">
-                  <string>TextLabel</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QLineEdit" name="edtLaborNo"/>
-               </item>
-               <item>
-                <spacer name="horizontalSpacer_6">
-                 <property name="orientation">
-                  <enum>Qt::Horizontal</enum>
-                 </property>
-                 <property name="sizeHint" stdset="0">
-                  <size>
-                   <width>40</width>
-                   <height>20</height>
-                  </size>
-                 </property>
-                </spacer>
-               </item>
-              </layout>
-             </item>
-             <item row="1" column="2" colspan="2">
-              <layout class="QHBoxLayout" name="horizontalLayout_18">
-               <item>
-                <widget class="QLineEdit" name="edtProtocolNo"/>
-               </item>
-              </layout>
-             </item>
-             <item row="0" column="2" colspan="3">
-              <layout class="QHBoxLayout" name="horizontalLayout_19">
-               <item>
-                <widget class="QLineEdit" name="edtLogoImagePath"/>
-               </item>
-               <item>
-                <widget class="QPushButton" name="btnLogoImagePathSelect">
-                 <property name="text">
-                  <string>...</string>
-                 </property>
-                </widget>
-               </item>
-              </layout>
-             </item>
-             <item row="7" column="2" colspan="3">
-              <layout class="QHBoxLayout" name="horizontalLayout_12">
-               <item>
-                <widget class="QLabel" name="label_27">
-                 <property name="text">
-                  <string>Глубина отбора (м)</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QLabel" name="lblDeep">
-                 <property name="font">
-                  <font>
-                   <weight>75</weight>
-                   <bold>true</bold>
-                  </font>
-                 </property>
-                 <property name="text">
-                  <string>TextLabel</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QNumpadSpinBox" name="spnDeep">
-                 <property name="minimum">
-                  <double>-100000.000000000000000</double>
-                 </property>
-                 <property name="maximum">
-                  <double>100000.000000000000000</double>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <spacer name="horizontalSpacer_4">
-                 <property name="orientation">
-                  <enum>Qt::Horizontal</enum>
-                 </property>
-                 <property name="sizeHint" stdset="0">
-                  <size>
-                   <width>40</width>
-                   <height>20</height>
-                  </size>
-                 </property>
-                </spacer>
-               </item>
-               <item>
-                <widget class="QLabel" name="label_33">
-                 <property name="text">
-                  <string>ИГЭ</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QLabel" name="lblIGE">
-                 <property name="font">
-                  <font>
-                   <weight>75</weight>
-                   <bold>true</bold>
-                  </font>
-                 </property>
-                 <property name="text">
-                  <string>TextLabel</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QLineEdit" name="edtIGE"/>
-               </item>
-               <item>
-                <spacer name="horizontalSpacer_5">
-                 <property name="orientation">
-                  <enum>Qt::Horizontal</enum>
-                 </property>
-                 <property name="sizeHint" stdset="0">
-                  <size>
-                   <width>40</width>
-                   <height>20</height>
-                  </size>
-                 </property>
-                </spacer>
-               </item>
-              </layout>
-             </item>
             </layout>
            </widget>
           </item>
-          <item row="3" column="0">
-           <widget class="QGroupBox" name="groupBox_2">
-            <property name="title">
-             <string>Подписи под результатами испытаний</string>
-            </property>
-            <layout class="QGridLayout" name="gridLayout">
-             <item row="0" column="0">
-              <widget class="QLabel" name="label_7">
-               <property name="text">
-                <string>№
-п/п</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignCenter</set>
-               </property>
-              </widget>
-             </item>
-             <item row="0" column="1">
-              <widget class="QLabel" name="label_8">
-               <property name="text">
-                <string>Включить
-в отчёт</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignCenter</set>
-               </property>
-              </widget>
-             </item>
-             <item row="0" column="2">
-              <widget class="QLabel" name="label_6">
-               <property name="text">
-                <string>Текст слева
-(например, должности)</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignCenter</set>
-               </property>
-              </widget>
-             </item>
-             <item row="0" column="3">
-              <widget class="QLabel" name="label_9">
-               <property name="sizeIncrement">
-                <size>
-                 <width>2</width>
-                 <height>0</height>
-                </size>
-               </property>
-               <property name="text">
-                <string>Текст справа
-(например, фамилии)</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignCenter</set>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="0">
-              <widget class="QLabel" name="label_2">
-               <property name="text">
-                <string>1</string>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="1">
-              <widget class="QCheckBox" name="chkPodpisEnabled01">
-               <property name="text">
-                <string/>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="2">
-              <widget class="QLineEdit" name="edtPodpisLeftPart01"/>
-             </item>
-             <item row="1" column="3">
-              <widget class="QLineEdit" name="edtPodpisRightPart01">
-               <property name="sizeIncrement">
-                <size>
-                 <width>2</width>
-                 <height>0</height>
-                </size>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="0">
-              <widget class="QLabel" name="label_3">
-               <property name="text">
-                <string>2</string>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="1">
-              <widget class="QCheckBox" name="chkPodpisEnabled02">
-               <property name="text">
-                <string/>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="2">
-              <widget class="QLineEdit" name="edtPodpisLeftPart02"/>
-             </item>
-             <item row="2" column="3">
-              <widget class="QLineEdit" name="edtPodpisRightPart02">
-               <property name="sizeIncrement">
-                <size>
-                 <width>2</width>
-                 <height>0</height>
-                </size>
-               </property>
-              </widget>
-             </item>
-             <item row="3" column="0">
-              <widget class="QLabel" name="label_4">
-               <property name="text">
-                <string>3</string>
-               </property>
-              </widget>
-             </item>
-             <item row="3" column="1">
-              <widget class="QCheckBox" name="chkPodpisEnabled03">
-               <property name="text">
-                <string/>
-               </property>
-              </widget>
-             </item>
-             <item row="3" column="2">
-              <widget class="QLineEdit" name="edtPodpisLeftPart03"/>
-             </item>
-             <item row="3" column="3">
-              <widget class="QLineEdit" name="edtPodpisRightPart03">
-               <property name="sizeIncrement">
-                <size>
-                 <width>2</width>
-                 <height>0</height>
-                </size>
-               </property>
-              </widget>
-             </item>
-             <item row="4" column="0">
-              <widget class="QLabel" name="label_5">
-               <property name="text">
-                <string>4</string>
-               </property>
-              </widget>
-             </item>
-             <item row="4" column="1">
-              <widget class="QCheckBox" name="chkPodpisEnabled04">
-               <property name="text">
-                <string/>
-               </property>
-              </widget>
-             </item>
-             <item row="4" column="2">
-              <widget class="QLineEdit" name="edtPodpisLeftPart04"/>
-             </item>
-             <item row="4" column="3">
-              <widget class="QLineEdit" name="edtPodpisRightPart04">
-               <property name="sizeIncrement">
-                <size>
-                 <width>2</width>
-                 <height>0</height>
-                </size>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </widget>
-          </item>
-          <item row="0" column="0">
-           <layout class="QHBoxLayout" name="horizontalLayout_2">
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_3">
             <item>
-             <widget class="QLineEdit" name="edtReportFileName"/>
-            </item>
-            <item>
-             <widget class="QPushButton" name="btnReportFileNameSelect">
-              <property name="sizePolicy">
-               <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                <horstretch>0</horstretch>
-                <verstretch>0</verstretch>
-               </sizepolicy>
-              </property>
+             <widget class="QPushButton" name="btnValueFormat">
               <property name="text">
-               <string>...</string>
+               <string>Настройка вывода величин и графиков</string>
               </property>
              </widget>
             </item>
+            <item>
+             <widget class="QPushButton" name="btnFileFormat">
+              <property name="enabled">
+               <bool>false</bool>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>2</width>
+                <height>16777215</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>Формат файла отчёта</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_11">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
            </layout>
           </item>
-          <item row="5" column="0">
+          <item>
+           <spacer name="verticalSpacer_3">
+            <property name="orientation">
+             <enum>Qt::Vertical</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>20</width>
+              <height>40</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
            <layout class="QHBoxLayout" name="horizontalLayout">
             <item>
              <widget class="QPushButton" name="btnOpen">
@@ -720,7 +601,7 @@
      </widget>
      <widget class="QWidget" name="tab_3">
       <attribute name="title">
-       <string>PDF - Выбор параметров</string>
+       <string>PDF </string>
       </attribute>
       <layout class="QVBoxLayout" name="verticalLayout">
        <item>
@@ -729,73 +610,6 @@
           <string>Характеристики грунта</string>
          </property>
          <layout class="QGridLayout" name="gridLayout_2">
-          <item row="1" column="2">
-           <widget class="QToolButton" name="btnGruntParamName02">
-            <property name="text">
-             <string>...</string>
-            </property>
-           </widget>
-          </item>
-          <item row="2" column="9">
-           <widget class="QToolButton" name="btnGruntParamName08">
-            <property name="text">
-             <string>...</string>
-            </property>
-           </widget>
-          </item>
-          <item row="2" column="2">
-           <widget class="QToolButton" name="btnGruntParamName03">
-            <property name="text">
-             <string>...</string>
-            </property>
-           </widget>
-          </item>
-          <item row="2" column="1">
-           <widget class="QLabel" name="lblGruntParamName03">
-            <property name="text">
-             <string>###</string>
-            </property>
-           </widget>
-          </item>
-          <item row="2" column="5">
-           <widget class="QNumpadSpinBox" name="spnGruntParamValue03">
-            <property name="decimals">
-             <number>10</number>
-            </property>
-            <property name="minimum">
-             <double>-1000000000.000000000000000</double>
-            </property>
-            <property name="maximum">
-             <double>1000000000.000000000000000</double>
-            </property>
-           </widget>
-          </item>
-          <item row="3" column="4">
-           <widget class="QLabel" name="lblGruntParamValue04">
-            <property name="font">
-             <font>
-              <weight>75</weight>
-              <bold>true</bold>
-             </font>
-            </property>
-            <property name="text">
-             <string>TextLabel</string>
-            </property>
-           </widget>
-          </item>
-          <item row="2" column="11">
-           <widget class="QLabel" name="lblGruntParamValue08">
-            <property name="font">
-             <font>
-              <weight>75</weight>
-              <bold>true</bold>
-             </font>
-            </property>
-            <property name="text">
-             <string>TextLabel</string>
-            </property>
-           </widget>
-          </item>
           <item row="0" column="0">
            <widget class="QLabel" name="label_13">
             <property name="text">
@@ -803,8 +617,8 @@
             </property>
            </widget>
           </item>
-          <item row="1" column="5">
-           <widget class="QNumpadSpinBox" name="spnGruntParamValue02">
+          <item row="1" column="12">
+           <widget class="QNumpadSpinBox" name="spnGruntParamValue07">
             <property name="decimals">
              <number>10</number>
             </property>
@@ -843,8 +657,8 @@
             </property>
            </widget>
           </item>
-          <item row="1" column="12">
-           <widget class="QNumpadSpinBox" name="spnGruntParamValue07">
+          <item row="1" column="5">
+           <widget class="QNumpadSpinBox" name="spnGruntParamValue02">
             <property name="decimals">
              <number>10</number>
             </property>
@@ -856,8 +670,8 @@
             </property>
            </widget>
           </item>
-          <item row="1" column="11">
-           <widget class="QLabel" name="lblGruntParamValue07">
+          <item row="1" column="4">
+           <widget class="QLabel" name="lblGruntParamValue02">
             <property name="font">
              <font>
               <weight>75</weight>
@@ -876,8 +690,15 @@
             </property>
            </widget>
           </item>
-          <item row="1" column="4">
-           <widget class="QLabel" name="lblGruntParamValue02">
+          <item row="4" column="7">
+           <widget class="QLabel" name="label_16">
+            <property name="text">
+             <string>10</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="11">
+           <widget class="QLabel" name="lblGruntParamValue07">
             <property name="font">
              <font>
               <weight>75</weight>
@@ -889,10 +710,16 @@
             </property>
            </widget>
           </item>
-          <item row="4" column="7">
-           <widget class="QLabel" name="label_16">
+          <item row="0" column="4">
+           <widget class="QLabel" name="lblGruntParamValue01">
+            <property name="font">
+             <font>
+              <weight>75</weight>
+              <bold>true</bold>
+             </font>
+            </property>
             <property name="text">
-             <string>10</string>
+             <string>TextLabel</string>
             </property>
            </widget>
           </item>
@@ -942,40 +769,6 @@
             </property>
            </widget>
           </item>
-          <item row="0" column="4">
-           <widget class="QLabel" name="lblGruntParamValue01">
-            <property name="font">
-             <font>
-              <weight>75</weight>
-              <bold>true</bold>
-             </font>
-            </property>
-            <property name="text">
-             <string>TextLabel</string>
-            </property>
-           </widget>
-          </item>
-          <item row="2" column="7">
-           <widget class="QLabel" name="label_18">
-            <property name="text">
-             <string>8</string>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="9">
-           <widget class="QToolButton" name="btnGruntParamName06">
-            <property name="text">
-             <string>...</string>
-            </property>
-           </widget>
-          </item>
-          <item row="1" column="8">
-           <widget class="QLabel" name="lblGruntParamName07">
-            <property name="text">
-             <string>###</string>
-            </property>
-           </widget>
-          </item>
           <item row="4" column="5">
            <widget class="QNumpadSpinBox" name="spnGruntParamValue05">
             <property name="decimals">
@@ -996,10 +789,38 @@
             </property>
            </widget>
           </item>
+          <item row="2" column="7">
+           <widget class="QLabel" name="label_18">
+            <property name="text">
+             <string>8</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="8">
+           <widget class="QLabel" name="lblGruntParamName07">
+            <property name="text">
+             <string>###</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="9">
+           <widget class="QToolButton" name="btnGruntParamName06">
+            <property name="text">
+             <string>...</string>
+            </property>
+           </widget>
+          </item>
           <item row="0" column="1">
            <widget class="QLabel" name="lblGruntParamName01">
             <property name="text">
              <string>###</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="10">
+           <widget class="QCheckBox" name="chkGruntParamValue10">
+            <property name="text">
+             <string>Знач.</string>
             </property>
            </widget>
           </item>
@@ -1013,13 +834,6 @@
             </property>
             <property name="text">
              <string>TextLabel</string>
-            </property>
-           </widget>
-          </item>
-          <item row="4" column="10">
-           <widget class="QCheckBox" name="chkGruntParamValue10">
-            <property name="text">
-             <string>Знач.</string>
             </property>
            </widget>
           </item>
@@ -1049,10 +863,10 @@
             </property>
            </spacer>
           </item>
-          <item row="0" column="7">
-           <widget class="QLabel" name="label_15">
+          <item row="0" column="8">
+           <widget class="QLabel" name="lblGruntParamName06">
             <property name="text">
-             <string>6</string>
+             <string>###</string>
             </property>
            </widget>
           </item>
@@ -1063,13 +877,6 @@
             </property>
            </widget>
           </item>
-          <item row="0" column="8">
-           <widget class="QLabel" name="lblGruntParamName06">
-            <property name="text">
-             <string>###</string>
-            </property>
-           </widget>
-          </item>
           <item row="4" column="1">
            <widget class="QLabel" name="lblGruntParamName05">
             <property name="text">
@@ -1077,17 +884,10 @@
             </property>
            </widget>
           </item>
-          <item row="3" column="0">
-           <widget class="QLabel" name="label_10">
+          <item row="0" column="7">
+           <widget class="QLabel" name="label_15">
             <property name="text">
-             <string>4</string>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="3">
-           <widget class="QCheckBox" name="chkGruntParamValue01">
-            <property name="text">
-             <string>Знач.</string>
+             <string>6</string>
             </property>
            </widget>
           </item>
@@ -1104,16 +904,10 @@
             </property>
            </widget>
           </item>
-          <item row="2" column="12">
-           <widget class="QNumpadSpinBox" name="spnGruntParamValue08">
-            <property name="decimals">
-             <number>10</number>
-            </property>
-            <property name="minimum">
-             <double>-1000000000.000000000000000</double>
-            </property>
-            <property name="maximum">
-             <double>1000000000.000000000000000</double>
+          <item row="0" column="3">
+           <widget class="QCheckBox" name="chkGruntParamValue01">
+            <property name="text">
+             <string>Знач.</string>
             </property>
            </widget>
           </item>
@@ -1121,6 +915,13 @@
            <widget class="QCheckBox" name="chkGruntParamValue02">
             <property name="text">
              <string>Знач.</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="label_10">
+            <property name="text">
+             <string>4</string>
             </property>
            </widget>
           </item>
@@ -1136,6 +937,19 @@
              </size>
             </property>
            </spacer>
+          </item>
+          <item row="2" column="12">
+           <widget class="QNumpadSpinBox" name="spnGruntParamValue08">
+            <property name="decimals">
+             <number>10</number>
+            </property>
+            <property name="minimum">
+             <double>-1000000000.000000000000000</double>
+            </property>
+            <property name="maximum">
+             <double>1000000000.000000000000000</double>
+            </property>
+           </widget>
           </item>
           <item row="3" column="5">
            <widget class="QNumpadSpinBox" name="spnGruntParamValue04">
@@ -1157,17 +971,17 @@
             </property>
            </widget>
           </item>
-          <item row="2" column="3">
-           <widget class="QCheckBox" name="chkGruntParamValue03">
-            <property name="text">
-             <string>Знач.</string>
-            </property>
-           </widget>
-          </item>
           <item row="3" column="8">
            <widget class="QLabel" name="lblGruntParamName09">
             <property name="text">
              <string>###</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="3">
+           <widget class="QCheckBox" name="chkGruntParamValue03">
+            <property name="text">
+             <string>Знач.</string>
             </property>
            </widget>
           </item>
@@ -1182,13 +996,6 @@
            <widget class="QCheckBox" name="chkGruntParamValue05">
             <property name="text">
              <string>Знач.</string>
-            </property>
-           </widget>
-          </item>
-          <item row="3" column="2">
-           <widget class="QToolButton" name="btnGruntParamName04">
-            <property name="text">
-             <string>...</string>
             </property>
            </widget>
           </item>
@@ -1219,17 +1026,10 @@
             </property>
            </widget>
           </item>
-          <item row="4" column="0">
-           <widget class="QLabel" name="label_14">
+          <item row="3" column="2">
+           <widget class="QToolButton" name="btnGruntParamName04">
             <property name="text">
-             <string>5</string>
-            </property>
-           </widget>
-          </item>
-          <item row="4" column="8">
-           <widget class="QLabel" name="lblGruntParamName10">
-            <property name="text">
-             <string>###</string>
+             <string>...</string>
             </property>
            </widget>
           </item>
@@ -1240,10 +1040,45 @@
             </property>
            </widget>
           </item>
+          <item row="4" column="8">
+           <widget class="QLabel" name="lblGruntParamName10">
+            <property name="text">
+             <string>###</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="0">
+           <widget class="QLabel" name="label_14">
+            <property name="text">
+             <string>5</string>
+            </property>
+           </widget>
+          </item>
           <item row="3" column="7">
            <widget class="QLabel" name="label_19">
             <property name="text">
              <string>9</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="3">
+           <widget class="QCheckBox" name="chkGruntParamValue04">
+            <property name="text">
+             <string>Знач.</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="9">
+           <widget class="QToolButton" name="btnGruntParamName09">
+            <property name="text">
+             <string>...</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="9">
+           <widget class="QToolButton" name="btnGruntParamName10">
+            <property name="text">
+             <string>...</string>
             </property>
            </widget>
           </item>
@@ -1260,29 +1095,8 @@
             </property>
            </widget>
           </item>
-          <item row="3" column="3">
-           <widget class="QCheckBox" name="chkGruntParamValue04">
-            <property name="text">
-             <string>Знач.</string>
-            </property>
-           </widget>
-          </item>
-          <item row="4" column="9">
-           <widget class="QToolButton" name="btnGruntParamName10">
-            <property name="text">
-             <string>...</string>
-            </property>
-           </widget>
-          </item>
           <item row="1" column="9">
            <widget class="QToolButton" name="btnGruntParamName07">
-            <property name="text">
-             <string>...</string>
-            </property>
-           </widget>
-          </item>
-          <item row="3" column="9">
-           <widget class="QToolButton" name="btnGruntParamName09">
             <property name="text">
              <string>...</string>
             </property>
@@ -1292,6 +1106,73 @@
            <widget class="QCheckBox" name="chkGruntParamValue09">
             <property name="text">
              <string>Знач.</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="11">
+           <widget class="QLabel" name="lblGruntParamValue08">
+            <property name="font">
+             <font>
+              <weight>75</weight>
+              <bold>true</bold>
+             </font>
+            </property>
+            <property name="text">
+             <string>TextLabel</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="5">
+           <widget class="QNumpadSpinBox" name="spnGruntParamValue03">
+            <property name="decimals">
+             <number>10</number>
+            </property>
+            <property name="minimum">
+             <double>-1000000000.000000000000000</double>
+            </property>
+            <property name="maximum">
+             <double>1000000000.000000000000000</double>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="2">
+           <widget class="QToolButton" name="btnGruntParamName02">
+            <property name="text">
+             <string>...</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="9">
+           <widget class="QToolButton" name="btnGruntParamName08">
+            <property name="text">
+             <string>...</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="2">
+           <widget class="QToolButton" name="btnGruntParamName03">
+            <property name="text">
+             <string>...</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QLabel" name="lblGruntParamName03">
+            <property name="text">
+             <string>###</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="4">
+           <widget class="QLabel" name="lblGruntParamValue04">
+            <property name="font">
+             <font>
+              <weight>75</weight>
+              <bold>true</bold>
+             </font>
+            </property>
+            <property name="text">
+             <string>TextLabel</string>
             </property>
            </widget>
           </item>
@@ -1310,13 +1191,6 @@
              <string>Листы отчёта</string>
             </property>
             <layout class="QGridLayout" name="gridLayout_7">
-             <item row="0" column="2">
-              <widget class="QCheckBox" name="chkPRS3ParamsUsePage_E50">
-               <property name="text">
-                <string>E50</string>
-               </property>
-              </widget>
-             </item>
              <item row="0" column="3">
               <widget class="QCheckBox" name="chkPRS3ParamsUsePage_Etangent">
                <property name="text">
@@ -1324,17 +1198,10 @@
                </property>
               </widget>
              </item>
-             <item row="0" column="4">
-              <widget class="QCheckBox" name="chkPRS3ParamsUsePage_Cu">
+             <item row="0" column="2">
+              <widget class="QCheckBox" name="chkPRS3ParamsUsePage_E50">
                <property name="text">
-                <string>Cu</string>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="0">
-              <widget class="QCheckBox" name="chkPRS3ParamsUsePage_Eur">
-               <property name="text">
-                <string>Eur</string>
+                <string>E50</string>
                </property>
               </widget>
              </item>
@@ -1345,10 +1212,24 @@
                </property>
               </widget>
              </item>
+             <item row="0" column="4">
+              <widget class="QCheckBox" name="chkPRS3ParamsUsePage_Cu">
+               <property name="text">
+                <string>Cu</string>
+               </property>
+              </widget>
+             </item>
              <item row="1" column="3">
               <widget class="QCheckBox" name="chkPRS3ParamsUsePage_Dilatan">
                <property name="text">
                 <string>ψ</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QCheckBox" name="chkPRS3ParamsUsePage_Eur">
+               <property name="text">
+                <string>Eur</string>
                </property>
               </widget>
              </item>
@@ -1360,6 +1241,202 @@
               </widget>
              </item>
             </layout>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupBox_5">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>65</height>
+          </size>
+         </property>
+         <property name="title">
+          <string>Файл с логотипом</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_9">
+          <item row="0" column="0">
+           <layout class="QHBoxLayout" name="horizontalLayout_9">
+            <item>
+             <widget class="QLineEdit" name="edtLogoImagePath"/>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnLogoImagePathSelect_2">
+              <property name="text">
+               <string>...</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupBox_7">
+         <property name="title">
+          <string>Подписи под результатами испытаний</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_10">
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_20">
+            <property name="text">
+             <string>№
+п/п</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLabel" name="label_26">
+            <property name="text">
+             <string>Включить
+в отчёт</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="2">
+           <widget class="QLabel" name="label_29">
+            <property name="text">
+             <string>Текст слева
+(например, должности)</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="3">
+           <widget class="QLabel" name="label_30">
+            <property name="sizeIncrement">
+             <size>
+              <width>2</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Текст справа
+(например, фамилии)</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_31">
+            <property name="text">
+             <string>1</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QCheckBox" name="chkPodpisEnabled01">
+            <property name="text">
+             <string/>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="2">
+           <widget class="QLineEdit" name="edtPodpisLeftPart01"/>
+          </item>
+          <item row="1" column="3">
+           <widget class="QLineEdit" name="edtPodpisRightPart01">
+            <property name="sizeIncrement">
+             <size>
+              <width>2</width>
+              <height>0</height>
+             </size>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="label_32">
+            <property name="text">
+             <string>2</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QCheckBox" name="chkPodpisEnabled02">
+            <property name="text">
+             <string/>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="2">
+           <widget class="QLineEdit" name="edtPodpisLeftPart02"/>
+          </item>
+          <item row="2" column="3">
+           <widget class="QLineEdit" name="edtPodpisRightPart02">
+            <property name="sizeIncrement">
+             <size>
+              <width>2</width>
+              <height>0</height>
+             </size>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="label_34">
+            <property name="text">
+             <string>3</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QCheckBox" name="chkPodpisEnabled03">
+            <property name="text">
+             <string/>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="2">
+           <widget class="QLineEdit" name="edtPodpisLeftPart03"/>
+          </item>
+          <item row="3" column="3">
+           <widget class="QLineEdit" name="edtPodpisRightPart03">
+            <property name="sizeIncrement">
+             <size>
+              <width>2</width>
+              <height>0</height>
+             </size>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="0">
+           <widget class="QLabel" name="label_35">
+            <property name="text">
+             <string>4</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="1">
+           <widget class="QCheckBox" name="chkPodpisEnabled04">
+            <property name="text">
+             <string/>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="2">
+           <widget class="QLineEdit" name="edtPodpisLeftPart04"/>
+          </item>
+          <item row="4" column="3">
+           <widget class="QLineEdit" name="edtPodpisRightPart04">
+            <property name="sizeIncrement">
+             <size>
+              <width>2</width>
+              <height>0</height>
+             </size>
+            </property>
            </widget>
           </item>
          </layout>
@@ -1378,66 +1455,319 @@
          </property>
         </spacer>
        </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_7">
+         <item>
+          <widget class="QPushButton" name="btnTestPdf">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>100</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Тест pdf</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnStorePdf">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>100</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Выдача в pdf</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer_9">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
       </layout>
      </widget>
-    </widget>
-   </item>
-   <item row="3" column="0">
-    <layout class="QHBoxLayout" name="horizontalLayout_4">
-     <item>
-      <widget class="QPushButton" name="btnTest">
-       <property name="text">
-        <string>Тест</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <spacer name="horizontalSpacer_12">
-       <property name="orientation">
-        <enum>Qt::Horizontal</enum>
-       </property>
-       <property name="sizeHint" stdset="0">
-        <size>
-         <width>40</width>
-         <height>20</height>
-        </size>
-       </property>
-      </spacer>
-     </item>
-     <item>
-      <widget class="QDialogButtonBox" name="buttonBox">
-       <property name="orientation">
-        <enum>Qt::Horizontal</enum>
-       </property>
-       <property name="standardButtons">
-        <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
-       </property>
-      </widget>
-     </item>
-    </layout>
-   </item>
-   <item row="0" column="0">
-    <widget class="QLabel" name="label">
-     <property name="sizePolicy">
-      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-       <horstretch>0</horstretch>
-       <verstretch>0</verstretch>
-      </sizepolicy>
-     </property>
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>Параметры формирования отчёта</string>
-     </property>
-     <property name="scaledContents">
-      <bool>false</bool>
-     </property>
-     <property name="alignment">
-      <set>Qt::AlignCenter</set>
-     </property>
+     <widget class="QWidget" name="tab_testExcel">
+      <attribute name="title">
+       <string>Excel</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <widget class="QGroupBox" name="groupBox_6">
+         <property name="title">
+          <string>Файл шаблона Excel</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_3">
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_5">
+            <item>
+             <widget class="QLineEdit" name="edtMSExcel">
+              <property name="enabled">
+               <bool>false</bool>
+              </property>
+              <property name="readOnly">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QToolButton" name="btnMSExcel">
+              <property name="text">
+               <string>...</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QToolButton" name="btnMSExcel_EditTags">
+              <property name="text">
+               <string comment="Правка файла шаблона" extracomment="Правка файла шаблона">...</string>
+              </property>
+              <property name="icon">
+               <iconset resource="pics.qrc">
+                <normaloff>:/PICS/Edit_m.png</normaloff>:/PICS/Edit_m.png</iconset>
+              </property>
+              <property name="iconSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="autoRaise">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer name="verticalSpacer_2">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>550</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_6">
+         <item>
+          <widget class="QPushButton" name="btnTestExcel">
+           <property name="minimumSize">
+            <size>
+             <width>80</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Test Excel</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnStoreExcel">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>100</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Выдача в Excel</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer_7">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tab_testWord">
+      <attribute name="title">
+       <string>Word</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_4">
+       <item>
+        <widget class="QGroupBox" name="groupBox_13">
+         <property name="title">
+          <string>Файл шаблона Word</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_7">
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_32">
+            <item>
+             <widget class="QLineEdit" name="edtMSWord">
+              <property name="enabled">
+               <bool>false</bool>
+              </property>
+              <property name="readOnly">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QToolButton" name="btnMSWord">
+              <property name="text">
+               <string>...</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QToolButton" name="btnMSWord_EditTags">
+              <property name="text">
+               <string comment="Правка файла шаблона" extracomment="Правка файла шаблона">...</string>
+              </property>
+              <property name="icon">
+               <iconset resource="pics.qrc">
+                <normaloff>:/PICS/Edit_m.png</normaloff>:/PICS/Edit_m.png</iconset>
+              </property>
+              <property name="iconSize">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+              <property name="autoRaise">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer name="verticalSpacer_5">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>550</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_13">
+         <item>
+          <widget class="QPushButton" name="btnTestWord">
+           <property name="text">
+            <string>Тест Word</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnStoreWord">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>100</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Выдача в Word</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer_22">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
     </widget>
    </item>
   </layout>
@@ -1450,6 +1780,7 @@
   </customwidget>
  </customwidgets>
  <resources>
+  <include location="pics.qrc"/>
   <include location="pics.qrc"/>
  </resources>
  <connections/>

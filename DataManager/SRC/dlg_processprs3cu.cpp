@@ -54,7 +54,7 @@ DialogProcessPrs3CU :: DialogProcessPrs3CU (QWidget *parent) :
 {
     ui->setupUi(this);
 
-    setWindowTitle ("Обработка данных эксперимента");
+    setWindowTitle ("Обработка данных эксперимента5");
 
 /*
     ui->btnDiagramm1->setVisible (false);

@@ -11,7 +11,9 @@
 
 namespace Ui {
 class DialogProcessPrs3FCE;
-}
+};
+
+//class Mk_DlgGoodLineSetting;
 
 class DialogProcessPrs3FCE : public QDialog
 {
@@ -33,7 +35,7 @@ public:
     void SetData (TDBTableProcess_Prs3 &argProcessData);
     void GetData (TDBTableProcess_Prs3 &argProcessData);
 
-    void ShowWithCallMakeReport () {show(); setModal(true); on_btnReportCreate_clicked ();}
+    void ShowWithCallMakeReport () {show(); setModal(true); on_btnReportCreate_clicked ();};
 
     // подготовка данных для отчёта, по параметрам Fi, C (в т. ч. и графиков)
     // для случая, когда расчёт уже произведён
@@ -68,6 +70,18 @@ public slots:
     void SetModeEdit ();
 
 private:
+// 04.02.24
+    void closeEvent( QCloseEvent* event );
+    bool MKCalcFiAndC_GOST ();
+
+    void MK_ShowMohrRound(QCustomPlot *plt , double Start_point,double diameter , QColor color1 );
+
+    void Mk_LinePainter(double c,double fi,double max_x);
+    void MkRepaintSelectedCircles(int count,double* kR);
+    bool MK_Flag_SetRange=false;  // не использовать полукруги MK для размеров графика Кулона-Мора
+    // Cохранение csv - файла
+    void   MkReplaceCSV(int obrazcy_list_idx,double kR);
+
     TDBTableProcess_Prs3 ProcessData;
 
     typedef struct TProcessDataForOneObrazec
@@ -126,6 +140,8 @@ private:
         double PorePressMax;
         double PorePressMin;
 
+//    MK сигмы для для пересчёта отображения диаграмм
+        double MKSigma1Max;
 //      double SigmaVerticalForShear;
     }
     TProcessDataForOneObrazec;
@@ -356,6 +372,10 @@ private slots:
     void SlotAdjustSize () {this->adjustSize ();}
 
     void MakeMainTitleText ();
+    void MK_SlotDlgChooseRad();
+    int Mk_SlotGoodLineShow1(double c,double fi,double* pkR);
+   void MK_SlotCalcLineUsingKR(double* kR,double* pfi,double* c);
+   void MkSaveSlot(double* kR, int kRCoint );
 };
 
 #endif // DIALOGPROCESSPRS3FCE_H

@@ -23,7 +23,7 @@ DialogProcessPrs3E50 :: DialogProcessPrs3E50 (QWidget *parent) :
 {
     ui->setupUi(this);
 
-    setWindowTitle ("Обработка данных эксперимента");
+    setWindowTitle ("Обработка данных эксперимента7");
 
 //  setAttribute (Qt::WA_DeleteOnClose);
 

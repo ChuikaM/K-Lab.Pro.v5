@@ -2208,6 +2208,7 @@ bool TDataManager :: AddWithDialogProcess_Prs3_FCE_FC_E (QAbstractItemModel *pPr
 
     // вызов диалога обработки результатов экспериментов
     int dlg_result;
+
     DialogProcessPrs3FCE *p_dlg = new DialogProcessPrs3FCE (pCommonParentWidget);
     p_dlg->SetMainObject (this);
 //  p_dlg->SetData (pProbaDataModel);
@@ -2372,6 +2373,7 @@ bool TDataManager :: AddWithDialogProcess_Prs3 (QAbstractItemModel *pProbaDataMo
     else if ((ParamShortName == PARAM_SHORT_NAME_COMBINED_PRS3_C) || (ParamShortName == PARAM_SHORT_NAME_COMBINED_PRS3_FI) ||
              (ParamShortName == PARAM_SHORT_NAME_PRS3_C         ) || (ParamShortName == PARAM_SHORT_NAME_PRS3_FI         )  )
     {
+
         DialogProcessPrs3FCE *p_dlg = new DialogProcessPrs3FCE (pCommonParentWidget);
         p_dlg->SetMainObject (this);
         p_dlg->SetProbaDataModel (pProbaDataModel);
@@ -5537,6 +5539,7 @@ bool TDataManager :: EditWithDialogProcess_Prs3_FCE_FC_E (QAbstractItemModel *pP
     ReportParams_OLD.PagesByUserChoice = false;
 
     int dlg_result;
+
     DialogProcessPrs3FCE *p_dlg = new DialogProcessPrs3FCE (pCommonParentWidget);
     p_dlg->SetMainObject (this);
     p_dlg->SetProbaDataModel (pProbaDataModel);
@@ -6087,7 +6090,11 @@ bool TDataManager :: EditWithDialogProcess_Prs3_Combined (QAbstractItemModel *pP
         // чтобы знать, с какой таблицей в БД иметь дело.
         // может быть "PRS3_FCE", "PRS3_FC", "PRS3_E", "PRS3_CU" и "PRS3"
         p_dlg->ProcessType = str_proc_type;
+
+
+
         p_dlg->SetModeEdit ();
+
 
         // собственно вызов диалога
         dlg_result = p_dlg->exec ();
@@ -6101,6 +6108,13 @@ bool TDataManager :: EditWithDialogProcess_Prs3_Combined (QAbstractItemModel *pP
             p_dlg->GetData (proc_data);
             ProcessData.Fi = proc_data.Fi;
             ProcessData.C  = proc_data.C ;
+            //MKMK
+            QString str;
+            str.setNum(ProcessData.Fi);
+            qDebug()<<"ProcessData.Fi "+str;
+
+ ///           QMessageBox::information(NULL,"222",str);
+
 /* !!!ATT!!! Удалить когда произойдёт полный переход к TExperimentInProcessUsingDescription USED_EXP_XXXX вместо int USED_EXP_ID_XXXX
             ProcessData.USED_EXP_ID_FC01 = proc_data.USED_EXP_ID_FC01;
             ProcessData.USED_EXP_ID_FC02 = proc_data.USED_EXP_ID_FC02;
@@ -7190,6 +7204,7 @@ bool TDataManager :: ViewWithDialogProcess_Prs3_FCE_FC_E (QAbstractItemModel *pP
     ReportParams_OLD.PagesByUserChoice = false;
 
     int dlg_result;
+
     DialogProcessPrs3FCE *p_dlg = new DialogProcessPrs3FCE (pCommonParentWidget);
     p_dlg->SetMainObject (this);
     p_dlg->SetProbaDataModel (pProbaDataModel);
@@ -7343,6 +7358,7 @@ bool TDataManager :: ViewWithDialogProcess_Prs3 (QAbstractItemModel *pProbaDataM
     if (0);
     else if ((ParamShortName == PARAM_SHORT_NAME_PRS3_C) || (ParamShortName == PARAM_SHORT_NAME_PRS3_FI))
     {
+
         DialogProcessPrs3FCE *p_dlg = new DialogProcessPrs3FCE (pCommonParentWidget);
         p_dlg->SetMainObject (this);
         p_dlg->SetProbaDataModel (pProbaDataModel);
@@ -8186,6 +8202,7 @@ bool TDataManager :: ViewWithDialogReportOfProcess_Prs3_Combined (QAbstractItemM
     QFileInfo file_info (proc_data.ReportFileName);
     QString rep_file_name     = file_info.fileName();
     QString rep_file_fullname = reports_dir + "/" + rep_file_name;
+
 
     QDesktopServices :: openUrl (QUrl(QString("file:///") + rep_file_fullname, QUrl::TolerantMode));
 

@@ -43,6 +43,7 @@ private slots:
     void on_btnMSWord_EditTags_clicked();
     void on_btnMSExcel_clicked();
     void on_btnMSExcel_EditTags_clicked();
+    void on_buttonBox_accepted();
 };
 
 #endif // DLG_REPORTPARAMSFILEFORMAT_H

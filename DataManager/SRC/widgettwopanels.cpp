@@ -3280,7 +3280,7 @@ void WidgetTwoPanels :: SlotMakeReportOfProcess_Prs3_All   ()
     pProbaDataTableView->selectionModel()->setCurrentIndex (index, QItemSelectionModel::Select);
 }
 
-
+//просмотр отчёта
 void WidgetTwoPanels :: SlotViewReportOfProcess_Prs3_All ()
 {
     if (!pMainObject) return;
@@ -3329,7 +3329,7 @@ void WidgetTwoPanels :: SlotViewReportOfProcess_Prs3_All ()
         tmp_result = pMainObject->ViewWithDialogReportOfProcess_Prs3 (pProbaDataModel, param_name);
     }
     else
-    {
+    {  // попадаем сюла при нажатии просмотр отчёта
         QString param_name = pProbaDataModel->data(index, pdrltypePARAM_SHORT_NAME).toString ();
         tmp_result = pMainObject->ViewWithDialogReportOfProcess_Prs3_Combined (pProbaDataModel, param_name);
     }
