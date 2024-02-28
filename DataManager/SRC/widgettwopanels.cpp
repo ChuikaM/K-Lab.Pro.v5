@@ -11,6 +11,7 @@
 #include "widgettreeview.h"
 #include "datatablestruct.h"
 #include "experiment_type_names.h"
+#include "dlg_exp_fromtable_cmprs.h"
 
 static QStyle  *pTableHeaderStyle ;
 static QWidget *pTableHeaderWidget;
@@ -976,13 +977,59 @@ void WidgetTwoPanels :: SlotProbaDataContextMenu ()
 
     QMenu menu (this);
     bool need_menu = false;
-
     // Находим индекс
     QModelIndex index = pProbaDataTableView->selectionModel()->currentIndex ();
-
     // Определяем тип выбранной ячейки
-    TProbaDataNodeType row_type = (TProbaDataNodeType) pProbaDataModel->data(index, pdrltypeTYPE).toInt();
-    if ((row_type != pdrectypePROBA) && (row_type != pdrectypeOBRAZEC)) return;
+    TProbaDataNodeType  row_type = (TProbaDataNodeType) pProbaDataModel->data(index, pdrltypeTYPE).toInt();
+
+    if (row_type!=pdrectypePROBA && row_type!=pdrectypeOBRAZEC) return;
+
+    if (row_type == pdrectypePROBA)
+    {
+        //qDebug() << "PROBA-IMPORT";
+        QMenu menuProba (this);
+        menuProba.addAction (QIcon(":/PICS/report_view_m1.png"), "Импорт данных", this, [=]()
+                                                                                        {
+                                                                                         qDebug() << "идет импорт данных";
+                                                                                         Dialog_ExpFromTable_Cmprs *p_dlg = new Dialog_ExpFromTable_Cmprs(this);
+                                                                                         int dlg_result=p_dlg->exec();
+                                                                                         if(dlg_result==QDialog::Accepted)
+                                                                                         {
+                                                                                             QVector <DataPoint_OedometricCompression> points_list;
+                                                                                             p_dlg->GetPointsList(points_list);
+                                                                                             //qDebug() << points_list;
+
+                                                                                           /*
+                                                                                             // перед выборкой из файла Liga сначала задаются
+                                                                                             // высота и диаметр образца, так как в самом
+                                                                                             // файле эти данные не содержатся, а для расчёта
+                                                                                             // удельных деформаций они требуются
+                                                                                             pExperimentData->SetSampleHeight_mm   (CommonSampleHeight_mm  );
+                                                                                             pExperimentData->SetSampleDiameter_mm (CommonSampleDiameter_mm);
+                                                                                             // при выборе нового файла с данными эксперимента,
+                                                                                             // производится попытка считывания этих данных.
+                                                                                             pExperimentData->ReadFromPointsList (points_list);
+                                                                                             if (pExperimentData->IsError())
+                                                                                             {
+                                                                                                 QMessageBox :: warning (pMainObject->GetpCommonParentWidget(), "Ошибка!", pExperimentData->GetErrorString());
+                                                                                         //      return false;
+                                                                                                 return;
+                                                                                             }
+
+                                                                                             // установка считанных данных для представления в виде таблицы и графика
+                                                                                             SetOriginalExperimentData (pExperimentData->GetData());
+                                                                                           */
+                                                                                         }
+
+                                                                                        });
+
+        menuProba.exec(QCursor::pos());
+        return;
+
+    }
+
+
+
     int first_experiment_data_col = pProbaDataModel->data(QModelIndex(), pdrltypeFIRST_EXPERIMENT_DATA_COLUMN).toInt();
     if (index.column() < first_experiment_data_col) return;
 
@@ -997,19 +1044,18 @@ void WidgetTwoPanels :: SlotProbaDataContextMenu ()
     if (row_type == pdrectypeOBRAZEC)
     {
         obrazec = v.value <TDBTableRecordObrazec> ();
-
         if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_PRS3).toBool())
         {
             need_menu = true;
 
-//          if (!obrazec.PRS3_IS_EXPERIMENT_DATA)
-            if (!obrazec.PRS3_IS_EXPERIMENT_DATA ())
+            if (!obrazec.PRS3_IS_EXPERIMENT_DATA())
             {
                 // меню полей образцов, для которых нет данных экспериментов
                 menu.addAction (QIcon(":/PICS/Add_m.png" ), "Импорт данных эксперимента"  , this, SLOT(SlotImportDataOfExperiment_Prs3  ()));
             }
-            else if ((obrazec.USED_IN_PROC_PRS3_FCE) || (obrazec.USED_IN_PROC_PRS3_FC) || (obrazec.USED_IN_PROC_PRS3_E) || (obrazec.USED_IN_PROC_PRS3_CU))
-//          else if (obrazec.USED_IN_PROC_PRS3)
+
+            else
+            if ((obrazec.USED_IN_PROC_PRS3_FCE) || (obrazec.USED_IN_PROC_PRS3_FC) || (obrazec.USED_IN_PROC_PRS3_E) || (obrazec.USED_IN_PROC_PRS3_CU))
             {
                 // меню полей образцов, для которых есть данные экспериментов и обработка выполнена
                 menu.addAction (QIcon(":/PICS/View_m.png"), "Просмотр данных эксперимента", this, SLOT(SlotViewDataOfExperiment_Prs3    ()));
@@ -1023,17 +1069,18 @@ void WidgetTwoPanels :: SlotProbaDataContextMenu ()
                 menu.addAction (QIcon(":/PICS/Del_m.png" ), "Удаление данных эксперимента", this, SLOT(SlotDeleteDataOfExperiment_Prs3  ()));
             }
         }
-        else if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_CMPRS).toBool())
+
+        else
+        if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_CMPRS).toBool())
         {
             need_menu = true;
-
-//          if (!obrazec.CMPRS_IS_EXPERIMENT_DATA)
-            if (!obrazec.CMPRS_IS_EXPERIMENT_DATA ())
+            if (!obrazec.CMPRS_IS_EXPERIMENT_DATA())
             {
                 // меню полей образцов, для которых нет данных экспериментов
                 menu.addAction (QIcon(":/PICS/Add_m.png" ), "Импорт данных эксперимента"  , this, SLOT(SlotImportDataOfExperiment_Cmprs  ()));
             }
-            else if ((obrazec.USED_IN_PROC_CMPRS))
+            else
+            if (obrazec.USED_IN_PROC_CMPRS)
             {
                 // меню полей образцов, для которых есть данные экспериментов и обработка выполнена
                 menu.addAction (QIcon(":/PICS/View_m.png"), "Просмотр данных эксперимента", this, SLOT(SlotViewDataOfExperiment_Cmprs    ()));
@@ -1047,11 +1094,11 @@ void WidgetTwoPanels :: SlotProbaDataContextMenu ()
                 menu.addAction (QIcon(":/PICS/Del_m.png" ), "Удаление данных эксперимента", this, SLOT(SlotDeleteDataOfExperiment_Cmprs  ()));
             }
         }
-        else if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_SHEAR).toBool())
+
+        else
+        if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_SHEAR).toBool())
         {
             need_menu = true;
-
-//          if (!obrazec.SHEAR_IS_EXPERIMENT_DATA)
             if (!obrazec.SHEAR_IS_EXPERIMENT_DATA ())
             {
                 // меню полей образцов, для которых нет данных экспериментов
@@ -1071,7 +1118,9 @@ void WidgetTwoPanels :: SlotProbaDataContextMenu ()
                 menu.addAction (QIcon(":/PICS/Del_m.png" ), "Удаление данных эксперимента", this, SLOT(SlotDeleteDataOfExperiment_Shear  ()));
             }
         }
-        else if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_FROZENCMPRS).toBool())
+
+        else
+        if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_FROZENCMPRS).toBool())
         {
             need_menu = true;
 
@@ -1094,7 +1143,9 @@ void WidgetTwoPanels :: SlotProbaDataContextMenu ()
                 menu.addAction (QIcon(":/PICS/Del_m.png" ), "Удаление данных эксперимента", this, SLOT(SlotDeleteDataOfExperiment_FrozenCmprs  ()));
             }
         }
-        else if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_SLUMP).toBool())
+
+        else
+        if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_SLUMP).toBool())
         {
             need_menu = true;
 
@@ -1119,7 +1170,9 @@ void WidgetTwoPanels :: SlotProbaDataContextMenu ()
         }
 
     }
-    else if (row_type == pdrectypePROBA)
+
+    else
+    if (row_type == pdrectypePROBA)
     {
         if (!pMainObject->IsProcessingEnabled ())
         {
@@ -1141,6 +1194,7 @@ void WidgetTwoPanels :: SlotProbaDataContextMenu ()
 
             flag_processed = proc_data.IsProcess_ByParamName (selected_param_name);
             flag_reported  = proc_data.IsReport_ByParamName  (selected_param_name);
+
 
             if (proba.PRS3_EXPERIMENT_DATA_CNT > 0) flag_exp_data = true;
 
@@ -5141,9 +5195,6 @@ void TProbaDataTableView :: edit (const QModelIndex &Index)
 }
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
-
-#include "dlg_exp_fromtable_cmprs.h"
-
 void WidgetTwoPanels::on_pushButton_clicked()
 {
     Dialog_ExpFromTable_Cmprs *p_dlg = new Dialog_ExpFromTable_Cmprs (this);
