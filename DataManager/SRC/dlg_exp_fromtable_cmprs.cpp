@@ -4,12 +4,6 @@
 #include <QTableWidgetItem>
 #include <QInputDialog>
 
-/*------------------------------------------------------------------*/
-/*------------------------------------------------------------------*/
-/*------------------------------------------------------------------*/
-/*------------------------------------------------------------------*/
-/*------------------------------------------------------------------*/
-
 Dialog_ExpFromTable_Cmprs :: Dialog_ExpFromTable_Cmprs (QWidget *parent) :
     QDialog(parent),
     ui(new Ui::Dialog_ExpFromTable_Cmprs)
@@ -75,7 +69,7 @@ Dialog_ExpFromTable_Cmprs::~Dialog_ExpFromTable_Cmprs()
 {
     delete ui;
 }
-/*------------------------------------------------------------------*/
+
 void Dialog_ExpFromTable_Cmprs :: SlotColumnTypeSelect (int ColIdx)
 {
     QStringList items;
@@ -119,273 +113,219 @@ void Dialog_ExpFromTable_Cmprs :: SlotColumnTypeSelect (int ColIdx)
 
 }
 
-/*------------------------------------------------------------------*/
-// !!!ATT!!! this fragment based on code from link:
-// http://qaru.site/questions/337587/selected-rowsline-in-qtableview-copy-to-qclipboard
-
 void Dialog_ExpFromTable_Cmprs :: keyPressEvent (QKeyEvent * event)
 {
     if(event->matches(QKeySequence::Copy) )
-    {
-//      copy();
+    {// copy();
     }
     else if(event->matches(QKeySequence::Paste) )
-    {
-//      paste();
-        PasteFromBuffer ();
-        pFrameHint->hide ();
+    {// paste();
+        PasteFromBuffer();
+        pFrameHint->hide();
     }
     else
     {
         QDialog :: keyPressEvent (event);
     }
 }
-/*------------------------------------------------------------------*/
-// !!!ATT!!! this fragment based on code from link:
-// http://qaru.site/questions/337587/selected-rowsline-in-qtableview-copy-to-qclipboard
-void Dialog_ExpFromTable_Cmprs :: PasteFromBuffer ()
+
+void Dialog_ExpFromTable_Cmprs :: PasteFromBuffer()
 {
     int col_cnt = ui->tableWidget->columnCount ();
     int row_cnt = ui->tableWidget->rowCount    ();
 
     int col = 0;
-    int row = 0;
-//  int row = 1; // 0-ая строка используется для выбора смысла столбцов
-
+    int row = 0; //int row = 1; // 0-ая строка используется для выбора смысла столбцов
     QString item_text = "";
-
-    QString buf_text = qApp->clipboard()->text();
+    QString buf_text  = qApp->clipboard()->text();
     int     buf_pos   =  0;
     int     buf_size  =  buf_text.size();
+    bool    exit_flag = false;
 
-    bool exit_flag = false;
     while (!exit_flag)
     {
-        if (buf_pos >= buf_size)
-        {
-            // end of buffer
-            exit_flag = true;
-        }
-        else if ((buf_text.at(buf_pos) == QChar('\n')) || (buf_text.at(buf_pos) == QChar('\t')))
-        {
-            // end of item or end of line
-
-            if (row >= row_cnt) {row_cnt = row + 1; ui->tableWidget->setRowCount    (row_cnt);}
-//          if (col >= col_cnt) {col_cnt = col + 1; ui->tableWidget->setColumnCount (col_cnt);};}
-            if (col >= col_cnt)
+        if (buf_pos >= buf_size) exit_flag = true; //end of buffer
+        else
+        if ((buf_text.at(buf_pos) == QChar('\t')) || (buf_text.at(buf_pos) == QChar('\n')))
+        { // end of item or end of line
+            if (row >= row_cnt) { row_cnt=row+1; ui->tableWidget->setRowCount(row_cnt); }
+            if (col >= col_cnt) //{col_cnt = col + 1; ui->tableWidget->setColumnCount (col_cnt);};}
             {
-                col_cnt = col + 1;
-                ui->tableWidget->setColumnCount (col_cnt);
-
-                int col_idx = col_cnt - 1;
+                col_cnt=col+1;
+                ui->tableWidget->setColumnCount(col_cnt);
+                int col_idx=col_cnt-1;
                 TExperimentParamNames names;
                 TExperimentParamNames::TParamID def_type = TExperimentParamNames::parNO_USE;
-                ui->tableWidget->setHorizontalHeaderItem (col_idx, new QTableWidgetItem(names.ShortName(def_type)));
-                SetHeaderType (col_idx, def_type);
+                ui->tableWidget->setHorizontalHeaderItem(col_idx, new QTableWidgetItem(names.ShortName(def_type)));
+                SetHeaderType(col_idx,def_type);
             }
-
-            QTableWidgetItem *p_item = new QTableWidgetItem (item_text);
-            ui->tableWidget->setItem (row, col, p_item);
+            QTableWidgetItem *p_item = new QTableWidgetItem(item_text);
+            ui->tableWidget->setItem(row,col,p_item);
             item_text = "";
-
             col++;
-            if (buf_text.at(buf_pos) == QChar('\n')) {row++; col=0;}
-            if (buf_pos >= (buf_size-1)) exit_flag = true; // защита от лишнего \n перед концом буфера
+            if (buf_text.at(buf_pos)==QChar('\n')) { row++; col=0; }
+            if (buf_pos >= (buf_size-1)) exit_flag=true; // защита от лишнего \n перед концом буфера
         }
         else
-        {
-            // reading current word (item)
-            item_text = item_text.append (buf_text.at(buf_pos));
-        }
-        buf_pos ++ ;
+            item_text=item_text.append(buf_text.at(buf_pos)); //reading current word (item)
+        buf_pos++ ;
     }
 }
 
-/*------------------------------------------------------------------*/
-/* очистка таблицы                                                  */
-/*------------------------------------------------------------------*/
+
 void Dialog_ExpFromTable_Cmprs :: ClearTable ()
 {
-    ui->tableWidget->clear ();
-    // очистка строк в таблице данных
-    ui->tableWidget->setRowCount    (0);
-    // очистка столбцов в таблице данных
-    ui->tableWidget->setColumnCount (0);
-
-    return;
+    ui->tableWidget->clear();
+    ui->tableWidget->setRowCount(0);    //очистка строк в таблице данных
+    ui->tableWidget->setColumnCount(0); //очистка столбцов в таблице данных
 }
-/*------------------------------------------------------------------*/
+
+
 void Dialog_ExpFromTable_Cmprs :: SlotOnRowSelection ()
 {
-/*
+    /*
     if (ui->tableWidget->selectionModel()->hasSelection()) ui->btnDelRows->setEnabled (true );
     else                                                   ui->btnDelRows->setEnabled (false);
-*/
+    */
     bool enable_del_button = false;
 
     QModelIndexList selectedRows = ui->tableWidget->selectionModel()->selectedRows();
     for (int i=0; i<selectedRows.count(); i++)
     {
-        int row = selectedRows[i].row ();
-//      if (row != 0) {enable_del_button = true; break;} // 0-ую строку удалять нельзя
-        Q_UNUSED (row)
-        enable_del_button = true; break;
+        //int row = selectedRows[i].row(); if (row != 0) {enable_del_button = true; break;} // 0-ую строку удалять нельзя  Q_UNUSED (row)
+        enable_del_button = true;
+        break;
     }
-
+    /*
     if (enable_del_button) ui->btnDelRows->setEnabled (true );
     else                   ui->btnDelRows->setEnabled (false);
+    */
+    ui->btnDelRows->setEnabled (enable_del_button);
 }
-/*------------------------------------------------------------------*/
-/* !!!ATT!!! this fragment based on code from link:                 */
-/* http://www.cyberforum.ru/qt/thread1930547.html                   */
+
+
 void Dialog_ExpFromTable_Cmprs :: on_btnDelRows_clicked ()
 {
     QModelIndexList selectedRows = ui->tableWidget->selectionModel()->selectedRows();
     while (!selectedRows.empty())
     {
         int row = selectedRows[0].row();
-        ui->tableWidget->removeRow (row);
-//      if (row == 0) continue; // 0-ую строку удалять нельзя
+        ui->tableWidget->removeRow (row);     //if (row == 0) continue; // 0-ую строку удалять нельзя
         selectedRows = ui->tableWidget->selectionModel()->selectedRows();
     }
 }
-/*------------------------------------------------------------------*/
+
+
 void Dialog_ExpFromTable_Cmprs :: resizeEvent (QResizeEvent *e)
 {
-    Q_UNUSED (e)
-    SlotCenterTheHintText ();
+    Q_UNUSED(e)
+    SlotCenterTheHintText();
 }
+
 void Dialog_ExpFromTable_Cmprs :: SlotCenterTheHintText ()
 {
    pFrameHint->setGeometry (ui->tableWidget->geometry());
 }
-/*------------------------------------------------------------------*/
 
 
-/*------------------------------------------------------------------*/
-/* Делегат, используемый для вставки ComboBox в 1-ой строке таблицы */
-/*------------------------------------------------------------------*/
-/* !!!ATT!!! this fragment based on code from link:                 */
-/* https://ru.stackoverflow.com/questions/532204/qcombobox-%D0%B2-%D0%B7%D0%B0%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%BA%D0%B5-qtablewidget/532429 */
-/*------------------------------------------------------------------*/
+//--------------------------------------------------------------------------------
+//  Делегат, используемый для вставки ComboBox в 1-ой строке таблицы
+//--------------------------------------------------------------------------------
+
 #include <QComboBox>
 
-void ADelegate::paint(QPainter *painter
-    , const QStyleOptionViewItem &option
-    , const QModelIndex &index) const {
+void ADelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const
+{
 
     QStyleOptionComboBox cbox_opt;
     cbox_opt.rect = option.rect;
     cbox_opt.state = QStyle::State_Active | QStyle::State_Enabled;
     cbox_opt.currentText = index.model()->data(index).toString();
-
-    QApplication::style()
-        ->drawComplexControl(QStyle::CC_ComboBox, &cbox_opt, painter);
-
-    QApplication::style()
-        ->drawControl(QStyle::CE_ComboBoxLabel, &cbox_opt, painter);
+    QApplication::style()->drawComplexControl(QStyle::CC_ComboBox, &cbox_opt, painter);
+    QApplication::style()->drawControl(QStyle::CE_ComboBoxLabel, &cbox_opt, painter);
 }
 
-QWidget *ADelegate::createEditor(QWidget *parent
-    , const QStyleOptionViewItem &option
-    , const QModelIndex &index) const {
-
+QWidget *ADelegate::createEditor(QWidget *parent , const QStyleOptionViewItem &option , const QModelIndex &index) const
+{
     Q_UNUSED (index)
-
     QComboBox *cbox = new QComboBox(parent);
     cbox->setGeometry(option.rect);
-
     TExperimentParamNames pn;
     TExperimentParamNames::TParamID id;
-    id = TExperimentParamNames::parNO_USE         ; cbox->addItem (pn.Name (id), id);
-    id = TExperimentParamNames::parTIME_SEC       ; cbox->addItem (pn.Name (id), id);
-    id = TExperimentParamNames::parTIME_MIN       ; cbox->addItem (pn.Name (id), id);
-    id = TExperimentParamNames::parSTEP_NO        ; cbox->addItem (pn.Name (id), id);
-    id = TExperimentParamNames::parDELTA_H_MM     ; cbox->addItem (pn.Name (id), id);
-    id = TExperimentParamNames::parEPSYLON_D_E    ; cbox->addItem (pn.Name (id), id);
-    id = TExperimentParamNames::parEPSYLON_PERCENT; cbox->addItem (pn.Name (id), id);
-    id = TExperimentParamNames::parSIGMA_KPA      ; cbox->addItem (pn.Name (id), id);
-
+    id = TExperimentParamNames::parNO_USE         ; cbox->addItem (pn.Name(id), id);
+    id = TExperimentParamNames::parTIME_SEC       ; cbox->addItem (pn.Name(id), id);
+    id = TExperimentParamNames::parTIME_MIN       ; cbox->addItem (pn.Name(id), id);
+    id = TExperimentParamNames::parSTEP_NO        ; cbox->addItem (pn.Name(id), id);
+    id = TExperimentParamNames::parDELTA_H_MM     ; cbox->addItem (pn.Name(id), id);
+    id = TExperimentParamNames::parEPSYLON_D_E    ; cbox->addItem (pn.Name(id), id);
+    id = TExperimentParamNames::parEPSYLON_PERCENT; cbox->addItem (pn.Name(id), id);
+    id = TExperimentParamNames::parSIGMA_KPA      ; cbox->addItem (pn.Name(id), id);
     return cbox;
 }
 
-void ADelegate :: setEditorData (QWidget *editor, const QModelIndex &index) const
+void ADelegate :: setEditorData (QWidget *editor, const QModelIndex &index) const  //в этой функции на входе данные из модели и указатель на виджет редактора
 {
-    // в этой функции на входе данные из модели и указатель на виджет редактора
-
     QComboBox *p_combobox = static_cast <QComboBox *> (editor);
-//  int grunt_type = index.model()->data (index, GRUNT_ROLE).toInt();
-//  SelectGruntsInComboBoxByID (p_combobox, grunt_type);
+    //int grunt_type = index.model()->data (index, GRUNT_ROLE).toInt();   SelectGruntsInComboBoxByID (p_combobox,grunt_type);
     QString text = index.model()->data (index).toString ();
     p_combobox->setCurrentIndex (p_combobox->findText (text));
 }
 
 void ADelegate :: setModelData (QWidget *editor, QAbstractItemModel *model, const QModelIndex &index) const
-{
-    // сюда попадаем когда редактор делегата теряем фокус/закрывается
-
+{   //когда редактор делегата теряет фокус/закрывается
     Q_UNUSED (editor)
-
     QComboBox *p_combobox = static_cast <QComboBox *> (editor);
     int cmb_idx  = p_combobox->currentIndex ();
     int cmd_val  = p_combobox->itemData (cmb_idx).toInt ();
     QString text = p_combobox->itemText (cmb_idx);
-//  model->setData (index, grunt_type); // устанавливаем новое значение в модель
-    model->setData (index, text); // устанавливаем новое значение в модель
-
+    //model->setData (index, grunt_type); //устанавливаем новое значение в модель
+    model->setData (index, text); //устанавливаем новое значение в модель
     Q_UNUSED (cmd_val)
-
 }
 
-/*------------------------------------------------------------------*/
+
+
 bool Dialog_ExpFromTable_Cmprs :: GetPointsList (QVector <DataPoint_OedometricCompression> &PointsList)
 {
-    // предварительная очистка списка точек данных эксперимента
-    PointsList.clear ();
+    int i,col_n,row_n;
 
-    // определение в каких столбцах какие данные находятся,
-    // запоминание номеров столбцов, из которых нужно переписывать данные в
-    // соответствующие поля
-    int col_no_time     = -1;    ///< Время измерения в секундах
-    int col_no_height   = -1;    ///< Высота образца в мм
-    int col_no_diameter = -1;    ///< Диаметр образца в мм
-    int col_no_step     = -1;    ///< Номер шага нагружения, начиная с 1
-    int col_no_delta_h  = -1;    ///< Вертикальная деформация в мм
-    int col_no_epsylon  = -1;    ///< Относительная вертикальная деформация
-    int col_no_sigma    = -1;    ///< Вертикальное напряжение в кПа
+    PointsList.clear (); //предварительная очистка списка точек данных эксперимента
+    // определение в каких столбцах какие данные находятся, запоминание номеров столбцов - из которых нужно переписывать данные в соответствующие поля
+    int col_no_time     = -1;    // Время измерения в секундах
+    int col_no_height   = -1;    // Высота образца в мм
+    int col_no_diameter = -1;    // Диаметр образца в мм
+    int col_no_step     = -1;    // Номер шага нагружения, начиная с 1
+    int col_no_delta_h  = -1;    // Вертикальная деформация в мм
+    int col_no_epsylon  = -1;    // Относительная вертикальная деформация
+    int col_no_sigma    = -1;    // Вертикальное напряжение в кПа
 
-    for (int i=0; i<ui->tableWidget->columnCount(); i++)
+    col_n=ui->tableWidget->columnCount(); //количество скопированных столбцов
+    row_n=ui->tableWidget->rowCount();
+
+    for(i=0;i<col_n;i++)
     {
-//      QString text = ui->tableWidget->item (0, i)->text ();
-//      TExperimentParamNames pn;
-        TExperimentParamNames::TParamID val;
-//      val = pn.ID (text);
-        val = GetHeaderType (i);
+        TExperimentParamNames::TParamID val; //QString text = ui->tableWidget->item (0, i)->text (); TExperimentParamNames pn; val = pn.ID (text);
+        val=GetHeaderType(i);
 
-        if (0);
-        else if (val == TExperimentParamNames::parTIME_SEC          ) col_no_time     = i;
-        else if (val == TExperimentParamNames::parTIME_MIN          ) col_no_time     = i;
-        else if (val == TExperimentParamNames::parSAMPLE_HEIGHT_MM  ) col_no_height   = i;
+        if      (val == TExperimentParamNames::parTIME_SEC)           col_no_time     = i;
+        else if (val == TExperimentParamNames::parTIME_MIN)           col_no_time     = i;
+        else if (val == TExperimentParamNames::parSAMPLE_HEIGHT_MM)   col_no_height   = i;
         else if (val == TExperimentParamNames::parSAMPLE_DIAMETER_MM) col_no_diameter = i;
-        else if (val == TExperimentParamNames::parSTEP_NO           ) col_no_step     = i;
-        else if (val == TExperimentParamNames::parDELTA_H_MM        ) col_no_delta_h  = i;
-        else if (val == TExperimentParamNames::parEPSYLON_D_E       ) col_no_epsylon  = i;
-        else if (val == TExperimentParamNames::parEPSYLON_PERCENT   ) col_no_epsylon  = i;
-        else if (val == TExperimentParamNames::parSIGMA_KPA         ) col_no_sigma    = i;
-        else if (val == TExperimentParamNames::parSIGMA_MPA         ) col_no_sigma    = i;
+        else if (val == TExperimentParamNames::parSTEP_NO)            col_no_step     = i;
+        else if (val == TExperimentParamNames::parDELTA_H_MM)         col_no_delta_h  = i;
+        else if (val == TExperimentParamNames::parEPSYLON_D_E)        col_no_epsylon  = i;
+        else if (val == TExperimentParamNames::parEPSYLON_PERCENT)    col_no_epsylon  = i;
+        else if (val == TExperimentParamNames::parSIGMA_KPA)          col_no_sigma    = i;
+        else if (val == TExperimentParamNames::parSIGMA_MPA)          col_no_sigma    = i;
     }
 
-    // проход по всем строкам таблицы, считывание данных
-    // из нужных столбцов, занесение их в структуру точки данных и
-    // добавление точки к списку
-    for (int i=0; i<ui->tableWidget->rowCount(); i++)
+    // проход по всем строкам таблицы, считывание данных из нужных столбцов, занесение их в структуру точки данных, добавление точки к списку
+    for(i=0;i<row_n;i++)
     {
         DataPoint_OedometricCompression rec;
-
-        // считывание времени измерения)
-        if (col_no_time >= 0)
+        if (col_no_time >= 0) // считывание времени измерения)
         {
-//          double val = ui->tableWidget->item(i, col_no_time)->text().toDouble ();
+            //double val = ui->tableWidget->item(i, col_no_time)->text().toDouble ();
             QString text = ui->tableWidget->item(i, col_no_time)->text ();
             text.replace (",", ".");
             double val = text.toDouble ();
@@ -393,37 +333,33 @@ bool Dialog_ExpFromTable_Cmprs :: GetPointsList (QVector <DataPoint_OedometricCo
             rec.TimeSec = val;
         }
 
-        // считывание высоты образца)
-        if (col_no_height >= 0)
+        if (col_no_height >= 0) // считывание высоты образца)
         {
-//          double val = ui->tableWidget->item(i, col_no_height)->text().toDouble ();
+            //double val = ui->tableWidget->item(i, col_no_height)->text().toDouble ();
             QString text = ui->tableWidget->item(i, col_no_height)->text ();
             text.replace (",", ".");
             double val = text.toDouble ();
             rec.SampleHeight_mm = val;
         }
 
-        // считывание диаметра образца)
-        if (col_no_diameter >= 0)
+        if (col_no_diameter >= 0) // считывание диаметра образца)
         {
-//          double val = ui->tableWidget->item(i, col_no_diameter)->text().toDouble ();
+            //double val = ui->tableWidget->item(i, col_no_diameter)->text().toDouble ();
             QString text = ui->tableWidget->item(i, col_no_diameter)->text ();
             text.replace (",", ".");
             double val = text.toDouble ();
             rec.SampleDiameter_mm = val;
         }
 
-        // считывание номера ступени)
-        if (col_no_step >= 0)
+        if (col_no_step >= 0) // считывание номера ступени)
         {
-//          int val = ui->tableWidget->item(i, col_no_step)->text().toInt ();
+            //int val = ui->tableWidget->item(i, col_no_step)->text().toInt ();
             QString text = ui->tableWidget->item(i, col_no_step)->text ();
             int val = text.toInt ();
             rec.StepNo = val;
         }
 
-        // считывание вертикальной деформации)
-        if (col_no_delta_h >= 0)
+        if (col_no_delta_h >= 0) // считывание вертикальной деформации)
         {
             QString text = ui->tableWidget->item(i, col_no_delta_h)->text ();
             text.replace (",", ".");
@@ -431,18 +367,16 @@ bool Dialog_ExpFromTable_Cmprs :: GetPointsList (QVector <DataPoint_OedometricCo
             rec.VerticalDeformation_mm = val;
         }
 
-        // считывание относительной вертикальной деформации)
-        if (col_no_epsylon >= 0)
+        if (col_no_epsylon >= 0) //относительной вертикальной деформации
         {
             QString text = ui->tableWidget->item(i, col_no_epsylon)->text ();
             text.replace (",", ".");
             double val = text.toDouble ();
-            if (GetHeaderType (col_no_epsylon) == TExperimentParamNames::parEPSYLON_PERCENT) val = val / 100.0; // если задано в %, переводм в д.е.
+            if (GetHeaderType (col_no_epsylon) == TExperimentParamNames::parEPSYLON_PERCENT) val = val / 100.0; // если задано в %, переводим в д.е.
             rec.Epsylon1 = val;
         }
 
-        // считывание относительной вертикального напряжения)
-        if (col_no_sigma >= 0)
+        if (col_no_sigma >= 0) //относительной вертикального напряжения
         {
             QString text = ui->tableWidget->item(i, col_no_sigma)->text ();
             text.replace (",", ".");
@@ -456,24 +390,18 @@ bool Dialog_ExpFromTable_Cmprs :: GetPointsList (QVector <DataPoint_OedometricCo
 
     return true ;
 }
-/*------------------------------------------------------------------*/
 
-/*------------------------------------------------------------------*/
-void Dialog_ExpFromTable_Cmprs :: SetHeaderType (int ColNo, TExperimentParamNames::TParamID ParamID)
+void Dialog_ExpFromTable_Cmprs :: SetHeaderType (int col, TExperimentParamNames::TParamID ParamID)
 {
-    if (ColNo < 0) return;
-    // если сейчас в списке описателей столбцов меньше элементов
-    // чем номер записываемого столбца, то в список добавляется
-    // необходимое количество
-    while (ColNo > (HeadersType.count() - 1)) HeadersType.append (TExperimentParamNames::parUNKNOWN);
+    if (col < 0) return;
+    // если список описателей столбцов короче, чем номер записываемого столбца - то добавляется необходимое количество
+    while (col >= HeadersType.count()) HeadersType.append(TExperimentParamNames::parUNKNOWN);
+    HeadersType[col] = ParamID;
+}
 
-    HeadersType[ColNo] = ParamID;
-}
-/*------------------------------------------------------------------*/
-TExperimentParamNames::TParamID Dialog_ExpFromTable_Cmprs :: GetHeaderType (int ColNo)
+
+TExperimentParamNames::TParamID Dialog_ExpFromTable_Cmprs :: GetHeaderType (int col)
 {
-    if (ColNo <  0                  ) return TExperimentParamNames::parUNKNOWN;
-    if (ColNo >= HeadersType.count()) return TExperimentParamNames::parUNKNOWN;
-    return HeadersType.at (ColNo);
+    if (col<0 || col>=HeadersType.count()) return TExperimentParamNames::parUNKNOWN;
+    return HeadersType.at(col);
 }
-/*------------------------------------------------------------------*/

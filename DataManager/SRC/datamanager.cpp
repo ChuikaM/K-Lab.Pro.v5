@@ -10486,4 +10486,3 @@ void TDataManager :: ShowErr (QString txt)
     int res = msgBox.exec(); // собственно выдача сообщения пользователю
     Q_UNUSED (res)
 }
-

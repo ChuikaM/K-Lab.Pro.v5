@@ -1025,7 +1025,7 @@ void WidgetTwoPanels :: SlotProbaDataContextMenu ()
                                             });
 
         menuProba.exec(QCursor::pos());
-        return;
+        //return;
 
     }
 

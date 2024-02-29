@@ -491,7 +491,7 @@ void WidgetTreeView :: SlotElementDel ()
         // запрос пользователю на удаление записи
         QMessageBox msgBox;
         QString     wrn;
-        wrn = "Внимание!\nВы уверены, что хотите удалить данные пробы \"" + rec.PROBA_NAME + "\" (" + QString::number(rec.DEEP) + " м)" + "?";
+        wrn = "Внимание!\nВы уверены, что хотите удалить данные монолита ?\"" + rec.PROBA_NAME + "\" (" + QString::number(rec.DEEP) + " м)" + "?";
         msgBox.setText (wrn);
         msgBox.setInformativeText ("Ок - удалить\nCancel - отказаться");
         msgBox.setStandardButtons (QMessageBox::Ok | QMessageBox::Cancel);
@@ -515,7 +515,7 @@ void WidgetTreeView :: SlotElementDel ()
         // запрос пользователю на удаление записи
         QMessageBox msgBox;
         QString     wrn;
-        wrn = "Внимание!\nВы уверены, что хотите удалить данные образца \"" + QString::number(rec.OBRAZEC_NO) + "\" (дата эксперимента " + rec.DATE.toString() + ")" + "?";
+        wrn = "Внимание!\nВы уверены, что хотите удалить данные образца ?\"" + QString::number(rec.OBRAZEC_NO) + "\" (дата эксперимента " + rec.DATE.toString() + ")" + "?";
         msgBox.setText (wrn);
         msgBox.setInformativeText ("Ок - удалить\nCancel - отказаться");
         msgBox.setStandardButtons (QMessageBox::Ok | QMessageBox::Cancel);

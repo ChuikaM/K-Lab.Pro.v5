@@ -651,7 +651,7 @@ bool TDataManager :: NewVoidRecordProba     (QModelIndex ParentNodeIndex, TDBTab
 
     // заполняем данные, относящиеся к новой записи
     Data.ID         = new_rec_idx;
-    Data.PROBA_NAME = "Новая проба"; ///< Лаб. № пробы
+    Data.PROBA_NAME = "Новый монолит"; ///< Лаб. № пробы
 //  Data.SHURF_NAME = ""           ; ///< № скв. (шурфа) !!!ATT!!! должно быть то же, что и SKVAZHINA_NAME
     Data.DEEP       = 0.0; ///< Глубина отбора образца, м
     Data.GRUNT_NAME = "неопределён"; ///< Наименование грунта

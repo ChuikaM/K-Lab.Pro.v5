@@ -30,7 +30,7 @@
           <string/>
          </property>
          <property name="pixmap">
-          <pixmap resource="pics.qrc">:/PICS/Ok_2.png</pixmap>
+          <pixmap resource="../../DataManager/SRC/pics.qrc">:/PICS/Ok_2.png</pixmap>
          </property>
         </widget>
        </item>
@@ -370,7 +370,7 @@
              </sizepolicy>
             </property>
             <property name="text">
-             <string>ID Пробы</string>
+             <string>ID монолита</string>
             </property>
            </widget>
           </item>
@@ -409,7 +409,7 @@
              </sizepolicy>
             </property>
             <property name="text">
-             <string>Лабораторный № пробы</string>
+             <string>Лаборат.№ монолита</string>
             </property>
            </widget>
           </item>
@@ -448,7 +448,7 @@
              </sizepolicy>
             </property>
             <property name="text">
-             <string>Глубина отбора пробы (м)</string>
+             <string>Глубина отбора образца (м)</string>
             </property>
            </widget>
           </item>
@@ -576,7 +576,7 @@
           <string>Закрыть</string>
          </property>
          <property name="icon">
-          <iconset resource="pics.qrc">
+          <iconset resource="../../DataManager/SRC/pics.qrc">
            <normaloff>:/PICS/exit_5g.png</normaloff>:/PICS/exit_5g.png</iconset>
          </property>
          <property name="default">
@@ -590,7 +590,7 @@
           <string>Ok</string>
          </property>
          <property name="icon">
-          <iconset resource="pics.qrc">
+          <iconset resource="../../DataManager/SRC/pics.qrc">
            <normaloff>:/PICS/Ok_2.png</normaloff>:/PICS/Ok_2.png</iconset>
          </property>
          <property name="default">
@@ -604,7 +604,7 @@
           <string>Отмена</string>
          </property>
          <property name="icon">
-          <iconset resource="pics.qrc">
+          <iconset resource="../../DataManager/SRC/pics.qrc">
            <normaloff>:/PICS/Cancel.png</normaloff>:/PICS/Cancel.png</iconset>
          </property>
          <property name="default">
@@ -619,7 +619,7 @@
   </layout>
  </widget>
  <resources>
-  <include location="pics.qrc"/>
+  <include location="../../DataManager/SRC/pics.qrc"/>
  </resources>
  <connections>
   <connection>
