@@ -9,6 +9,7 @@
 #include "datamanager.h"
 #include "widgettreeview.h"
 #include "debug_cfg.h"
+#include "dialog_importsummarytable.h"
 
 #define TABLE_HEADER_SETTINGS_PROBA_OF_OBJECT    "TableViewSettingsProbaOfObject.xml"
 #define TABLE_HEADER_SETTINGS_PROBA_OF_SKVAZHINA "TableViewSettingsProbaOfSkvazhina.xml"

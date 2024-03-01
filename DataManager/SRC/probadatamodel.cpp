@@ -1481,7 +1481,7 @@ bool TProbaDataModel :: setData (const QModelIndex &Index, const QVariant &Value
     if (!Index.isValid())
         return false;
 
-    int proba_row         = PROBA_ROW        ; // индекс строки с данными пробы
+    int proba_row         = PROBA_ROW        ; // индекс строки с данными монолита
     int obrazcy_title_row = OBRAZCY_TITLE_ROW; // индекс строки с заголовком для образцов
     int first_obrazec_row = FIRST_OBRAZEC_ROW; // индекс строки, с которой начинаются данные образцов
 
@@ -1513,13 +1513,13 @@ bool TProbaDataModel :: setData (const QModelIndex &Index, const QVariant &Value
         {
             return false;
         }
-        // редактирование данных для строки пробы
+        // редактирование данных для строки монолита
         else if (Index.row() == proba_row)
         {
             bool result;
             result = SetProbaDataValueByColumn (Index.column(), Value);
             if (!result) return false;
-            // если данные пробы изменились, то обновляем ссылки на эти данные, содержащиеся в стркутурах обрацов
+            // если данные монолита изменились, то обновляем ссылки на эти данные, содержащиеся в стркутурах обрацов
             if (result)
             {
                 for (int i=0; i<Obrazcy.count(); i++) Obrazcy[i].PROBA_DATA = ProbaData;

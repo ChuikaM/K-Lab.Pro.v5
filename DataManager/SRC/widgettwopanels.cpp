@@ -989,39 +989,40 @@ void WidgetTwoPanels :: SlotProbaDataContextMenu ()
         //qDebug() << "PROBA-IMPORT";
         QMenu menuProba (this);
         menuProba.addAction (QIcon(":/PICS/report_view_m1.png"), "Импорт данных", this, [=]()
-                                                                                        {
-                                                                                         qDebug() << "идет импорт данных";
-                                                                                         Dialog_ExpFromTable_Cmprs *p_dlg = new Dialog_ExpFromTable_Cmprs(this);
-                                                                                         int dlg_result=p_dlg->exec();
-                                                                                         if(dlg_result==QDialog::Accepted)
-                                                                                         {
-                                                                                             QVector <DataPoint_OedometricCompression> points_list;
-                                                                                             p_dlg->GetPointsList(points_list);
-                                                                                             //qDebug() << points_list;
 
-                                                                                           /*
-                                                                                             // перед выборкой из файла Liga сначала задаются
-                                                                                             // высота и диаметр образца, так как в самом
-                                                                                             // файле эти данные не содержатся, а для расчёта
-                                                                                             // удельных деформаций они требуются
-                                                                                             pExperimentData->SetSampleHeight_mm   (CommonSampleHeight_mm  );
-                                                                                             pExperimentData->SetSampleDiameter_mm (CommonSampleDiameter_mm);
-                                                                                             // при выборе нового файла с данными эксперимента,
-                                                                                             // производится попытка считывания этих данных.
-                                                                                             pExperimentData->ReadFromPointsList (points_list);
-                                                                                             if (pExperimentData->IsError())
-                                                                                             {
-                                                                                                 QMessageBox :: warning (pMainObject->GetpCommonParentWidget(), "Ошибка!", pExperimentData->GetErrorString());
-                                                                                         //      return false;
-                                                                                                 return;
-                                                                                             }
+                                            {
+                                             //qDebug() << "!!data import";
+                                             Dialog_importSummaryTable *p_dlg = new Dialog_importSummaryTable(this);
+                                             int dlg_result=p_dlg->exec();
+                                             if(dlg_result==QDialog::Accepted)
+                                             {
+                                                 //QVector <DataPoint_OedometricCompression> points_list;
+                                                 //p_dlg->GetPointsList(points_list);
+                                                 //qDebug() << points_list;
 
-                                                                                             // установка считанных данных для представления в виде таблицы и графика
-                                                                                             SetOriginalExperimentData (pExperimentData->GetData());
-                                                                                           */
-                                                                                         }
+                                               /*
+                                                 // перед выборкой из файла Liga сначала задаются
+                                                 // высота и диаметр образца, так как в самом
+                                                 // файле эти данные не содержатся, а для расчёта
+                                                 // удельных деформаций они требуются
+                                                 pExperimentData->SetSampleHeight_mm   (CommonSampleHeight_mm  );
+                                                 pExperimentData->SetSampleDiameter_mm (CommonSampleDiameter_mm);
+                                                 // при выборе нового файла с данными эксперимента,
+                                                 // производится попытка считывания этих данных.
+                                                 pExperimentData->ReadFromPointsList (points_list);
+                                                 if (pExperimentData->IsError())
+                                                 {
+                                                     QMessageBox :: warning (pMainObject->GetpCommonParentWidget(), "Ошибка!", pExperimentData->GetErrorString());
+                                             //      return false;
+                                                     return;
+                                                 }
 
-                                                                                        });
+                                                 // установка считанных данных для представления в виде таблицы и графика
+                                                 SetOriginalExperimentData (pExperimentData->GetData());
+                                               */
+                                             }
+
+                                            });
 
         menuProba.exec(QCursor::pos());
         return;

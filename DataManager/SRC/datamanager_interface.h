@@ -313,7 +313,7 @@ public:
     virtual bool DBAddRecSpecimen           (TBaseRecordSpecimen *p_data) = 0;
 
     /// @}
-    
+
     /*------------------------------------------------------------------*/
     /// @name методы работы с древовидною моделью представления данных
     /// @{
@@ -490,8 +490,7 @@ public:
     virtual bool ViewWithDialogObrazec (QModelIndex Idx) = 0;
 
     /*------------------------------------------------------------------*/
-    /// @name методы работы с отдельной моделью данных "пробы (монолиты)
-    ///       объекта"
+    /// @name методы работы с отдельной моделью данных "монолиты объекта"
     /// @{
 //  virtual QSqlQueryModel *MakeProbaOfObjectModel () = 0;
 //  virtual bool            ProbaOfObjectModelSetObjectID (QSqlQueryModel *pModel, int ObjectID) = 0;
@@ -501,8 +500,7 @@ public:
     /// @}
 
     /*------------------------------------------------------------------*/
-    /// @name методы работы с отдельной моделью данных "пробы (монолиты)
-    ///       скважины"
+    /// @name методы работы с отдельной моделью данных "монолиты скважины"
     /// @{
 //  virtual QSqlQueryModel *MakeProbaOfSkvazhinaModel () = 0;
 //  virtual bool            ProbaOfSkvazhinaModelSetSkvazhinaID (QSqlQueryModel *pModel, int SkvazhinaID) = 0;
@@ -512,8 +510,7 @@ public:
     /// @}
 
     /*------------------------------------------------------------------*/
-    /// @name методы работы с отдельной моделью данных "данные пробы
-    ///       (монолита)"
+    /// @name методы работы с отдельной моделью данных "данные монолита"
     /// @{
     virtual QAbstractItemModel *MakeProbaDataModel () = 0;
 //  virtual QStandardItemModel *GetProbaDataHeader () = 0;
