@@ -1,0 +1,14 @@
+INPUT(
+./main.o
+./mainwindow.o
+./toolbarwidget.o
+./dlgsettings.o
+./qnumpadspinbox.o
+./log_helper.o
+./qrc_pics.o
+./qrc_styles.o
+./moc_mainwindow.o
+./moc_toolbarwidget.o
+./moc_dlgsettings.o
+./moc_qnumpadspinbox.o
+);

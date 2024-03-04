@@ -16,38 +16,37 @@
 static QStyle  *pTableHeaderStyle ;
 static QWidget *pTableHeaderWidget;
 
-/*------------------------------------------------------------------*/
-/*                           constructor                            */
-/*------------------------------------------------------------------*/
+//-------------------------  constructor  ----------------------------
+
 WidgetTwoPanels :: WidgetTwoPanels (QWidget *parent) :
-//  QWidget(parent),
+    //QWidget(parent),
     QSplitter(parent),
     ui(new Ui::WidgetTwoPanels)
 {
     ui->setupUi(this);
 
-    pMainObject   = 0;
-    pMainTreeView = 0;
+    pMainObject   = nullptr;
+    pMainTreeView = nullptr;
 
     // элементы для создания таблицы с иерархическим заголовком (HierarchicalHeaderView)
-    pProbaOfObjectHeaderModel = (QStandardItemModel   *) 0;
-    pProbaOfObjectTableView   = (QgebComplexTableView *) 0;
-//  pProbaOfObjectModel       = (QSqlQueryModel       *) 0;
-    pProbaOfObjectModel       = (QAbstractItemModel   *) 0;
-    pProbaOfSkvazhinaHeaderModel = (QStandardItemModel   *) 0;
-    pProbaOfSkvazhinaTableView   = (QgebComplexTableView *) 0;
-//  pProbaOfSkvazhinaModel       = (QSqlQueryModel       *) 0;
-    pProbaOfSkvazhinaModel       = (QAbstractItemModel   *) 0;
+    pProbaOfObjectHeaderModel    = nullptr;
+    pProbaOfObjectTableView      = nullptr;
+    //pProbaOfObjectModel = nullptr;
+    pProbaOfObjectModel          = nullptr;
+    pProbaOfSkvazhinaHeaderModel = nullptr;
+    pProbaOfSkvazhinaTableView   = nullptr;
+    //pProbaOfSkvazhinaModel = nullptr;
+    pProbaOfSkvazhinaModel       = nullptr;
 
     // элементы для создания таблицы совмещённых данных по пробе и образцам
-    pProbaDataModel = (QAbstractItemModel *) 0;
-    pProbaDataHeaderModel = (QStandardItemModel   *) 0;
-    pProbaDataTableView   = (QgebComplexTableView *) 0;
-//  pProbaDataTableView   = (TProbaDataTableView  *) 0;
+    pProbaDataModel       = nullptr;
+    pProbaDataHeaderModel = nullptr;
+    pProbaDataTableView   = nullptr;
+    //pProbaDataTableView   = (TProbaDataTableView  *) 0;
 
     // первоначально на правой панели открывается 0-ая страница,
     // соответсвующая ситуации, когда в дереве не выбран ни один элемент
-    ui->stackedWidget->setCurrentIndex (0);
+    ui->stackedWidget->setCurrentIndex(0);
 
     // настройка элементов на правой панели
     ui->tableViewObjects  ->setSelectionBehavior (QAbstractItemView::SelectRows); // Разрешаем выделение строк
@@ -92,17 +91,17 @@ WidgetTwoPanels :: WidgetTwoPanels (QWidget *parent) :
 
     HideFlag_CMPRS = false;
     HideFlag_PRS3_NonCombined = true ;
-//  HideFlag_PRS3_NonCombined = false;
+    //HideFlag_PRS3_NonCombined = false;
 
     pExtraContextMenu = new TExtraContextMenu (this);
     ui->lytExtraContextMenu->addWidget (pExtraContextMenu);
 
-//  this->insertWidget (1, ui->verticalLayout);
+    //this->insertWidget (1, ui->verticalLayout);
     this->widget (0)->setLayout (ui->verticalLayout);
-//  this->insertWidget (1, ui->frame );
+    //this->insertWidget (1, ui->frame );
     this->insertWidget (1, ui->stackedWidget);
     this->setHandleWidth (20);
-//  this->setHandleWidth (10);
+    //this->setHandleWidth (10);
 
     ui->stackedWidget->layout()->setMargin (0);
     for (int i=0; i<ui->stackedWidget->count()-1; i++)
@@ -113,54 +112,53 @@ WidgetTwoPanels :: WidgetTwoPanels (QWidget *parent) :
     }
 }
 
-/*------------------------------------------------------------------*/
-/*                            destructor                            */
-/*------------------------------------------------------------------*/
+//-------------------------  destructor -------------------------
+
 WidgetTwoPanels :: ~WidgetTwoPanels ()
 {
     // таблица с иерархическим заголовком ProbaOfObject
     // если таблица уже существовала, то она сначала удаляется
-    if (pProbaOfObjectTableView != (QTableView *)0)
+    if (pProbaOfObjectTableView != nullptr)
     {
         delete pProbaOfObjectTableView;
-        pProbaOfObjectTableView = 0;
-        pProbaOfObjectHeaderModel = 0;
+        pProbaOfObjectTableView   = nullptr;
+        pProbaOfObjectHeaderModel = nullptr;
     }
     // если модель заголовка уже существовала, то она сначала удаляется
-    if (pProbaOfObjectHeaderModel != (QStandardItemModel *)0)
+    if (pProbaOfObjectHeaderModel != nullptr)
     {
         delete pProbaOfObjectHeaderModel;
-        pProbaOfObjectHeaderModel = 0;
+        pProbaOfObjectHeaderModel = nullptr;
     }
 
     // таблица с иерархическим заголовком ProbaOfSkvazhina
     // если таблица уже существовала, то она сначала удаляется
-    if (pProbaOfSkvazhinaTableView != (QTableView *)0)
+    if (pProbaOfSkvazhinaTableView != nullptr)
     {
         delete pProbaOfSkvazhinaTableView;
-        pProbaOfSkvazhinaTableView = 0;
-        pProbaOfSkvazhinaHeaderModel = 0;
+        pProbaOfSkvazhinaTableView   = nullptr;
+        pProbaOfSkvazhinaHeaderModel = nullptr;
     }
     // если модель заголовка уже существовала, то она сначала удаляется
-    if (pProbaOfSkvazhinaHeaderModel != (QStandardItemModel *)0)
+    if (pProbaOfSkvazhinaHeaderModel != nullptr)
     {
         delete pProbaOfSkvazhinaHeaderModel;
-        pProbaOfSkvazhinaHeaderModel = 0;
+        pProbaOfSkvazhinaHeaderModel = nullptr;
     }
 
     // таблица с иерархическим заголовком ProbaData
     // если таблица уже существовала, то она сначала удаляется
-    if (pProbaDataTableView != (QTableView *)0)
+    if (pProbaDataTableView != nullptr)
     {
-//      pProbaDataTableView->setHeaderModel (0);
+        //pProbaDataTableView->setHeaderModel (0);
         delete pProbaDataTableView;
-        pProbaDataTableView = 0;
-        pProbaDataHeaderModel = 0;
+        pProbaDataTableView = nullptr;
+        pProbaDataHeaderModel = nullptr;
     }
     // если модель заголовка уже существовала, то она сначала удаляется
-    if (pProbaDataHeaderModel != (QStandardItemModel *)0)
+    if (pProbaDataHeaderModel != nullptr)
     {
-        pProbaDataHeaderModel = 0;
+        pProbaDataHeaderModel = nullptr;
     }
 
     delete ui;
@@ -346,7 +344,8 @@ void WidgetTwoPanels :: SlotOnMainTreeSelectChanged ()
     }
 }
 
-/*------------------------------------------------------------------*/
+//------------------------ слоты  ------------------------------------------
+
 void WidgetTwoPanels :: SlotObjectAdd  ()
 {
     if (!pMainObject  ) return;
@@ -358,6 +357,7 @@ void WidgetTwoPanels :: SlotObjectAdd  ()
     WidgetTreeView *p_tree_view = (WidgetTreeView *) pMainTreeView;
     p_tree_view->SelectElementByIndex (index);
 }
+
 void WidgetTwoPanels :: SlotObjectDel  ()
 {
     if (!pMainObject  ) return;
@@ -366,6 +366,7 @@ void WidgetTwoPanels :: SlotObjectDel  ()
     QModelIndex index = pMainObject->TreeViewSelectedElementIndex (pMainTreeView);
     pMainObject->DelWithDialogObject (index);
 }
+
 void WidgetTwoPanels :: SlotObjectEdit ()
 {
     if (!pMainObject  ) return;
@@ -374,6 +375,7 @@ void WidgetTwoPanels :: SlotObjectEdit ()
     QModelIndex index = pMainObject->TreeViewSelectedElementIndex (pMainTreeView);
     pMainObject->EditWithDialogObject (index);
 }
+
 void WidgetTwoPanels :: SlotObjectView ()
 {
     if (!pMainObject  ) return;
@@ -394,6 +396,7 @@ void WidgetTwoPanels :: SlotSkvazhinaAdd  ()
     WidgetTreeView *p_tree_view = (WidgetTreeView *) pMainTreeView;
     p_tree_view->SelectElementByIndex (index);
 }
+
 void WidgetTwoPanels :: SlotSkvazhinaDel  ()
 {
     if (!pMainObject  ) return;
@@ -402,6 +405,7 @@ void WidgetTwoPanels :: SlotSkvazhinaDel  ()
     QModelIndex index = pMainObject->TreeViewSelectedElementIndex (pMainTreeView);
     pMainObject->DelWithDialogSkvazhina (index);
 }
+
 void WidgetTwoPanels :: SlotSkvazhinaEdit ()
 {
     if (!pMainObject  ) return;
@@ -410,6 +414,7 @@ void WidgetTwoPanels :: SlotSkvazhinaEdit ()
     QModelIndex index = pMainObject->TreeViewSelectedElementIndex (pMainTreeView);
     pMainObject->EditWithDialogSkvazhina (index);
 }
+
 void WidgetTwoPanels :: SlotSkvazhinaView ()
 {
     if (!pMainObject  ) return;
@@ -428,6 +433,7 @@ void WidgetTwoPanels :: SlotProbaAdd  ()
     QModelIndex index;
     pMainObject->AddWithDialogProba (parent_index, index);
 }
+
 void WidgetTwoPanels :: SlotProbaDel  ()
 {
     if (!pMainObject  ) return;
@@ -436,6 +442,7 @@ void WidgetTwoPanels :: SlotProbaDel  ()
     QModelIndex index = pMainObject->TreeViewSelectedElementIndex (pMainTreeView);
     pMainObject->DelWithDialogProba (index);
 }
+
 void WidgetTwoPanels :: SlotProbaEdit ()
 {
     if (!pMainObject  ) return;
@@ -452,7 +459,7 @@ void WidgetTwoPanels :: SlotProbaView ()
     QModelIndex index = pMainObject->TreeViewSelectedElementIndex (pMainTreeView);
     pMainObject->ViewWithDialogProba (index);
 }
-/*------------------------------------------------------------------*/
+
 void WidgetTwoPanels :: SlotTableViewObjectsSelectionChanged   ()
 {
     if (ui->tableViewObjects->hasFocus())
@@ -462,6 +469,7 @@ void WidgetTwoPanels :: SlotTableViewObjectsSelectionChanged   ()
         pMainObject->TreeViewSelectElementByIndex (pMainTreeView, idx_main);
     }
 }
+
 void WidgetTwoPanels :: SlotTableViewSkvazhinaSelectionChanged ()
 {
 /*
@@ -473,6 +481,7 @@ void WidgetTwoPanels :: SlotTableViewSkvazhinaSelectionChanged ()
     }
 */
 }
+
 void WidgetTwoPanels :: SlotTableViewProbaSelectionChanged     ()
 {
 /*
@@ -484,6 +493,7 @@ void WidgetTwoPanels :: SlotTableViewProbaSelectionChanged     ()
     }
 */
 }
+
 /*------------------------------------------------------------------*/
 /* Создание таблицы с многоуровневым заголовком и замороженными     */
 /* (непрокручиваемыми) столбцами для отображения модели             */
@@ -520,14 +530,14 @@ void WidgetTwoPanels :: TableViewProbaOfObjectMake ()
     // создаем модель заголовка
     pProbaOfObjectHeaderModel = new QStandardItemModel;
     // вызываем функцию формирования заголовка
-//  BuildIerarchialHeaderForModelProbaOfObject (*pProbaOfObjectHeaderModel);
+    //BuildIerarchialHeaderForModelProbaOfObject (*pProbaOfObjectHeaderModel);
     TProbaOfObjectModel :: BuildIerarchialHeader (*pProbaOfObjectHeaderModel);
 
     // создаем таблицу
     pProbaOfObjectTableView = new QgebComplexTableView (this);
     pProbaOfObjectTableView->setObjectName ("pProbaOfObjectTableView");  //объектное имя таблицы
     pProbaOfObjectTableView->setVisible (true);
-//  pProbaOfObjectTableView->setSortingEnabled (true);
+    //pProbaOfObjectTableView->setSortingEnabled (true);
     pProbaOfObjectTableView->setSortingEnabled (false);
     // передаем в таблицу модель заголовка (должна быть передана до установки непрокручиваемых колонок)
     pProbaOfObjectTableView->setHeaderModel (pProbaOfObjectHeaderModel);
@@ -539,8 +549,8 @@ void WidgetTwoPanels :: TableViewProbaOfObjectMake ()
     pProbaOfObjectTableView->setModel(stm);
 
     //устанавливаем значения выравнивания в колонках при представлении таблицы на печати и в HTML файле
-//  pTableViewProba->setAlignColumn  (alignColumnText );
-//  pTableViewProba->setVAlignColumn (valignColumnText);
+    //pTableViewProba->setAlignColumn  (alignColumnText );
+    //pTableViewProba->setVAlignColumn (valignColumnText);
 
     // делаем левые колонки не прокручиваемыми
     pProbaOfObjectTableView->setFrozenColumn (frozen_columns); // число - это количество зафиксированных колонок
@@ -557,10 +567,10 @@ void WidgetTwoPanels :: TableViewProbaOfObjectMake ()
     pProbaOfObjectTableView->setVerticalScrollBarPolicy   (Qt::ScrollBarAsNeeded);
 
     //восстанавливаем сохраненные значения
-//  pProbaOfObjectTableView->restoreStateTable (TABLE_HEADER_SETTINGS_PROBA);
+    //pProbaOfObjectTableView->restoreStateTable (TABLE_HEADER_SETTINGS_PROBA);
 
     //размещаем таблицу
-//  ui->groupBoxObrazcy->layout()->addWidget (pTableViewProba);
+    //ui->groupBoxObrazcy->layout()->addWidget (pTableViewProba);
     QHBoxLayout *p_layout = (QHBoxLayout*) (ui->groupBoxObjectTables->layout());
     p_layout->insertWidget (0, pProbaOfObjectTableView, 5, 0);
 
@@ -608,21 +618,17 @@ void WidgetTwoPanels :: TableViewProbaOfObjectMake ()
 
     pProbaOfObjectTableView->getFrozenTable()->setSelectionMode (pProbaOfObjectTableView->selectionMode());
 
-    // скрытие столбца E при пасчёте Fi, C и столбцов Fi, C при расчёте E
+    // скрытие столбца E при рассчёте Fi, C и столбцов Fi, C при расчёте E
     int col_offset = 4;
     pProbaOfObjectTableView->setColumnHidden (col_offset + TProbaOfObjectModel::colPRS3_FC_E, true );
     pProbaOfObjectTableView->setColumnHidden (col_offset + TProbaOfObjectModel::colPRS3_E_FI, true );
     pProbaOfObjectTableView->setColumnHidden (col_offset + TProbaOfObjectModel::colPRS3_E_C , true );
 
     if (HideFlag_PRS3_NonCombined) ///< флаг, позволяющий скрыть в ведомостях столбцы, относящиеся к компрессионному сжатию
-    {
         for (int tmp_col = (col_offset + TProbaOfObjectModel::colPRS3_FIRST); tmp_col <= (col_offset + TProbaOfObjectModel::colPRS3_DILATAN); tmp_col++)
-        {
             pProbaOfObjectTableView->setColumnHidden (tmp_col, true );
-        }
-    }
 
-    if (HideFlag_CMPRS) ///< флаг, позволяющий скрыть в ведомостях столбцы, относящиеся к компрессионному сжатию
+    if (HideFlag_CMPRS) // флаг, позволяющий скрыть в ведомостях столбцы, относящиеся к компрессионному сжатию
     {
         pProbaOfObjectTableView->setColumnHidden (col_offset + TProbaOfObjectModel::colCMPRS_EOED   , true );
         pProbaOfObjectTableView->setColumnHidden (col_offset + TProbaOfObjectModel::colCMPRS_EOEDREF, true );
@@ -998,7 +1004,7 @@ void WidgetTwoPanels :: SlotProbaDataContextMenu ()
                                              {
                                                  //QVector <DataPoint_OedometricCompression> points_list;
                                                  //p_dlg->GetPointsList(points_list);
-                                                 //qDebug() << points_list;
+                                                 qDebug() << "123";//points_list;
 
                                                /*
                                                  // перед выборкой из файла Liga сначала задаются
@@ -2309,15 +2315,10 @@ void WidgetTwoPanels :: SetColumnUnionsInProbaDataTable ()
     }
 
 }
-/*------------------------------------------------------------------*/
-
-
 
 /*------------------------------------------------------------------*/
 /* Обработка нажатий кнопок сохранения/отмены изменений в таблицах  */
 /* ProbaOfObject, ProbaOfSkvazhina и ProbaData                      */
-/*------------------------------------------------------------------*/
-
 /*------------------------------------------------------------------*/
 void WidgetTwoPanels :: on_btnProbaOfObjectSave_clicked ()
 {
@@ -2338,7 +2339,7 @@ void WidgetTwoPanels :: on_btnProbaOfObjectSave_clicked ()
     }
     pProbaOfObjectTableView->selectionModel()->setCurrentIndex (cur, QItemSelectionModel::Select);
 }
-/*------------------------------------------------------------------*/
+
 void WidgetTwoPanels :: on_btnProbaOfObjectCancel_clicked ()
 {
     // запоминание текущего выделенного элемента на таблице ProbaOfObject
@@ -2355,7 +2356,7 @@ void WidgetTwoPanels :: on_btnProbaOfObjectCancel_clicked ()
     }
     pProbaOfObjectTableView->selectionModel()->setCurrentIndex (cur, QItemSelectionModel::Select);
 }
-/*------------------------------------------------------------------*/
+
 void WidgetTwoPanels :: on_btnProbaOfSkvazhinaSave_clicked ()
 {
     if (!pMainObject  ) return;
@@ -2375,7 +2376,7 @@ void WidgetTwoPanels :: on_btnProbaOfSkvazhinaSave_clicked ()
     }
     pProbaOfSkvazhinaTableView->selectionModel()->setCurrentIndex (cur, QItemSelectionModel::Select);
 }
-/*------------------------------------------------------------------*/
+
 void WidgetTwoPanels :: on_btnProbaOfSkvazhinaCancel_clicked ()
 {
     // запоминание текущего выделенного элемента на таблице ProbaOfSkvazhina
@@ -2443,7 +2444,7 @@ void WidgetTwoPanels :: on_btnProbaDataCancel_clicked ()
     // запоминание текущего выделенного элемента на таблице ProbaData
     QModelIndex cur = pProbaDataTableView->selectionModel()->currentIndex ();
 
-//  pMainObject->ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
+    //pMainObject->ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
     ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
     ProbaDataButtonsShowHide ();
 
@@ -2457,13 +2458,6 @@ void WidgetTwoPanels :: on_btnProbaDataCancel_clicked ()
 
     pProbaDataModel->setData (QModelIndex(), "", pdrltypeWARNED_FLAG_RESET);
 }
-/*------------------------------------------------------------------*/
-
-
-
-/*------------------------------------------------------------------*/
-/*------------------------------------------------------------------*/
-
 /*------------------------------------------------------------------*/
 void WidgetTwoPanels :: ProbaOfObjectModelSetObjectID (QAbstractItemModel *pModel, int ObjectID)
 {
@@ -2488,9 +2482,6 @@ void WidgetTwoPanels :: ProbaDataModelSetProbaID (QAbstractItemModel *pModel, in
     pMainObject->ProbaDataModelSetProbaID (pModel, ProbaID);
     QObject ::    connect (pProbaDataModel, SIGNAL(dataChanged(QModelIndex, QModelIndex)), this, SLOT(ProbaDataButtonsShowHide()));
 }
-/*------------------------------------------------------------------*/
-
-
 
 /*------------------------------------------------------------------*/
 /* Слоты импорта данных экспериментов различных типов               */

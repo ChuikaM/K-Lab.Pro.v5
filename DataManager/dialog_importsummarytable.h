@@ -16,34 +16,31 @@ class Dialog_importSummaryTable : public QDialog
 public:
     explicit Dialog_importSummaryTable(QWidget *parent = nullptr);
     ~Dialog_importSummaryTable();
-/*
-    bool GetPointsList (QVector <DataPoint_OedometricCompression> &PointsList);
+
+    //bool GetPointsList (QVector <DataPoint_OedometricCompression> &PointsList);
 
 public slots:
-  virtual void keyPressEvent (QKeyEvent * event);
+    //virtual void keyPressEvent (QKeyEvent * event);
 
 protected:
-    virtual void resizeEvent (QResizeEvent *);
+    //virtual void resizeEvent (QResizeEvent *);
 
 private:
-    void ClearTable ();
-    void PasteFromBuffer ();
+    //void ClearTable ();
+    //void PasteFromBuffer ();
 
-    QList <TExperimentParamNames::TParamID> HeadersType;
-    void SetHeaderType (int ColNo, TExperimentParamNames::TParamID ParamID);
-    TExperimentParamNames::TParamID GetHeaderType (int ColNo);
+    //QList <TExperimentParamNames::TParamID> HeadersType;
+    //void SetHeaderType (int ColNo, TExperimentParamNames::TParamID ParamID);
+    //TExperimentParamNames::TParamID GetHeaderType (int ColNo);
 
     QFrame *pFrameHint;
     QLabel *pLabelHint;
 
 private slots:
-    void SlotOnRowSelection ();
-    void on_btnDelRows_clicked();
-    void SlotColumnTypeSelect (int ColIdx);
-    void SlotCenterTheHintText ();
-*/
-
-
+    //void SlotOnRowSelection ();
+    //void on_btnDelRows_clicked();
+    //void SlotColumnTypeSelect (int ColIdx);
+    //void SlotCenterTheHintText ();
 
 private:
     Ui::Dialog_importSummaryTable *ui;
