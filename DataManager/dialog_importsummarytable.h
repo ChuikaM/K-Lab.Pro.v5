@@ -4,6 +4,8 @@
 #include <QDialog>
 #include <QFrame>
 #include <QLabel>
+#include <QEvent>
+#include <QClipboard>
 
 namespace Ui {
 class Dialog_importSummaryTable;
@@ -17,24 +19,24 @@ public:
     explicit Dialog_importSummaryTable(QWidget *parent = nullptr);
     ~Dialog_importSummaryTable();
 
-    //bool GetPointsList (QVector <DataPoint_OedometricCompression> &PointsList);
+    //bool GetResult (QVector <DataPoint_OedometricCompression> &PointsList);
 
 public slots:
-    //virtual void keyPressEvent (QKeyEvent * event);
+    virtual void keyPressEvent (QKeyEvent *event);
 
 protected:
     //virtual void resizeEvent (QResizeEvent *);
 
 private:
     //void ClearTable ();
-    //void PasteFromBuffer ();
+    void PasteFromBuffer();
 
     //QList <TExperimentParamNames::TParamID> HeadersType;
     //void SetHeaderType (int ColNo, TExperimentParamNames::TParamID ParamID);
     //TExperimentParamNames::TParamID GetHeaderType (int ColNo);
 
-    QFrame *pFrameHint;
-    QLabel *pLabelHint;
+    //QFrame *pFrameHint;
+    //QLabel *pLabelHint;
 
 private slots:
     //void SlotOnRowSelection ();
