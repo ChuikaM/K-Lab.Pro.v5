@@ -16,7 +16,7 @@ Dialog_ExpFromTable_Cmprs :: Dialog_ExpFromTable_Cmprs (QWidget *parent) :
 /*
     ui->tableWidget->insertColumn (0);
     ui->tableWidget->insertRow (0);
-  ui->tableWidget->setItemDelegateForRow (0, new ADelegate(ui->tableWidget));
+    ui->tableWidget->setItemDelegateForRow (0, new ADelegate(ui->tableWidget));
 */
 /*
     // создание строк в таблице данных
@@ -231,7 +231,7 @@ void Dialog_ExpFromTable_Cmprs :: SlotCenterTheHintText ()
 //--------------------------------------------------------------------------------
 //  Делегат, используемый для вставки ComboBox в 1-ой строке таблицы
 //--------------------------------------------------------------------------------
-
+/*
 #include <QComboBox>
 
 void ADelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const
@@ -282,7 +282,7 @@ void ADelegate :: setModelData (QWidget *editor, QAbstractItemModel *model, cons
     model->setData (index, text); //устанавливаем новое значение в модель
     Q_UNUSED (cmd_val)
 }
-
+*/
 
 
 bool Dialog_ExpFromTable_Cmprs :: GetPointsList (QVector <DataPoint_OedometricCompression> &PointsList)

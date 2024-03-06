@@ -1,6 +1,7 @@
 #include <QDialog>
 #include <QKeyEvent>
 #include <QCheckBox>
+#include <QComboBox>
 #include "dialog_importsummarytable.h"
 #include "ui_dialog_importsummarytable.h"
 
@@ -10,7 +11,7 @@ Dialog_importSummaryTable::Dialog_importSummaryTable(QWidget *parent) :
 {
     ui->setupUi(this);
 
-    ui->label_info->setText ("в EXCEL - скопируйте,\nв это окно - вставьте (Ctrl+V  или  Shift+INS)");
+    ui->label_info->setText ("в EXCEL - скопируйте ,\n здесь - вставьте (\"Ctrl+V\" или \"Shift+Ins\")");
     ui->label_info->setStyleSheet ("color: rgb(250, 50, 50); font: bold 14px;");
     ui->label_info->setAlignment (Qt::AlignHCenter | Qt::AlignVCenter);
 
@@ -45,10 +46,73 @@ Dialog_importSummaryTable::Dialog_importSummaryTable(QWidget *parent) :
     ui->tableWidget->setColumnCount(horzHeaders.size());
     ui->tableWidget->setHorizontalHeaderLabels( horzHeaders );
 */
+
     QStringList list_header_str = {"param1","param2","param3","param4","param5"};
     ui->tableWidget->setColumnCount(list_header_str.size());
     ui->tableWidget->setHorizontalHeaderLabels(list_header_str);
-    ui->tableWidget->verticalHeader()->setHidden (true);
+    ui->tableWidget->horizontalHeader()->setHidden (true);
+    ui->tableWidget->verticalHeader  ()->setHidden (true);
+
+
+//    QStandardItemModel * model = new QStandardItemModel (1, 1);
+//    ui->tableWidget->setModel(model);
+
+
+
+    //QComboBox* combo = new QComboBox();
+    //QTableWidgetItem *item_combo = new QTableWidgetItem();
+
+
+
+
+
+//--------------------------------------------------------------------
+    // Добавляем хранитель значения в нашу модель, обернутого типом QStandartItem
+    QTableWidgetItem* item = new QTableWidgetItem();
+
+    // А вот и наше значение (список элементов для Комбо) инициализированное парами {<value>, <id>}
+    QList< QPair<int, QString> > data = { {0, "Param0"}, {1, "Param1"}}; // О какой же кайф этот список инициализации, сколько ж лет я ждал... Кхм, едем дальше
+
+    // Внимание! Следим за руками
+    // Для отображения устанавливаем значение по умолчанию. Первый элемент из нашего списка
+    item->setData(Qt::DisplayRole, data[0].first); // DisplayRole - встроенная роль, которая говорит отображению, что связанные с ней данные надо отобразить
+
+    // Сохраним текущий id из списка под ролью Qt::UserRole +1
+    // Для чего это нужно будет описано ниже
+    item->setData(Qt::EditRole, data[0].second);
+
+    // И наконец наш список значений для Комбо. (см. п.1 в Пояснениях)
+    //item->setData( QVariant::fromValue(data), Qt::UserRole +2);
+
+    // Инициализировали нашу обертку нашими значениями. Теперь отправляем это в model
+    //model->setItem(0, 0, item);
+    ui->tableWidget->setItem(0, 0, item);
+
+    // Куда пропали аргументы класса делегата вы уже поняли. Если нужны пояснения то п.2
+    Delegate* delegate = new Delegate(data, this);
+    //ui->tableWidget->setItemDelegate(delegate);
+    //ui->tableWidget->setItemDelegateForColumn(0, delegate);
+
+    ui->tableWidget->setItemDelegateForRow(0, delegate);
+    //ui->tableWidget->setHorizontalHeaderItem(0, item);
+
+    // С вашего разрешения я воспользуюсь лямда-функцией, чтобы все было в одном месте
+    // Вы можете оставить ваш коннект (включая функцию-слот) таким как он был
+//    connect(model, &QTableWidgetItem::itemChanged, this, [=](QStandardItem* item)
+//    {
+//        qDebug() << "Current Item Is Changed. "
+//                 << " ID = " << item->data(Qt::UserRole +1).toInt()
+//                 << " VALUE = " << item->data(Qt::DisplayRole).toString();
+//    });
+
+//--------------------------------------------------------------------
+
+
+    //ui->tableWidget->setHorizontalHeaderItem(0,item_combo); // table->setCellWidget(row,col,combo);
+    //ui->tableWidget->setHorizontalHeaderItem(1,item_combo);
+
+
+
     int i;
 
     ui->tableWidget->insertRow(0);
@@ -56,10 +120,12 @@ Dialog_importSummaryTable::Dialog_importSummaryTable(QWidget *parent) :
     {
       //ui->tableWidget->insertColumn(i);
 
-      QTableWidgetItem *item_check = new QTableWidgetItem(); // создаём чекбокс
+      /*
+      QTableWidgetItem *item_check = new QTableWidgetItem();
       item_check->data(Qt::CheckStateRole);
       item_check->setCheckState(Qt::Checked);    // выставляем состояние чекбокса в Checked (иначе Unchecked)   прочитать его: ui->tableWidget->item(0,i)->checkState();
       ui->tableWidget->setItem(0,i,item_check);  //item_check->setTextAlignment(Qt::AlignCenter); - не работает!
+      */
 
       //Qt::CheckState state = ui->tableWidget->item(0,i)->checkState(); //Unchecked, PartiallyChecked, Checked          if(state==Qt::Checked) ...
 
@@ -145,14 +211,14 @@ void Dialog_importSummaryTable::keyPressEvent (QKeyEvent *event)
 void Dialog_importSummaryTable::PasteFromBuffer()
 {
     int col_cnt = ui->tableWidget->columnCount ();
-    int row_cnt = ui->tableWidget->rowCount    ();
+    int row_cnt = 0; //ui->tableWidget->rowCount    ();
 
     int col = 0;
-    int row = 1; //int row = 1; // 0-ая строка используется для выбора смысла столбцов
+    int row = 0; // 0-ая строка используется для выбора смысла столбцов
     QString item_text = "";
     QString buf_text  = qApp->clipboard()->text();
-    int     buf_pos   =  0;
-    int     buf_size  =  buf_text.size();
+    int     buf_pos   = 0;
+    int     buf_size  = buf_text.size();
     bool    exit_flag = false;
 
     while (!exit_flag)
@@ -161,13 +227,17 @@ void Dialog_importSummaryTable::PasteFromBuffer()
         else
         if ((buf_text.at(buf_pos) == QChar('\t')) || (buf_text.at(buf_pos) == QChar('\n')))
         { // end of item or end of line
-            if (row >= row_cnt) { row_cnt=row+1; ui->tableWidget->setRowCount(row_cnt); }
+            if (row >= row_cnt)
+            {
+                row_cnt=row+1;
+                ui->tableWidget->setRowCount(row_cnt+1);
+            }
             if (col >= col_cnt) //{col_cnt = col + 1; ui->tableWidget->setColumnCount (col_cnt);};}
             {
                 col_cnt=col+1;
                 ui->tableWidget->setColumnCount(col_cnt);
-                int col_idx=col_cnt-1;
                 /*
+                int col_idx=col_cnt-1;
                 TExperimentParamNames names;
                 TExperimentParamNames::TParamID def_type = TExperimentParamNames::parNO_USE;
                 ui->tableWidget->setHorizontalHeaderItem(col_idx, new QTableWidgetItem(names.ShortName(def_type)));
@@ -175,7 +245,7 @@ void Dialog_importSummaryTable::PasteFromBuffer()
                 */
             }
             QTableWidgetItem *p_item = new QTableWidgetItem(item_text);
-            ui->tableWidget->setItem(row,col,p_item);
+            ui->tableWidget->setItem(row+1,col,p_item);
             item_text = "";
             col++;
             if (buf_text.at(buf_pos)==QChar('\n')) { row++; col=0; }
@@ -186,4 +256,107 @@ void Dialog_importSummaryTable::PasteFromBuffer()
         buf_pos++ ;
     }
 
+}
+
+//================================================================================================================
+
+TParamNames::TParamNames () {}
+TParamNames::~TParamNames () {}
+
+
+void TParamNames::Init ()
+{
+    Data.clear();
+    TData d;
+    d.ParamID = parNO_USE            ;    d.ShortName = "Не исп."   ;    d.Name = "Не используется"                    ;    d.SomeParam1 = 0.0;    d.SomeParam2 = 0.0;    Data.append (d);
+    d.ParamID = parTIME_SEC          ;    d.ShortName = "t (сек)"   ;    d.Name = "Время (сек)"                        ;    d.SomeParam1 = 0.0;    d.SomeParam2 = 0.0;    Data.append (d);
+    d.ParamID = parTIME_MIN          ;    d.ShortName = "t (мин)"   ;    d.Name = "Время (мин)"                        ;    d.SomeParam1 = 0.0;    d.SomeParam2 = 0.0;    Data.append (d);
+    d.ParamID = parSTEP_NO           ;    d.ShortName = "№ ступ."   ;    d.Name = "№ ступени"                          ;    d.SomeParam1 = 0.0;    d.SomeParam2 = 0.0;    Data.append (d);
+    d.ParamID = parSAMPLE_HEIGHT_MM  ;    d.ShortName = "h (мм)"    ;    d.Name = "Высота образца (мм)"                ;    d.SomeParam1 = 0.0;    d.SomeParam2 = 0.0;    Data.append (d);
+    d.ParamID = parSAMPLE_DIAMETER_MM;    d.ShortName = "Ø (мм)"    ;    d.Name = "Диаметр образца (мм)"               ;    d.SomeParam1 = 0.0;    d.SomeParam2 = 0.0;    Data.append (d);
+    d.ParamID = parDELTA_H_MM        ;    d.ShortName = "Δh (мм)"   ;    d.Name = "Вертикальная деформация (мм)"       ;    d.SomeParam1 = 0.0;    d.SomeParam2 = 0.0;    Data.append (d);
+    d.ParamID = parEPSYLON_D_E       ;    d.ShortName = "ε (д.е.)"  ;    d.Name = "Отн. вертикальная деформация (д.е.)";    d.SomeParam1 = 0.0;    d.SomeParam2 = 0.0;    Data.append (d);
+    d.ParamID = parEPSYLON_PERCENT   ;    d.ShortName = "ε (%)"     ;    d.Name = "Отн. вертикальная деформация (%)"   ;    d.SomeParam1 = 0.0;    d.SomeParam2 = 0.0;    Data.append (d);
+    d.ParamID = parSIGMA_KPA         ;    d.ShortName = "p (кПа)"   ;    d.Name = "Вертикальное давление (кПа)"        ;    d.SomeParam1 = 0.0;    d.SomeParam2 = 0.0;    Data.append (d);
+    d.ParamID = parSIGMA_MPA         ;    d.ShortName = "p (MПа)"   ;    d.Name = "Вертикальное давление (MПа)"        ;    d.SomeParam1 = 0.0;    d.SomeParam2 = 0.0;    Data.append (d);
+    d.ParamID = parUNKNOWN           ;    d.ShortName = UNKNOWN_PARAM_SHORT_NAME; d.Name = UNKNOWN_PARAM_NAME          ;    d.SomeParam1 = 0.0;    d.SomeParam2 = 0.0;    Data.append (d);
+}
+
+
+QString TParamNames::GetName (TParamID ParamID)
+{
+    Init ();
+    for(int i=0;i<Data.count();i++) if(Data[i].ParamID==ParamID) return Data[i].Name;
+    return UNKNOWN_PARAM_NAME;
+}
+
+QString TParamNames::GetShortName (TParamID ParamID)
+{
+    Init ();
+    for(int i=0;i<Data.count();i++) if(Data[i].ParamID==ParamID) return Data[i].ShortName;
+    return UNKNOWN_PARAM_SHORT_NAME;
+}
+
+TParamNames::TParamID TParamNames::GetID (QString Name)
+{
+    Init ();
+    for(int i=0;i<Data.count();i++) if(Data[i].Name==Name) return Data[i].ParamID;
+    return parUNKNOWN;
+}
+
+TParamNames::TParamID TParamNames::GetIDByShortName (QString Name)
+{
+    Init ();
+    for(int i=0;i<Data.count();i++) if(Data[i].ShortName==Name) return Data[i].ParamID;
+    return parUNKNOWN;
+}
+
+//================================================================================================================
+
+
+
+
+Delegate::Delegate(const QList< QPair <int, QString> > list, QObject *parent)
+    : QItemDelegate(parent),
+      m_list(list)
+{
+}
+
+QWidget *Delegate::createEditor(QWidget *parent, const QStyleOptionViewItem &option, const QModelIndex &index) const
+{
+    QComboBox* comboBox = new QComboBox(parent);
+
+    for(auto& item: m_list)
+    {
+        comboBox->addItem(item.second, item.first);
+    }
+
+    return comboBox;
+}
+
+void Delegate::setModelData(QWidget *editor, QAbstractItemModel *model, const QModelIndex &index) const
+{
+    QComboBox *edit = qobject_cast<QComboBox *>(editor);
+
+    model->blockSignals(true);
+
+    // Сохраняем выбранное значение из Комбо
+    model->setData(index, edit->currentText(), Qt::DisplayRole);
+
+    // А теперь нам снова надо внести изменения в модель,
+    // но при этом мы хотим, чтобы соответствующий сигнал (itemChanged) сработал,
+    // поэтому вновь включаем сигналы модели
+    model->blockSignals(false);
+
+    // Можешь закоментить оба вызова blockSignals и посмотреть что получится
+
+    // Сохраняем в модель выбранный ID
+    // В модель внесли изменения и она эмитирует itemChanged
+    // В роли Qt::UserRole +1 у нас ID пары
+    model->setData(index, edit->itemData(edit->currentIndex()), Qt::UserRole +1);
+}
+
+void Delegate::updateEditorGeometry(QWidget *editor, const QStyleOptionViewItem &option, const QModelIndex &/*index*/) const
+{
+    editor->setGeometry(option.rect);
 }

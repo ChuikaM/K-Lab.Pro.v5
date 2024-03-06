@@ -171,6 +171,8 @@ private slots:
 /* !!!ATT!!! this fragment based on code from link:                 */
 /* https://ru.stackoverflow.com/questions/532204/qcombobox-%D0%B2-%D0%B7%D0%B0%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%BA%D0%B5-qtablewidget/532429 */
 /*------------------------------------------------------------------*/
+
+/*
 #include <QtWidgets/QStyledItemDelegate>
 
 class ADelegate : public QStyledItemDelegate {
@@ -203,5 +205,5 @@ class ADelegate : public QStyledItemDelegate {
 
 //      void SlotSetChoice ();
 };
-
+*/
 #endif // DLG_EXP_FROMTABLE_CMPRS
