@@ -13,6 +13,11 @@
 #include <QList>
 #include <QPair>
 
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QJsonArray>
+#include <QFile>
+
 namespace Ui {
 class Dialog_importSummaryTable;
 }
@@ -72,6 +77,7 @@ public:
     explicit Dialog_importSummaryTable(QWidget *parent = nullptr);
     ~Dialog_importSummaryTable();
 
+    //QList< QPair<int, QString> > list_param;// = { {0, "Param0"}, {1, "Param1"}}; // список инициализации
     //bool GetResult (QVector <DataPoint_OedometricCompression> &PointsList);
 
 public slots:
@@ -88,10 +94,15 @@ private slots:
 
 private:
     QList <TParamNames::TParamID> HeadersType;
-    //void ClearTable ();
     void PasteFromBuffer();
-    void SetHeaderType (int ColNo, TParamNames::TParamID ParamID);
-    TParamNames::TParamID GetHeaderType (int ColNo);
+    void SaveSettings();
+    void LoadSettings();
+
+    //void ClearTable ();
+    //void SetHeaderType (int ColNo, TParamNames::TParamID ParamID);
+    //TParamNames::TParamID GetHeaderType (int ColNo);
+
+
     //QFrame *pFrameHint;
     //QLabel *pLabelHint;
 

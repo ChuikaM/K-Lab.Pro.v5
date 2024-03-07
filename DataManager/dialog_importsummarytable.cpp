@@ -10,7 +10,6 @@ Dialog_importSummaryTable::Dialog_importSummaryTable(QWidget *parent) :
     ui(new Ui::Dialog_importSummaryTable)
 {
     ui->setupUi(this);
-
     ui->label_info->setText ("в EXCEL - скопируйте ,\n здесь - вставьте (\"Ctrl+V\" или \"Shift+Ins\")");
     ui->label_info->setStyleSheet ("color: rgb(250, 50, 50); font: bold 14px;");
     ui->label_info->setAlignment (Qt::AlignHCenter | Qt::AlignVCenter);
@@ -47,9 +46,9 @@ Dialog_importSummaryTable::Dialog_importSummaryTable(QWidget *parent) :
     ui->tableWidget->setHorizontalHeaderLabels( horzHeaders );
 */
 
-    QStringList list_header_str = {"param1","param2","param3","param4","param5"};
-    ui->tableWidget->setColumnCount(list_header_str.size());
-    ui->tableWidget->setHorizontalHeaderLabels(list_header_str);
+    ///QStringList list_header_str = {"param1","param2","param3","param4","param5"};
+    //ui->tableWidget->setColumnCount(list_header_str.size());
+    ///ui->tableWidget->setHorizontalHeaderLabels(list_header_str);
     ui->tableWidget->horizontalHeader()->setHidden (true);
     ui->tableWidget->verticalHeader  ()->setHidden (true);
 
@@ -67,33 +66,52 @@ Dialog_importSummaryTable::Dialog_importSummaryTable(QWidget *parent) :
 
 
 //--------------------------------------------------------------------
+    //без предваврительной вставки строк и столбцов - потом не вставляет ячейки!!!
+    ui->tableWidget->insertRow(0);
+    ui->tableWidget->insertColumn(0);
+    ui->tableWidget->insertColumn(0);
+    //QTableWidgetItem *item00 = new QTableWidgetItem(); item00->setText("param0"); ui->tableWidget->setItem(0,0,item00);
+    //QTableWidgetItem *item01 = new QTableWidgetItem(); item01->setText("param1"); ui->tableWidget->setItem(0,1,item01);
+
+    //ui->tableWidget->insertRow(0);
+    //QTableWidgetItem *item10 = new QTableWidgetItem(); item10->setText("text10"); ui->tableWidget->setItem(1,0,item10);
+    //QTableWidgetItem *item11 = new QTableWidgetItem(); item11->setText("text11"); ui->tableWidget->setItem(1,1,item11);
+
+    /*
+    QTableWidgetItem *item2 = ui->tableWidget->item(0,0);
+    if(item == nullptr) qDebug() << "(item == nullptr!!!)";
+    else                qDebug() << "(item OK!)";
+    */
+
+
     // Добавляем хранитель значения в нашу модель, обернутого типом QStandartItem
-    QTableWidgetItem* item = new QTableWidgetItem();
+    //QTableWidgetItem* item = new QTableWidgetItem();
 
     // А вот и наше значение (список элементов для Комбо) инициализированное парами {<value>, <id>}
-    QList< QPair<int, QString> > data = { {0, "Param0"}, {1, "Param1"}}; // О какой же кайф этот список инициализации, сколько ж лет я ждал... Кхм, едем дальше
+    QList< QPair<int, QString> > list_param = { {0, "Param0"}, {1, "Param1"}}; // список инициализации
+    //list_param = {{0, "Param0"}, {1, "Param1"}}; // список инициализации
 
-    // Внимание! Следим за руками
     // Для отображения устанавливаем значение по умолчанию. Первый элемент из нашего списка
-    item->setData(Qt::DisplayRole, data[0].first); // DisplayRole - встроенная роль, которая говорит отображению, что связанные с ней данные надо отобразить
+    //item->setData(Qt::DisplayRole, list_param[0].second); // DisplayRole - встроенная роль, которая говорит отображению, что связанные с ней данные надо отобразить
 
-    // Сохраним текущий id из списка под ролью Qt::UserRole +1
-    // Для чего это нужно будет описано ниже
-    item->setData(Qt::EditRole, data[0].second);
+    // Сохраним текущий id из списка под ролью Qt::UserRole +1    (Для чего это нужно будет описано ниже)
+    //item->setData(Qt::EditRole, list_param[0].second);
 
     // И наконец наш список значений для Комбо. (см. п.1 в Пояснениях)
     //item->setData( QVariant::fromValue(data), Qt::UserRole +2);
 
     // Инициализировали нашу обертку нашими значениями. Теперь отправляем это в model
     //model->setItem(0, 0, item);
-    ui->tableWidget->setItem(0, 0, item);
+    //ui->tableWidget->setItem(0, 0, item);
 
     // Куда пропали аргументы класса делегата вы уже поняли. Если нужны пояснения то п.2
-    Delegate* delegate = new Delegate(data, this);
+    Delegate *delegate = new Delegate(list_param, this);
     //ui->tableWidget->setItemDelegate(delegate);
     //ui->tableWidget->setItemDelegateForColumn(0, delegate);
 
     ui->tableWidget->setItemDelegateForRow(0, delegate);
+    LoadSettings();
+
     //ui->tableWidget->setHorizontalHeaderItem(0, item);
 
     // С вашего разрешения я воспользуюсь лямда-функцией, чтобы все было в одном месте
@@ -111,13 +129,9 @@ Dialog_importSummaryTable::Dialog_importSummaryTable(QWidget *parent) :
     //ui->tableWidget->setHorizontalHeaderItem(0,item_combo); // table->setCellWidget(row,col,combo);
     //ui->tableWidget->setHorizontalHeaderItem(1,item_combo);
 
-
-
-    int i;
-
-    ui->tableWidget->insertRow(0);
-    for(i=0;i<list_header_str.length();i++)
-    {
+    //int i;
+    //for(i=0;i<list_header_str.length();i++)
+    //{
       //ui->tableWidget->insertColumn(i);
 
       /*
@@ -144,7 +158,7 @@ Dialog_importSummaryTable::Dialog_importSummaryTable(QWidget *parent) :
 
 
       //ui->tableWidget->item(0,i)->checkState();
-    }
+    //}
 
     ui->tableWidget->horizontalHeader()->setStretchLastSection(true);       // Растягиваем последнюю колонку на всё доступное пространство
     //ui->tableWidget->hideColumn(0);                                         // Скрываем колонку под номером 0
@@ -186,6 +200,7 @@ Dialog_importSummaryTable::Dialog_importSummaryTable(QWidget *parent) :
 
 Dialog_importSummaryTable::~Dialog_importSummaryTable()
 {
+    SaveSettings();
     delete ui;
 }
 
@@ -256,6 +271,67 @@ void Dialog_importSummaryTable::PasteFromBuffer()
         buf_pos++ ;
     }
 
+}
+
+void Dialog_importSummaryTable::SaveSettings()
+{ // https://qthelper.ru/%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C-%D0%B2-%D1%84%D0%B0%D0%B9%D0%BB-%D0%BF%D0%BE-%D1%81%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B2%D0%B0%D0%BC-qt/
+    QJsonObject jObj;
+    //jsonObj.insert("ParamName1", QJsonValue::fromVariant("1"));
+    //jsonObj.insert("ParamName2", QJsonValue::fromVariant("2"));
+    //jsonObj["ParamName1"] = 1;
+    int i,ncol;
+    ncol = ui->tableWidget->columnCount() /*/ 2*/;
+
+    QJsonArray jArr;
+    for(i=0;i<ncol;i++)
+    {
+        jArr.push_back(ui->tableWidget->item(0,i)->text());  //QTableWidgetItem *item = ui->tableWidget->item(0,i);
+    }
+    jObj.insert("Columns",jArr);
+
+    /*
+    QJsonArray numArr;
+    numArr.push_back("1");
+    numArr.push_back("2");
+    jsonObj.insert("ParamName6",numArr);
+    */
+
+    QJsonObject jObjConfigimport;
+    jObjConfigimport["ConfigImport"] = jObj;
+    QJsonDocument jsonDoc(jObjConfigimport);
+    //QString jsonString = doc.toJson(QJsonDocument::Indented);
+
+    QFile file;
+    file.setFileName("test1.json");
+    file.open(QIODevice::WriteOnly | QIODevice::Text);
+    file.write(jsonDoc.toJson());
+    file.close();
+}
+
+
+void Dialog_importSummaryTable::LoadSettings()
+{
+    QFile file;
+    QJsonObject jObj,jObj2;
+    QJsonArray jArr;
+    int ncol;
+
+    file.setFileName("test1.json");
+    file.open(QIODevice::ReadOnly | QIODevice::Text);
+    jObj = QJsonDocument::fromJson(file.readAll()).object();
+    jObj2 = jObj["ConfigImport"].toObject();
+    jArr = jObj2["Columns"].toArray();
+    ncol=jArr.size();
+    ui->tableWidget->setColumnCount(ncol);
+    for(int i=0;i<ncol;i++)
+    {
+     qDebug() << QString("read=")+jArr[i].toString();
+     ui->tableWidget->item(0,i)->setText(jArr[i].toString()); здесь валится!!!
+    }
+
+
+    file.close();
+    //qDebug() << jObj;
 }
 
 //================================================================================================================
