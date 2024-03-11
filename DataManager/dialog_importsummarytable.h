@@ -72,7 +72,6 @@ class TParamNames
 class Dialog_importSummaryTable : public QDialog
 {
     Q_OBJECT
-
 public:
     explicit Dialog_importSummaryTable(QWidget *parent = nullptr);
     ~Dialog_importSummaryTable();

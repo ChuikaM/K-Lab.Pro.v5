@@ -274,6 +274,8 @@ void Dialog_importSummaryTable::PasteFromBuffer()
 
 }
 
+const QString fname_config("cfg_imp.json");
+
 void Dialog_importSummaryTable::SaveSettings()
 { // https://qthelper.ru/%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C-%D0%B2-%D1%84%D0%B0%D0%B9%D0%BB-%D0%BF%D0%BE-%D1%81%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B2%D0%B0%D0%BC-qt/
     QJsonObject jObj;
@@ -284,35 +286,26 @@ void Dialog_importSummaryTable::SaveSettings()
     ncol = ui->tableWidget->columnCount();
 
     QJsonArray jArrPar;
-    for(i=0; i<list_param.length(); i++)
-    {
-        jArrPar.push_back(list_param[i].second);
-    }
+    for(i=0; i<list_param.length(); i++) jArrPar.push_back(list_param[i].second);
     jObj.insert("Params",jArrPar);
 
     QJsonArray jArrCol;
     for(i=0;i<ncol;i++)
     {
-        jArrCol.push_back(ui->tableWidget->item(0,i)->text());  //QTableWidgetItem *item = ui->tableWidget->item(0,i);
+        QTableWidgetItem *item=ui->tableWidget->item(0,i);
+        QString str;
+        if(item) str=item->text();  //QTableWidgetItem *item = ui->tableWidget->item(0,i);
+        else str="";
+        jArrCol.push_back(str);
     }
     jObj.insert("Columns",jArrCol);
-
-    /*
-    QJsonArray numArr;
-    numArr.push_back("1");
-    numArr.push_back("2");
-    jsonObj.insert("ParamName6",numArr);
-    */
-
-
 
     QJsonObject jObjConfigimport;
     jObjConfigimport["ConfigImport"] = jObj;
     QJsonDocument jsonDoc(jObjConfigimport);
     //QString jsonString = doc.toJson(QJsonDocument::Indented);
-
     QFile file;
-    file.setFileName("test1.json");
+    file.setFileName(fname_config);
     file.open(QIODevice::WriteOnly | QIODevice::Text);
     file.write(jsonDoc.toJson());
     file.close();
@@ -322,11 +315,11 @@ void Dialog_importSummaryTable::SaveSettings()
 void Dialog_importSummaryTable::LoadSettings()
 {
     QFile file;
-    QJsonObject jObj,jObj2;
+    QJsonObject jObj,jObj2,jObj3;
     QJsonArray jArr;
     int npar,ncol;
 
-    file.setFileName("test1.json");
+    file.setFileName(fname_config);
     file.open(QIODevice::ReadOnly | QIODevice::Text);
     jObj = QJsonDocument::fromJson(file.readAll()).object();
     jObj2 = jObj["ConfigImport"].toObject();
@@ -337,18 +330,17 @@ void Dialog_importSummaryTable::LoadSettings()
     {
      qDebug() << QString("read param[" + QString::number(i) + "]=") + jArr[i].toString();
      list_param.append(QPair<int,QString> (i,jArr[i].toString()));
-
     }
 
     jArr = jObj2["Columns"].toArray();
     ncol=jArr.size();
+
     ui->tableWidget->setColumnCount(ncol);
     for(int i=0;i<ncol;i++)
     {
      qDebug() << QString("read=")+jArr[i].toString();
      ui->tableWidget->item(0,i)->setText(jArr[i].toString()); //здесь валится!!!
     }
-
 
     file.close();
     //qDebug() << jObj;
