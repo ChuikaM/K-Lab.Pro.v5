@@ -77,7 +77,7 @@ public:
     explicit Dialog_importSummaryTable(QWidget *parent = nullptr);
     ~Dialog_importSummaryTable();
 
-    //QList< QPair<int, QString> > list_param;// = { {0, "Param0"}, {1, "Param1"}}; // список инициализации
+    QList< QPair<int, QString> > list_param;   //QList< QPair<int, QString> > list_param;// = { {0, "Param0"}, {1, "Param1"}}; // список инициализации
     //bool GetResult (QVector <DataPoint_OedometricCompression> &PointsList);
 
 public slots:

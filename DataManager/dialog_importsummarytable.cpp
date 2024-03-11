@@ -70,13 +70,13 @@ Dialog_importSummaryTable::Dialog_importSummaryTable(QWidget *parent) :
     ui->tableWidget->insertRow(0);
     ui->tableWidget->insertColumn(0);
     ui->tableWidget->insertColumn(0);
-    //QTableWidgetItem *item00 = new QTableWidgetItem(); item00->setText("param0"); ui->tableWidget->setItem(0,0,item00);
-    //QTableWidgetItem *item01 = new QTableWidgetItem(); item01->setText("param1"); ui->tableWidget->setItem(0,1,item01);
-
-    //ui->tableWidget->insertRow(0);
-    //QTableWidgetItem *item10 = new QTableWidgetItem(); item10->setText("text10"); ui->tableWidget->setItem(1,0,item10);
-    //QTableWidgetItem *item11 = new QTableWidgetItem(); item11->setText("text11"); ui->tableWidget->setItem(1,1,item11);
-
+    QTableWidgetItem *item00 = new QTableWidgetItem(); item00->setText("par0"); ui->tableWidget->setItem(0,0,item00);
+    QTableWidgetItem *item01 = new QTableWidgetItem(); item01->setText("par1"); ui->tableWidget->setItem(0,1,item01);
+/*
+    ui->tableWidget->insertRow(0);
+    QTableWidgetItem *item10 = new QTableWidgetItem(); item10->setText("text10"); ui->tableWidget->setItem(1,0,item10);
+    QTableWidgetItem *item11 = new QTableWidgetItem(); item11->setText("text11"); ui->tableWidget->setItem(1,1,item11);
+*/
     /*
     QTableWidgetItem *item2 = ui->tableWidget->item(0,0);
     if(item == nullptr) qDebug() << "(item == nullptr!!!)";
@@ -88,8 +88,8 @@ Dialog_importSummaryTable::Dialog_importSummaryTable(QWidget *parent) :
     //QTableWidgetItem* item = new QTableWidgetItem();
 
     // А вот и наше значение (список элементов для Комбо) инициализированное парами {<value>, <id>}
-    QList< QPair<int, QString> > list_param = { {0, "Param0"}, {1, "Param1"}}; // список инициализации
-    //list_param = {{0, "Param0"}, {1, "Param1"}}; // список инициализации
+
+    //list_param = {{0, "Param0"}, {1, "Param1"}}; // список инициализации //QList< QPair<int, QString> > list_param = { {0, "Param0"}, {1, "Param1"}};
 
     // Для отображения устанавливаем значение по умолчанию. Первый элемент из нашего списка
     //item->setData(Qt::DisplayRole, list_param[0].second); // DisplayRole - встроенная роль, которая говорит отображению, что связанные с ней данные надо отобразить
@@ -105,12 +105,13 @@ Dialog_importSummaryTable::Dialog_importSummaryTable(QWidget *parent) :
     //ui->tableWidget->setItem(0, 0, item);
 
     // Куда пропали аргументы класса делегата вы уже поняли. Если нужны пояснения то п.2
+    LoadSettings();
     Delegate *delegate = new Delegate(list_param, this);
     //ui->tableWidget->setItemDelegate(delegate);
     //ui->tableWidget->setItemDelegateForColumn(0, delegate);
 
     ui->tableWidget->setItemDelegateForRow(0, delegate);
-    LoadSettings();
+    //LoadSettings();
 
     //ui->tableWidget->setHorizontalHeaderItem(0, item);
 
@@ -280,14 +281,21 @@ void Dialog_importSummaryTable::SaveSettings()
     //jsonObj.insert("ParamName2", QJsonValue::fromVariant("2"));
     //jsonObj["ParamName1"] = 1;
     int i,ncol;
-    ncol = ui->tableWidget->columnCount() /*/ 2*/;
+    ncol = ui->tableWidget->columnCount();
 
-    QJsonArray jArr;
+    QJsonArray jArrPar;
+    for(i=0; i<list_param.length(); i++)
+    {
+        jArrPar.push_back(list_param[i].second);
+    }
+    jObj.insert("Params",jArrPar);
+
+    QJsonArray jArrCol;
     for(i=0;i<ncol;i++)
     {
-        jArr.push_back(ui->tableWidget->item(0,i)->text());  //QTableWidgetItem *item = ui->tableWidget->item(0,i);
+        jArrCol.push_back(ui->tableWidget->item(0,i)->text());  //QTableWidgetItem *item = ui->tableWidget->item(0,i);
     }
-    jObj.insert("Columns",jArr);
+    jObj.insert("Columns",jArrCol);
 
     /*
     QJsonArray numArr;
@@ -295,6 +303,8 @@ void Dialog_importSummaryTable::SaveSettings()
     numArr.push_back("2");
     jsonObj.insert("ParamName6",numArr);
     */
+
+
 
     QJsonObject jObjConfigimport;
     jObjConfigimport["ConfigImport"] = jObj;
@@ -314,19 +324,29 @@ void Dialog_importSummaryTable::LoadSettings()
     QFile file;
     QJsonObject jObj,jObj2;
     QJsonArray jArr;
-    int ncol;
+    int npar,ncol;
 
     file.setFileName("test1.json");
     file.open(QIODevice::ReadOnly | QIODevice::Text);
     jObj = QJsonDocument::fromJson(file.readAll()).object();
     jObj2 = jObj["ConfigImport"].toObject();
+
+    jArr = jObj2["Params"].toArray();
+    npar=jArr.size();
+    for(int i=0;i<npar;i++)
+    {
+     qDebug() << QString("read param[" + QString::number(i) + "]=") + jArr[i].toString();
+     list_param.append(QPair<int,QString> (i,jArr[i].toString()));
+
+    }
+
     jArr = jObj2["Columns"].toArray();
     ncol=jArr.size();
     ui->tableWidget->setColumnCount(ncol);
     for(int i=0;i<ncol;i++)
     {
      qDebug() << QString("read=")+jArr[i].toString();
-     ui->tableWidget->item(0,i)->setText(jArr[i].toString()); здесь валится!!!
+     ui->tableWidget->item(0,i)->setText(jArr[i].toString()); //здесь валится!!!
     }
 
 
