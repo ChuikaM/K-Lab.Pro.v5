@@ -46,12 +46,13 @@ Dialog_importSummaryTable::Dialog_importSummaryTable(QWidget *parent) :
     ui->tableWidget->setHorizontalHeaderLabels( horzHeaders );
 */
 
-    ///QStringList list_header_str = {"param1","param2","param3","param4","param5"};
+    //QStringList list_header_str = {"param1","param2","param3","param4","param5"};
     //ui->tableWidget->setColumnCount(list_header_str.size());
-    ///ui->tableWidget->setHorizontalHeaderLabels(list_header_str);
+    //ui->tableWidget->setHorizontalHeaderLabels(list_header_str);
     ui->tableWidget->horizontalHeader()->setHidden (true);
     ui->tableWidget->verticalHeader  ()->setHidden (true);
 
+    fname_config="cfg_imp.json";
 
 //    QStandardItemModel * model = new QStandardItemModel (1, 1);
 //    ui->tableWidget->setModel(model);
@@ -274,29 +275,40 @@ void Dialog_importSummaryTable::PasteFromBuffer()
 
 }
 
-const QString fname_config("cfg_imp.json");
 
 void Dialog_importSummaryTable::SaveSettings()
-{ // https://qthelper.ru/%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C-%D0%B2-%D1%84%D0%B0%D0%B9%D0%BB-%D0%BF%D0%BE-%D1%81%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B2%D0%B0%D0%BC-qt/
-    QJsonObject jObj;
+{ //return;
+    int i,ncol,idx;
+    QJsonObject jObj,jObj2;
     //jsonObj.insert("ParamName1", QJsonValue::fromVariant("1"));
     //jsonObj.insert("ParamName2", QJsonValue::fromVariant("2"));
     //jsonObj["ParamName1"] = 1;
-    int i,ncol;
+    //QString fname_config2="cfg_imp2.json";
+    //QString str;
     ncol = ui->tableWidget->columnCount();
 
     QJsonArray jArrPar;
-    for(i=0; i<list_param.length(); i++) jArrPar.push_back(list_param[i].second);
+    for(i=0; i<list_param.length(); i++)
+    {
+        jObj2.insert("code",list_param[i].first);
+        jObj2.insert("name",list_param[i].second);
+        jArrPar.push_back(jObj2);
+    }
     jObj.insert("Params",jArrPar);
 
     QJsonArray jArrCol;
     for(i=0;i<ncol;i++)
     {
         QTableWidgetItem *item=ui->tableWidget->item(0,i);
-        QString str;
-        if(item) str=item->text();  //QTableWidgetItem *item = ui->tableWidget->item(0,i);
-        else str="";
-        jArrCol.push_back(str);
+        idx=0; //строка "Не исп."
+        if(item)
+            for(int j=0; j<list_param.length(); j++)
+                if(list_param[j].second==item->text())
+                {
+                    idx=list_param[j].first; //str=QString::number(list_param[j].first);
+                    break;
+                }
+        jArrCol.push_back(idx);
     }
     jObj.insert("Columns",jArrCol);
 
@@ -328,8 +340,8 @@ void Dialog_importSummaryTable::LoadSettings()
     npar=jArr.size();
     for(int i=0;i<npar;i++)
     {
-     qDebug() << QString("read param[" + QString::number(i) + "]=") + jArr[i].toString();
-     list_param.append(QPair<int,QString> (i,jArr[i].toString()));
+        jObj3 = jArr[i].toObject();  //qDebug() << QString("read param[") + QString::number(i) + "] code="+ QString::number(jObj3["code"].toInt()) + " name="+jObj3["name"].toString();
+        list_param.append(QPair<int,QString> (jObj3["code"].toInt(), jObj3["name"].toString()));
     }
 
     jArr = jObj2["Columns"].toArray();
@@ -337,15 +349,27 @@ void Dialog_importSummaryTable::LoadSettings()
 
     ui->tableWidget->setColumnCount(ncol);
     for(int i=0;i<ncol;i++)
-    {
-     qDebug() << QString("read=")+jArr[i].toString();
-     ui->tableWidget->item(0,i)->setText(jArr[i].toString()); //здесь валится!!!
+    {                              //qDebug() << QString("read column[") + QString::number(i) + "]="  + QString::number(jArr[i].toInt());
+        QTableWidgetItem *item = new QTableWidgetItem(); ui->tableWidget->setItem(0,i,item);
+        int code=jArr[i].toInt();
+        QString str=QString("Не исп.");
+        for(int j=0; j<list_param.length(); j++)
+            if(list_param[j].first==code)
+            {
+                str=list_param[j].second;
+                break;
+            }
+        ui->tableWidget->item(0,i)->setText(str);
     }
-
-    file.close();
-    //qDebug() << jObj;
+    file.close();    //qDebug() << jObj;
 }
 
+
+bool Dialog_importSummaryTable::GetResult()
+{
+     qDebug() << QString("GetResult()");
+
+}
 //================================================================================================================
 
 TParamNames::TParamNames () {}

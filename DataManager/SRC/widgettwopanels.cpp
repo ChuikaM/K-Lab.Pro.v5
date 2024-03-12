@@ -1002,9 +1002,9 @@ void WidgetTwoPanels :: SlotProbaDataContextMenu ()
                                              int dlg_result=p_dlg.exec();
                                              if(dlg_result==QDialog::Accepted)
                                              {
-                                                 //QVector <DataPoint_OedometricCompression> points_list;
-                                                 //p_dlg->GetPointsList(points_list);
-                                                 qDebug() << "123";//points_list;
+                                                 //QVector <DataPoint_OedometricCompression> points_list; GetPointsList(points_list);
+                                                 p_dlg.GetResult();
+                                                 qDebug() << "123"; //points_list;
 
                                                /*
                                                  // перед выборкой из файла Liga сначала задаются
