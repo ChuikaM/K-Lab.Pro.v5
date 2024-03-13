@@ -1003,8 +1003,21 @@ void WidgetTwoPanels :: SlotProbaDataContextMenu ()
                                              if(dlg_result==QDialog::Accepted)
                                              {
                                                  //QVector <DataPoint_OedometricCompression> points_list; GetPointsList(points_list);
-                                                 p_dlg.GetResult();
-                                                 qDebug() << "123"; //points_list;
+                                                 int ncol,nrow,col,row;
+                                                 QVector<QString> vector,vector2;
+                                                 p_dlg.GetResult(ncol,nrow,vector);
+                                                 qDebug() << "GetResult()=["+QString::number(nrow)+","+QString::number(ncol)+"]"; //points_list;
+                                                 //ncol=4;
+                                                 for(row=0;row<nrow;row++)
+                                                 {
+                                                     //qDebug() << "["+QString::number(row)+"]=" + vector.value(row);
+                                                     //vector2=vector[row];
+                                                     for(col=0;col<ncol;col++)
+                                                     {
+                                                         qDebug() << "["+QString::number(row)+","+QString::number(col)+"]=" + vector.value(row*ncol + col);
+                                                     }
+                                                     qDebug() << ""; //перенос строки
+                                                 }
 
                                                /*
                                                  // перед выборкой из файла Liga сначала задаются

@@ -78,7 +78,7 @@ public:
 
     QString fname_config;
     QList< QPair<int, QString> > list_param;   //QList< QPair<int, QString> > list_param;// = { {0, "Param0"}, {1, "Param1"}}; // список инициализации
-    bool GetResult(); //(QVector <DataPoint_OedometricCompression> &PointsList);
+    bool GetResult(int &ncol,int &nrow,QVector<QString> &vector); //(QVector <DataPoint_OedometricCompression> &PointsList);
 
 public slots:
     virtual void keyPressEvent (QKeyEvent *event);
@@ -95,8 +95,8 @@ private slots:
 private:
     QList <TParamNames::TParamID> HeadersType;
     void PasteFromBuffer();
-    void SaveSettings();
     void LoadSettings();
+    void SaveSettings();
 
     //void ClearTable ();
     //void SetHeaderType (int ColNo, TParamNames::TParamID ParamID);

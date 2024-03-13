@@ -276,54 +276,6 @@ void Dialog_importSummaryTable::PasteFromBuffer()
 }
 
 
-void Dialog_importSummaryTable::SaveSettings()
-{ //return;
-    int i,ncol,idx;
-    QJsonObject jObj,jObj2;
-    //jsonObj.insert("ParamName1", QJsonValue::fromVariant("1"));
-    //jsonObj.insert("ParamName2", QJsonValue::fromVariant("2"));
-    //jsonObj["ParamName1"] = 1;
-    //QString fname_config2="cfg_imp2.json";
-    //QString str;
-    ncol = ui->tableWidget->columnCount();
-
-    QJsonArray jArrPar;
-    for(i=0; i<list_param.length(); i++)
-    {
-        jObj2.insert("code",list_param[i].first);
-        jObj2.insert("name",list_param[i].second);
-        jArrPar.push_back(jObj2);
-    }
-    jObj.insert("Params",jArrPar);
-
-    QJsonArray jArrCol;
-    for(i=0;i<ncol;i++)
-    {
-        QTableWidgetItem *item=ui->tableWidget->item(0,i);
-        idx=0; //строка "Не исп."
-        if(item)
-            for(int j=0; j<list_param.length(); j++)
-                if(list_param[j].second==item->text())
-                {
-                    idx=list_param[j].first; //str=QString::number(list_param[j].first);
-                    break;
-                }
-        jArrCol.push_back(idx);
-    }
-    jObj.insert("Columns",jArrCol);
-
-    QJsonObject jObjConfigimport;
-    jObjConfigimport["ConfigImport"] = jObj;
-    QJsonDocument jsonDoc(jObjConfigimport);
-    //QString jsonString = doc.toJson(QJsonDocument::Indented);
-    QFile file;
-    file.setFileName(fname_config);
-    file.open(QIODevice::WriteOnly | QIODevice::Text);
-    file.write(jsonDoc.toJson());
-    file.close();
-}
-
-
 void Dialog_importSummaryTable::LoadSettings()
 {
     QFile file;
@@ -365,10 +317,80 @@ void Dialog_importSummaryTable::LoadSettings()
 }
 
 
-bool Dialog_importSummaryTable::GetResult()
+void Dialog_importSummaryTable::SaveSettings()
 {
-     qDebug() << QString("GetResult()");
+    int i,ncol,code;
+    QJsonObject jObj,jObj2,jObjConfigimport;
+    QJsonArray jArrPar,jArrCol;
+    QTableWidgetItem *item;
+                                        //jsonObj.insert("ParamName1", QJsonValue::fromVariant("1"));
+                                        //jsonObj.insert("ParamName2", QJsonValue::fromVariant("2"));
+                                        //jsonObj["ParamName1"] = 1;
+                                        //QString fname_config2="cfg_imp2.json";
+                                        //QString str;
+    ncol = ui->tableWidget->columnCount();
+    for(i=0; i<list_param.length(); i++)
+    {
+        jObj2.insert("code",list_param[i].first);
+        jObj2.insert("name",list_param[i].second);
+        jArrPar.push_back(jObj2);
+    }
+    jObj.insert("Params",jArrPar);
 
+    for(i=0;i<ncol;i++)
+    {
+        item=ui->tableWidget->item(0,i);
+        code=0; //строка "Не исп."
+        if(item)
+            for(int j=0; j<list_param.length(); j++)
+                if(list_param[j].second==item->text())
+                {
+                    code=list_param[j].first; //str=QString::number(list_param[j].first);
+                    break;
+                }
+        jArrCol.push_back(code);
+    }
+    jObj.insert("Columns",jArrCol);
+
+    jObjConfigimport["ConfigImport"] = jObj;
+    QJsonDocument jsonDoc(jObjConfigimport);    //QString jsonString = doc.toJson(QJsonDocument::Indented);
+    QFile file;
+    file.setFileName(fname_config);
+    file.open(QIODevice::WriteOnly | QIODevice::Text);
+    file.write(jsonDoc.toJson());
+    file.close();
+}
+
+
+
+
+bool Dialog_importSummaryTable::GetResult(int &ncol,int &nrow,QVector<QString> &vector)
+{   //qDebug() << QString("GetResult()");
+    int col,row,ncol_ret; //ncol,nrow,
+    QTableWidgetItem *item;
+    QString str;
+    QVector<QString> vector_row;
+
+    ncol=ncol_ret=ui->tableWidget->columnCount();
+    nrow=ui->tableWidget->rowCount();
+    for(col=0;col<ncol;col++) if(ui->tableWidget->item(0,col)->text()=="Не исп.") ncol_ret--;
+    for(row=1;row<nrow;row++)
+    {
+        vector_row.clear();
+        for(col=0;col<ncol;col++)
+        {
+            if(ui->tableWidget->item(0,col)->text()=="Не исп.") continue;
+            str="";
+            if((item=ui->tableWidget->item(row,col)))
+            {
+                str=item->text();          qDebug() << "item["+QString::number(row)+","+QString::number(col)+"]=" + str;
+            }
+            vector_row.append(str);
+        }
+        vector.append(vector_row);
+    }
+    nrow--; //потому что начинаем с 1
+    ncol=ncol_ret;
 }
 //================================================================================================================
 
