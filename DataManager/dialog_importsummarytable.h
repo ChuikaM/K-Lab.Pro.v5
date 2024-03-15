@@ -77,8 +77,15 @@ public:
     ~Dialog_importSummaryTable();
 
     QString fname_config;
-    QList< QPair<int, QString> > list_param;   //QList< QPair<int, QString> > list_param;// = { {0, "Param0"}, {1, "Param1"}}; // список инициализации
-    bool GetResult(int &ncol,int &nrow,QVector<QString> &vector); //(QVector <DataPoint_OedometricCompression> &PointsList);
+
+    struct { QList<QPair<int,QString>> name,type; QList<QPair<int,int>> idx2; } list_param;
+    //QList<QPair<int,QString>> list_param_name,list_param_type;
+    //QList<QPair<int,int>> list_param_index2;
+
+    //QList< QPair<int, QString> > list_param;   //QList< QPair<int, QString> > list_param;// = { {0, "Param0"}, {1, "Param1"}}; // список инициализации
+    //QList< QPair<int, QString> > list_param_type;
+
+    bool GetResult(int &ncol,QVector<QString> &vector); //(QVector <DataPoint_OedometricCompression> &PointsList);
 
 public slots:
     virtual void keyPressEvent (QKeyEvent *event);

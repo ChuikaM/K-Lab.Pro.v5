@@ -2,6 +2,7 @@
 #include <QKeyEvent>
 #include <QCheckBox>
 #include <QComboBox>
+#include <QTextCodec>
 #include "dialog_importsummarytable.h"
 #include "ui_dialog_importsummarytable.h"
 
@@ -107,7 +108,7 @@ Dialog_importSummaryTable::Dialog_importSummaryTable(QWidget *parent) :
 
     // Куда пропали аргументы класса делегата вы уже поняли. Если нужны пояснения то п.2
     LoadSettings();
-    Delegate *delegate = new Delegate(list_param, this);
+    Delegate *delegate = new Delegate(list_param.name, this);
     //ui->tableWidget->setItemDelegate(delegate);
     //ui->tableWidget->setItemDelegateForColumn(0, delegate);
 
@@ -240,6 +241,8 @@ void Dialog_importSummaryTable::PasteFromBuffer()
 
     while (!exit_flag)
     {
+        if(row>1) break;
+
         if (buf_pos >= buf_size) exit_flag = true; //end of buffer
         else
         if ((buf_text.at(buf_pos) == QChar('\t')) || (buf_text.at(buf_pos) == QChar('\n')))
@@ -270,18 +273,19 @@ void Dialog_importSummaryTable::PasteFromBuffer()
         }
         else
             item_text=item_text.append(buf_text.at(buf_pos)); //reading current word (item)
-        buf_pos++ ;
+        buf_pos++;
     }
 
 }
 
+const QString str_neisp=QString("Не исп.");
 
 void Dialog_importSummaryTable::LoadSettings()
 {
     QFile file;
     QJsonObject jObj,jObj2,jObj3;
     QJsonArray jArr;
-    int npar,ncol;
+    int i,npar,ncol,npar_type;
 
     file.setFileName(fname_config);
     file.open(QIODevice::ReadOnly | QIODevice::Text);
@@ -290,25 +294,40 @@ void Dialog_importSummaryTable::LoadSettings()
 
     jArr = jObj2["Params"].toArray();
     npar=jArr.size();
-    for(int i=0;i<npar;i++)
+
+    list_param.name.clear();
+    list_param.type.clear();
+    list_param.idx2.clear();
+
+    for(i=0;i<npar;i++)
     {
         jObj3 = jArr[i].toObject();  //qDebug() << QString("read param[") + QString::number(i) + "] code="+ QString::number(jObj3["code"].toInt()) + " name="+jObj3["name"].toString();
-        list_param.append(QPair<int,QString> (jObj3["code"].toInt(), jObj3["name"].toString()));
+        list_param.name.append(QPair<int,QString> (jObj3["code"].toInt(), jObj3["name"].toString()));
+        list_param.type.append(QPair<int,QString> (jObj3["code"].toInt(), jObj3["type"].toString())); //text, int, float
+        list_param.idx2.append(QPair<int,int>     (jObj3["code"].toInt(), jObj3["idx2"].toInt()));
     }
-
+/*
+    jArr = jObj2["ParamsType"].toArray();
+    npar_type=jArr.size();
+    for(i=0;i<npar_type;i++)
+    {
+        jObj3 = jArr[i].toObject();
+        list_param_type.append(QPair<int,QString> (jObj3["code"].toInt(), jObj3["type"].toString())); //text, int, float
+    }
+*/
     jArr = jObj2["Columns"].toArray();
     ncol=jArr.size();
 
     ui->tableWidget->setColumnCount(ncol);
-    for(int i=0;i<ncol;i++)
+    for(i=0;i<ncol;i++)
     {                              //qDebug() << QString("read column[") + QString::number(i) + "]="  + QString::number(jArr[i].toInt());
         QTableWidgetItem *item = new QTableWidgetItem(); ui->tableWidget->setItem(0,i,item);
         int code=jArr[i].toInt();
-        QString str=QString("Не исп.");
-        for(int j=0; j<list_param.length(); j++)
-            if(list_param[j].first==code)
+        QString str=str_neisp;
+        for(int j=0; j<list_param.name.length(); j++)
+            if(list_param.name[j].first==code)
             {
-                str=list_param[j].second;
+                str=list_param.name[j].second;
                 break;
             }
         ui->tableWidget->item(0,i)->setText(str);
@@ -329,23 +348,33 @@ void Dialog_importSummaryTable::SaveSettings()
                                         //QString fname_config2="cfg_imp2.json";
                                         //QString str;
     ncol = ui->tableWidget->columnCount();
-    for(i=0; i<list_param.length(); i++)
+    for(i=0; i<list_param.name.length(); i++)
     {
-        jObj2.insert("code",list_param[i].first);
-        jObj2.insert("name",list_param[i].second);
+        jObj2.insert("code",list_param.name[i].first);
+        jObj2.insert("name",list_param.name[i].second);
+        jObj2.insert("type",list_param.type[i].second);
+        jObj2.insert("idx2",list_param.idx2[i].second);
         jArrPar.push_back(jObj2);
     }
     jObj.insert("Params",jArrPar);
-
+/*
+    for(i=0; i<list_param_type.length(); i++)
+    {
+        jObj2.insert("code",list_param_type[i].first);
+        jObj2.insert("type",list_param_type[i].second);
+        jArrParType.push_back(jObj2);
+    }
+    jObj.insert("ParamsType",jArrParType);
+*/
     for(i=0;i<ncol;i++)
     {
         item=ui->tableWidget->item(0,i);
         code=0; //строка "Не исп."
         if(item)
-            for(int j=0; j<list_param.length(); j++)
-                if(list_param[j].second==item->text())
+            for(int j=0; j<list_param.name.length(); j++)
+                if(list_param.name[j].second==item->text())
                 {
-                    code=list_param[j].first; //str=QString::number(list_param[j].first);
+                    code=list_param.name[j].first; //str=QString::number(list_param[j].first);
                     break;
                 }
         jArrCol.push_back(code);
@@ -364,22 +393,42 @@ void Dialog_importSummaryTable::SaveSettings()
 
 
 
-bool Dialog_importSummaryTable::GetResult(int &ncol,int &nrow,QVector<QString> &vector)
+bool Dialog_importSummaryTable::GetResult(int &ncol,QVector<QString> &vector)
 {   //qDebug() << QString("GetResult()");
-    int col,row,ncol_ret; //ncol,nrow,
+    int col,ncol_rezult,row,nrow;
     QTableWidgetItem *item;
-    QString str;
+    QString str,str2;
     QVector<QString> vector_row;
 
-    ncol=ncol_ret=ui->tableWidget->columnCount();
+    vector.clear();
+    vector_row.clear();
+
+    ncol=ncol_rezult=ui->tableWidget->columnCount();
     nrow=ui->tableWidget->rowCount();
-    for(col=0;col<ncol;col++) if(ui->tableWidget->item(0,col)->text()=="Не исп.") ncol_ret--;
+
+    //первая строка - заголовки колонок
+    for(col=0;col<ncol;col++)
+    {
+        str=str2=ui->tableWidget->item(0,col)->text();
+        if(str==str_neisp) ncol_rezult--;
+        else
+        {
+         QPair<int,QString> val;
+         foreach(val,list_param.name) if(val.second == str) str2=QString::number(val.first);
+         str=str2;
+         vector_row.append(str);           qDebug() << "header["+QString::number(col)+"]=" + str;
+        }
+    }
+    vector.append(vector_row);
+
+    //следующие строки - данные
     for(row=1;row<nrow;row++)
     {
+                                           qDebug() << "";
         vector_row.clear();
         for(col=0;col<ncol;col++)
         {
-            if(ui->tableWidget->item(0,col)->text()=="Не исп.") continue;
+            if(ui->tableWidget->item(0,col)->text()==str_neisp) continue;
             str="";
             if((item=ui->tableWidget->item(row,col)))
             {
@@ -390,7 +439,7 @@ bool Dialog_importSummaryTable::GetResult(int &ncol,int &nrow,QVector<QString> &
         vector.append(vector_row);
     }
     nrow--; //потому что начинаем с 1
-    ncol=ncol_ret;
+    ncol=ncol_rezult;
 }
 //================================================================================================================
 
@@ -458,7 +507,8 @@ Delegate::Delegate(const QList< QPair <int, QString> > list, QObject *parent)
 
 QWidget *Delegate::createEditor(QWidget *parent, const QStyleOptionViewItem &option, const QModelIndex &index) const
 {
-    QComboBox* comboBox = new QComboBox(parent);
+    QComboBox *comboBox = new QComboBox(parent);
+    comboBox->setStyleSheet("QComboBox QAbstractItemView { min-width: 300px; } ");
 
     for(auto& item: m_list)
     {
@@ -470,7 +520,7 @@ QWidget *Delegate::createEditor(QWidget *parent, const QStyleOptionViewItem &opt
 
 void Delegate::setModelData(QWidget *editor, QAbstractItemModel *model, const QModelIndex &index) const
 {
-    QComboBox *edit = qobject_cast<QComboBox *>(editor);
+    QComboBox *edit = qobject_cast<QComboBox*>(editor);
 
     model->blockSignals(true);
 

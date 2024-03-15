@@ -998,48 +998,144 @@ void WidgetTwoPanels :: SlotProbaDataContextMenu ()
 
                                             {
                                              //qDebug() << "!!data import";
+            //QModelIndex index0 = pProbaDataModel->index(index.row(),0); // 0=столбец(счёт с 0)
+            //pProbaDataModel->setData (index0,123);
+
+            //pProbaDataModel->setData (pProbaDataModel->index(index.row(),0) , "строка0");
+            //pProbaDataModel->setData (pProbaDataModel->index(index.row(),1) , 123.4);
+
+            //QModelIndex index1 = pProbaDataModel->index(index.row(),1);   pProbaDataModel -> setData (index1,123);
+
+            //QModelIndex index_diameter = pProbaDataModel->index (index.row(), 4); // 4-й столбец
+            //return;
+
                                              Dialog_importSummaryTable p_dlg;
                                              int dlg_result=p_dlg.exec();
                                              if(dlg_result==QDialog::Accepted)
                                              {
                                                  //QVector <DataPoint_OedometricCompression> points_list; GetPointsList(points_list);
                                                  int ncol,nrow,col,row;
-                                                 QVector<QString> vector,vector2;
-                                                 p_dlg.GetResult(ncol,nrow,vector);
-                                                 qDebug() << "GetResult()=["+QString::number(nrow)+","+QString::number(ncol)+"]"; //points_list;
+                                                 QVector<QString> vector; //,vector2
+                                                 p_dlg.GetResult(ncol,vector);
+                                                 nrow=vector.length() / ncol;
+                                                 qDebug() << "";
+                                                 qDebug() << "============ GetResult()=["+QString::number(nrow)+","+QString::number(col)+"] ============";
+                                                 qDebug() << "";
                                                  //ncol=4;
-                                                 for(row=0;row<nrow;row++)
+
+                                                 QString fname_config="cfg_imp.json";
+                                                 struct { QList<QPair<int,QString>> name,type; QList<QPair<int,int>> idx2; } list_param;
+                                                 QFile file;
+                                                 QJsonObject jObj,jObj2,jObj3;
+                                                 QJsonArray jArr;
+                                                 int npar2; //,ncol2
+
+                                                 file.setFileName(fname_config);
+                                                 if(file.open(QIODevice::ReadOnly | QIODevice::Text))
                                                  {
-                                                     //qDebug() << "["+QString::number(row)+"]=" + vector.value(row);
-                                                     //vector2=vector[row];
-                                                     for(col=0;col<ncol;col++)
+
+                                                     jObj = QJsonDocument::fromJson(file.readAll()).object();
+                                                     jObj2 = jObj["ConfigImport"].toObject();
+
+                                                     jArr = jObj2["Params"].toArray();
+                                                     npar2=jArr.size();
+                                                     for(int i=0;i<npar2;i++)
                                                      {
-                                                         qDebug() << "["+QString::number(row)+","+QString::number(col)+"]=" + vector.value(row*ncol + col);
+                                                         jObj3 = jArr[i].toObject();  //qDebug() << QString("read param[") + QString::number(i) + "] code="+ QString::number(jObj3["code"].toInt()) + " name="+jObj3["name"].toString();
+                                                         list_param.name.append(QPair<int,QString> (jObj3["code"].toInt(), jObj3["name"].toString()));
+                                                         list_param.type.append(QPair<int,QString> (jObj3["code"].toInt(), jObj3["type"].toString()));
+                                                         list_param.idx2.append(QPair<int,int>     (jObj3["code"].toInt(), jObj3["idx2"].toInt()));
                                                      }
-                                                     qDebug() << ""; //перенос строки
-                                                 }
+                                                     /*
+                                                     jArr = jObj2["Columns"].toArray();
+                                                     ncol=jArr.size();
 
-                                               /*
-                                                 // перед выборкой из файла Liga сначала задаются
-                                                 // высота и диаметр образца, так как в самом
-                                                 // файле эти данные не содержатся, а для расчёта
-                                                 // удельных деформаций они требуются
-                                                 pExperimentData->SetSampleHeight_mm   (CommonSampleHeight_mm  );
-                                                 pExperimentData->SetSampleDiameter_mm (CommonSampleDiameter_mm);
-                                                 // при выборе нового файла с данными эксперимента,
-                                                 // производится попытка считывания этих данных.
-                                                 pExperimentData->ReadFromPointsList (points_list);
-                                                 if (pExperimentData->IsError())
-                                                 {
-                                                     QMessageBox :: warning (pMainObject->GetpCommonParentWidget(), "Ошибка!", pExperimentData->GetErrorString());
-                                             //      return false;
-                                                     return;
-                                                 }
+                                                     ui->tableWidget->setColumnCount(ncol);
+                                                     for(int i=0;i<ncol;i++)
+                                                     {                              //qDebug() << QString("read column[") + QString::number(i) + "]="  + QString::number(jArr[i].toInt());
+                                                         QTableWidgetItem *item = new QTableWidgetItem(); ui->tableWidget->setItem(0,i,item);
+                                                         int code=jArr[i].toInt();
+                                                         QString str=str_neisp;
+                                                         for(int j=0; j<list_param.length(); j++)
+                                                             if(list_param[j].first==code)
+                                                             {
+                                                                 str=list_param[j].second;
+                                                                 break;
+                                                             }
+                                                         ui->tableWidget->item(0,i)->setText(str);
+                                                     }
+                                                     */
+                                                     file.close();
 
-                                                 // установка считанных данных для представления в виде таблицы и графика
-                                                 SetOriginalExperimentData (pExperimentData->GetData());
-                                               */
-                                             }
+                                      //QModelIndex index1 = pProbaDataModel->index(index.row(),1);
+                                      //pProbaDataModel -> setData ( pProbaDataModel->index(index.row(),0) , "str0" );
+                                      //pProbaDataModel -> setData ( pProbaDataModel->index(index.row(),1) , 234 );
+
+                                                     for(row=0;row<nrow;row++)
+                                                     {
+
+                                                         //qDebug() << "["+QString::number(row)+"]=" + vector.value(row);
+                                                         //vector2=vector[row];
+                                                         for(col=0;col<ncol;col++)
+                                                         {
+                                                             QString str=vector.value(row*ncol + col);
+                                                             qDebug() << "vector.value["+QString::number(row)+","+QString::number(col)+"]=" + vector.value(row*ncol + col);
+                                                             //qDebug() << "(str="+ str +")";
+
+                                                             if(col==3 || col==4 || col==5) continue; //неиспользуемые колонки
+
+
+                                                             if(row==0) //в 0-й строке коды параметров!!
+                                                             {
+                                                                 str=vector.value(row*ncol + col);
+                                                                 qDebug() << "header["+QString::number(row)+"]=" + vector.value(row);
+                                                             }
+                                                             else //в следующих строках - данные
+                                                             {
+
+                                                                 pProbaDataModel -> setData (pProbaDataModel->index(row,col) , vector.value(row*ncol + col) );
+
+                                                             }
+                                                             /*
+                                                             if(row==0) //params list
+                                                             {
+                                                                 //vector.value(row*ncol + col)
+                                                                 switch(col)
+                                                                 {
+                                                                  case 0 : pProbaDataModel -> setData ( pProbaDataModel->index(index.row(),col) , "str0" );
+                                                                           break;
+                                                                 }
+                                                             }
+                                                             */
+
+
+                                                         }
+                                                         qDebug() << ""; //перенос строки
+                                                     }
+
+                                                               /*
+                                                                 // перед выборкой из файла Liga сначала задаются
+                                                                 // высота и диаметр образца, так как в самом
+                                                                 // файле эти данные не содержатся, а для расчёта
+                                                                 // удельных деформаций они требуются
+                                                                 pExperimentData->SetSampleHeight_mm   (CommonSampleHeight_mm  );
+                                                                 pExperimentData->SetSampleDiameter_mm (CommonSampleDiameter_mm);
+                                                                 // при выборе нового файла с данными эксперимента,
+                                                                 // производится попытка считывания этих данных.
+                                                                 pExperimentData->ReadFromPointsList (points_list);
+                                                                 if (pExperimentData->IsError())
+                                                                 {
+                                                                     QMessageBox :: warning (pMainObject->GetpCommonParentWidget(), "Ошибка!", pExperimentData->GetErrorString());
+                                                                     //return false;
+                                                                     return;
+                                                                 }
+
+                                                                 // установка считанных данных для представления в виде таблицы и графика
+                                                                 SetOriginalExperimentData (pExperimentData->GetData());
+                                                               */
+
+                                                 } //if(file.open(fname_config="cfg_imp.json"
+                                             } //end QDialog::Accepted
 
                                             });
 
