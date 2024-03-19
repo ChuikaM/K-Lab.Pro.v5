@@ -84,11 +84,11 @@ class TBaseRecordMonolith
 {
   public:
 
-    int       ID; ///< ID - внутренний уникальный идентификатор пробы
+    int       ID; ///< ID - внутренний уникальный идентификатор монолита
 
     QString   PROBA_NAME; ///< Лаб. № пробы
     QString   SHURF_NAME; ///< № скв. (шурфа) !!!ATT!!! должно быть то же, что и SKVAZHINA_NAME
-    double    DEEP      ; ///< Глубина отбора образца, м
+    double    DEEP      ; ///< Глубина отбора монолита, м
     QString   GRUNT_NAME; ///< Наименование грунта
     int       GRUNT_TYPE; ///< Номер типа грунта
 
@@ -136,9 +136,9 @@ class TBaseRecordMonolith
     {
         ID = -1;
 
-        PROBA_NAME =  ""; ///< Лаб. № пробы
+        PROBA_NAME =  ""; ///< Лаб. № монолита
         SHURF_NAME =  ""; ///< № скв. (шурфа) !!!ATT!!! должно быть то же, что и SKVAZHINA_NAME
-        DEEP       = 0.0; ///< Глубина отбора образца, м
+        DEEP       = 0.0; ///< Глубина отбора монолита, м
         GRUNT_NAME =  ""; ///< Наименование грунта
         GRUNT_TYPE =   0; ///< Номер типа грунта
 

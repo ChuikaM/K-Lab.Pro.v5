@@ -301,12 +301,12 @@ class TDataBase : public QObject
     /// перечисление индексов полей в таблице (запросе) proba
     enum
     {
-        fldidxPROBA_ID           = 0, /// ID - внутренний уникальный идентификатор пробы
+        fldidxPROBA_ID           = 0, /// ID - внутренний уникальный идентификатор монолита
 //      fldidxPROBA_VEDOMOST_ID  = 1,
-        fldidxPROBA_SKVAZHINA_ID = 1, /// ссылка на внутренний уникальный индекс скважины, к которой относится проба
-        fldidxPROBA_PROBA_NAME   = 2, /// Лаб. № пробы
+        fldidxPROBA_SKVAZHINA_ID = 1, /// ссылка на внутренний уникальный индекс скважины, к которой относится монолит
+        fldidxPROBA_PROBA_NAME   = 2, /// Лаб. № монолита
         fldidxPROBA_SHURF_NAME   = 3, /// № скв. (шурфа) !!!ATT!!! должно быть то же, что и SKVAZHINA_NAME
-        fldidxPROBA_DEEP         = 4, /// Глубина отбора образца, м
+        fldidxPROBA_DEEP         = 4, /// Глубина отбора монолита, м
         fldidxPROBA_GRUNT_NAME   = 5, /// Наименование грунта
 
         fldidxPROBA_GRAN_P10      = 6,  /// Гранулометрический состав (в %): > 10 мм
@@ -356,8 +356,8 @@ class TDataBase : public QObject
     enum
     {
         fldidxOBRAZCY_ID               =  0, /// Индекс образца
-        fldidxOBRAZCY_PROBA_ID         =  1, /// Индекс пробы (копия)
-        fldidxOBRAZCY_OBRAZEC_NO       =  2, /// Номер образца в пробе
+        fldidxOBRAZCY_PROBA_ID         =  1, /// Индекс монолита (копия)
+        fldidxOBRAZCY_OBRAZEC_NO       =  2, /// Номер образца в монолите
 
         fldidxOBRAZCY_BEGIN_SIZE_H     =  3, /// Высота образца (перед опытом)
         fldidxOBRAZCY_BEGIN_SIZE_DIAM  =  4, /// Диаметр образца (перед опытом)

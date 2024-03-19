@@ -2006,12 +2006,12 @@ class TDataBase : public QObject
     /// базами данных, имеющими структуру v1.X)
     enum
     {
-        fldidxPROBA_ID           = 0, /// ID - внутренний уникальный идентификатор пробы
+        fldidxPROBA_ID           = 0, /// ID - внутренний уникальный идентификатор монолита
 //      fldidxPROBA_VEDOMOST_ID  = 1,
-        fldidxPROBA_SKVAZHINA_ID = 1, /// ссылка на внутренний уникальный индекс скважины, к которой относится проба
+        fldidxPROBA_SKVAZHINA_ID = 1, /// ссылка на внутренний уникальный индекс скважины, к которой относится монолит
         fldidxPROBA_PROBA_NAME   = 2, /// Лаб. № пробы
         fldidxPROBA_SHURF_NAME   = 3, /// № скв. (шурфа) !!!ATT!!! должно быть то же, что и SKVAZHINA_NAME
-        fldidxPROBA_DEEP         = 4, /// Глубина отбора образца, м
+        fldidxPROBA_DEEP         = 4, /// Глубина отбора монолита, м
 //      fldidxPROBA_GRUNT_NAME   = 5, /// Наименование грунта
         fldidxPROBA_GRUNT_TYPE   = 5, /// Номер типа грунта
 

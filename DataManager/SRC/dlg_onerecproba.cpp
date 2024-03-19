@@ -314,7 +314,7 @@ void DBOneRecDialogProba :: on_spnDeep_editingFinished()
     else
     {
         QMessageBox::StandardButton reply;
-        reply = QMessageBox::question (this, QString::fromUtf8("Изменилась глубина отбора пробы."),
+        reply = QMessageBox::question (this, QString::fromUtf8("Изменилась глубина отбора монолита."),
                               QString::fromUtf8 ("Сделать упрощённый пересчёт бытового давления?"),
                               QMessageBox::Yes | QMessageBox::No);
         if (reply != QMessageBox::Yes) goto END;

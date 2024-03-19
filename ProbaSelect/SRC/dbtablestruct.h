@@ -3,67 +3,47 @@
 
 #include <QtCore>
 
-/*------------------------------------------------------------------*/
-//typedef struct TDBTableRecordObject
 class TDBTableRecordObject
 {
-  public:
-
+public:
     int       ID;
     QString   NAME;
     QString   DESCRIPTION;
-
 
     TDBTableRecordObject ()
     {
-        ID          = 0 ;
-        NAME        = "";
-        DESCRIPTION = "";
+        ID=0;
+        NAME=DESCRIPTION="";
     }
    ~TDBTableRecordObject () {}
+};
 
-}
-//TDBTableRecordObject;
-;
 
-/*------------------------------------------------------------------*/
-//typedef struct TDBTableRecordSkvazhina
 class TDBTableRecordSkvazhina
 {
-  public:
-
+public:
     int       ID;
     QString   NAME;
     QString   DESCRIPTION;
-
     TDBTableRecordObject OBJECT_DATA; ///< Данные объекта, к которому относится эта скважина
-
 
     TDBTableRecordSkvazhina ()
     {
-        ID          = 0 ;
-        NAME        = "";
-        DESCRIPTION = "";
+        ID=0;
+        NAME=DESCRIPTION="";
     }
    ~TDBTableRecordSkvazhina () {}
+};
 
-}
-//TDBTableRecordSkvazhina;
-;
 
-/*------------------------------------------------------------------*/
-//typedef struct TDBTableRecordProba
 class TDBTableRecordProba
 {
-  public:
-
-    int       ID; ///< ID - внутренний уникальный идентификатор пробы
-
-    QString   PROBA_NAME; ///< Лаб. № пробы
+public:
+    int       ID; ///< ID - внутренний уникальный идентификатор монолита
+    QString   PROBA_NAME; ///< Лаб. № монолита
     QString   SHURF_NAME; ///< № скв. (шурфа) !!!ATT!!! должно быть то же, что и SKVAZHINA_NAME
-    double    DEEP      ; ///< Глубина отбора образца, м
+    double    DEEP      ; ///< Глубина отбора монолита, м
     QString   GRUNT_NAME; ///< Наименование грунта
-
     double    GRAN_P10     ; ///< Гранулометрический состав (в %): > 10 мм
     double    GRAN_10_5    ; ///< Гранулометрический состав (в %): 10 - 5 мм
     double    GRAN_5_2     ; ///< Гранулометрический состав (в %): 5 - 2 мм
@@ -101,17 +81,16 @@ class TDBTableRecordProba
     double    PRS3_FCE_FI;
     double    PRS3_FCE_E;
 */
-    TDBTableRecordSkvazhina SKVAZHINA_DATA; ///< Данные скважины, из которой взята эта проба
-
+    TDBTableRecordSkvazhina SKVAZHINA_DATA; ///< Данные скважины, из которой взята этот монолит
 
 
     TDBTableRecordProba ()
     {
         ID = 0;
 
-        PROBA_NAME = ""; ///< Лаб. № пробы
+        PROBA_NAME = ""; ///< Лаб. № монолита
         SHURF_NAME = ""; ///< № скв. (шурфа) !!!ATT!!! должно быть то же, что и SKVAZHINA_NAME
-        DEEP       = 0.0; ///< Глубина отбора образца, м
+        DEEP       = 0.0; ///< Глубина отбора монолита, м
         GRUNT_NAME = ""; ///< Наименование грунта
 
         GRAN_P10      = 0.0; ///< Гранулометрический состав (в %): > 10 мм
@@ -148,47 +127,30 @@ class TDBTableRecordProba
         COTL_DEEP    = 0.0; ///< глубина котлована
     }
    ~TDBTableRecordProba (){}
+};
 
-}
-//TDBTableRecordProba;
-;
 
-/*------------------------------------------------------------------*/
-//typedef struct TDBTableRecordObrazec
 class TDBTableRecordObrazec
 {
 public:
-
-    int       ID             ; ///< ID - внутренний уникальный идентификатор образца
-    int       OBRAZEC_NO     ; ///< номер образца
-    double    BEGIN_SIZE_H   ; ///< размер образца (высота ) до проведения эксперимента
-    double    BEGIN_SIZE_DIAM; ///< размер образца (диаметр) до проведения эксперимента
-    QString   DESCRIPTION    ; ///< пояснение
-    double    SIGMA3         ; ///< sigma 3
-    int       EXPERIMENT_TYPE; ///< тип эксперимента (код типа)
-    QDateTime DATE           ; ///< дата проведения эксперимента над данным образцом
-
-    TDBTableRecordProba PROBA_DATA; ///< Данные пробы, к которой относится (из которой вырезан) этот образец
-
-
+    int       ID             ; // ID - внутренний уникальный идентификатор образца
+    int       OBRAZEC_NO     ; // номер образца
+    double    BEGIN_SIZE_H   ; // размер образца (высота ) до проведения эксперимента
+    double    BEGIN_SIZE_DIAM; // размер образца (диаметр) до проведения эксперимента
+    QString   DESCRIPTION    ; // пояснение
+    double    SIGMA3         ; // sigma 3
+    int       EXPERIMENT_TYPE; // тип эксперимента (код типа)
+    QDateTime DATE           ; // дата проведения эксперимента над данным образцом
+    TDBTableRecordProba PROBA_DATA; // Данные монолита, к которой относится (из которой вырезан) этот образец
 
     TDBTableRecordObrazec ()
     {
-        ID              = 0  ; ///< ID - внутренний уникальный идентификатор образца
-        OBRAZEC_NO      = 0  ; ///< номер образца
-        BEGIN_SIZE_H    = 0.0; ///< размер образца (высота ) до проведения эксперимента
-        BEGIN_SIZE_DIAM = 0.0; ///< размер образца (диаметр) до проведения эксперимента
-        DESCRIPTION     = "" ; ///< пояснение
-        SIGMA3          = 0.0; ///< sigma 3
-        EXPERIMENT_TYPE = 0  ; ///< тип эксперимента (код типа)
-        DATE            = QDateTime::currentDateTime (); ///< дата проведения эксперимента над данным образцом
+        ID=OBRAZEC_NO=BEGIN_SIZE_H=BEGIN_SIZE_DIAM=SIGMA3=EXPERIMENT_TYPE=0;
+        DESCRIPTION = "" ;
+        DATE = QDateTime::currentDateTime ();
     }
-   ~TDBTableRecordObrazec () {}
-
-}
-//TDBTableRecordObrazec;
-;
-/*------------------------------------------------------------------*/
+    ~TDBTableRecordObrazec () {}
+};
 
 
 Q_DECLARE_METATYPE (TDBTableRecordObject *)
@@ -197,11 +159,9 @@ Q_DECLARE_METATYPE (TDBTableRecordSkvazhina *)
 Q_DECLARE_METATYPE (TDBTableRecordProba *)
 Q_DECLARE_METATYPE (TDBTableRecordObrazec *)
 //Q_DECLARE_METATYPE (TExpDataPrs3OneRecord *)
-
 Q_DECLARE_METATYPE (TDBTableRecordObject   )
 Q_DECLARE_METATYPE (TDBTableRecordSkvazhina)
 Q_DECLARE_METATYPE (TDBTableRecordProba    )
 Q_DECLARE_METATYPE (TDBTableRecordObrazec  )
-
 
 #endif // DBTABLESTRUCT_H

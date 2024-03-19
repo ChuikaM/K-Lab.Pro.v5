@@ -209,7 +209,7 @@ class TDBTableRecordProba : public TBaseRecordMonolith
 
     QString   PROBA_NAME; ///< Лаб. № пробы
     QString   SHURF_NAME; ///< № скв. (шурфа) !!!ATT!!! должно быть то же, что и SKVAZHINA_NAME
-    double    DEEP      ; ///< Глубина отбора образца, м
+    double    DEEP      ; ///< Глубина отбора монолита, м
     QString   GRUNT_NAME; ///< Наименование грунта
     int       GRUNT_TYPE; ///< Номер типа грунта
 
@@ -300,9 +300,9 @@ class TDBTableRecordProba : public TBaseRecordMonolith
     {
         ID = 0;
 
-        PROBA_NAME =  ""; ///< Лаб. № пробы
+        PROBA_NAME =  ""; ///< Лаб. № монолита
         SHURF_NAME =  ""; ///< № скв. (шурфа) !!!ATT!!! должно быть то же, что и SKVAZHINA_NAME
-        DEEP       = 0.0; ///< Глубина отбора образца, м
+        DEEP       = 0.0; ///< Глубина отбора монолита, м
         GRUNT_NAME =  ""; ///< Наименование грунта
         GRUNT_TYPE =   0; ///< Номер типа грунта
 
@@ -411,7 +411,7 @@ private:
         DiffText = "";
 
         if (ID         != Other.ID        ) {IsEqual = false; DiffText = DiffText + "Не совпадают ID: 1-"                  + QString::number(ID) + " 2-" + QString::number(Other.ID) + "\n";}
-        if (PROBA_NAME != Other.PROBA_NAME) {IsEqual = false; DiffText = DiffText + "Не совпадают Лаб. № пробы: 1-"        + PROBA_NAME + " 2-" + Other.PROBA_NAME + "\n";}
+        if (PROBA_NAME != Other.PROBA_NAME) {IsEqual = false; DiffText = DiffText + "Не совпадают Лаб. № монолита: 1-"     + PROBA_NAME + " 2-" + Other.PROBA_NAME + "\n";}
         if (SHURF_NAME != Other.SHURF_NAME) {IsEqual = false; DiffText = DiffText + "Не совпадают № скв. (шурфа): 1-"      + SHURF_NAME + " 2-" + Other.SHURF_NAME + "\n";}
         if (DEEP       != Other.DEEP      ) {IsEqual = false; DiffText = DiffText + "Не совпадают Глубина отбора: 1-"      + QString::number(DEEP) + " 2-" + QString::number(Other.DEEP)+ "\n";}
         if (GRUNT_NAME != Other.GRUNT_NAME) {IsEqual = false; DiffText = DiffText + "Не совпадают Наименование грунта: 1-" + GRUNT_NAME + " 2-" + Other.GRUNT_NAME + "\n";}
