@@ -980,7 +980,7 @@ void WidgetTwoPanels :: SlotProbaDataContextMenu ()
 //  Q_UNUSED (Point)
 
     QMenu menu (this);
-    bool need_menu = false;
+    bool need_menu = false,need_menu_import = false;
     // Находим индекс
     QModelIndex index = pProbaDataTableView->selectionModel()->currentIndex ();
     // Определяем тип выбранной ячейки
@@ -992,7 +992,6 @@ void WidgetTwoPanels :: SlotProbaDataContextMenu ()
     {
         QMenu menuProba (this);
         menuProba.addAction (QIcon(":/PICS/report_view_m1.png"), "Импорт данных монолита", this, [=]()
-
                                             {
                                              Dialog_importSummaryTable p_dlg;
                                              int dlg_result=p_dlg.exec();
@@ -1003,11 +1002,9 @@ void WidgetTwoPanels :: SlotProbaDataContextMenu ()
                                                  QVector<QString> vector; //,vector2
                                                  p_dlg.GetResult(ncol,vector);
                                                  nrow=vector.length() / ncol;
-                                                 qDebug() << "";
-                                                 qDebug() << "============ GetResult()=["+QString::number(nrow)+","+QString::number(col)+"] ============";
-                                                 qDebug() << "";
-                                                 //ncol=4;
-
+qDebug() << "";
+qDebug() << "============ GetResult()=["+QString::number(nrow)+","+QString::number(col)+"] ============";
+qDebug() << "";
                                                  QString fname_config="cfg_imp.json";
                                                  struct { QList<QPair<int,QString>> name,type; QList<QPair<int,int>> idx2; } list_param;
                                                  QFile file;
@@ -1072,10 +1069,9 @@ void WidgetTwoPanels :: SlotProbaDataContextMenu ()
 
                                                              if(row==0) //в 0-й строке коды параметров!!
                                                              {
+qDebug() << "header["+QString::number(row)+"]="+vector.value(col) + " ; col2="+QString::number(list_param.idx2[vector.value(col).toInt()].second);
                                                                  //str=vector.value(/*row*ncol +*/ col);
                                                                  //QPair<int,int> pp=list_param.idx2[vector.value(col).toInt()];  int col2=pp.second;  // .first .second
-                                                                 qDebug() << "header["+QString::number(row)+"]="+vector.value(col) + " ; col2="+QString::number(list_param.idx2[vector.value(col).toInt()].second);
-
                                                              }
                                                              else //в следующих строках - данные
                                                              {
@@ -1085,25 +1081,13 @@ void WidgetTwoPanels :: SlotProbaDataContextMenu ()
 qDebug() << "table["+QString::number(row)+","+QString::number(col2)+"] = vector.value["+QString::number(row)+","+QString::number(col)+"]=" + vector.value(row*ncol + col);
                                                                      QString str = vector.value(row*ncol + col);
                                                                      QString type= list_param.type[ vector.value(col).toInt() ].second;
-                                                                     if(type == "float") str.replace(",",".");
-                                                                     pProbaDataModel -> setData(pProbaDataModel->index(row,col2) ,str); // setData(pProbaDataModel->index(row,col2) , vector.value(row*ncol + col) );
+                                                                     if(type == "float")
+                                                                         str.replace(",",".");
+                                                                     pProbaDataModel -> setData(pProbaDataModel->index(row,col2) ,str);
                                                                  }
                                                              }
-                                                             /*
-                                                             if(row==0) //params list
-                                                             {
-                                                                 //vector.value(row*ncol + col)
-                                                                 switch(col)
-                                                                 {
-                                                                  case 0 : pProbaDataModel -> setData ( pProbaDataModel->index(index.row(),col) , "str0" );
-                                                                           break;
-                                                                 }
-                                                             }
-                                                             */
-
-
                                                          }
-                                                         qDebug() << ""; //перенос строки
+qDebug() << ""; //перенос строки
                                                      }
 
                                                  } //if(file.open(fname_config="cfg_imp.json"
@@ -1128,6 +1112,7 @@ qDebug() << "table["+QString::number(row)+","+QString::number(col2)+"] = vector.
 
     if (row_type == pdrectypeOBRAZEC)
     {
+        need_menu_import = true;
         obrazec = v.value <TDBTableRecordObrazec> ();
         if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_PRS3).toBool())
         {
@@ -1476,7 +1461,29 @@ qDebug() << "table["+QString::number(row)+","+QString::number(col2)+"] = vector.
         }
     }
 
-    if (need_menu) menu.exec (QCursor::pos());
+    if (need_menu || need_menu_import) menu.exec (QCursor::pos());
+/*
+    else
+    if (need_menu_import)
+    {
+        //qDebug() << "MenuImport";
+        //QMenu menuProba (this);
+        menu.addAction (QIcon(":/PICS/report_view_m1.png"), "Импорт данных образца", this, [=]()
+
+                                            {
+                                             Dialog_importSummaryTable p_dlg;
+                                             int dlg_result=p_dlg.exec();
+                                             if(dlg_result==QDialog::Accepted)
+                                             {
+qDebug() << "Import";
+                                             }
+                                            }
+
+                       );
+         menu.exec(QCursor::pos());
+         return;
+    }
+*/
 }
 /*------------------------------------------------------------------*/
 /*         действия по двойному щелчку для таблицы ProbaData        */
