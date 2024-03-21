@@ -1084,6 +1084,10 @@ qDebug() << "table["+QString::number(row)+","+QString::number(col2)+"] = vector.
                                                                      if(type == "float")
                                                                          str.replace(",",".");
                                                                      pProbaDataModel -> setData(pProbaDataModel->index(row,col2) ,str);
+                                                                     /*
+                                                                     QComboBox *combo = static_cast<QComboBox*>(pProbaDataModel->index(row,col2));
+                                                                     if(combo) combo->setCurrentText(str);
+                                                                     */
                                                                  }
                                                              }
                                                          }
@@ -4495,7 +4499,6 @@ void WidgetTwoPanels :: SlotViewReportOfProcess_Slump ()
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
 
-//GruntChoiceDelegate :: GruntChoiceDelegate (QObject *parent) : QItemDelegate (parent)
 GruntChoiceDelegate :: GruntChoiceDelegate (QObject *parent) : QStyledItemDelegate (parent)
 {
 }
