@@ -14,5 +14,5 @@ TESTS/ProbaSelectCall/ProbaSelectCall.pro.user*
 *.exe
 *.dll
 *.pro.user*
-deploy_ligaproc.sh.bak
+*.bak
 .qmake.stash

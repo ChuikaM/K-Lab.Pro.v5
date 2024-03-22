@@ -3,6 +3,7 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QTextCodec>
+#include <QFileDialog>
 #include "dialog_importsummarytable.h"
 #include "ui_dialog_importsummarytable.h"
 
@@ -53,7 +54,7 @@ Dialog_importSummaryTable::Dialog_importSummaryTable(QWidget *parent) :
     ui->tableWidget->horizontalHeader()->setHidden (true);
     ui->tableWidget->verticalHeader  ()->setHidden (true);
 
-    fname_config="cfg_imp.json";
+    //fname_config="cfg_imp.json";
 
 //    QStandardItemModel * model = new QStandardItemModel (1, 1);
 //    ui->tableWidget->setModel(model);
@@ -241,21 +242,23 @@ void Dialog_importSummaryTable::PasteFromBuffer()
 
     while (!exit_flag)
     {
-        if(row>1) break;
+        if(row>0) break;
 
         if (buf_pos >= buf_size) exit_flag = true; //end of buffer
         else
         if ((buf_text.at(buf_pos) == QChar('\t')) || (buf_text.at(buf_pos) == QChar('\n')))
         { // end of item or end of line
+            //if (buf_text.at(buf_pos) == QChar('\n')) break;
+
             if (row >= row_cnt)
             {
                 row_cnt=row+1;
                 ui->tableWidget->setRowCount(row_cnt+1);
             }
-            if (col >= col_cnt) //{col_cnt = col + 1; ui->tableWidget->setColumnCount (col_cnt);};}
+            if (col >= col_cnt)
             {
-                col_cnt=col+1;
-                ui->tableWidget->setColumnCount(col_cnt);
+                //col_cnt=col+1; ui->tableWidget->setColumnCount(col_cnt);
+
                 /*
                 int col_idx=col_cnt-1;
                 TExperimentParamNames names;
@@ -264,9 +267,12 @@ void Dialog_importSummaryTable::PasteFromBuffer()
                 SetHeaderType(col_idx,def_type);
                 */
             }
-            QTableWidgetItem *p_item = new QTableWidgetItem(item_text);
-            ui->tableWidget->setItem(row+1,col,p_item);
-            item_text = "";
+            else
+            {
+                QTableWidgetItem *p_item = new QTableWidgetItem(item_text);
+                ui->tableWidget->setItem(row+1,col,p_item);
+                item_text = "";
+            }
             col++;
             if (buf_text.at(buf_pos)==QChar('\n')) { row++; col=0; }
             if (buf_pos >= (buf_size-1)) exit_flag=true; // защита от лишнего \n перед концом буфера
@@ -280,14 +286,14 @@ void Dialog_importSummaryTable::PasteFromBuffer()
 
 const QString str_neisp=QString("Не исп.");
 
-void Dialog_importSummaryTable::LoadSettings()
+void Dialog_importSummaryTable::LoadSettings(QString fname)
 {
     QFile file;
     QJsonObject jObj,jObj2,jObj3;
     QJsonArray jArr;
-    int i,npar,ncol,npar_type;
+    int i,npar,ncol;
 
-    file.setFileName(fname_config);
+    file.setFileName(fname);
     file.open(QIODevice::ReadOnly | QIODevice::Text);
     jObj = QJsonDocument::fromJson(file.readAll()).object();
     jObj2 = jObj["ConfigImport"].toObject();
@@ -318,6 +324,8 @@ void Dialog_importSummaryTable::LoadSettings()
     jArr = jObj2["Columns"].toArray();
     ncol=jArr.size();
 
+    ui->tableWidget->clear();
+    ui->tableWidget->setColumnCount(0);
     ui->tableWidget->setColumnCount(ncol);
     for(i=0;i<ncol;i++)
     {                              //qDebug() << QString("read column[") + QString::number(i) + "]="  + QString::number(jArr[i].toInt());
@@ -336,7 +344,7 @@ void Dialog_importSummaryTable::LoadSettings()
 }
 
 
-void Dialog_importSummaryTable::SaveSettings()
+void Dialog_importSummaryTable::SaveSettings(QString fname)
 {
     int i,ncol,code;
     QJsonObject jObj,jObj2,jObjConfigimport;
@@ -384,7 +392,7 @@ void Dialog_importSummaryTable::SaveSettings()
     jObjConfigimport["ConfigImport"] = jObj;
     QJsonDocument jsonDoc(jObjConfigimport);    //QString jsonString = doc.toJson(QJsonDocument::Indented);
     QFile file;
-    file.setFileName(fname_config);
+    file.setFileName(fname);
     file.open(QIODevice::WriteOnly | QIODevice::Text);
     file.write(jsonDoc.toJson());
     file.close();
@@ -440,6 +448,8 @@ bool Dialog_importSummaryTable::GetResult(int &ncol,QVector<QString> &vector)
     }
     nrow--; //потому что начинаем с 1
     ncol=ncol_rezult;
+
+    return true;
 }
 //================================================================================================================
 
@@ -543,4 +553,20 @@ void Delegate::setModelData(QWidget *editor, QAbstractItemModel *model, const QM
 void Delegate::updateEditorGeometry(QWidget *editor, const QStyleOptionViewItem &option, const QModelIndex &/*index*/) const
 {
     editor->setGeometry(option.rect);
+}
+
+void Dialog_importSummaryTable::on_pushButtonSave_clicked()
+{
+    QString fname=FNAME_CFG_IMP;
+    fname = QFileDialog::getSaveFileName(this, "Сохранить настройки в файл", "", "настройки (*.json)");
+    if(fname.isNull() == false)
+        SaveSettings(fname);
+}
+
+void Dialog_importSummaryTable::on_pushButtonLoad_clicked()
+{
+    QString fname=FNAME_CFG_IMP;
+    fname = QFileDialog::getOpenFileName(this, "Загрузить настройки из файла", "", "настройки (*.json)");
+    if(fname.isNull() == false)
+        LoadSettings(fname);
 }

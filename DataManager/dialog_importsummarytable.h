@@ -18,6 +18,8 @@
 #include <QJsonArray>
 #include <QFile>
 
+#define FNAME_CFG_IMP "cfg_imp.json"
+
 namespace Ui {
 class Dialog_importSummaryTable;
 }
@@ -76,7 +78,7 @@ public:
     explicit Dialog_importSummaryTable(QWidget *parent = nullptr);
     ~Dialog_importSummaryTable();
 
-    QString fname_config;
+    //static QString fname_config;
 
     struct { QList<QPair<int,QString>> name,type; QList<QPair<int,int>> idx2; } list_param;
     //QList<QPair<int,QString>> list_param_name,list_param_type;
@@ -99,11 +101,15 @@ private slots:
     //void SlotColumnTypeSelect (int ColIdx);
     //void SlotCenterTheHintText ();
 
+    void on_pushButtonSave_clicked();
+
+    void on_pushButtonLoad_clicked();
+
 private:
     QList <TParamNames::TParamID> HeadersType;
     void PasteFromBuffer();
-    void LoadSettings();
-    void SaveSettings();
+    void LoadSettings(QString fname=FNAME_CFG_IMP);
+    void SaveSettings(QString fname=FNAME_CFG_IMP);
 
     //void ClearTable ();
     //void SetHeaderType (int ColNo, TParamNames::TParamID ParamID);
