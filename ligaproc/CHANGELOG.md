@@ -1,9 +1,0 @@
-## Next Release
-
-BREAKING CHANGES:
-
-FEATURES:
-
-IMPROVEMENTS:
-
-BUG FIXES:

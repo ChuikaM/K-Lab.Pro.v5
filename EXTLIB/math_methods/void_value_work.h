@@ -1,11 +1,11 @@
 /**
   ******************************************************************
   * @file    void_value_work.h
-  * @author  ProgressGeo
+  * @author  Kamenika-Lab
   * @version 0.2
   * @date    first commit: 16.11.2021
   * @date    last update : 15.12.2021
-  * @brief   LigaProc
+  * @brief   K-Lab.Pro
   * @details Методы для работы с величиной "нет значения" 
   *          для типа double
   *          Methods for work with NotANumber value of double

@@ -1,11 +1,11 @@
 /**
   ******************************************************************
   * @file    basestruct.h
-  * @author  ProgressGeo
+  * @author  Kamenika-Lab
   * @version 0.2
   * @date    first commit: 02.02.2022
   * @date    last update : 02.02.2022
-  * @brief   LigaProc
+  * @brief   K-Lab.Pro
   * @details main data types definitions for interface and internal
   *          use
   ******************************************************************
@@ -412,7 +412,7 @@ class TNN_KN_KD
 /**         @class TExperimentDataImportParam_Prs3_Liga
  *  @brief класс параметров для импорта (в бездиалоговом режиме)
  *         данных эксперимента трёхосного сжатия, представленных в
- *         формате Лига
+ *         формате ПВН
 <!----------------------------------------------------------------->*/
 class TExperimentDataImportParam_Prs3_Liga
 {
@@ -458,7 +458,7 @@ public:
 /**         @class TExperimentDataImportParam_Cmprs_Liga
  *  @brief класс параметров для импорта (в бездиалоговом режиме)
  *         данных эксперимента компрессионного сжатия, представлен-
- *         ных в формате Лига
+ *         ных в формате ПВН
 <!----------------------------------------------------------------->*/
 class TExperimentDataImportParam_Cmprs_Liga
 {
@@ -501,7 +501,7 @@ public:
 /**         @class TExperimentDataImportParam_Shear_Liga
  *  @brief класс параметров для импорта (в бездиалоговом режиме)
  *         данных эксперимента одноплоскостного среза,
- *         представленных в формате Лига
+ *         представленных в формате ПВН
 <!----------------------------------------------------------------->*/
 class TExperimentDataImportParam_Shear_Liga
 {
@@ -547,7 +547,7 @@ public:
 /**         @class TExperimentDataImportParam_FrozenCmprs_Liga
  *  @brief класс параметров для импорта (в бездиалоговом режиме)
  *         данных эксперимента компрессионного сжатия мерзл. грунта,
- *         представленных в формате Лига
+ *         представленных в формате ПВН
 <!----------------------------------------------------------------->*/
 class TExperimentDataImportParam_FrozenCmprs_Liga
 {
@@ -590,7 +590,7 @@ public:
 /**         @class TExperimentDataImportParam_Slump_Liga
  *  @brief класс параметров для импорта (в бездиалоговом режиме)
  *         данных эксперимента определения своёств просадочности,
- *         представленных в формате Лига
+ *         представленных в формате ПВН
 <!----------------------------------------------------------------->*/
 class TExperimentDataImportParam_Slump_Liga
 {

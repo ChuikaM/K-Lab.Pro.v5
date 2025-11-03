@@ -1031,7 +1031,7 @@ public:
 class TExperimentDataPart
 {
   public:
-    TExperimentDataPart () {TExperimentDataPart (QString());}
+    TExperimentDataPart () : TExperimentDataPart (QString()) {}
     TExperimentDataPart (QString argName)
     {
         Name = argName;

@@ -344,7 +344,7 @@ void DialogExperimentCmprs :: GetData (TDBTableExperimentMetaData_Cmprs *pRec)
     }
     else if (DataSourceType_ID == TDBTableExperimentMetaData_Common::dstLIGA_FILE  )
     {
-        /// Для источников данных типа "Файл выгрузки Лига":
+        /// Для источников данных типа "Файл выгрузки ПВН":
         /// DATASOURCE_SETTINGS02 - имя исходного файла выгрузки, из
         ///                         которого производился импорт в программу
         pRec->CDATA.DATASOURCE_SETTINGS02 = ui->edtLiga_SourceFile->text ();
@@ -548,7 +548,7 @@ void DialogExperimentCmprs :: DataSourceParamsSetEditMode (bool EditMode)
 //  ui->lblGeoTek_SourceFile      ->setVisible (!EditMode);
     ui->edtGeoTek_SourceFile_2    ->setVisible (!EditMode);
 
-    // отображение параметров для источника данных "выгрузка с прибора Лига"
+    // отображение параметров для источника данных "выгрузка с прибора ПВН"
     ui->lblLiga_Title1SourceFile->setVisible ( EditMode);
     ui->edtLiga_SourceFile      ->setVisible ( EditMode);
     ui->btnLiga_SourceFile      ->setVisible ( EditMode);

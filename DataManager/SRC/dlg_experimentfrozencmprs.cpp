@@ -354,7 +354,7 @@ void DialogExperimentFrozenCmprs :: GetData (TDBTableExperimentMetaData_FrozenCm
     }
     else if (DataSourceType_ID == TDBTableExperimentMetaData_Common::dstLIGA_FILE  )
     {
-        /// Для источников данных типа "Файл выгрузки Лига":
+        /// Для источников данных типа "Файл выгрузки ПВН":
         /// DATASOURCE_SETTINGS02 - имя исходного файла выгрузки, из
         ///                         которого производился импорт в программу
         pRec->CDATA.DATASOURCE_SETTINGS02 = ui->edtLiga_SourceFile->text ();
@@ -433,15 +433,15 @@ void DialogExperimentFrozenCmprs :: SetModeEdit ()
     // -------------------------------------------------------------
     ui->tableWidget->setEditTriggers (QAbstractItemView::DoubleClicked);
 
-    ui->btnPrepareCutLeft    ->setVisible (true && Allowed_PrepareButton_CutLeft    );
-    ui->btnPrepareCutRight   ->setVisible (true && Allowed_PrepareButton_CutRight   );
-    ui->btnPrepareDelInterval->setVisible (true && Allowed_PrepareButton_DelInterval);
-    ui->btnPrepareMoveZero   ->setVisible (true && Allowed_PrepareButton_MoveZero   );
-    ui->btnPrepareSmooth     ->setVisible (true && Allowed_PrepareButton_Smooth     );
-    ui->btnPrepareAutoCalc   ->setVisible (true && Allowed_PrepareButton_AutoCalc   );
-    ui->btnPrepareUndoAll    ->setVisible (true && Allowed_PrepareButton_UndoAll    );
-    ui->btnPrepareCombo      ->setVisible (true && Allowed_PrepareButton_Combo      );
-    ui->btnPrepareScale      ->setVisible (true && Allowed_PrepareButton_Scale      );
+    ui->btnPrepareCutLeft    ->setVisible (true);
+    ui->btnPrepareCutRight   ->setVisible (true);
+    ui->btnPrepareDelInterval->setVisible (true);
+    ui->btnPrepareMoveZero   ->setVisible (true);
+    ui->btnPrepareSmooth     ->setVisible (true);
+    ui->btnPrepareAutoCalc   ->setVisible (true);
+    ui->btnPrepareUndoAll    ->setVisible (true);
+    ui->btnPrepareCombo      ->setVisible (true);
+    ui->btnPrepareScale      ->setVisible (true);
 
     ui->lblPrepareToolsTitle ->setVisible (true );
 
@@ -547,7 +547,7 @@ void DialogExperimentFrozenCmprs :: DataSourceParamsSetEditMode (bool EditMode)
 //  ui->lblGeoTek_SourceFile      ->setVisible (!EditMode);
     ui->edtGeoTek_SourceFile_2    ->setVisible (!EditMode);
 
-    // отображение параметров для источника данных "выгрузка с прибора Лига"
+    // отображение параметров для источника данных "выгрузка с прибора ПВН"
     ui->lblLiga_Title1SourceFile->setVisible ( EditMode);
     ui->edtLiga_SourceFile      ->setVisible ( EditMode);
     ui->btnLiga_SourceFile      ->setVisible ( EditMode);

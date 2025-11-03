@@ -1,11 +1,11 @@
 /**
   ******************************************************************
   * @file    datatablestruct.cpp
-  * @author  ProgressGeo
+  * @author  Kamenika-Lab
   * @version 0.2
   * @date    first commit: 30.07.2018
   * @date    last update : 24.11.2021
-  * @brief   LigaProc
+  * @brief   K-Lab.Pro
   * @details data types functions implementation
   ******************************************************************
   * @attention
@@ -21,9 +21,21 @@
 
 const QStringList Soil::m_soilNames = {
     QObject::tr("Другой"),
-    QObject::tr("Глина"),
-    QObject::tr("Суглинок"),
-    QObject::tr("Супесь"),
+    QObject::tr("Глина твердая"),
+    QObject::tr("Глина полутвердая "),
+    QObject::tr("Глина тугопластичная"),
+    QObject::tr("Глина текучелластичная"),
+    QObject::tr("Глина мягкопластичная"),
+    QObject::tr("Глина текучая"),
+    QObject::tr("Суглинок твердый"),
+    QObject::tr("Суглинок полутвердый "),
+    QObject::tr("Суглинок тугопластичный"),
+    QObject::tr("Суглинок текучелластичный"),
+    QObject::tr("Суглинок мягкопластичный"),
+    QObject::tr("Суглинок и глины текучий"),
+    QObject::tr("Супесь твердая"),
+    QObject::tr("Супесь пластичная"),
+    QObject::tr("Супесь текучая"),
     QObject::tr("Ил"),
     QObject::tr("Сапропель"),
     QObject::tr("Торф"),

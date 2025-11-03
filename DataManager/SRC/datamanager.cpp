@@ -1,10 +1,10 @@
 /** *****************************************************************
  ** @file    datamanager.cpp
- ** @author  ProgressGeo
+ ** @author  Kamenika-Lab
  ** @version 0.2
  ** @date    first commit: 06.03.2018
  ** @date    last update : 18.02.2022
- ** @brief   LigaProc
+ ** @brief   K-Lab.Pro
  ** @details main file of implementation of plugin functionality
  ********************************************************************
  ** @attention
@@ -9703,7 +9703,7 @@ void TDataManager :: FillExperimentTypes ()
     ExperimentTypes[0].Name = "3-осное сжатие";
     ExperimentTypes[0].ID   = exptypePRS3;
     ExperimentTypes[0].DataSources.append (curr_source);
-    ExperimentTypes[0].DataSources[0].Name = "Выгрузка с прибора LIGA";
+    ExperimentTypes[0].DataSources[0].Name = "Выгрузка с прибора ПВН";
     ExperimentTypes[0].DataSources[0].ID = TDBTableExperimentMetaData_Common :: dstLIGA_FILE;
     ExperimentTypes[0].DataSources.append (curr_source);
     ExperimentTypes[0].DataSources[1].Name = "Выгрузка с прибора ГЕОТЕК";
@@ -9729,7 +9729,7 @@ void TDataManager :: FillExperimentTypes ()
     ExperimentTypes[2].Name = "компрессионное сжатие";
     ExperimentTypes[2].ID   = exptypeCMPRS;
     ExperimentTypes[2].DataSources.append (curr_source);
-    ExperimentTypes[2].DataSources[0].Name = "Выгрузка с прибора LIGA";
+    ExperimentTypes[2].DataSources[0].Name = "Выгрузка с прибора ПВН";
     ExperimentTypes[2].DataSources[0].ID = TDBTableExperimentMetaData_Common :: dstLIGA_FILE;
     ExperimentTypes[2].DataSources.append (curr_source);
     ExperimentTypes[2].DataSources[1].Name = "Копирование из таблицы";
@@ -9742,7 +9742,7 @@ void TDataManager :: FillExperimentTypes ()
     ExperimentTypes[3].Name = "одноплоскостной срез";
     ExperimentTypes[3].ID   = exptypeSHEAR;
     ExperimentTypes[3].DataSources.append (curr_source);
-    ExperimentTypes[3].DataSources[0].Name = "Выгрузка с прибора LIGA";
+    ExperimentTypes[3].DataSources[0].Name = "Выгрузка с прибора ПВН";
     ExperimentTypes[3].DataSources[0].ID = TDBTableExperimentMetaData_Common :: dstLIGA_FILE;
     ExperimentTypes[3].DataSources.append (curr_source);
     ExperimentTypes[3].DataSources[1].Name = "Выгрузка с прибора ГЕОТЕК";
@@ -9752,7 +9752,7 @@ void TDataManager :: FillExperimentTypes ()
     ExperimentTypes[4].Name = "компр. сж. мерзл. грунтов";
     ExperimentTypes[4].ID   = exptypeFROZENCMPRS;
     ExperimentTypes[4].DataSources.append (curr_source);
-    ExperimentTypes[4].DataSources[0].Name = "Выгрузка с прибора LIGA";
+    ExperimentTypes[4].DataSources[0].Name = "Выгрузка с прибора ПВН";
     ExperimentTypes[4].DataSources[0].ID = TDBTableExperimentMetaData_Common :: dstLIGA_FILE;
 /*  ExperimentTypes[4].DataSources.append (curr_source);
     ExperimentTypes[4].DataSources[1].Name = "Копирование из таблицы";
@@ -9765,7 +9765,7 @@ void TDataManager :: FillExperimentTypes ()
     ExperimentTypes[5].Name = "определение свойств просадочности";
     ExperimentTypes[5].ID   = exptypeSLUMP;
     ExperimentTypes[5].DataSources.append (curr_source);
-    ExperimentTypes[5].DataSources[0].Name = "Выгрузка с прибора LIGA";
+    ExperimentTypes[5].DataSources[0].Name = "Выгрузка с прибора ПВН";
     ExperimentTypes[5].DataSources[0].ID = TDBTableExperimentMetaData_Common :: dstLIGA_FILE;
 /*  ExperimentTypes[5].DataSources.append (curr_source);
     ExperimentTypes[5].DataSources[1].Name = "Копирование из таблицы";

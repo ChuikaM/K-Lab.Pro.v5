@@ -1001,14 +1001,14 @@ data from excel</string>
         </widget>
        </item>
        <item>
-        <widget class="QToolButton" name="btnObrazecAdd_3">
+        <widget class="QToolButton" name="btnObrazecDel_3">
          <property name="text">
-          <string>Добавить
+          <string>Удалить
 образец</string>
          </property>
          <property name="icon">
           <iconset resource="pics.qrc">
-           <normaloff>:/PICS/obrazec_add_m.png</normaloff>:/PICS/obrazec_add_m.png</iconset>
+           <normaloff>:/PICS/obrazec_del_m.png</normaloff>:/PICS/obrazec_del_m.png</iconset>
          </property>
          <property name="iconSize">
           <size>
@@ -1025,14 +1025,14 @@ data from excel</string>
         </widget>
        </item>
        <item>
-        <widget class="QToolButton" name="btnObrazecDel_3">
+        <widget class="QToolButton" name="btnObrazecAdd_3">
          <property name="text">
-          <string>Удалить
+          <string>Добавить
 образец</string>
          </property>
          <property name="icon">
           <iconset resource="pics.qrc">
-           <normaloff>:/PICS/obrazec_del_m.png</normaloff>:/PICS/obrazec_del_m.png</iconset>
+           <normaloff>:/PICS/obrazec_add_m.png</normaloff>:/PICS/obrazec_add_m.png</iconset>
          </property>
          <property name="iconSize">
           <size>

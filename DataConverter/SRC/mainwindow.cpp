@@ -406,12 +406,12 @@ void MainWindow :: TableWidgetFill ()
 
         // заполнение заголовка столбца "Mode"
         col_idx = DataPoint_Universal::colidxMODE;
-        p_items[col_idx] = new QTableWidgetItem (QString("Режим (Лига)"));
+        p_items[col_idx] = new QTableWidgetItem (QString("Режим (ПВН)"));
         pTable->setHorizontalHeaderItem (col_idx, p_items[col_idx]);
 
         // заполнение заголовка столбца "StepNo"
         col_idx = DataPoint_Universal::colidxSTEP_NO;
-        p_items[col_idx] = new QTableWidgetItem (QString("№ шага (Лига)"));
+        p_items[col_idx] = new QTableWidgetItem (QString("№ шага (ПВН)"));
         pTable->setHorizontalHeaderItem (col_idx, p_items[col_idx]);
 
         // заполнение заголовка столбца "SHEAR_DEFORMATION"

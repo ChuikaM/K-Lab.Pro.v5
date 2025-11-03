@@ -11,42 +11,42 @@
 #include "widgettreeview.h"
 #include "datatablestruct.h"
 #include "experiment_type_names.h"
-#include "dlg_exp_fromtable_cmprs.h"
 
 static QStyle  *pTableHeaderStyle ;
 static QWidget *pTableHeaderWidget;
 
-//-------------------------  constructor  ----------------------------
-
+/*------------------------------------------------------------------*/
+/*                           constructor                            */
+/*------------------------------------------------------------------*/
 WidgetTwoPanels :: WidgetTwoPanels (QWidget *parent) :
-    //QWidget(parent),
+//  QWidget(parent),
     QSplitter(parent),
     ui(new Ui::WidgetTwoPanels)
 {
     ui->setupUi(this);
 
-    pMainObject   = nullptr;
-    pMainTreeView = nullptr;
+    pMainObject   = 0;
+    pMainTreeView = 0;
 
     // элементы для создания таблицы с иерархическим заголовком (HierarchicalHeaderView)
-    pProbaOfObjectHeaderModel    = nullptr;
-    pProbaOfObjectTableView      = nullptr;
-    //pProbaOfObjectModel = nullptr;
-    pProbaOfObjectModel          = nullptr;
-    pProbaOfSkvazhinaHeaderModel = nullptr;
-    pProbaOfSkvazhinaTableView   = nullptr;
-    //pProbaOfSkvazhinaModel = nullptr;
-    pProbaOfSkvazhinaModel       = nullptr;
+    pProbaOfObjectHeaderModel = (QStandardItemModel   *) 0;
+    pProbaOfObjectTableView   = (QgebComplexTableView *) 0;
+//  pProbaOfObjectModel       = (QSqlQueryModel       *) 0;
+    pProbaOfObjectModel       = (QAbstractItemModel   *) 0;
+    pProbaOfSkvazhinaHeaderModel = (QStandardItemModel   *) 0;
+    pProbaOfSkvazhinaTableView   = (QgebComplexTableView *) 0;
+//  pProbaOfSkvazhinaModel       = (QSqlQueryModel       *) 0;
+    pProbaOfSkvazhinaModel       = (QAbstractItemModel   *) 0;
 
     // элементы для создания таблицы совмещённых данных по пробе и образцам
-    pProbaDataModel       = nullptr;
-    pProbaDataHeaderModel = nullptr;
-    pProbaDataTableView   = nullptr;
-    //pProbaDataTableView   = (TProbaDataTableView  *) 0;
+    pProbaDataModel = (QAbstractItemModel *) 0;
+    pProbaDataHeaderModel = (QStandardItemModel   *) 0;
+    pProbaDataTableView   = (QgebComplexTableView *) 0;
+//  pProbaDataTableView   = (TProbaDataTableView  *) 0;
 
     // первоначально на правой панели открывается 0-ая страница,
     // соответсвующая ситуации, когда в дереве не выбран ни один элемент
-    ui->stackedWidget->setCurrentIndex(0);
+    ui->stackedWidget->setCurrentIndex (0);
 
     // настройка элементов на правой панели
     ui->tableViewObjects  ->setSelectionBehavior (QAbstractItemView::SelectRows); // Разрешаем выделение строк
@@ -89,19 +89,24 @@ WidgetTwoPanels :: WidgetTwoPanels (QWidget *parent) :
     ui->btnTest06->setVisible (false);
     ui->pushButton->setVisible (false);
 
+#ifdef __DELETED_FRAGMENT__
+    ProbaDataPrevSelectTimer.stop ();
+    QObject :: connect (&ProbaDataPrevSelectTimer, SIGNAL(timeout()), this, SLOT(SlotProbaDataPrevSelectTimer()));
+#endif /*__DELETED_FRAGMENT__*/
+
     HideFlag_CMPRS = false;
     HideFlag_PRS3_NonCombined = true ;
-    //HideFlag_PRS3_NonCombined = false;
+//  HideFlag_PRS3_NonCombined = false;
 
     pExtraContextMenu = new TExtraContextMenu (this);
     ui->lytExtraContextMenu->addWidget (pExtraContextMenu);
 
-    //this->insertWidget (1, ui->verticalLayout);
+//  this->insertWidget (1, ui->verticalLayout);
     this->widget (0)->setLayout (ui->verticalLayout);
-    //this->insertWidget (1, ui->frame );
+//  this->insertWidget (1, ui->frame );
     this->insertWidget (1, ui->stackedWidget);
     this->setHandleWidth (20);
-    //this->setHandleWidth (10);
+//  this->setHandleWidth (10);
 
     ui->stackedWidget->layout()->setMargin (0);
     for (int i=0; i<ui->stackedWidget->count()-1; i++)
@@ -112,53 +117,54 @@ WidgetTwoPanels :: WidgetTwoPanels (QWidget *parent) :
     }
 }
 
-//-------------------------  destructor -------------------------
-
+/*------------------------------------------------------------------*/
+/*                            destructor                            */
+/*------------------------------------------------------------------*/
 WidgetTwoPanels :: ~WidgetTwoPanels ()
 {
     // таблица с иерархическим заголовком ProbaOfObject
     // если таблица уже существовала, то она сначала удаляется
-    if (pProbaOfObjectTableView != nullptr)
+    if (pProbaOfObjectTableView != (QTableView *)0)
     {
         delete pProbaOfObjectTableView;
-        pProbaOfObjectTableView   = nullptr;
-        pProbaOfObjectHeaderModel = nullptr;
+        pProbaOfObjectTableView = 0;
+        pProbaOfObjectHeaderModel = 0;
     }
     // если модель заголовка уже существовала, то она сначала удаляется
-    if (pProbaOfObjectHeaderModel != nullptr)
+    if (pProbaOfObjectHeaderModel != (QStandardItemModel *)0)
     {
         delete pProbaOfObjectHeaderModel;
-        pProbaOfObjectHeaderModel = nullptr;
+        pProbaOfObjectHeaderModel = 0;
     }
 
     // таблица с иерархическим заголовком ProbaOfSkvazhina
     // если таблица уже существовала, то она сначала удаляется
-    if (pProbaOfSkvazhinaTableView != nullptr)
+    if (pProbaOfSkvazhinaTableView != (QTableView *)0)
     {
         delete pProbaOfSkvazhinaTableView;
-        pProbaOfSkvazhinaTableView   = nullptr;
-        pProbaOfSkvazhinaHeaderModel = nullptr;
+        pProbaOfSkvazhinaTableView = 0;
+        pProbaOfSkvazhinaHeaderModel = 0;
     }
     // если модель заголовка уже существовала, то она сначала удаляется
-    if (pProbaOfSkvazhinaHeaderModel != nullptr)
+    if (pProbaOfSkvazhinaHeaderModel != (QStandardItemModel *)0)
     {
         delete pProbaOfSkvazhinaHeaderModel;
-        pProbaOfSkvazhinaHeaderModel = nullptr;
+        pProbaOfSkvazhinaHeaderModel = 0;
     }
 
     // таблица с иерархическим заголовком ProbaData
     // если таблица уже существовала, то она сначала удаляется
-    if (pProbaDataTableView != nullptr)
+    if (pProbaDataTableView != (QTableView *)0)
     {
-        //pProbaDataTableView->setHeaderModel (0);
+//      pProbaDataTableView->setHeaderModel (0);
         delete pProbaDataTableView;
-        pProbaDataTableView = nullptr;
-        pProbaDataHeaderModel = nullptr;
+        pProbaDataTableView = 0;
+        pProbaDataHeaderModel = 0;
     }
     // если модель заголовка уже существовала, то она сначала удаляется
-    if (pProbaDataHeaderModel != nullptr)
+    if (pProbaDataHeaderModel != (QStandardItemModel *)0)
     {
-        pProbaDataHeaderModel = nullptr;
+        pProbaDataHeaderModel = 0;
     }
 
     delete ui;
@@ -344,20 +350,17 @@ void WidgetTwoPanels :: SlotOnMainTreeSelectChanged ()
     }
 }
 
-//------------------------ слоты  ------------------------------------------
-
+/*------------------------------------------------------------------*/
 void WidgetTwoPanels :: SlotObjectAdd  ()
 {
     if (!pMainObject  ) return;
     if (!pMainTreeView) return;
-    if(!pMainObject->IsConnectedDB())
-        return;
+
     QModelIndex index = pMainObject->TreeViewSelectedElementIndex (pMainTreeView);
     pMainObject->AddWithDialogObject (index);
     WidgetTreeView *p_tree_view = (WidgetTreeView *) pMainTreeView;
     p_tree_view->SelectElementByIndex (index);
 }
-
 void WidgetTwoPanels :: SlotObjectDel  ()
 {
     if (!pMainObject  ) return;
@@ -366,7 +369,6 @@ void WidgetTwoPanels :: SlotObjectDel  ()
     QModelIndex index = pMainObject->TreeViewSelectedElementIndex (pMainTreeView);
     pMainObject->DelWithDialogObject (index);
 }
-
 void WidgetTwoPanels :: SlotObjectEdit ()
 {
     if (!pMainObject  ) return;
@@ -375,7 +377,6 @@ void WidgetTwoPanels :: SlotObjectEdit ()
     QModelIndex index = pMainObject->TreeViewSelectedElementIndex (pMainTreeView);
     pMainObject->EditWithDialogObject (index);
 }
-
 void WidgetTwoPanels :: SlotObjectView ()
 {
     if (!pMainObject  ) return;
@@ -396,7 +397,6 @@ void WidgetTwoPanels :: SlotSkvazhinaAdd  ()
     WidgetTreeView *p_tree_view = (WidgetTreeView *) pMainTreeView;
     p_tree_view->SelectElementByIndex (index);
 }
-
 void WidgetTwoPanels :: SlotSkvazhinaDel  ()
 {
     if (!pMainObject  ) return;
@@ -405,7 +405,6 @@ void WidgetTwoPanels :: SlotSkvazhinaDel  ()
     QModelIndex index = pMainObject->TreeViewSelectedElementIndex (pMainTreeView);
     pMainObject->DelWithDialogSkvazhina (index);
 }
-
 void WidgetTwoPanels :: SlotSkvazhinaEdit ()
 {
     if (!pMainObject  ) return;
@@ -414,7 +413,6 @@ void WidgetTwoPanels :: SlotSkvazhinaEdit ()
     QModelIndex index = pMainObject->TreeViewSelectedElementIndex (pMainTreeView);
     pMainObject->EditWithDialogSkvazhina (index);
 }
-
 void WidgetTwoPanels :: SlotSkvazhinaView ()
 {
     if (!pMainObject  ) return;
@@ -433,7 +431,6 @@ void WidgetTwoPanels :: SlotProbaAdd  ()
     QModelIndex index;
     pMainObject->AddWithDialogProba (parent_index, index);
 }
-
 void WidgetTwoPanels :: SlotProbaDel  ()
 {
     if (!pMainObject  ) return;
@@ -442,7 +439,6 @@ void WidgetTwoPanels :: SlotProbaDel  ()
     QModelIndex index = pMainObject->TreeViewSelectedElementIndex (pMainTreeView);
     pMainObject->DelWithDialogProba (index);
 }
-
 void WidgetTwoPanels :: SlotProbaEdit ()
 {
     if (!pMainObject  ) return;
@@ -459,7 +455,7 @@ void WidgetTwoPanels :: SlotProbaView ()
     QModelIndex index = pMainObject->TreeViewSelectedElementIndex (pMainTreeView);
     pMainObject->ViewWithDialogProba (index);
 }
-
+/*------------------------------------------------------------------*/
 void WidgetTwoPanels :: SlotTableViewObjectsSelectionChanged   ()
 {
     if (ui->tableViewObjects->hasFocus())
@@ -469,7 +465,6 @@ void WidgetTwoPanels :: SlotTableViewObjectsSelectionChanged   ()
         pMainObject->TreeViewSelectElementByIndex (pMainTreeView, idx_main);
     }
 }
-
 void WidgetTwoPanels :: SlotTableViewSkvazhinaSelectionChanged ()
 {
 /*
@@ -481,7 +476,6 @@ void WidgetTwoPanels :: SlotTableViewSkvazhinaSelectionChanged ()
     }
 */
 }
-
 void WidgetTwoPanels :: SlotTableViewProbaSelectionChanged     ()
 {
 /*
@@ -493,7 +487,6 @@ void WidgetTwoPanels :: SlotTableViewProbaSelectionChanged     ()
     }
 */
 }
-
 /*------------------------------------------------------------------*/
 /* Создание таблицы с многоуровневым заголовком и замороженными     */
 /* (непрокручиваемыми) столбцами для отображения модели             */
@@ -530,14 +523,14 @@ void WidgetTwoPanels :: TableViewProbaOfObjectMake ()
     // создаем модель заголовка
     pProbaOfObjectHeaderModel = new QStandardItemModel;
     // вызываем функцию формирования заголовка
-    //BuildIerarchialHeaderForModelProbaOfObject (*pProbaOfObjectHeaderModel);
+//  BuildIerarchialHeaderForModelProbaOfObject (*pProbaOfObjectHeaderModel);
     TProbaOfObjectModel :: BuildIerarchialHeader (*pProbaOfObjectHeaderModel);
 
     // создаем таблицу
     pProbaOfObjectTableView = new QgebComplexTableView (this);
     pProbaOfObjectTableView->setObjectName ("pProbaOfObjectTableView");  //объектное имя таблицы
     pProbaOfObjectTableView->setVisible (true);
-    //pProbaOfObjectTableView->setSortingEnabled (true);
+//  pProbaOfObjectTableView->setSortingEnabled (true);
     pProbaOfObjectTableView->setSortingEnabled (false);
     // передаем в таблицу модель заголовка (должна быть передана до установки непрокручиваемых колонок)
     pProbaOfObjectTableView->setHeaderModel (pProbaOfObjectHeaderModel);
@@ -549,8 +542,8 @@ void WidgetTwoPanels :: TableViewProbaOfObjectMake ()
     pProbaOfObjectTableView->setModel(stm);
 
     //устанавливаем значения выравнивания в колонках при представлении таблицы на печати и в HTML файле
-    //pTableViewProba->setAlignColumn  (alignColumnText );
-    //pTableViewProba->setVAlignColumn (valignColumnText);
+//  pTableViewProba->setAlignColumn  (alignColumnText );
+//  pTableViewProba->setVAlignColumn (valignColumnText);
 
     // делаем левые колонки не прокручиваемыми
     pProbaOfObjectTableView->setFrozenColumn (frozen_columns); // число - это количество зафиксированных колонок
@@ -567,10 +560,10 @@ void WidgetTwoPanels :: TableViewProbaOfObjectMake ()
     pProbaOfObjectTableView->setVerticalScrollBarPolicy   (Qt::ScrollBarAsNeeded);
 
     //восстанавливаем сохраненные значения
-    //pProbaOfObjectTableView->restoreStateTable (TABLE_HEADER_SETTINGS_PROBA);
+//  pProbaOfObjectTableView->restoreStateTable (TABLE_HEADER_SETTINGS_PROBA);
 
     //размещаем таблицу
-    //ui->groupBoxObrazcy->layout()->addWidget (pTableViewProba);
+//  ui->groupBoxObrazcy->layout()->addWidget (pTableViewProba);
     QHBoxLayout *p_layout = (QHBoxLayout*) (ui->groupBoxObjectTables->layout());
     p_layout->insertWidget (0, pProbaOfObjectTableView, 5, 0);
 
@@ -618,17 +611,21 @@ void WidgetTwoPanels :: TableViewProbaOfObjectMake ()
 
     pProbaOfObjectTableView->getFrozenTable()->setSelectionMode (pProbaOfObjectTableView->selectionMode());
 
-    // скрытие столбца E при рассчёте Fi, C и столбцов Fi, C при расчёте E
+    // скрытие столбца E при пасчёте Fi, C и столбцов Fi, C при расчёте E
     int col_offset = 4;
     pProbaOfObjectTableView->setColumnHidden (col_offset + TProbaOfObjectModel::colPRS3_FC_E, true );
     pProbaOfObjectTableView->setColumnHidden (col_offset + TProbaOfObjectModel::colPRS3_E_FI, true );
     pProbaOfObjectTableView->setColumnHidden (col_offset + TProbaOfObjectModel::colPRS3_E_C , true );
 
     if (HideFlag_PRS3_NonCombined) ///< флаг, позволяющий скрыть в ведомостях столбцы, относящиеся к компрессионному сжатию
+    {
         for (int tmp_col = (col_offset + TProbaOfObjectModel::colPRS3_FIRST); tmp_col <= (col_offset + TProbaOfObjectModel::colPRS3_DILATAN); tmp_col++)
+        {
             pProbaOfObjectTableView->setColumnHidden (tmp_col, true );
+        }
+    }
 
-    if (HideFlag_CMPRS) // флаг, позволяющий скрыть в ведомостях столбцы, относящиеся к компрессионному сжатию
+    if (HideFlag_CMPRS) ///< флаг, позволяющий скрыть в ведомостях столбцы, относящиеся к компрессионному сжатию
     {
         pProbaOfObjectTableView->setColumnHidden (col_offset + TProbaOfObjectModel::colCMPRS_EOED   , true );
         pProbaOfObjectTableView->setColumnHidden (col_offset + TProbaOfObjectModel::colCMPRS_EOEDREF, true );
@@ -943,8 +940,10 @@ void WidgetTwoPanels :: TableViewProbaDataMake ()
 
     // установка контекстного меню для ячеек, связанных с данными экспериментов
     pProbaDataTableView->setContextMenuPolicy (Qt::CustomContextMenu);
-    QObject :: connect (pProbaDataTableView,SIGNAL(customContextMenuRequested(const QPoint &)), this,SLOT(SlotProbaDataContextMenu()));
-    QObject :: connect (pProbaDataTableView,SIGNAL(SignalMouseDoubleClicked()), this,SLOT(SlotProbaDataDoubleClickAction()));
+    QObject :: connect (pProbaDataTableView, SIGNAL(customContextMenuRequested(const QPoint &)),
+                        this,
+                        SLOT(SlotProbaDataContextMenu()));
+    QObject :: connect (pProbaDataTableView, SIGNAL(SignalMouseDoubleClicked()), this, SLOT(SlotProbaDataDoubleClickAction()));
 //  QObject :: connect (pProbaDataTableView, SIGNAL(SignalMouseClicked      ()), this, SLOT(SlotProbaDataContextMenu()));
 
 //  pProbaDataTableView->setEditTriggers (QAbstractItemView::AllEditTriggers);
@@ -980,132 +979,17 @@ void WidgetTwoPanels :: SlotProbaDataContextMenu ()
 //  Q_UNUSED (Point)
 
     QMenu menu (this);
-    bool need_menu = false,need_menu_import = false;
+    bool need_menu = false;
+
     // Находим индекс
     QModelIndex index = pProbaDataTableView->selectionModel()->currentIndex ();
+
     // Определяем тип выбранной ячейки
-    TProbaDataNodeType  row_type = (TProbaDataNodeType) pProbaDataModel->data(index, pdrltypeTYPE).toInt();
-
-    if (row_type!=pdrectypePROBA && row_type!=pdrectypeOBRAZEC) return;
-
-    if (row_type == pdrectypePROBA)
-    {
-        QMenu menuProba (this);
-        menuProba.addAction (QIcon(":/PICS/report_view_m1.png"), "Импорт данных монолита", this, [=]()
-                                            {
-                                             Dialog_importSummaryTable p_dlg;
-                                             int dlg_result=p_dlg.exec();
-                                             if(dlg_result==QDialog::Accepted)
-                                             {
-                                                 //QVector <DataPoint_OedometricCompression> points_list; GetPointsList(points_list);
-                                                 int ncol,nrow,col,row;
-                                                 QVector<QString> vector; //,vector2
-                                                 p_dlg.GetResult(ncol,vector);
-                                                 nrow=vector.length() / ncol;
-qDebug() << "";
-qDebug() << "============ GetResult()=["+QString::number(nrow)+","+QString::number(col)+"] ============";
-qDebug() << "";
-                                                 QString fname_config="cfg_imp.json";
-                                                 struct { QList<QPair<int,QString>> name,type; QList<QPair<int,int>> idx2; } list_param;
-                                                 QFile file;
-                                                 QJsonObject jObj,jObj2,jObj3;
-                                                 QJsonArray jArr;
-                                                 int npar2; //,ncol2
-
-                                                 file.setFileName(fname_config);
-                                                 if(file.open(QIODevice::ReadOnly | QIODevice::Text))
-                                                 {
-
-                                                     jObj = QJsonDocument::fromJson(file.readAll()).object();
-                                                     jObj2 = jObj["ConfigImport"].toObject();
-
-                                                     jArr = jObj2["Params"].toArray();
-                                                     npar2=jArr.size();
-                                                     for(int i=0;i<npar2;i++)
-                                                     {
-                                                         jObj3 = jArr[i].toObject();  //qDebug() << QString("read param[") + QString::number(i) + "] code="+ QString::number(jObj3["code"].toInt()) + " name="+jObj3["name"].toString();
-                                                         list_param.name.append(QPair<int,QString> (jObj3["code"].toInt(), jObj3["name"].toString()));
-                                                         list_param.type.append(QPair<int,QString> (jObj3["code"].toInt(), jObj3["type"].toString()));
-                                                         list_param.idx2.append(QPair<int,int>     (jObj3["code"].toInt(), jObj3["idx2"].toInt()));
-                                                     }
-                                                     /*
-                                                     jArr = jObj2["Columns"].toArray();
-                                                     ncol=jArr.size();
-
-                                                     ui->tableWidget->setColumnCount(ncol);
-                                                     for(int i=0;i<ncol;i++)
-                                                     {                              //qDebug() << QString("read column[") + QString::number(i) + "]="  + QString::number(jArr[i].toInt());
-                                                         QTableWidgetItem *item = new QTableWidgetItem(); ui->tableWidget->setItem(0,i,item);
-                                                         int code=jArr[i].toInt();
-                                                         QString str=str_neisp;
-                                                         for(int j=0; j<list_param.length(); j++)
-                                                             if(list_param[j].first==code)
-                                                             {
-                                                                 str=list_param[j].second;
-                                                                 break;
-                                                             }
-                                                         ui->tableWidget->item(0,i)->setText(str);
-                                                     }
-                                                     */
-                                                     file.close();
-
-                                      //QModelIndex index1 = pProbaDataModel->index(index.row(),1);
-                                      //pProbaDataModel -> setData ( pProbaDataModel->index(index.row(),0) , "str0" );
-                                      //pProbaDataModel -> setData ( pProbaDataModel->index(index.row(),1) , 234 );
-
-                                                     for(row=0;row<nrow;row++)
-                                                     {
-
-                                                         //qDebug() << "["+QString::number(row)+"]=" + vector.value(row);
-                                                         //vector2=vector[row];
-                                                         for(col=0;col<ncol;col++)
-                                                         {
-                                                             //QString str=vector.value(row*ncol + col);
-                                                             //qDebug() << "vector.value["+QString::number(row)+","+QString::number(col)+"]=" + vector.value(row*ncol + col);
-                                                             //qDebug() << "(str="+ str +")";
-
-                                                             //if(col==3 || col==4 || col==5) continue; //неиспользуемые колонки
-
-
-                                                             if(row==0) //в 0-й строке коды параметров!!
-                                                             {
-qDebug() << "header["+QString::number(row)+"]="+vector.value(col) + " ; col2="+QString::number(list_param.idx2[vector.value(col).toInt()].second);
-                                                                 //str=vector.value(/*row*ncol +*/ col);
-                                                                 //QPair<int,int> pp=list_param.idx2[vector.value(col).toInt()];  int col2=pp.second;  // .first .second
-                                                             }
-                                                             else //в следующих строках - данные
-                                                             {
-                                                                 int col2 = list_param.idx2[ vector.value(col).toInt() ].second;  // .first .second
-                                                                 if(col2>=0)
-                                                                 {
-qDebug() << "table["+QString::number(row)+","+QString::number(col2)+"] = vector.value["+QString::number(row)+","+QString::number(col)+"]=" + vector.value(row*ncol + col);
-                                                                     QString str = vector.value(row*ncol + col);
-                                                                     QString type= list_param.type[ vector.value(col).toInt() ].second;
-                                                                     if(type == "float")
-                                                                         str.replace(",",".");
-                                                                     pProbaDataModel -> setData(pProbaDataModel->index(row,col2) ,str);
-                                                                     /*
-                                                                     QComboBox *combo = static_cast<QComboBox*>(pProbaDataModel->index(row,col2));
-                                                                     if(combo) combo->setCurrentText(str);
-                                                                     */
-                                                                 }
-                                                             }
-                                                         }
-qDebug() << ""; //перенос строки
-                                                     }
-
-                                                 } //if(file.open(fname_config="cfg_imp.json"
-                                             } //end QDialog::Accepted
-                                            });
-        menuProba.exec(QCursor::pos());
-        return;
-    }
-
-
-/*
+    TProbaDataNodeType row_type = (TProbaDataNodeType) pProbaDataModel->data(index, pdrltypeTYPE).toInt();
+    if ((row_type != pdrectypePROBA) && (row_type != pdrectypeOBRAZEC)) return;
     int first_experiment_data_col = pProbaDataModel->data(QModelIndex(), pdrltypeFIRST_EXPERIMENT_DATA_COLUMN).toInt();
     if (index.column() < first_experiment_data_col) return;
-*/
+
     // считываем содержимое ячейки и формируем соответствующее ей контекстное меню
     QString text = pProbaDataModel->data (index).toString ();
     QVariant v = pProbaDataModel->data (index, pdrltypePDATA);
@@ -1116,20 +1000,20 @@ qDebug() << ""; //перенос строки
 
     if (row_type == pdrectypeOBRAZEC)
     {
-        need_menu_import = true;
         obrazec = v.value <TDBTableRecordObrazec> ();
+
         if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_PRS3).toBool())
         {
             need_menu = true;
 
-            if (!obrazec.PRS3_IS_EXPERIMENT_DATA())
+//          if (!obrazec.PRS3_IS_EXPERIMENT_DATA)
+            if (!obrazec.PRS3_IS_EXPERIMENT_DATA ())
             {
                 // меню полей образцов, для которых нет данных экспериментов
                 menu.addAction (QIcon(":/PICS/Add_m.png" ), "Импорт данных эксперимента"  , this, SLOT(SlotImportDataOfExperiment_Prs3  ()));
             }
-
-            else
-            if ((obrazec.USED_IN_PROC_PRS3_FCE) || (obrazec.USED_IN_PROC_PRS3_FC) || (obrazec.USED_IN_PROC_PRS3_E) || (obrazec.USED_IN_PROC_PRS3_CU))
+            else if ((obrazec.USED_IN_PROC_PRS3_FCE) || (obrazec.USED_IN_PROC_PRS3_FC) || (obrazec.USED_IN_PROC_PRS3_E) || (obrazec.USED_IN_PROC_PRS3_CU))
+//          else if (obrazec.USED_IN_PROC_PRS3)
             {
                 // меню полей образцов, для которых есть данные экспериментов и обработка выполнена
                 menu.addAction (QIcon(":/PICS/View_m.png"), "Просмотр данных эксперимента", this, SLOT(SlotViewDataOfExperiment_Prs3    ()));
@@ -1143,18 +1027,17 @@ qDebug() << ""; //перенос строки
                 menu.addAction (QIcon(":/PICS/Del_m.png" ), "Удаление данных эксперимента", this, SLOT(SlotDeleteDataOfExperiment_Prs3  ()));
             }
         }
-
-        else
-        if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_CMPRS).toBool())
+        else if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_CMPRS).toBool())
         {
             need_menu = true;
-            if (!obrazec.CMPRS_IS_EXPERIMENT_DATA())
+
+//          if (!obrazec.CMPRS_IS_EXPERIMENT_DATA)
+            if (!obrazec.CMPRS_IS_EXPERIMENT_DATA ())
             {
                 // меню полей образцов, для которых нет данных экспериментов
                 menu.addAction (QIcon(":/PICS/Add_m.png" ), "Импорт данных эксперимента"  , this, SLOT(SlotImportDataOfExperiment_Cmprs  ()));
             }
-            else
-            if (obrazec.USED_IN_PROC_CMPRS)
+            else if ((obrazec.USED_IN_PROC_CMPRS))
             {
                 // меню полей образцов, для которых есть данные экспериментов и обработка выполнена
                 menu.addAction (QIcon(":/PICS/View_m.png"), "Просмотр данных эксперимента", this, SLOT(SlotViewDataOfExperiment_Cmprs    ()));
@@ -1168,11 +1051,11 @@ qDebug() << ""; //перенос строки
                 menu.addAction (QIcon(":/PICS/Del_m.png" ), "Удаление данных эксперимента", this, SLOT(SlotDeleteDataOfExperiment_Cmprs  ()));
             }
         }
-
-        else
-        if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_SHEAR).toBool())
+        else if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_SHEAR).toBool())
         {
             need_menu = true;
+
+//          if (!obrazec.SHEAR_IS_EXPERIMENT_DATA)
             if (!obrazec.SHEAR_IS_EXPERIMENT_DATA ())
             {
                 // меню полей образцов, для которых нет данных экспериментов
@@ -1192,9 +1075,7 @@ qDebug() << ""; //перенос строки
                 menu.addAction (QIcon(":/PICS/Del_m.png" ), "Удаление данных эксперимента", this, SLOT(SlotDeleteDataOfExperiment_Shear  ()));
             }
         }
-
-        else
-        if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_FROZENCMPRS).toBool())
+        else if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_FROZENCMPRS).toBool())
         {
             need_menu = true;
 
@@ -1217,9 +1098,7 @@ qDebug() << ""; //перенос строки
                 menu.addAction (QIcon(":/PICS/Del_m.png" ), "Удаление данных эксперимента", this, SLOT(SlotDeleteDataOfExperiment_FrozenCmprs  ()));
             }
         }
-
-        else
-        if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_SLUMP).toBool())
+        else if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_SLUMP).toBool())
         {
             need_menu = true;
 
@@ -1242,10 +1121,9 @@ qDebug() << ""; //перенос строки
                 menu.addAction (QIcon(":/PICS/Del_m.png" ), "Удаление данных эксперимента", this, SLOT(SlotDeleteDataOfExperiment_Slump  ()));
             }
         }
-    }
 
-    else
-    if (row_type == pdrectypePROBA)
+    }
+    else if (row_type == pdrectypePROBA)
     {
         if (!pMainObject->IsProcessingEnabled ())
         {
@@ -1268,7 +1146,29 @@ qDebug() << ""; //перенос строки
             flag_processed = proc_data.IsProcess_ByParamName (selected_param_name);
             flag_reported  = proc_data.IsReport_ByParamName  (selected_param_name);
 
+#ifdef __DELETED_FRAGMENT__
+            if (0);
 
+            else if (is_fce)
+            {
+//              if (proba.PRS3_FCE_ReportFileName != "")                                                                       flag_reported  = true ;
+                if (proba.IsReported_Prs3_FCE ())                                                                              flag_reported  = true ;
+            }
+            else if (is_fc )
+            {
+//              if (proba.PRS3_FC_ReportFileName  != "")                                                                       flag_reported  = true ;
+                if (proba.IsReported_Prs3_FC  ())                                                                              flag_reported  = true ;
+            }
+            else if (is_e  )
+            {
+//              if (proba.PRS3_E_ReportFileName   != "")                                                                       flag_reported  = true ;
+                if (proba.IsReported_Prs3_E   ())                                                                              flag_reported  = true ;
+            }
+            else if (is_cu )
+            {
+                if (proba.IsReported_Prs3_CU  ())                                                                              flag_reported  = true ;
+            }
+#endif /*__DELETED_FRAGMENT__*/
             if (proba.PRS3_EXPERIMENT_DATA_CNT > 0) flag_exp_data = true;
 
             if (flag_reported)
@@ -1281,8 +1181,7 @@ qDebug() << ""; //перенос строки
                 menu.addAction (QIcon(":/PICS/report_edit_m1.png"), "Правка отчёта"  , this, SLOT(SlotEditReportOfProcess_Prs3_All   ()));
                 menu.addAction (QIcon(":/PICS/report_del_m1.png" ), "Удаление отчёта", this, SLOT(SlotDeleteReportOfProcess_Prs3_All ()));
             }
-            else
-            if (flag_processed)
+            else if (flag_processed)
             {
                 // контекстное меню для случая, когда по данным уже есть обработка, но отчёт ещё не создавался (можно просматривать править и удалять расчёты)
                 menu.addAction (QIcon(":/PICS/View_m.png"        ), "Просмотр обработки эксперимента", this, SLOT(SlotViewProcessOfExperiment_Prs3_All ()));
@@ -1292,8 +1191,7 @@ qDebug() << ""; //перенос строки
                 if (pMainObject->IsProcessingEnabled()) menu.addAction (QIcon(":/PICS/Del_m.png" ), "Удаление обработки эксперимента", this, SLOT(SlotDeleteProcessOfExperiment_Prs3_All   ()));
                 menu.addAction (QIcon(":/PICS/report_add_m1.png" ), "Создать отчёт по обработке"     , this, SLOT(SlotMakeReportOfProcess_Prs3_All  ()));
             }
-            else
-            if (flag_exp_data)
+            else if (flag_exp_data)
             {
                 // контекстное меню для случая, когда данные уже есть, но обработка ещё не проводилась (можно только обрабатывать - создавать расчёты)
 //              if (pMainObject->IsProcessingEnabled()) menu.addAction (QIcon(":/PICS/Add_m.png" ), "Обработать данные экспериментов", this, SLOT(SlotMakeProcessOfExperiment_Prs3_FC_E()));
@@ -1304,9 +1202,7 @@ qDebug() << ""; //перенос строки
                 }
             }
         }
-
-        else
-        if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_CMPRS).toBool())
+        else if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_CMPRS).toBool())
         {
             need_menu = true;
 
@@ -1328,8 +1224,7 @@ qDebug() << ""; //перенос строки
                 menu.addAction (QIcon(":/PICS/report_edit_m1.png"), "Правка отчёта"  , this, SLOT(SlotEditReportOfProcess_Cmprs   ()));
                 menu.addAction (QIcon(":/PICS/report_del_m1.png" ), "Удаление отчёта", this, SLOT(SlotDeleteReportOfProcess_Cmprs ()));
             }
-            else
-            if (flag_processed)
+            else if (flag_processed)
             {
                 // контекстное меню для случая, когда по данным уже есть обработка, но отчёт ещё не создавался (можно просматривать править и удалять расчёты)
                 menu.addAction (QIcon(":/PICS/View_m.png"       ), "Просмотр обработки эксперимента", this, SLOT(SlotViewProcessOfExperiment_Cmprs ()));
@@ -1337,16 +1232,13 @@ qDebug() << ""; //перенос строки
                 if (pMainObject->IsProcessingEnabled()) menu.addAction (QIcon(":/PICS/Del_m.png" ), "Удаление обработки эксперимента", this, SLOT(SlotDeleteProcessOfExperiment_Cmprs  ()));
                 menu.addAction (QIcon(":/PICS/report_add_m1.png" ), "Создать отчёт по обработке"    , this, SLOT(SlotMakeReportOfProcess_Cmprs  ()));
             }
-            else
-            if (flag_exp_data)
+            else if (flag_exp_data)
             {
                 // контекстное меню для случая, когда данные уже есть, но обработка ещё не проводилась (можно только обрабатывать - создавать расчёты)
                 if (pMainObject->IsProcessingEnabled()) menu.addAction (QIcon(":/PICS/Add_m.png" ), "Обработать данные экспериментов", this, SLOT(SlotMakeProcessOfExperiment_Cmprs    ()));
             }
         }
-
-        else
-        if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_SHEAR).toBool())
+        else if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_SHEAR).toBool())
         {
             need_menu = true;
 
@@ -1368,8 +1260,7 @@ qDebug() << ""; //перенос строки
                 menu.addAction (QIcon(":/PICS/report_edit_m1.png"), "Правка отчёта"  , this, SLOT(SlotEditReportOfProcess_Shear   ()));
                 menu.addAction (QIcon(":/PICS/report_del_m1.png" ), "Удаление отчёта", this, SLOT(SlotDeleteReportOfProcess_Shear ()));
             }
-            else
-            if (flag_processed)
+            else if (flag_processed)
             {
                 // контекстное меню для случая, когда по данным уже есть обработка, но отчёт ещё не создавался (можно просматривать править и удалять расчёты)
                 menu.addAction (QIcon(":/PICS/View_m.png"        ), "Просмотр обработки эксперимента", this, SLOT(SlotViewProcessOfExperiment_Shear ()));
@@ -1377,16 +1268,13 @@ qDebug() << ""; //перенос строки
                 if (pMainObject->IsProcessingEnabled()) menu.addAction (QIcon(":/PICS/Del_m.png" ), "Удаление обработки эксперимента", this, SLOT(SlotDeleteProcessOfExperiment_Shear  ()));
                 menu.addAction (QIcon(":/PICS/report_add_m1.png" ), "Создать отчёт по обработке"     , this, SLOT(SlotMakeReportOfProcess_Shear  ()));
             }
-            else
-            if (flag_exp_data)
+            else if (flag_exp_data)
             {
                 // контекстное меню для случая, когда данные уже есть, но обработка ещё не проводилась (можно только обрабатывать - создавать расчёты)
                 if (pMainObject->IsProcessingEnabled()) menu.addAction (QIcon(":/PICS/Add_m.png" ), "Обработать данные экспериментов", this, SLOT(SlotMakeProcessOfExperiment_Shear    ()));
             }
         }
-
-        else
-        if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_FROZENCMPRS).toBool())
+        else if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_FROZENCMPRS).toBool())
         {
             need_menu = true;
 
@@ -1422,9 +1310,7 @@ qDebug() << ""; //перенос строки
                 if (pMainObject->IsProcessingEnabled()) menu.addAction (QIcon(":/PICS/Add_m.png" ), "Обработать данные экспериментов", this, SLOT(SlotMakeProcessOfExperiment_FrozenCmprs    ()));
             }
         }
-
-        else
-        if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_SLUMP).toBool())
+        else if (pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_SLUMP).toBool())
         {
             need_menu = true;
 
@@ -1463,31 +1349,10 @@ qDebug() << ""; //перенос строки
                 if (pMainObject->IsProcessingEnabled()) menu.addAction (QIcon(":/PICS/Add_m.png" ), "Обработать данные экспериментов", this, SLOT(SlotMakeProcessOfExperiment_Slump    ()));
             }
         }
+
     }
 
-    if (need_menu || need_menu_import) menu.exec (QCursor::pos());
-/*
-    else
-    if (need_menu_import)
-    {
-        //qDebug() << "MenuImport";
-        //QMenu menuProba (this);
-        menu.addAction (QIcon(":/PICS/report_view_m1.png"), "Импорт данных образца", this, [=]()
-
-                                            {
-                                             Dialog_importSummaryTable p_dlg;
-                                             int dlg_result=p_dlg.exec();
-                                             if(dlg_result==QDialog::Accepted)
-                                             {
-qDebug() << "Import";
-                                             }
-                                            }
-
-                       );
-         menu.exec(QCursor::pos());
-         return;
-    }
-*/
+    if (need_menu) menu.exec (QCursor::pos());
 }
 /*------------------------------------------------------------------*/
 /*         действия по двойному щелчку для таблицы ProbaData        */
@@ -1690,8 +1555,78 @@ void WidgetTwoPanels :: SlotProbaDataDoubleClickAction ()
                 else if (selected_param_name == PARAM_SHORT_NAME_COMBINED_PRS3_DILATAN) flag_sel_prs3_param_processed = process_prs3.IsProcessed_Dilatan   ();
             }
 
-            if (proba.PRS3_EXPERIMENT_DATA_CNT > 0)
-                flag_exp_data = true;
+#ifdef __DELETED_FRAGMENT__
+
+переделано 19.06.2020 г.
+
+            if      (is_fce)
+            {
+                if (proba.PRS3_FCE_ReportFileName != "")                                                                       flag_reported  = true ;
+                if ((proba.IsProcessed_Prs3_FCE_Fi()) || (proba.IsProcessed_Prs3_FCE_C()) || (proba.IsProcessed_Prs3_FCE_E())) flag_processed = true ;
+            }
+            else if (is_fc )
+            {
+                if (proba.PRS3_FC_ReportFileName  != "")                                                                       flag_reported  = true ;
+                if ((proba.IsProcessed_Prs3_FC_Fi ()) || (proba.IsProcessed_Prs3_FC_C ()) || (proba.IsProcessed_Prs3_FC_E ())) flag_processed = true ;
+            }
+            else if (is_e  )
+            {
+                if (proba.PRS3_E_ReportFileName   != "")                                                                       flag_reported  = true ;
+                if ((proba.IsProcessed_Prs3_E_Fi  ()) || (proba.IsProcessed_Prs3_E_C  ()) || (proba.IsProcessed_Prs3_E_E  ())) flag_processed = true ;
+            }
+            else if (is_cu )
+            {
+                if (proba.PRS3_CU_ReportFileName  != "")                                                                       flag_reported  = true ;
+                if ((proba.IsProcessed_Prs3_CU    ())                                                                        ) flag_processed = true ;
+            }
+#endif /*__DELETED_FRAGMENT__*/
+
+#ifdef __DELETED_FRAGMENT__
+            if      (is_fce)
+            {
+                if (proba.IsReported_Prs3_FCE ())                                                                                     flag_reported  = true ;
+                if ((proc_data.HasValue_PRS3_FCE_FI()) || (proc_data.HasValue_PRS3_FCE_C()) || (proc_data.HasValue_PRS3_FCE_E_E50())) flag_processed = true ;
+            }
+            else if (is_fc )
+            {
+                if (proba.IsReported_Prs3_FC  ())                                                                                     flag_reported  = true ;
+                if ((proc_data.HasValue_PRS3_FC_FI()) || (proc_data.HasValue_PRS3_FC_C()) || (proc_data.HasValue_PRS3_FC_E_E50()))    flag_processed = true ;
+            }
+            else if (is_e  )
+            {
+                if (proba.IsReported_Prs3_E   ())                                                                                     flag_reported  = true ;
+                if ((proc_data.HasValue_PRS3_E_FI()) || (proc_data.HasValue_PRS3_E_C()) || (proc_data.HasValue_PRS3_E_E_E50()))       flag_processed = true ;
+            }
+            else if (is_cu )
+            {
+                if (proba.IsReported_Prs3_CU  ())                                                                                     flag_reported  = true ;
+                if ((proc_data.HasValue_PRS3_CU_Old())                                                                        )       flag_processed = true ;
+            }
+            if (proba.PRS3_EXPERIMENT_DATA_CNT > 0) flag_exp_data = true;
+#endif /*__DELETED_FRAGMENT__*/
+
+#ifdef __DELETED_FRAGMENT__
+            if (0);
+
+            else if (is_fce)
+            {
+                if (proba.IsReported_Prs3_FCE ()) flag_reported  = true ;
+            }
+            else if (is_fc )
+            {
+                if (proba.IsReported_Prs3_FC  ()) flag_reported  = true ;
+            }
+            else if (is_e  )
+            {
+                if (proba.IsReported_Prs3_E   ()) flag_reported  = true ;
+            }
+            else if (is_cu )
+            {
+                if (proba.IsReported_Prs3_CU  ()) flag_reported  = true ;
+            }
+#endif /*__DELETED_FRAGMENT__*/
+            if (proba.PRS3_EXPERIMENT_DATA_CNT > 0) flag_exp_data = true;
+
 
             if (flag_reported)
             {
@@ -2416,10 +2351,15 @@ void WidgetTwoPanels :: SetColumnUnionsInProbaDataTable ()
     }
 
 }
+/*------------------------------------------------------------------*/
+
+
 
 /*------------------------------------------------------------------*/
 /* Обработка нажатий кнопок сохранения/отмены изменений в таблицах  */
 /* ProbaOfObject, ProbaOfSkvazhina и ProbaData                      */
+/*------------------------------------------------------------------*/
+
 /*------------------------------------------------------------------*/
 void WidgetTwoPanels :: on_btnProbaOfObjectSave_clicked ()
 {
@@ -2440,7 +2380,7 @@ void WidgetTwoPanels :: on_btnProbaOfObjectSave_clicked ()
     }
     pProbaOfObjectTableView->selectionModel()->setCurrentIndex (cur, QItemSelectionModel::Select);
 }
-
+/*------------------------------------------------------------------*/
 void WidgetTwoPanels :: on_btnProbaOfObjectCancel_clicked ()
 {
     // запоминание текущего выделенного элемента на таблице ProbaOfObject
@@ -2457,7 +2397,7 @@ void WidgetTwoPanels :: on_btnProbaOfObjectCancel_clicked ()
     }
     pProbaOfObjectTableView->selectionModel()->setCurrentIndex (cur, QItemSelectionModel::Select);
 }
-
+/*------------------------------------------------------------------*/
 void WidgetTwoPanels :: on_btnProbaOfSkvazhinaSave_clicked ()
 {
     if (!pMainObject  ) return;
@@ -2477,7 +2417,7 @@ void WidgetTwoPanels :: on_btnProbaOfSkvazhinaSave_clicked ()
     }
     pProbaOfSkvazhinaTableView->selectionModel()->setCurrentIndex (cur, QItemSelectionModel::Select);
 }
-
+/*------------------------------------------------------------------*/
 void WidgetTwoPanels :: on_btnProbaOfSkvazhinaCancel_clicked ()
 {
     // запоминание текущего выделенного элемента на таблице ProbaOfSkvazhina
@@ -2545,7 +2485,7 @@ void WidgetTwoPanels :: on_btnProbaDataCancel_clicked ()
     // запоминание текущего выделенного элемента на таблице ProbaData
     QModelIndex cur = pProbaDataTableView->selectionModel()->currentIndex ();
 
-    //pMainObject->ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
+//  pMainObject->ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
     ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
     ProbaDataButtonsShowHide ();
 
@@ -2559,6 +2499,13 @@ void WidgetTwoPanels :: on_btnProbaDataCancel_clicked ()
 
     pProbaDataModel->setData (QModelIndex(), "", pdrltypeWARNED_FLAG_RESET);
 }
+/*------------------------------------------------------------------*/
+
+
+
+/*------------------------------------------------------------------*/
+/*------------------------------------------------------------------*/
+
 /*------------------------------------------------------------------*/
 void WidgetTwoPanels :: ProbaOfObjectModelSetObjectID (QAbstractItemModel *pModel, int ObjectID)
 {
@@ -2583,11 +2530,13 @@ void WidgetTwoPanels :: ProbaDataModelSetProbaID (QAbstractItemModel *pModel, in
     pMainObject->ProbaDataModelSetProbaID (pModel, ProbaID);
     QObject ::    connect (pProbaDataModel, SIGNAL(dataChanged(QModelIndex, QModelIndex)), this, SLOT(ProbaDataButtonsShowHide()));
 }
+/*------------------------------------------------------------------*/
+
+
 
 /*------------------------------------------------------------------*/
 /* Слоты импорта данных экспериментов различных типов               */
 /*------------------------------------------------------------------*/
-
 void WidgetTwoPanels :: SlotImportDataOfExperiment_Prs3 ()
 {
 //  qDebug() << "Import";
@@ -2660,7 +2609,7 @@ void WidgetTwoPanels :: SlotImportDataOfExperiment_Prs3 ()
     ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
     pProbaDataTableView->selectionModel()->setCurrentIndex (index, QItemSelectionModel::Select);
 }
-
+/*------------------------------------------------------------------*/
 void WidgetTwoPanels :: SlotImportDataOfExperiment_Cmprs ()
 {
 //  qDebug() << "Import";
@@ -2733,7 +2682,6 @@ void WidgetTwoPanels :: SlotImportDataOfExperiment_Cmprs ()
     ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
     pProbaDataTableView->selectionModel()->setCurrentIndex (index, QItemSelectionModel::Select);
 }
-
 void WidgetTwoPanels :: SlotImportDataOfExperiment_Shear ()
 {
 //  qDebug() << "Import";
@@ -2808,7 +2756,6 @@ void WidgetTwoPanels :: SlotImportDataOfExperiment_Shear ()
     ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
     pProbaDataTableView->selectionModel()->setCurrentIndex (index, QItemSelectionModel::Select);
 }
-
 void WidgetTwoPanels :: SlotImportDataOfExperiment_FrozenCmprs ()
 {
 //  qDebug() << "Import";
@@ -2881,7 +2828,6 @@ void WidgetTwoPanels :: SlotImportDataOfExperiment_FrozenCmprs ()
     ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
     pProbaDataTableView->selectionModel()->setCurrentIndex (index, QItemSelectionModel::Select);
 }
-
 void WidgetTwoPanels :: SlotImportDataOfExperiment_Slump ()
 {
 //  qDebug() << "Import";
@@ -2954,11 +2900,9 @@ void WidgetTwoPanels :: SlotImportDataOfExperiment_Slump ()
     ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
     pProbaDataTableView->selectionModel()->setCurrentIndex (index, QItemSelectionModel::Select);
 }
-
 /*------------------------------------------------------------------*/
 /* Слоты удаления данных экспериментов различных типов              */
 /*------------------------------------------------------------------*/
-
 void WidgetTwoPanels :: SlotDeleteDataOfExperiment_Prs3 ()
 {
 //  qDebug() << "Delete";
@@ -2983,7 +2927,7 @@ void WidgetTwoPanels :: SlotDeleteDataOfExperiment_Prs3 ()
 
     ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
 }
-
+/*------------------------------------------------------------------*/
 void WidgetTwoPanels :: SlotDeleteDataOfExperiment_Cmprs ()
 {
 //  qDebug() << "Delete";
@@ -3008,7 +2952,6 @@ void WidgetTwoPanels :: SlotDeleteDataOfExperiment_Cmprs ()
 
     ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
 }
-
 void WidgetTwoPanels :: SlotDeleteDataOfExperiment_Shear ()
 {
 //  qDebug() << "Delete";
@@ -3033,7 +2976,7 @@ void WidgetTwoPanels :: SlotDeleteDataOfExperiment_Shear ()
 
     ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
 }
-
+/*------------------------------------------------------------------*/
 void WidgetTwoPanels :: SlotDeleteDataOfExperiment_FrozenCmprs ()
 {
 //  qDebug() << "Delete";
@@ -3058,7 +3001,7 @@ void WidgetTwoPanels :: SlotDeleteDataOfExperiment_FrozenCmprs ()
 
     ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
 }
-
+/*------------------------------------------------------------------*/
 void WidgetTwoPanels :: SlotDeleteDataOfExperiment_Slump ()
 {
 //  qDebug() << "Delete";
@@ -3083,11 +3026,9 @@ void WidgetTwoPanels :: SlotDeleteDataOfExperiment_Slump ()
 
     ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
 }
-
 /*------------------------------------------------------------------*/
 /* Слоты просмотра данных экспериментов различных типов             */
 /*------------------------------------------------------------------*/
-
 void WidgetTwoPanels :: SlotViewDataOfExperiment_Prs3   ()
 {
 //  qDebug() << "View  ";
@@ -3110,7 +3051,7 @@ void WidgetTwoPanels :: SlotViewDataOfExperiment_Prs3   ()
     tmp_result = pMainObject->ViewWithDialogDataOfExperiment_Prs3 (obrazec, experiment_meta_data);
     Q_UNUSED (tmp_result)
 }
-
+/*------------------------------------------------------------------*/
 void WidgetTwoPanels :: SlotViewDataOfExperiment_Cmprs   ()
 {
 //  qDebug() << "View  ";
@@ -3133,7 +3074,6 @@ void WidgetTwoPanels :: SlotViewDataOfExperiment_Cmprs   ()
     tmp_result = pMainObject->ViewWithDialogDataOfExperiment_Cmprs (obrazec, experiment_meta_data);
     Q_UNUSED (tmp_result)
 }
-
 void WidgetTwoPanels :: SlotViewDataOfExperiment_Shear  ()
 {
 //  qDebug() << "View  ";
@@ -3156,7 +3096,7 @@ void WidgetTwoPanels :: SlotViewDataOfExperiment_Shear  ()
     tmp_result = pMainObject->ViewWithDialogDataOfExperiment_Shear (obrazec, experiment_meta_data);
     Q_UNUSED (tmp_result)
 }
-
+/*------------------------------------------------------------------*/
 void WidgetTwoPanels :: SlotViewDataOfExperiment_FrozenCmprs   ()
 {
 //  qDebug() << "View  ";
@@ -3179,7 +3119,7 @@ void WidgetTwoPanels :: SlotViewDataOfExperiment_FrozenCmprs   ()
     tmp_result = pMainObject->ViewWithDialogDataOfExperiment_FrozenCmprs (obrazec, experiment_meta_data);
     Q_UNUSED (tmp_result)
 }
-
+/*------------------------------------------------------------------*/
 void WidgetTwoPanels :: SlotViewDataOfExperiment_Slump   ()
 {
 //  qDebug() << "View  ";
@@ -3202,11 +3142,9 @@ void WidgetTwoPanels :: SlotViewDataOfExperiment_Slump   ()
     tmp_result = pMainObject->ViewWithDialogDataOfExperiment_Slump (obrazec, experiment_meta_data);
     Q_UNUSED (tmp_result)
 }
-
 /*------------------------------------------------------------------*/
 /* Слоты правки данных экспериментов различных типов                */
 /*------------------------------------------------------------------*/
-
 void WidgetTwoPanels :: SlotCorrectDataOfExperiment_Prs3 ()
 {
 //  qDebug() << "Edit  ";
@@ -3229,7 +3167,7 @@ void WidgetTwoPanels :: SlotCorrectDataOfExperiment_Prs3 ()
     tmp_result = pMainObject->EditWithDialogDataOfExperiment_Prs3 (obrazec, experiment_meta_data);
     Q_UNUSED (tmp_result)
 }
-
+/*------------------------------------------------------------------*/
 void WidgetTwoPanels :: SlotCorrectDataOfExperiment_Cmprs ()
 {
 //  qDebug() << "Edit  ";
@@ -3252,7 +3190,6 @@ void WidgetTwoPanels :: SlotCorrectDataOfExperiment_Cmprs ()
     tmp_result = pMainObject->EditWithDialogDataOfExperiment_Cmprs (obrazec, experiment_meta_data);
     Q_UNUSED (tmp_result)
 }
-
 void WidgetTwoPanels :: SlotCorrectDataOfExperiment_Shear ()
 {
 //  qDebug() << "Edit  ";
@@ -3275,7 +3212,7 @@ void WidgetTwoPanels :: SlotCorrectDataOfExperiment_Shear ()
     tmp_result = pMainObject->EditWithDialogDataOfExperiment_Shear (obrazec, experiment_meta_data);
     Q_UNUSED (tmp_result)
 }
-
+/*------------------------------------------------------------------*/
 void WidgetTwoPanels :: SlotCorrectDataOfExperiment_FrozenCmprs ()
 {
 //  qDebug() << "Edit  ";
@@ -3298,7 +3235,7 @@ void WidgetTwoPanels :: SlotCorrectDataOfExperiment_FrozenCmprs ()
     tmp_result = pMainObject->EditWithDialogDataOfExperiment_FrozenCmprs (obrazec, experiment_meta_data);
     Q_UNUSED (tmp_result)
 }
-
+/*------------------------------------------------------------------*/
 void WidgetTwoPanels :: SlotCorrectDataOfExperiment_Slump ()
 {
 //  qDebug() << "Edit  ";
@@ -3321,6 +3258,262 @@ void WidgetTwoPanels :: SlotCorrectDataOfExperiment_Slump ()
     tmp_result = pMainObject->EditWithDialogDataOfExperiment_Slump (obrazec, experiment_meta_data);
     Q_UNUSED (tmp_result)
 }
+
+/*------------------------------------------------------------------*/
+#ifdef __DELETED_FRAGMENT__
+void WidgetTwoPanels :: SlotMakeProcessOfExperiment_Prs3_FC_E    ()
+{
+    if (!pMainObject) return;
+
+    // на всякий случай проверяем, что в модели pProbaDataModel выбрана действительно
+    // проба, а в ней параметр, относящийся к экспериментам трёхосного сжатию
+    QModelIndex index = pProbaDataTableView->selectionModel()->currentIndex ();
+    TProbaDataNodeType row_type = (TProbaDataNodeType) pProbaDataModel->data(index, pdrltypeTYPE).toInt();
+    if (row_type != pdrectypePROBA) return;
+    if (!pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_PRS3).toBool()) return;
+
+    // считываем содержимое ячейки
+    QVariant v = pProbaDataModel->data (index, pdrltypePDATA);
+    TDBTableRecordProba proba = v.value <TDBTableRecordProba> ();
+
+    bool is_fce = pProbaDataModel->data (index, pdrltypeIS_PRS3_FCE).toBool();
+    bool is_fc  = pProbaDataModel->data (index, pdrltypeIS_PRS3_FC ).toBool();
+    bool is_e   = pProbaDataModel->data (index, pdrltypeIS_PRS3_E  ).toBool();
+    bool is_cu  = pProbaDataModel->data (index, pdrltypeIS_PRS3_CU ).toBool();
+
+    bool is_combined_fc      = pProbaDataModel->data (index, pdrltypeIS_PRS3_COMBINED_FC     ).toBool();
+    bool is_combined_e       = pProbaDataModel->data (index, pdrltypeIS_PRS3_COMBINED_E      ).toBool();
+    bool is_combined_e50     = pProbaDataModel->data (index, pdrltypeIS_PRS3_COMBINED_E50    ).toBool();
+    bool is_combined_eur     = pProbaDataModel->data (index, pdrltypeIS_PRS3_COMBINED_EUR    ).toBool();
+    bool is_combined_cu      = pProbaDataModel->data (index, pdrltypeIS_PRS3_COMBINED_CU     ).toBool();
+    bool is_combined_puasson = pProbaDataModel->data (index, pdrltypeIS_PRS3_COMBINED_PUASSON).toBool();
+    bool is_combined_dilatan = pProbaDataModel->data (index, pdrltypeIS_PRS3_COMBINED_DILATAN).toBool();
+
+
+    bool tmp_result = false;
+    TDBTableProcess_Prs3 process_data;
+
+//  tmp_result = pMainObject->AddWithDialogProcess_Prs3_FCE (pProbaDataModel, process_data);
+    if (0);
+/*
+    else if (is_combined_fc ) tmp_result = pMainObject->AddWithDialogProcess_Prs3_Combined (pProbaDataModel, process_data, "fc" );
+    else if (is_combined_e  ) tmp_result = pMainObject->AddWithDialogProcess_Prs3_Combined (pProbaDataModel, process_data, "e"  );
+    else if (is_combined_e50) tmp_result = pMainObject->AddWithDialogProcess_Prs3_Combined (pProbaDataModel, process_data, "e50");
+    else if (is_combined_cu ) tmp_result = pMainObject->AddWithDialogProcess_Prs3_Combined (pProbaDataModel, process_data, "cu" );
+*/
+    else if (is_fce) tmp_result = pMainObject->AddWithDialogProcess_Prs3_FCE (pProbaDataModel, process_data);
+    else if (is_fc ) tmp_result = pMainObject->AddWithDialogProcess_Prs3_FC  (pProbaDataModel, process_data);
+    else if (is_e  ) tmp_result = pMainObject->AddWithDialogProcess_Prs3_E   (pProbaDataModel, process_data);
+    else if (is_cu ) tmp_result = pMainObject->AddWithDialogProcess_Prs3_CU  (pProbaDataModel, process_data);
+
+    Q_UNUSED (tmp_result)
+
+    ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
+    pProbaDataTableView->selectionModel()->setCurrentIndex (index, QItemSelectionModel::Select);
+}
+#endif /*__DELETED_FRAGMENT__*/
+
+#ifdef __DELETED_FRAGMENT__
+void WidgetTwoPanels :: SlotViewProcessOfExperiment_Prs3_FC_E    ()
+{
+    if (!pMainObject) return;
+
+    // на всякий случай проверяем, что в модели pProbaDataModel выбрана действительно
+    // проба, а в ней параметр, относящийся к экспериментам трёхосного сжатию
+    QModelIndex index = pProbaDataTableView->selectionModel()->currentIndex ();
+    TProbaDataNodeType row_type = (TProbaDataNodeType) pProbaDataModel->data(index, pdrltypeTYPE).toInt();
+    if (row_type != pdrectypePROBA) return;
+    if (!pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_PRS3).toBool()) return;
+
+    // считываем содержимое ячейки
+    QVariant v = pProbaDataModel->data (index, pdrltypePDATA);
+    TDBTableRecordProba proba = v.value <TDBTableRecordProba> ();
+
+    bool is_fce = pProbaDataModel->data (index, pdrltypeIS_PRS3_FCE).toBool();
+    bool is_fc  = pProbaDataModel->data (index, pdrltypeIS_PRS3_FC ).toBool();
+    bool is_e   = pProbaDataModel->data (index, pdrltypeIS_PRS3_E  ).toBool();
+    bool is_cu  = pProbaDataModel->data (index, pdrltypeIS_PRS3_CU ).toBool();
+
+    // могут быть два варианта отображения параметров трёхосного сжатия - старый и новый
+    // старый - когда есть отдельно fce, fc, e, cu
+    // новый  - когда есть вместе f,c,e,e50,eur,cu,puasson,dilatan
+    // нужно понять, какой вариант сейчас выбран и, в зависимости от этого,
+    // вызывать соотвествующую функцию из DataManager
+    bool is_prs3_common = pProbaDataModel->data (index, pdrltypeIS_PRS3_COMBINED).toBool();
+
+
+    bool tmp_result = false;
+    TDBTableProcess_Prs3 process_data;
+    if (! is_prs3_common)
+    {
+        // старый вариант - когда есть отдельно fce, fc, e, cu
+
+//      tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
+        if (is_fce) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
+        if (is_fc ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FC  (pProbaDataModel/*, process_data*/);
+        if (is_e  ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_E   (pProbaDataModel/*, process_data*/);
+        if (is_cu ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_CU  (pProbaDataModel/*, process_data*/);
+    }
+    else
+    {
+        // новый вариант - когда есть вместе f,c,e,e50,eur,cu,puasson,dilatan
+
+        QString param_short_name = pProbaDataModel->data (index, pdrltypePARAM_SHORT_NAME).toString ();
+
+        if (param_short_name == "C"      ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel);
+        if (param_short_name == "FI"     ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel);
+        if (param_short_name == "E"      ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel);
+        if (param_short_name == "E50"    ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel);
+        if (param_short_name == "EUR"    ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel);
+        if (param_short_name == "CU"     ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_CU  (pProbaDataModel);
+        if (param_short_name == "PUASSON") tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel);
+        if (param_short_name == "DILATAN") tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel);
+    }
+    Q_UNUSED (tmp_result)
+
+    ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
+    pProbaDataTableView->selectionModel()->setCurrentIndex (index, QItemSelectionModel::Select);
+}
+#endif /*__DELETED_FRAGMENT__*/
+
+#ifdef __DELETED_FRAGMENT__
+void WidgetTwoPanels :: SlotCorrectProcessOfExperiment_Prs3_FC_E ()
+{
+    if (!pMainObject) return;
+
+    // на всякий случай проверяем, что в модели pProbaDataModel выбрана действительно
+    // проба, а в ней параметр, относящийся к экспериментам трёхосного сжатию
+    QModelIndex index = pProbaDataTableView->selectionModel()->currentIndex ();
+    TProbaDataNodeType row_type = (TProbaDataNodeType) pProbaDataModel->data(index, pdrltypeTYPE).toInt();
+    if (row_type != pdrectypePROBA) return;
+    if (!pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_PRS3).toBool()) return;
+
+    // считываем содержимое ячейки
+    QVariant v = pProbaDataModel->data (index, pdrltypePDATA);
+    TDBTableRecordProba proba = v.value <TDBTableRecordProba> ();
+
+    bool is_fce = pProbaDataModel->data (index, pdrltypeIS_PRS3_FCE).toBool();
+    bool is_fc  = pProbaDataModel->data (index, pdrltypeIS_PRS3_FC ).toBool();
+    bool is_e   = pProbaDataModel->data (index, pdrltypeIS_PRS3_E  ).toBool();
+    bool is_cu  = pProbaDataModel->data (index, pdrltypeIS_PRS3_CU ).toBool();
+
+    bool tmp_result = false;
+    TDBTableProcess_Prs3 process_data;
+//  tmp_result = pMainObject->EditWithDialogProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
+    if (is_fce) tmp_result = pMainObject->EditWithDialogProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
+    if (is_fc ) tmp_result = pMainObject->EditWithDialogProcess_Prs3_FC  (pProbaDataModel/*, process_data*/);
+    if (is_e  ) tmp_result = pMainObject->EditWithDialogProcess_Prs3_E   (pProbaDataModel/*, process_data*/);
+    if (is_cu ) tmp_result = pMainObject->EditWithDialogProcess_Prs3_CU  (pProbaDataModel/*, process_data*/);
+    Q_UNUSED (tmp_result)
+
+    ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
+    pProbaDataTableView->selectionModel()->setCurrentIndex (index, QItemSelectionModel::Select);
+}
+#endif /*__DELETED_FRAGMENT__*/
+
+#ifdef __DELETED_FRAGMENT__
+void WidgetTwoPanels :: SlotDeleteProcessOfExperiment_Prs3_FC_E  ()
+{
+//  qDebug() << "Delete";
+
+    if (!pMainObject) return;
+
+    // на всякий случай проверяем, что в модели pProbaDataModel выбрана действительно
+    // проба, а в ней параметр, относящийся к экспериментам трёхосного сжатию
+    QModelIndex index = pProbaDataTableView->selectionModel()->currentIndex ();
+    TProbaDataNodeType row_type = (TProbaDataNodeType) pProbaDataModel->data(index, pdrltypeTYPE).toInt();
+    if (row_type != pdrectypePROBA) return;
+    if (!pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_PRS3).toBool()) return;
+
+    // считываем содержимое ячейки
+    QVariant v = pProbaDataModel->data (index, pdrltypePDATA);
+    TDBTableRecordProba proba = v.value <TDBTableRecordProba> ();
+
+    bool is_fce = pProbaDataModel->data (index, pdrltypeIS_PRS3_FCE).toBool();
+    bool is_fc  = pProbaDataModel->data (index, pdrltypeIS_PRS3_FC ).toBool();
+    bool is_e   = pProbaDataModel->data (index, pdrltypeIS_PRS3_E  ).toBool();
+    bool is_cu  = pProbaDataModel->data (index, pdrltypeIS_PRS3_CU ).toBool();
+
+    bool tmp_result = false;
+//  tmp_result = pMainObject->DelWithDialogProcess_Prs3_FCE (proba.ID);
+    if (is_fce) tmp_result = pMainObject->DelWithDialogProcess_Prs3_FCE (proba.ID);
+    if (is_fc ) tmp_result = pMainObject->DelWithDialogProcess_Prs3_FC  (proba.ID);
+    if (is_e  ) tmp_result = pMainObject->DelWithDialogProcess_Prs3_E   (proba.ID);
+    if (is_cu ) tmp_result = pMainObject->DelWithDialogProcess_Prs3_CU  (proba.ID);
+    Q_UNUSED (tmp_result)
+
+    ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
+    pProbaDataTableView->selectionModel()->setCurrentIndex (index, QItemSelectionModel::Select);
+}
+#endif /*__DELETED_FRAGMENT__*/
+
+#ifdef __DELETED_FRAGMENT__
+void WidgetTwoPanels :: SlotDeleteReportOfProcess_Prs3_FCE_FC_FC_E ()
+{
+    if (!pMainObject) return;
+
+    // на всякий случай проверяем, что в модели pProbaDataModel выбрана действительно
+    // проба, а в ней параметр, относящийся к экспериментам трёхосного сжатию
+    QModelIndex index = pProbaDataTableView->selectionModel()->currentIndex ();
+    TProbaDataNodeType row_type = (TProbaDataNodeType) pProbaDataModel->data(index, pdrltypeTYPE).toInt();
+    if (row_type != pdrectypePROBA) return;
+    if (!pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_PRS3).toBool()) return;
+
+    // считываем содержимое ячейки
+    QVariant v = pProbaDataModel->data (index, pdrltypePDATA);
+    TDBTableRecordProba proba = v.value <TDBTableRecordProba> ();
+
+    bool is_fce = pProbaDataModel->data (index, pdrltypeIS_PRS3_FCE).toBool();
+    bool is_fc  = pProbaDataModel->data (index, pdrltypeIS_PRS3_FC ).toBool();
+    bool is_e   = pProbaDataModel->data (index, pdrltypeIS_PRS3_E  ).toBool();
+    bool is_cu  = pProbaDataModel->data (index, pdrltypeIS_PRS3_CU ).toBool();
+
+    bool tmp_result = false;
+    if (is_fce) tmp_result = pMainObject->DelWithDialogReportOfProcess_Prs3_FCE (pProbaDataModel);
+    if (is_fc ) tmp_result = pMainObject->DelWithDialogReportOfProcess_Prs3_FC  (pProbaDataModel);
+    if (is_e  ) tmp_result = pMainObject->DelWithDialogReportOfProcess_Prs3_E   (pProbaDataModel);
+    if (is_cu ) tmp_result = pMainObject->DelWithDialogReportOfProcess_Prs3_CU  (pProbaDataModel);
+    Q_UNUSED (tmp_result)
+
+    ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
+    pProbaDataTableView->selectionModel()->setCurrentIndex (index, QItemSelectionModel::Select);
+}
+
+void WidgetTwoPanels :: SlotMakeReportOfProcess_Prs3_FCE_FC_FC_E   ()
+{
+    if (!pMainObject) return;
+
+    // на всякий случай проверяем, что в модели pProbaDataModel выбрана действительно
+    // проба, а в ней параметр, относящийся к экспериментам трёхосного сжатию
+    QModelIndex index = pProbaDataTableView->selectionModel()->currentIndex ();
+    TProbaDataNodeType row_type = (TProbaDataNodeType) pProbaDataModel->data(index, pdrltypeTYPE).toInt();
+    if (row_type != pdrectypePROBA) return;
+    if (!pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_PRS3).toBool()) return;
+
+    // считываем содержимое ячейки
+    QVariant v = pProbaDataModel->data (index, pdrltypePDATA);
+    TDBTableRecordProba proba = v.value <TDBTableRecordProba> ();
+
+    bool is_fce = pProbaDataModel->data (index, pdrltypeIS_PRS3_FCE).toBool();
+    bool is_fc  = pProbaDataModel->data (index, pdrltypeIS_PRS3_FC ).toBool();
+    bool is_e   = pProbaDataModel->data (index, pdrltypeIS_PRS3_E  ).toBool();
+    bool is_cu  = pProbaDataModel->data (index, pdrltypeIS_PRS3_CU ).toBool();
+
+    bool tmp_result = false;
+    TDBTableProcess_Prs3 process_data;
+//  tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
+    if (is_fce) tmp_result = pMainObject->MakeWithDialogReportOfProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
+    if (is_fc ) tmp_result = pMainObject->MakeWithDialogReportOfProcess_Prs3_FC  (pProbaDataModel/*, process_data*/);
+    if (is_e  ) tmp_result = pMainObject->MakeWithDialogReportOfProcess_Prs3_E   (pProbaDataModel/*, process_data*/);
+    if (is_cu ) tmp_result = pMainObject->MakeWithDialogReportOfProcess_Prs3_CU  (pProbaDataModel/*, process_data*/);
+    Q_UNUSED (tmp_result)
+
+    ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
+    pProbaDataTableView->selectionModel()->setCurrentIndex (index, QItemSelectionModel::Select);
+}
+#endif /*__DELETED_FRAGMENT__*/
+
+
 
 void WidgetTwoPanels :: SlotDeleteReportOfProcess_Prs3_All ()
 {
@@ -3439,7 +3632,7 @@ void WidgetTwoPanels :: SlotMakeReportOfProcess_Prs3_All   ()
     pProbaDataTableView->selectionModel()->setCurrentIndex (index, QItemSelectionModel::Select);
 }
 
-//просмотр отчёта
+
 void WidgetTwoPanels :: SlotViewReportOfProcess_Prs3_All ()
 {
     if (!pMainObject) return;
@@ -3488,7 +3681,7 @@ void WidgetTwoPanels :: SlotViewReportOfProcess_Prs3_All ()
         tmp_result = pMainObject->ViewWithDialogReportOfProcess_Prs3 (pProbaDataModel, param_name);
     }
     else
-    {  // попадаем сюла при нажатии просмотр отчёта
+    {
         QString param_name = pProbaDataModel->data(index, pdrltypePARAM_SHORT_NAME).toString ();
         tmp_result = pMainObject->ViewWithDialogReportOfProcess_Prs3_Combined (pProbaDataModel, param_name);
     }
@@ -3501,6 +3694,35 @@ void WidgetTwoPanels :: SlotEditReportOfProcess_Prs3_All ()
 {
     SlotMakeReportOfProcess_Prs3_All   ();
 }
+
+/*------------------------------------------------------------------*/
+#ifdef __DELETED_FRAGMENT__
+void WidgetTwoPanels :: SlotMakeProcessOfExperiment_Prs3    ()
+{
+    if (!pMainObject) return;
+
+    // на всякий случай проверяем, что в модели pProbaDataModel выбрана действительно
+    // проба, а в ней параметр, относящийся к экспериментам трёхосного сжатию
+    QModelIndex index = pProbaDataTableView->selectionModel()->currentIndex ();
+    TProbaDataNodeType row_type = (TProbaDataNodeType) pProbaDataModel->data(index, pdrltypeTYPE).toInt();
+    if (row_type != pdrectypePROBA) return;
+    if (!pProbaDataModel->data (index, pdrltypeIS_DATA_OF_EXPERIMENT_PRS3).toBool()) return;
+
+    // считываем содержимое ячейки
+    QVariant v = pProbaDataModel->data (index, pdrltypePDATA);
+    TDBTableRecordProba proba = v.value <TDBTableRecordProba> ();
+
+#ifdef __DELETED_FRAGMENT__
+    bool tmp_result = false;
+    TDBTableProcess_Prs3 process_data;
+    tmp_result = pMainObject->AddWithDialogProcess_Prs3 (pProbaDataModel, process_data);
+    Q_UNUSED (tmp_result)
+#endif /*__DELETED_FRAGMENT__*/
+
+    ProbaDataModelSetProbaID (pProbaDataModel, OpenedProba.ID);
+    pProbaDataTableView->selectionModel()->setCurrentIndex (index, QItemSelectionModel::Select);
+}
+#endif /*__DELETED_FRAGMENT__*/
 
 void WidgetTwoPanels :: SlotMakeProcessOfExperiment_Prs3_All    ()
 {
@@ -3976,6 +4198,13 @@ void WidgetTwoPanels :: SlotViewProcessOfExperiment_Shear    ()
 */
     bool tmp_result = false;
     TDBTableProcess_Shear process_data;
+#ifdef __DELETED_FRAGMENT__
+//  tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
+    if (is_fce) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
+    if (is_fc ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FC  (pProbaDataModel/*, process_data*/);
+    if (is_e  ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_E   (pProbaDataModel/*, process_data*/);
+    if (is_cu ) tmp_result = pMainObject->ViewWithDialogProcess_Prs3_CU  (pProbaDataModel/*, process_data*/);
+#endif /*__DELETED_FRAGMENT__*/
     Q_UNUSED (tmp_result)
     tmp_result = pMainObject->ViewWithDialogProcess_Shear (pProbaDataModel/*, process_data*/);
 
@@ -4005,6 +4234,13 @@ void WidgetTwoPanels :: SlotCorrectProcessOfExperiment_Shear ()
 */
     bool tmp_result = false;
     TDBTableProcess_Shear process_data;
+#ifdef __DELETED_FRAGMENT__
+//  tmp_result = pMainObject->EditWithDialogProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
+    if (is_fce) tmp_result = pMainObject->EditWithDialogProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
+    if (is_fc ) tmp_result = pMainObject->EditWithDialogProcess_Prs3_FC  (pProbaDataModel/*, process_data*/);
+    if (is_e  ) tmp_result = pMainObject->EditWithDialogProcess_Prs3_E   (pProbaDataModel/*, process_data*/);
+    if (is_cu ) tmp_result = pMainObject->EditWithDialogProcess_Prs3_CU  (pProbaDataModel/*, process_data*/);
+#endif /*__DELETED_FRAGMENT__*/
     tmp_result = pMainObject->EditWithDialogProcess_Shear (pProbaDataModel/*, process_data*/);
     Q_UNUSED (tmp_result)
 
@@ -4105,6 +4341,13 @@ void WidgetTwoPanels :: SlotMakeReportOfProcess_Shear   ()
 */
     bool tmp_result = false;
     TDBTableProcess_Shear process_data;
+#ifdef __DELETED_FRAGMENT__
+//  tmp_result = pMainObject->ViewWithDialogProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
+    if (is_fce) tmp_result = pMainObject->MakeWithDialogReportOfProcess_Prs3_FCE (pProbaDataModel/*, process_data*/);
+    if (is_fc ) tmp_result = pMainObject->MakeWithDialogReportOfProcess_Prs3_FC  (pProbaDataModel/*, process_data*/);
+    if (is_e  ) tmp_result = pMainObject->MakeWithDialogReportOfProcess_Prs3_E   (pProbaDataModel/*, process_data*/);
+    if (is_cu ) tmp_result = pMainObject->MakeWithDialogReportOfProcess_Prs3_CU  (pProbaDataModel/*, process_data*/);
+#endif /*__DELETED_FRAGMENT__*/
     tmp_result = pMainObject->MakeWithDialogReportOfProcess_Shear (pProbaDataModel, process_data);
     Q_UNUSED (tmp_result)
 
@@ -4499,6 +4742,7 @@ void WidgetTwoPanels :: SlotViewReportOfProcess_Slump ()
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
 
+//GruntChoiceDelegate :: GruntChoiceDelegate (QObject *parent) : QItemDelegate (parent)
 GruntChoiceDelegate :: GruntChoiceDelegate (QObject *parent) : QStyledItemDelegate (parent)
 {
 }
@@ -5298,6 +5542,9 @@ void TProbaDataTableView :: edit (const QModelIndex &Index)
 }
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
+
+#include "dlg_exp_fromtable_cmprs.h"
+
 void WidgetTwoPanels::on_pushButton_clicked()
 {
     Dialog_ExpFromTable_Cmprs *p_dlg = new Dialog_ExpFromTable_Cmprs (this);

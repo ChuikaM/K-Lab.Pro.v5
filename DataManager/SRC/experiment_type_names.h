@@ -1,11 +1,11 @@
 /**
   ******************************************************************
   * @file    experiment_type_names.h
-  * @author  ProgressGeo
+  * @author  Kamenika-Lab
   * @version 0.2
   * @date    first commit: 25.11.2021
   * @date    last update : 18.02.2022
-  * @brief   LigaProc
+  * @brief   K-Lab.Pro
   * @details header short names of experiment types
   ******************************************************************
   * @attention

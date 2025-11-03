@@ -1,0 +1,32 @@
+<RCC>
+    <qresource prefix="/">
+        <file>PICS/Add_m.png</file>
+        <file>PICS/Cancel_2.png</file>
+        <file>PICS/Close.png</file>
+        <file>PICS/Edit_m.png</file>
+        <file>PICS/exit_2.png</file>
+        <file>PICS/exit_3.png</file>
+        <file>PICS/exit_4.png</file>
+        <file>PICS/exit_5.png</file>
+        <file>PICS/exit_5g.png</file>
+        <file>PICS/exit_51.png</file>
+        <file>PICS/exit_g.png</file>
+        <file>PICS/FILE_Close_m.png</file>
+        <file>PICS/FILE_Open_m.png</file>
+        <file>PICS/FILE_Save_m.png</file>
+        <file>PICS/FILE_SaveAs_m.png</file>
+        <file>PICS/Ok_2.png</file>
+        <file>PICS/qt_template.ico</file>
+        <file>PICS/qt_template.png</file>
+        <file>PICS/report_02_m.png</file>
+        <file>PICS/report_02_m2.png</file>
+        <file>PICS/Right_m.png</file>
+        <file>PICS/View_m.png</file>
+        <file>PICS/void_03_m.png</file>
+        <file>PICS/Warning_m.png</file>
+        <file>FONTS/PTM55F.ttf</file>
+        <file>FONTS/PTM75F.ttf</file>
+        <file>PICS/exit_gg.png</file>
+        <file>PICS/Start_m.png</file>
+    </qresource>
+</RCC>

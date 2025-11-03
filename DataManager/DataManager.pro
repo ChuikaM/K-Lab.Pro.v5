@@ -29,7 +29,7 @@ TARGET = DataManager
 TEMPLATE = lib
 
 DLL_PATH = $$OUT_PWD/$${TARGET}.dll
-DLL_PATH_DST = $$OUT_PWD/../ligaproc/$${TARGET}.dll
+DLL_PATH_DST = $$OUT_PWD/../klabpro/$${TARGET}.dll
 win32 {
     DLL_PATH ~= s,/,\\,g
     DLL_PATH_DST ~= s,/,\\,g
@@ -37,8 +37,8 @@ win32 {
 }
 
 
-#DESTDIR = ../ligaproc/$${DESTDIR}
-#QMAKE_POST_LINK += cp ./DataManager.dll ../ligaproc/DataManager.dll
+#DESTDIR = ../klabpro/$${DESTDIR}
+#QMAKE_POST_LINK += cp ./DataManager.dll ../klabpro/DataManager.dll
 #DESTDIR += .
 
 
@@ -55,8 +55,8 @@ win32 {
 
 #message (-----------------------------------------------)
 #PREP = ../SRC/database.cpp
-PREP_FLAGS      = -std=gnu++11 -DPREP_FOR_DOC -DUNICODE -DLIGAPROC_VERSION_NO=0 -DLIGAPROC_SUBVERSION_NO=1  \
-                    -DLIGAPROC_VERSION_BUILD=67 -DCHECK_SOFTWARE_REGISTRATION -DHAVE_QT5 -DIS_DEBUG         \
+PREP_FLAGS      = -std=gnu++11 -DPREP_FOR_DOC -DUNICODE -DKLABPRO_VERSION_NO=0 -DKLABPRO_SUBVERSION_NO=1  \
+                    -DKLABPRO_VERSION_BUILD=67 -DCHECK_SOFTWARE_REGISTRATION -DHAVE_QT5 -DIS_DEBUG         \
                     -DQT_DEPRECATED_WARNINGS -DQT_QML_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_SQL_LIB      \
                     -DQT_CORE_LIB -DQT_NEEDS_QMAIN
 
@@ -77,7 +77,7 @@ QT_HEADERS_PATH =   \
 #                    -I.\BUILDS\DEBUG\UI \
 #                    -IC:\Qt\Qt5.8.0\5.8\mingw53_32\mkspecs\win32-g++
 message (-----------------------------------------------)
-#PATH_LIGAPROC_PROJECT = $$absolute_path($${PWD}/..)
+#PATH_KLABPRO_PROJECT = $$absolute_path($${PWD}/..)
 
 
 #message($${QT_HEADERS_PATH})

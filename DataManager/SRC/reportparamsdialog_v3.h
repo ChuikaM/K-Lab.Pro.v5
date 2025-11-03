@@ -1,10 +1,10 @@
 /** *****************************************************************
  ** @file    reportparamsdialog_v3.h
- ** @author  ProgressGeo
+ ** @author  Kamenika-Lab
  ** @version 0.2
  ** @date    first commit: 02.11.2018
  ** @date    last update : 15.03.2021
- ** @brief   LigaProc: implementations for dialog to choice report
+ ** @brief   K-Lab.Pro: implementations for dialog to choice report
  **          parameters
  ** @details Данный диалог работает с новым вариантом выбора
  **          параметров отчёта. Данный диалог предназначен для

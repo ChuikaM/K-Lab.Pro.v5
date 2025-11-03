@@ -1,11 +1,11 @@
 /**
   ******************************************************************
   * @file    dlg_processprs3dilatan.h
-  * @author  ProgressGeo
+  * @author  Kamenika-Lab
   * @version 0.2
   * @date    first commit: ??.??.2021
   * @date    last update : 21.07.2021
-  * @brief   LigaProc, plugin DataManager: диалог расчёта
+  * @brief   K-Lab.Pro, plugin DataManager: диалог расчёта
   *          угла дилатансии при трёхосном сжатии
   * @details Объявление класса диалога
   *          DialogProcessPrs3DILATAN
@@ -456,7 +456,7 @@ private:
     class TExperimentDataPart
     {
       public:
-        TExperimentDataPart () {TExperimentDataPart (QString());}
+        TExperimentDataPart () : TExperimentDataPart (QString()) {}
         TExperimentDataPart (QString argName)
         {
             Name = argName;

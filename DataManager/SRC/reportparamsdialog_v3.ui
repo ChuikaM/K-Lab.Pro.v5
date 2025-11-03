@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>786</width>
+    <width>787</width>
     <height>766</height>
    </rect>
   </property>
@@ -130,7 +130,6 @@
                 <widget class="QLabel" name="lblLaborNo">
                  <property name="font">
                   <font>
-                   <weight>75</weight>
                    <bold>true</bold>
                   </font>
                  </property>
@@ -170,7 +169,6 @@
                 <widget class="QLabel" name="lblZakazchik">
                  <property name="font">
                   <font>
-                   <weight>75</weight>
                    <bold>true</bold>
                   </font>
                  </property>
@@ -197,7 +195,6 @@
                 <widget class="QLabel" name="lblObjectName">
                  <property name="font">
                   <font>
-                   <weight>75</weight>
                    <bold>true</bold>
                   </font>
                  </property>
@@ -224,7 +221,6 @@
                 <widget class="QLabel" name="lblSkvazhinaName">
                  <property name="font">
                   <font>
-                   <weight>75</weight>
                    <bold>true</bold>
                   </font>
                  </property>
@@ -251,7 +247,6 @@
                 <widget class="QLabel" name="lblDeep">
                  <property name="font">
                   <font>
-                   <weight>75</weight>
                    <bold>true</bold>
                   </font>
                  </property>
@@ -294,7 +289,6 @@
                 <widget class="QLabel" name="lblIGE">
                  <property name="font">
                   <font>
-                   <weight>75</weight>
                    <bold>true</bold>
                   </font>
                  </property>
@@ -334,7 +328,6 @@
                 <widget class="QLabel" name="lblGruntName">
                  <property name="font">
                   <font>
-                   <weight>75</weight>
                    <bold>true</bold>
                   </font>
                  </property>
@@ -361,7 +354,6 @@
                 <widget class="QLabel" name="lblGruntState">
                  <property name="font">
                   <font>
-                   <weight>75</weight>
                    <bold>true</bold>
                   </font>
                  </property>
@@ -388,7 +380,6 @@
                 <widget class="QLabel" name="lblExperimentMode">
                  <property name="font">
                   <font>
-                   <weight>75</weight>
                    <bold>true</bold>
                   </font>
                  </property>
@@ -422,7 +413,6 @@
                 <widget class="QLabel" name="lblVolumePressMpa_FiC">
                  <property name="font">
                   <font>
-                   <weight>75</weight>
                    <bold>true</bold>
                   </font>
                  </property>
@@ -465,7 +455,6 @@
                 <widget class="QLabel" name="lblVolumePressMpa_E50">
                  <property name="font">
                   <font>
-                   <weight>75</weight>
                    <bold>true</bold>
                   </font>
                  </property>
@@ -648,7 +637,6 @@
            <widget class="QLabel" name="lblGruntParamValue06">
             <property name="font">
              <font>
-              <weight>75</weight>
               <bold>true</bold>
              </font>
             </property>
@@ -674,7 +662,6 @@
            <widget class="QLabel" name="lblGruntParamValue02">
             <property name="font">
              <font>
-              <weight>75</weight>
               <bold>true</bold>
              </font>
             </property>
@@ -701,7 +688,6 @@
            <widget class="QLabel" name="lblGruntParamValue07">
             <property name="font">
              <font>
-              <weight>75</weight>
               <bold>true</bold>
              </font>
             </property>
@@ -714,7 +700,6 @@
            <widget class="QLabel" name="lblGruntParamValue01">
             <property name="font">
              <font>
-              <weight>75</weight>
               <bold>true</bold>
              </font>
             </property>
@@ -740,7 +725,6 @@
            <widget class="QLabel" name="lblGruntParamValue10">
             <property name="font">
              <font>
-              <weight>75</weight>
               <bold>true</bold>
              </font>
             </property>
@@ -828,7 +812,6 @@
            <widget class="QLabel" name="lblGruntParamValue09">
             <property name="font">
              <font>
-              <weight>75</weight>
               <bold>true</bold>
              </font>
             </property>
@@ -841,7 +824,6 @@
            <widget class="QLabel" name="lblGruntParamValue05">
             <property name="font">
              <font>
-              <weight>75</weight>
               <bold>true</bold>
              </font>
             </property>
@@ -1010,7 +992,6 @@
            <widget class="QLabel" name="lblGruntParamValue03">
             <property name="font">
              <font>
-              <weight>75</weight>
               <bold>true</bold>
              </font>
             </property>
@@ -1113,7 +1094,6 @@
            <widget class="QLabel" name="lblGruntParamValue08">
             <property name="font">
              <font>
-              <weight>75</weight>
               <bold>true</bold>
              </font>
             </property>
@@ -1167,7 +1147,6 @@
            <widget class="QLabel" name="lblGruntParamValue04">
             <property name="font">
              <font>
-              <weight>75</weight>
               <bold>true</bold>
              </font>
             </property>
@@ -1603,7 +1582,7 @@
             </size>
            </property>
            <property name="text">
-            <string>Test Excel</string>
+            <string>Тест Excel</string>
            </property>
           </widget>
          </item>
@@ -1780,7 +1759,6 @@
   </customwidget>
  </customwidgets>
  <resources>
-  <include location="pics.qrc"/>
   <include location="pics.qrc"/>
  </resources>
  <connections/>

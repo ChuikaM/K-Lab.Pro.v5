@@ -1,11 +1,11 @@
 /**
   ******************************************************************
   * @file    dlg_processslump_curvetypeselect.h
-  * @author  ProgressGeo
+  * @author  Kamenika-Lab
   * @version 0.2
   * @date    first commit: DD.MM.YYYY
   * @date    last update : 13.12.2021
-  * @brief   LigaProc
+  * @brief   K-Lab.Pro
   * @details source-file for properties selection dialog of slump
   *          experiment processing
   ******************************************************************

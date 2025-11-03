@@ -1,11 +1,11 @@
 /**
   ******************************************************************
   * @file    dlg_processprs3dilatan.cpp
-  * @author  ProgressGeo
+  * @author  Kamenika-Lab
   * @version 0.2
   * @date    first commit: ??.??.2021
   * @date    last update : 21.07.2021
-  * @brief   LigaProc, plugin DataManager: диалог расчёта
+  * @brief   K-Lab.Pro, plugin DataManager: диалог расчёта
   *          угла дилатансии при трёхосном сжатии
   * @details Реализация методов класса диалога
   *          DialogProcessPrs3DILATAN

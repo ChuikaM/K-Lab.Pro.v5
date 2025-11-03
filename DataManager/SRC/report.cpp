@@ -1,10 +1,10 @@
 /** *****************************************************************
  ** @file    report.cpp
- ** @author  ProgressGeo
+ ** @author  Kamenika-Lab
  ** @version 0.2
  ** @date    first commit: 02.11.2018
  ** @date    last update : 17.02.2022
- ** @brief   LigaProc
+ ** @brief   K-Lab.Pro
  ** @details implementation of reports make
  ********************************************************************
  ** @attention

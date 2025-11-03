@@ -1,11 +1,11 @@
 /**
   ******************************************************************
   * @file    database.cpp
-  * @author  ProgressGeo
+  * @author  Kamenika-Lab
   * @version 0.2
   * @date    first commit: 06.03.2018
   * @date    last update : 21.02.2022
-  * @brief   LigaProc
+  * @brief   K-Lab.Pro
   * @details implementation of database-working functions
   ******************************************************************
   * @attention

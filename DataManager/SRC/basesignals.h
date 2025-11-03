@@ -1,11 +1,11 @@
 /**
   ******************************************************************
   * @file    basesignals.h
-  * @author  ProgressGeo
+  * @author  Kamenika-Lab
   * @version 0.2
   * @date    first commit: 02.02.2022
   * @date    last update : 02.02.2022
-  * @brief   LigaProc
+  * @brief   K-Lab.Pro
   * @details main signals definitions for interface use
   ******************************************************************
   * @attention

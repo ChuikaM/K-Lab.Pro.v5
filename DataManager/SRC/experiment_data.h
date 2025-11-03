@@ -875,7 +875,7 @@ public:
 class TExperimentDataPart
 {
   public:
-    TExperimentDataPart () {TExperimentDataPart (QString());}
+    TExperimentDataPart (): TExperimentDataPart (QString()) {}
     TExperimentDataPart (QString argName)
     {
         Name = argName;
@@ -929,7 +929,7 @@ class TExperimentData : public QObject
     // -----           источников данных, добавить сюда       -----
     // -----           соответствующие методы                 -----
 
-    // считывание данных из файла выгрузки Лига
+    // считывание данных из файла выгрузки ПВН
 //  virtual bool ReadFromExtFile_Liga   (QString FileName) = 0;
     // считывание данных из файла выгрузки ГеоТек
 //  virtual bool ReadFromExtFile_GeoTek (QString FileName) = 0;
@@ -1104,7 +1104,7 @@ class TExperimentData_Prs3 : public TExperimentData
     // -----           источников данных, добавить сюда       -----
     // -----           соответствующие методы                 -----
 
-    // считывание данных из файла выгрузки Лига
+    // считывание данных из файла выгрузки ПВН
     virtual bool ReadFromExtFile_Liga   (QString FileName);
 
     // считывание данных из файла выгрузки ГеоТек
@@ -1245,7 +1245,7 @@ class TExperimentData_Cmprs : public TExperimentData
     // -----           источников данных, добавить сюда       -----
     // -----           соответствующие методы                 -----
 
-    // считывание данных из файла выгрузки Лига
+    // считывание данных из файла выгрузки ПВН
     virtual bool ReadFromExtFile_Liga   (QString FileName);
 
     // считывание данных из файла выгрузки ГеоТек
@@ -1307,7 +1307,7 @@ class TExperimentData_Shear : public TExperimentData
     // -----           источников данных, добавить сюда       -----
     // -----           соответствующие методы                 -----
 
-    // считывание данных из файла выгрузки Лига
+    // считывание данных из файла выгрузки ПВН
     virtual bool ReadFromExtFile_Liga   (QString FileName);
 
     // считывание данных из файла выгрузки ГеоТек
@@ -1420,7 +1420,7 @@ class TExperimentData_Universal : public TExperimentData
     // -----           источников данных, добавить сюда       -----
     // -----           соответствующие методы                 -----
 
-    // считывание данных из файла выгрузки Лига
+    // считывание данных из файла выгрузки ПВН
     virtual bool ReadFromExtFile_Liga   (QString FileName);
 
     // считывание данных из файла выгрузки ГеоТек

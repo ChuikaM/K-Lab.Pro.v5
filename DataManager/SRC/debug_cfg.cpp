@@ -1,10 +1,10 @@
 /** *****************************************************************
  ** @file    debug_cfg.cpp
- ** @author  ProgressGeo
+ ** @author  Kamenika-Lab
  ** @version 0.2
  ** @date    first commit: 28.01.2022
  ** @date    last update : 27.01.2022
- ** @brief   LigaProc
+ ** @brief   K-Lab.Pro
  ** @details debug configuration object (singleton)
  ********************************************************************
  ** @attention

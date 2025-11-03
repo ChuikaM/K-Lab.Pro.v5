@@ -36,7 +36,7 @@ CONFIG -= debug_and_release debug_and_release_target
 
 
 DLL_PATH = $$OUT_PWD/$${TARGET}.dll
-DLL_PATH_DST = $$OUT_PWD/../ligaproc/$${TARGET}.dll
+DLL_PATH_DST = $$OUT_PWD/../klabpro/$${TARGET}.dll
 win32 {
     DLL_PATH ~= s,/,\\,g
     DLL_PATH_DST ~= s,/,\\,g

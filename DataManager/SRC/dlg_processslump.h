@@ -1,11 +1,11 @@
 /**
   ******************************************************************
   * @file    dlg_processslump.h
-  * @author  ProgressGeo
+  * @author  Kamenika-Lab
   * @version 0.2
   * @date    first commit: 16.11.2021
   * @date    last update : 16.02.2022
-  * @brief   LigaProc
+  * @brief   K-Lab.Pro
   * @details header-file for dialog of slump experiment processing
   ******************************************************************
   * @attention

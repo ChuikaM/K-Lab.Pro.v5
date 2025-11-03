@@ -52,7 +52,7 @@ CONFIG -= debug_and_release debug_and_release_target
 DEFINES += QT_DEPRECATED_WARNINGS
 
 EXE_PATH = $$OUT_PWD/$${TARGET}.exe
-EXE_PATH_DST = $$OUT_PWD/../ligaproc/$${TARGET}.exe
+EXE_PATH_DST = $$OUT_PWD/../klabpro/$${TARGET}.exe
 win32 {
     EXE_PATH ~= s,/,\\,g
     EXE_PATH_DST ~= s,/,\\,g

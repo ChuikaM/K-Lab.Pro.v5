@@ -755,7 +755,7 @@
              <widget class="QLabel" name="lblLiga_Title1SourceFile">
               <property name="text">
                <string>Файл с данными эксперимента 
-в формате Лига</string>
+в формате ПВН</string>
               </property>
              </widget>
             </item>
@@ -870,7 +870,7 @@
          <widget class="QComboBox" name="cmbSourceType">
           <item>
            <property name="text">
-            <string>Упр. программа комплекса Лига</string>
+            <string>Упр. программа комплекса ПВН</string>
            </property>
           </item>
           <item>

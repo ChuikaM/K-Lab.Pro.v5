@@ -4,7 +4,7 @@
 **  Last updated [dd/mm/yyyy]: 22/05/2023
 **                                                                        **
 **  This file is part of project LIGA                                     **
-**  ( http://www.stabilometr.ru , http://progressgeo.ru ).                **
+**  ( http://www.stabilometr.ru , http://Kamenika-lab.ru ).                **
 **  It is a converter from one experiment-data format to other.           **
 **                                                                        **
 **  Copyright (C) 2021-2023 ProgressGeo                                   **

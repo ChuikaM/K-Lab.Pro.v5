@@ -1,11 +1,11 @@
 /**
   ******************************************************************
   * @file    programm_options.h
-  * @author  ProgressGeo
+  * @author  Kamenika-Lab
   * @version 0.2
   * @date    first commit: 20.10.2021
   * @date    last update : 28.01.2022
-  * @brief   LigaProc
+  * @brief   K-Lab.Pro
   * @details header file for work with application options
   ******************************************************************
   * @attention

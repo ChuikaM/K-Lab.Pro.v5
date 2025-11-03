@@ -1,11 +1,11 @@
 /**
   ******************************************************************
   * @file    property_container.cpp
-  * @author  ProgressGeo
+  * @author  Kamenika-Lab
   * @version 0.2
   * @date    first commit: 16.11.2021
   * @date    last update : 17.11.2021
-  * @brief   LigaProc
+  * @brief   K-Lab.Pro
   * @details Классы для реализации шаблона проектирования
   *          "контейнер свойств"
   *          Classes for Design Pattern "Property Container"

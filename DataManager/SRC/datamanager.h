@@ -1,11 +1,11 @@
 /**
   ******************************************************************
   * @file    datamanager.h
-  * @author  ProgressGeo
+  * @author  Kamenika-Lab
   * @version 0.2
   * @date    first commit: 06.03.2018
   * @date    last update : 02.02.2022
-  * @brief   LigaProc
+  * @brief   K-Lab.Pro
   * @details include-file for implementation of plugin functionality
   ******************************************************************
   * @attention

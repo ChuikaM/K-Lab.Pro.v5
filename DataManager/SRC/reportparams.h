@@ -1,10 +1,10 @@
 /** *****************************************************************
  ** @file    reportparams.h
- ** @author  ProgressGeo
+ ** @author  Kamenika-Lab
  ** @version 0.2
  ** @date    first commit: 02.11.2018
  ** @date    last update : 25.02.2022
- ** @brief   LigaProc
+ ** @brief   K-Lab.Pro
  ** @details types definition for report's parameters data structure
  ********************************************************************
  ** @attention

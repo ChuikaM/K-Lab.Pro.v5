@@ -1,11 +1,11 @@
 /**
   ******************************************************************
   * @file    experiment_datatype_SLUMP.cpp
-  * @author  ProgressGeo
+  * @author  Kamenika-Lab
   * @version 0.2
   * @date    first commit: 27.01.2022
   * @date    last update : 18.02.2022
-  * @brief   LigaProc
+  * @brief   K-Lab.Pro
   * @details source-file for internal types definition of the
   *          slump experiment
   ******************************************************************

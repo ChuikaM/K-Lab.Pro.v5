@@ -229,7 +229,7 @@ int ReadPhysicalDriveInNTWithAdminRights (void)
 	           DWORD err = GetLastError ();
 	           printf ("\n%d ReadPhysicalDriveInNTWithAdminRights ERROR"
 		               "\nDeviceIoControl(%d, DFP_GET_VERSION) returned 0, error is %d\n",
-		               __LINE__, (int) hPhysicalDriveIOCTL, (int) err);
+                       __LINE__, (int)(intptr_t) hPhysicalDriveIOCTL, (int) err);
 		    }
 #endif
          }
@@ -405,7 +405,7 @@ int ReadPhysicalDriveInNTUsingSmart (void)
 	           DWORD err = GetLastError ();
 	           printf ("\n%d ReadPhysicalDriveInNTUsingSmart ERROR"
 		               "\nDeviceIoControl(%d, SMART_GET_VERSION) returned 0, error is %d\n",
-		               __LINE__, (int) hPhysicalDriveIOCTL, (int) err);
+                       __LINE__, (int) (intptr_t)hPhysicalDriveIOCTL, (int) err);
 		    }
 #endif
          }
