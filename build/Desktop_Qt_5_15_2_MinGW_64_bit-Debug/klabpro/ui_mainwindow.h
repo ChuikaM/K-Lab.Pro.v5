@@ -32,8 +32,6 @@ public:
     QAction *actionConnect;
     QAction *actionDisconnect;
     QAction *actionAbout;
-    QAction *actionDB_Open;
-    QAction *actionDB_Close;
     QAction *actionDB_Open_Dialog;
     QAction *actionExit;
     QAction *actionDB_Dialog_Objects;
@@ -41,7 +39,6 @@ public:
     QAction *actionAbout_2;
     QAction *actionEnable_Processing;
     QAction *actionDisable_Processing;
-    QAction *actionDB_Create;
     QAction *actionSettings;
     QAction *actionDBStructureUpdate;
     QAction *actionDBBackupMake;
@@ -79,16 +76,6 @@ public:
         actionDisconnect->setIcon(icon1);
         actionAbout = new QAction(MainWindow);
         actionAbout->setObjectName(QString::fromUtf8("actionAbout"));
-        actionDB_Open = new QAction(MainWindow);
-        actionDB_Open->setObjectName(QString::fromUtf8("actionDB_Open"));
-        QIcon icon2;
-        icon2.addFile(QString::fromUtf8(":/PICS/db_open_2.png"), QSize(), QIcon::Normal, QIcon::Off);
-        actionDB_Open->setIcon(icon2);
-        actionDB_Close = new QAction(MainWindow);
-        actionDB_Close->setObjectName(QString::fromUtf8("actionDB_Close"));
-        QIcon icon3;
-        icon3.addFile(QString::fromUtf8(":/PICS/db_close_2a.png"), QSize(), QIcon::Normal, QIcon::Off);
-        actionDB_Close->setIcon(icon3);
         actionDB_Open_Dialog = new QAction(MainWindow);
         actionDB_Open_Dialog->setObjectName(QString::fromUtf8("actionDB_Open_Dialog"));
         actionExit = new QAction(MainWindow);
@@ -103,11 +90,6 @@ public:
         actionEnable_Processing->setObjectName(QString::fromUtf8("actionEnable_Processing"));
         actionDisable_Processing = new QAction(MainWindow);
         actionDisable_Processing->setObjectName(QString::fromUtf8("actionDisable_Processing"));
-        actionDB_Create = new QAction(MainWindow);
-        actionDB_Create->setObjectName(QString::fromUtf8("actionDB_Create"));
-        QIcon icon4;
-        icon4.addFile(QString::fromUtf8(":/PICS/db_new_2b.png"), QSize(), QIcon::Normal, QIcon::Off);
-        actionDB_Create->setIcon(icon4);
         actionSettings = new QAction(MainWindow);
         actionSettings->setObjectName(QString::fromUtf8("actionSettings"));
         actionDBStructureUpdate = new QAction(MainWindow);
@@ -120,9 +102,9 @@ public:
         actionDBRestoreFromBackup->setObjectName(QString::fromUtf8("actionDBRestoreFromBackup"));
         actionReportTemplateEdit = new QAction(MainWindow);
         actionReportTemplateEdit->setObjectName(QString::fromUtf8("actionReportTemplateEdit"));
-        QIcon icon5;
-        icon5.addFile(QString::fromUtf8(":/PICS/Edit_m.png"), QSize(), QIcon::Normal, QIcon::Off);
-        actionReportTemplateEdit->setIcon(icon5);
+        QIcon icon2;
+        icon2.addFile(QString::fromUtf8(":/PICS/Edit_m.png"), QSize(), QIcon::Normal, QIcon::Off);
+        actionReportTemplateEdit->setIcon(icon2);
         centralWidget = new QWidget(MainWindow);
         centralWidget->setObjectName(QString::fromUtf8("centralWidget"));
         gridLayout = new QGridLayout(centralWidget);
@@ -173,9 +155,6 @@ public:
         menuBar->addAction(menuDataBase->menuAction());
         menuBar->addAction(menu->menuAction());
         menuBar->addAction(menuHelp->menuAction());
-        menuDataBase->addAction(actionDB_Open);
-        menuDataBase->addAction(actionDB_Close);
-        menuDataBase->addAction(actionDB_Create);
         menuDataBase->addAction(actionExit);
         menuHelp->addAction(actionAbout_2);
         menu->addAction(actionSettings);
@@ -196,8 +175,6 @@ public:
         actionConnect->setText(QCoreApplication::translate("MainWindow", "Connect", nullptr));
         actionDisconnect->setText(QCoreApplication::translate("MainWindow", "Disconnect", nullptr));
         actionAbout->setText(QCoreApplication::translate("MainWindow", "About", nullptr));
-        actionDB_Open->setText(QCoreApplication::translate("MainWindow", "\320\236\321\202\320\272\321\200\321\213\321\202\321\214 \320\221\320\260\320\267\321\203 \320\224\320\260\320\275\320\275\321\213\321\205", nullptr));
-        actionDB_Close->setText(QCoreApplication::translate("MainWindow", "\320\227\320\260\320\272\321\200\321\213\321\202\321\214 \320\221\320\260\320\267\321\203 \320\224\320\260\320\275\320\275\321\213\321\205", nullptr));
         actionDB_Open_Dialog->setText(QCoreApplication::translate("MainWindow", "DB Open with Plugin-Dialog", nullptr));
         actionExit->setText(QCoreApplication::translate("MainWindow", "\320\222\321\213\321\205\320\276\320\264", nullptr));
         actionDB_Dialog_Objects->setText(QCoreApplication::translate("MainWindow", "DB Dialog Objects", nullptr));
@@ -205,7 +182,6 @@ public:
         actionAbout_2->setText(QCoreApplication::translate("MainWindow", "\320\236 \320\277\321\200\320\276\320\263\321\200\320\260\320\274\320\274\320\265", nullptr));
         actionEnable_Processing->setText(QCoreApplication::translate("MainWindow", "Enable Processing", nullptr));
         actionDisable_Processing->setText(QCoreApplication::translate("MainWindow", "Disable Processing", nullptr));
-        actionDB_Create->setText(QCoreApplication::translate("MainWindow", "\320\241\320\276\320\267\320\264\320\260\321\202\321\214 \320\221\320\260\320\267\321\203 \320\224\320\260\320\275\320\275\321\213\321\205", nullptr));
         actionSettings->setText(QCoreApplication::translate("MainWindow", "\320\235\320\260\321\201\321\202\321\200\320\276\320\271\320\272\320\270", nullptr));
         actionDBStructureUpdate->setText(QCoreApplication::translate("MainWindow", "\320\236\320\261\320\275\320\276\320\262\320\273\320\265\320\275\320\270\320\265 \321\201\321\202\321\200\321\203\320\272\321\202\321\203\321\200\321\213 \320\221\320\260\320\267\321\213 \320\264\320\260\320\275\320\275\321\213\321\205", nullptr));
         actionDBBackupMake->setText(QCoreApplication::translate("MainWindow", "\320\241\320\276\320\267\320\264\320\260\321\202\321\214 \321\200\320\265\320\267\320\265\321\200\320\262\320\275\321\203\321\216 \320\272\320\276\320\277\320\270\321\216 \320\221\320\260\320\267\321\213 \320\264\320\260\320\275\320\275\321\213\321\205", nullptr));

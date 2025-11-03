@@ -298,16 +298,12 @@ void MainWindow :: CheckMenuItemsEnable ()
         ui->actionAbout     ->setEnabled  (true);
 
         ui->actionDB_Open_Dialog->setEnabled  (true);
-        ui->actionDB_Open       ->setEnabled  (true);
 
         // включение/отключение доступности пунктов меню
         // зависящих от того, открыта ли база данных
         if (pProbaSelectPlugin->IsConnectedDB ())
         {
             ui->actionDB_Open_Dialog->setEnabled  (true );
-            ui->actionDB_Open       ->setEnabled  (true );
-            ui->actionDB_Close      ->setEnabled  (true );
-            ui->actionDB_Create     ->setEnabled  (false);
             ui->actionSettings      ->setEnabled  (true );
 
             ui->actionDBStructureUpdate  ->setEnabled  (true );
@@ -318,9 +314,6 @@ void MainWindow :: CheckMenuItemsEnable ()
         else
         {
             ui->actionDB_Open_Dialog->setEnabled  (true );
-            ui->actionDB_Open       ->setEnabled  (true );
-            ui->actionDB_Close      ->setEnabled  (false);
-            ui->actionDB_Create     ->setEnabled  (true );
             ui->actionSettings      ->setEnabled  (false);
 
             ui->actionDBStructureUpdate  ->setEnabled  (false);
@@ -339,9 +332,6 @@ void MainWindow :: CheckMenuItemsEnable ()
         ui->actionAbout     ->setDisabled (true);
 
         ui->actionDB_Open_Dialog->setEnabled  (false);
-        ui->actionDB_Open       ->setEnabled  (false);
-        ui->actionDB_Close      ->setEnabled  (false);
-        ui->actionDB_Create     ->setEnabled  (false);
         ui->actionSettings      ->setEnabled  (false);
 
         ui->actionDBStructureUpdate  ->setEnabled  (false);
