@@ -1,6 +1,8 @@
 #include "dlgsettings.h"
 #include "ui_dlgsettings.h"
 #include <QFileDialog>
+#include <QInputDialog>
+#include <QMessageBox>
 //#include "treportwidget.h"
 
 DlgSettings :: DlgSettings (QWidget *parent) :
@@ -12,6 +14,19 @@ DlgSettings :: DlgSettings (QWidget *parent) :
     setWindowTitle ("Настройки");
 
     pDM = 0;
+
+    QSettings settings(QDir(qApp->applicationDirPath()).filePath("options.ini"));
+    QString CanShowButtonsKeyname = "CanShowButtons";
+    QString ChkShowButtonsStatusKeyname = "ChkShowButtonsStatus";
+    bool hasData = settings.contains(CanShowButtonsKeyname) &&
+                   settings.contains(ChkShowButtonsStatusKeyname);
+    if(hasData)
+    {
+        bool canShowButtons = settings.value(CanShowButtonsKeyname).toBool();
+        bool chkShowButtonsStatus = settings.value(ChkShowButtonsStatusKeyname).toBool();
+        bool state = canShowButtons && chkShowButtonsStatus;
+        ui->chkShowButtons->setChecked(state);
+    }
 
     QObject :: connect (ui->buttonBox, SIGNAL(clicked(QAbstractButton*)), this, SLOT(SlotOkCancelPressed(QAbstractButton*)));
 /*
@@ -76,5 +91,37 @@ void DlgSettings :: SaveData ()
     if (!pDM) return;
     if (pDM->IsConnectedDB()) pDM->SetFileArchieveDirPath (ui->edtDBPathToFileArchieve->text());
     if (pDM->IsConnectedDB()) pDM->SetReportsDirPath      (ui->edtDBPathToReports     ->text());
+}
+
+
+void DlgSettings::on_chkShowButtons_clicked()
+{
+    QSettings settings(QDir(qApp->applicationDirPath()).filePath("options.ini"));
+    QString CanShowButtonsKeyname = "CanShowButtons";
+    QString ChkShowButtonsStatusKeyname = "ChkShowButtonsStatus";
+
+    settings.setValue(ChkShowButtonsStatusKeyname, ui->chkShowButtons->isChecked());
+    bool canShowButtons = false;
+    if(settings.contains(CanShowButtonsKeyname))
+    {
+        canShowButtons = settings.value(CanShowButtonsKeyname).toBool();
+    }
+    if(canShowButtons) return;
+
+    ui->chkShowButtons->setChecked(false);
+    bool ok = false;
+    QString password = QInputDialog::getText(this,  tr("Разблокировка доступа на показ кнопок"),
+                                             tr("Введите полученный пароль:"), QLineEdit::Password,
+                                             tr(""), &ok);
+    if (ok)
+    {
+        if (password == "eXkKVNndYTQyNz6t") ok = true;
+        else ok = false;
+
+        settings.setValue(CanShowButtonsKeyname, ok);
+        settings.setValue(ChkShowButtonsStatusKeyname, ok);
+        ui->chkShowButtons->setChecked(ok);
+        if (!ok) QMessageBox::warning(this, "Неверный пароль", "Вы ввели неверный пароль!");
+    }
 }
 

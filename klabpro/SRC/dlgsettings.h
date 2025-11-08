@@ -24,6 +24,8 @@ private slots:
     void SlotOkCancelPressed (QAbstractButton*);
     void on_btnDBPathToReports_clicked();
 
+    void on_chkShowButtons_clicked();
+
 private:
     Ui::DlgSettings *ui;
     DataManagerPluginInterface *pDM;
