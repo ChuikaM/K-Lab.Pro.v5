@@ -246,7 +246,7 @@ public:
     {
         if (ReportParamsDialog_v3->objectName().isEmpty())
             ReportParamsDialog_v3->setObjectName(QString::fromUtf8("ReportParamsDialog_v3"));
-        ReportParamsDialog_v3->resize(787, 766);
+        ReportParamsDialog_v3->resize(998, 895);
         gridLayout_5 = new QGridLayout(ReportParamsDialog_v3);
         gridLayout_5->setObjectName(QString::fromUtf8("gridLayout_5"));
         label = new QLabel(ReportParamsDialog_v3);

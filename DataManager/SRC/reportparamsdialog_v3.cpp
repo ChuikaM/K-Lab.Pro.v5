@@ -3825,8 +3825,16 @@ void ReportParamsDialog_v3::MkMakeTest(int par,bool UseReportsDir)
 //     ReportFileExtension="pdf";
 //     ParamsPrs3.FileFormat_Name="Pdf";
      ParamsPrs3.FileFormat_MSExcelTemplateFile  = ui->edtMSExcel->text ();
+     ParamsCmprs.FileFormat_MSExcelTemplateFile  = ui->edtMSExcel->text ();
+     ParamsShear.FileFormat_MSExcelTemplateFile  = ui->edtMSExcel->text ();
+     ParamsFrozenCmprs.FileFormat_MSExcelTemplateFile  = ui->edtMSExcel->text ();
+     ParamsSlump.FileFormat_MSExcelTemplateFile  = ui->edtMSExcel->text ();
      // edtMSWord
      ParamsPrs3.FileFormat_MSWordTemplateFile = ui->edtMSWord->text ();
+     ParamsCmprs.FileFormat_MSWordTemplateFile = ui->edtMSWord->text ();
+     ParamsShear.FileFormat_MSWordTemplateFile = ui->edtMSWord->text ();
+     ParamsFrozenCmprs.FileFormat_MSWordTemplateFile = ui->edtMSWord->text ();
+     ParamsSlump.FileFormat_MSWordTemplateFile = ui->edtMSWord->text ();
 
   ///   if (par==0)   MkSetParamReport("pdf","Pdf" );
   ///   if (par==1)   MkSetParamReport("xls","MSExcel" );

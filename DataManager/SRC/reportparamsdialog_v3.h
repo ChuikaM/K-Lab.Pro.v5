@@ -144,18 +144,37 @@ private:
  //17.02.2023
     QString MkReportFileExtension_old;
     QString MkParamsPrs3_FileFormat_Name_old;
+    QString MkParamsCmprs_FileFormat_Name_old;
+    QString MkParamsShear_FileFormat_Name_old;
+    QString MkParamsFrozenCmprs_FileFormat_Name_old;
+    QString MkParamsSlump_FileFormat_Name_old;
     void MkSetParamReport(const char* pRE,const char* pFName )
     {
         MkReportFileExtension_old=ReportFileExtension;
         MkParamsPrs3_FileFormat_Name_old=ParamsPrs3.FileFormat_Name;
+        MkParamsCmprs_FileFormat_Name_old=ParamsCmprs.FileFormat_Name;
+        MkParamsShear_FileFormat_Name_old=ParamsShear.FileFormat_Name;
+        MkParamsFrozenCmprs_FileFormat_Name_old=ParamsFrozenCmprs.FileFormat_Name;
+        MkParamsSlump_FileFormat_Name_old=ParamsSlump.FileFormat_Name;
         ReportFileExtension=pRE;
-        ParamsPrs3.FileFormat_Name=pFName;  // Pdf MSExcel MSWord
+
+        // Pdf MSExcel MSWord
+        ParamsPrs3.FileFormat_Name=pFName;
+        ParamsCmprs.FileFormat_Name=pFName;
+        ParamsShear.FileFormat_Name=pFName;
+        ParamsFrozenCmprs.FileFormat_Name=pFName;
+        ParamsSlump.FileFormat_Name=pFName;
 
     }
     void MkRestoreParamReport()
     {
         ReportFileExtension=MkReportFileExtension_old;
+
         ParamsPrs3.FileFormat_Name=MkParamsPrs3_FileFormat_Name_old;
+        ParamsCmprs.FileFormat_Name=MkParamsCmprs_FileFormat_Name_old;
+        ParamsShear.FileFormat_Name=MkParamsShear_FileFormat_Name_old;
+        ParamsFrozenCmprs.FileFormat_Name=MkParamsFrozenCmprs_FileFormat_Name_old;
+        ParamsSlump.FileFormat_Name=MkParamsSlump_FileFormat_Name_old;
 
     }
     QString MkGetPathToTemplateEditProgramm (QString argFileName);

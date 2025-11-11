@@ -7321,7 +7321,7 @@ BEGIN:
 
     if (QFile::exists (FileName)) QFile::remove (FileName);
     QFile::copy (pReportParamsPrs3->FileFormat_MSWordTemplateFile, FileName);
-
+    qDebug() << pReportParamsPrs3->FileFormat_MSWordTemplateFile << FileName;
     /* ----- Получение хендлеров приложения Word и документа ----- */
 
 //  qDebug () << "TReportToFile / MSWord_ReportPrs3 / 2.0.0";
@@ -7979,7 +7979,7 @@ BEGIN:
 
     if (QFile::exists (FileName)) QFile::remove (FileName);
     QFile::copy (pReportParamsCmprs->FileFormat_MSWordTemplateFile, FileName);
-
+    qDebug() << pReportParamsCmprs->FileFormat_MSWordTemplateFile << FileName;
     /* ----- Получение хендлеров приложения Word и документа ----- */
 
     pword = new QAxObject ("Word.Application");
