@@ -16,15 +16,15 @@ DlgSettings :: DlgSettings (QWidget *parent) :
     pDM = 0;
 
     QSettings settings(QDir(qApp->applicationDirPath()).filePath("options.ini"));
-    QString CanShowButtonsKeyname = "CanShowButtons";
+    QString UserAgreementKeyname = "UserAgreement";
     QString ChkShowButtonsStatusKeyname = "ChkShowButtonsStatus";
-    bool hasData = settings.contains(CanShowButtonsKeyname) &&
+    bool hasData = settings.contains(UserAgreementKeyname) &&
                    settings.contains(ChkShowButtonsStatusKeyname);
     if(hasData)
     {
-        bool canShowButtons = settings.value(CanShowButtonsKeyname).toBool();
+        bool hasUserAgreement = settings.value(UserAgreementKeyname).toBool();
         bool chkShowButtonsStatus = settings.value(ChkShowButtonsStatusKeyname).toBool();
-        bool state = canShowButtons && chkShowButtonsStatus;
+        bool state = hasUserAgreement && chkShowButtonsStatus;
         ui->chkShowButtons->setChecked(state);
     }
 
@@ -97,16 +97,16 @@ void DlgSettings :: SaveData ()
 void DlgSettings::on_chkShowButtons_clicked()
 {
     QSettings settings(QDir(qApp->applicationDirPath()).filePath("options.ini"));
-    QString CanShowButtonsKeyname = "CanShowButtons";
+    QString UserAgreementKeyname = "UserAgreement";
     QString ChkShowButtonsStatusKeyname = "ChkShowButtonsStatus";
 
     settings.setValue(ChkShowButtonsStatusKeyname, ui->chkShowButtons->isChecked());
-    bool canShowButtons = false;
-    if(settings.contains(CanShowButtonsKeyname))
+    bool AgreeWithUserAgreement = false;
+    if(settings.contains(UserAgreementKeyname))
     {
-        canShowButtons = settings.value(CanShowButtonsKeyname).toBool();
+        AgreeWithUserAgreement = settings.value(UserAgreementKeyname).toBool();
     }
-    if(canShowButtons) return;
+    if(AgreeWithUserAgreement) return;
 
     ui->chkShowButtons->setChecked(false);
     bool ok = false;
@@ -118,7 +118,7 @@ void DlgSettings::on_chkShowButtons_clicked()
         if (password == "eXkKVNndYTQyNz6t") ok = true;
         else ok = false;
 
-        settings.setValue(CanShowButtonsKeyname, ok);
+        settings.setValue(UserAgreementKeyname, ok);
         settings.setValue(ChkShowButtonsStatusKeyname, ok);
         ui->chkShowButtons->setChecked(ok);
         if (!ok) QMessageBox::warning(this, "Неверный пароль", "Вы ввели неверный пароль!");

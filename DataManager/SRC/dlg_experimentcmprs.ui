@@ -1066,7 +1066,7 @@
           <item>
            <widget class="QToolButton" name="btnPrepareCombo">
             <property name="toolTip">
-             <string/>
+             <string>Автоматическое сглаживание</string>
             </property>
             <property name="toolTipDuration">
              <number>0</number>
@@ -1093,7 +1093,7 @@
           <item>
            <widget class="QToolButton" name="btnPrepareCutLeft">
             <property name="toolTip">
-             <string/>
+             <string>Обрезка слева (Удаляет всё до выделенной точки)</string>
             </property>
             <property name="toolTipDuration">
              <number>0</number>
@@ -1120,7 +1120,7 @@
           <item>
            <widget class="QToolButton" name="btnPrepareCutRight">
             <property name="toolTip">
-             <string/>
+             <string>Обрезка справа (Удаляет все до выделенной точки)</string>
             </property>
             <property name="toolTipDuration">
              <number>0</number>
@@ -1147,7 +1147,7 @@
           <item>
            <widget class="QToolButton" name="btnPrepareDelInterval">
             <property name="toolTip">
-             <string/>
+             <string>Исключить фрагмент (Удаляет все между двумя точками)</string>
             </property>
             <property name="toolTipDuration">
              <number>0</number>
@@ -1174,7 +1174,7 @@
           <item>
            <widget class="QToolButton" name="btnPrepareMoveZero">
             <property name="toolTip">
-             <string/>
+             <string>Сдвинкть начало графика в 0</string>
             </property>
             <property name="toolTipDuration">
              <number>0</number>
@@ -1201,7 +1201,7 @@
           <item>
            <widget class="QToolButton" name="btnPrepareSmooth">
             <property name="toolTip">
-             <string/>
+             <string>Сгладить между двумя выделенными точкам</string>
             </property>
             <property name="toolTipDuration">
              <number>0</number>
@@ -1228,7 +1228,7 @@
           <item>
            <widget class="QToolButton" name="btnPrepareScale">
             <property name="toolTip">
-             <string/>
+             <string>Масштабирование </string>
             </property>
             <property name="toolTipDuration">
              <number>0</number>
@@ -1391,6 +1391,9 @@
               <width>0</width>
               <height>0</height>
              </size>
+            </property>
+            <property name="toolTip">
+             <string>Обрезка слева (Удаляет всё до выделенной точки)</string>
             </property>
            </widget>
           </item>

@@ -424,7 +424,7 @@ void DialogExperimentPrs3 :: SetModeEdit ()
     ui->btnPrepareMoveZero   ->setVisible (true && Allowed_PrepareButton_MoveZero   );
     ui->btnPrepareSmooth     ->setVisible (true && Allowed_PrepareButton_Smooth     );
 //  ui->btnPrepareFix1       ->setVisible (true );
-    ui->btnPrepareAutoCalc   ->setVisible (true && Allowed_PrepareButton_AutoCalc   );
+    ui->btnPrepareAutoCalc   ->setVisible (false && Allowed_PrepareButton_AutoCalc   );
     ui->btnPrepareUndoAll    ->setVisible (true && Allowed_PrepareButton_UndoAll    );
 //  ui->btnPrepareDebug      ->setVisible (true );
     ui->btnPrepareCombo      ->setVisible (true && Allowed_PrepareButton_Combo      );
@@ -3132,7 +3132,7 @@ void DialogExperimentPrs3 :: SetAllowToPrepareButtons (QString AllowCode)
        Allowed_BtnExperimentDataPrepareConfig = true ;
 //      Allowed_BtnExperimentDataPrepareConfig = false;
     }
-    else if (AllowCode == "B")
+    else if (AllowCode == "B" || AllowCode == "0")
     {
         Allowed_PrepareButton_CutLeft     = false;
         Allowed_PrepareButton_CutRight    = true ; // Решено оставить по умолчанию

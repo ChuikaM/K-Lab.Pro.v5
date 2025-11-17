@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1224</width>
+    <width>1314</width>
     <height>757</height>
    </rect>
   </property>
@@ -1029,7 +1029,7 @@
           <item>
            <widget class="QToolButton" name="btnPrepareCombo">
             <property name="toolTip">
-             <string>Автоматическое сглаживания</string>
+             <string>Автоматическое сглаживание</string>
             </property>
             <property name="toolTipDuration">
              <number>0</number>
@@ -1056,7 +1056,7 @@
           <item>
            <widget class="QToolButton" name="btnPrepareCutLeft">
             <property name="toolTip">
-             <string>Обрезка слева. Удаляет всё до выделенной точки</string>
+             <string>Обрезка слева (Удаляет всё до выделенной точки)</string>
             </property>
             <property name="toolTipDuration">
              <number>0</number>
@@ -1083,7 +1083,7 @@
           <item>
            <widget class="QToolButton" name="btnPrepareCutRight">
             <property name="toolTip">
-             <string>Обрезка справа. Удаляет все до выделенной точки</string>
+             <string>Обрезка справа (Удаляет все до выделенной точки)</string>
             </property>
             <property name="toolTipDuration">
              <number>0</number>
@@ -1110,7 +1110,7 @@
           <item>
            <widget class="QToolButton" name="btnPrepareDelInterval">
             <property name="toolTip">
-             <string>Исключить фрагмент. Удаляет все между двумя точками</string>
+             <string>Исключить фрагмент (Удаляет все между двумя точками)</string>
             </property>
             <property name="toolTipDuration">
              <number>0</number>
@@ -1382,7 +1382,6 @@
   </customwidget>
  </customwidgets>
  <resources>
-  <include location="pics.qrc"/>
   <include location="pics.qrc"/>
  </resources>
  <connections/>

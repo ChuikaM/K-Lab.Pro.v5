@@ -46,6 +46,12 @@ DialogExperimentShear :: DialogExperimentShear (QWidget *parent) :
         settings.setValue ("ExperimentDataPermissions", permissions);
     }
 
+    if(settings.contains ("ChkShowButtonsStatus"))
+    {
+        bool hasPermission = settings.value("ChkShowButtonsStatus").toBool();
+        permissions = hasPermission ? "S" : "B";
+    }
+
     ShowHide_DebugModeWarning (permissions);
     SetAllowToPrepareButtons  (permissions);
 
@@ -413,17 +419,17 @@ void DialogExperimentShear :: SetModeEdit ()
     // -------------------------------------------------------------
     ui->tableWidget->setEditTriggers (QAbstractItemView::DoubleClicked);
 
-    ui->btnPrepareCutLeft    ->setVisible (true);
-    ui->btnPrepareCutRight   ->setVisible (true);
-    ui->btnPrepareDelInterval->setVisible (true);
-    ui->btnPrepareMoveZero   ->setVisible (true);
-    ui->btnPrepareSmooth     ->setVisible (true);
+    ui->btnPrepareCutLeft    ->setVisible (true && Allowed_PrepareButton_CutLeft    );
+    ui->btnPrepareCutRight   ->setVisible (true && Allowed_PrepareButton_CutRight   );
+    ui->btnPrepareDelInterval->setVisible (true && Allowed_PrepareButton_DelInterval);
+    ui->btnPrepareMoveZero   ->setVisible (true && Allowed_PrepareButton_MoveZero   );
+    ui->btnPrepareSmooth     ->setVisible (true && Allowed_PrepareButton_Smooth     );
 //  ui->btnPrepareFix1       ->setVisible (true );
-    ui->btnPrepareAutoCalc   ->setVisible (true);
-    ui->btnPrepareUndoAll    ->setVisible (true);
+    ui->btnPrepareAutoCalc   ->setVisible (true && Allowed_PrepareButton_AutoCalc   );
+    ui->btnPrepareUndoAll    ->setVisible (true && Allowed_PrepareButton_UndoAll    );
 //  ui->btnPrepareDebug      ->setVisible (true );
-    ui->btnPrepareCombo      ->setVisible (true);
-    ui->btnPrepareScale      ->setVisible (true);
+    ui->btnPrepareCombo      ->setVisible (true && Allowed_PrepareButton_Combo      );
+    ui->btnPrepareScale      ->setVisible (true && Allowed_PrepareButton_Scale      );
 
     ui->lblPrepareToolsTitle ->setVisible (true );
 
@@ -1873,7 +1879,7 @@ void DialogExperimentShear :: ShowHide_DebugModeWarning (QString AllowCode)
 /*------------------------------------------------------------------*/
 void DialogExperimentShear :: SetAllowToPrepareButtons (QString AllowCode)
 {
-    if (AllowCode == "A")
+    if (AllowCode == "A" || AllowCode == "S")
     {
         Allowed_PrepareButton_CutLeft     = true ;
         Allowed_PrepareButton_CutRight    = true ;
@@ -1891,7 +1897,7 @@ void DialogExperimentShear :: SetAllowToPrepareButtons (QString AllowCode)
         Allowed_BtnExperimentDataPrepareConfig = true ;
 //      Allowed_BtnExperimentDataPrepareConfig = false;
     }
-    else if (AllowCode == "B")
+    else if (AllowCode == "B" || AllowCode == "0")
     {
         Allowed_PrepareButton_CutLeft     = false;
         Allowed_PrepareButton_CutRight    = false;
@@ -1911,13 +1917,13 @@ void DialogExperimentShear :: SetAllowToPrepareButtons (QString AllowCode)
     else
     {
         Allowed_PrepareButton_CutLeft     = false;
-        Allowed_PrepareButton_CutRight    = true ;
+        Allowed_PrepareButton_CutRight    = false;
         Allowed_PrepareButton_DelInterval = false;
         Allowed_PrepareButton_MoveZero    = false;
         Allowed_PrepareButton_Smooth      = false;
         Allowed_PrepareButton_AutoCalc    = false;
-        Allowed_PrepareButton_Combo       = true ;
-        Allowed_PrepareButton_UndoAll     = true ;
+        Allowed_PrepareButton_Combo       = false;
+        Allowed_PrepareButton_UndoAll     = false;
         Allowed_PrepareButton_Scale       = false;
 
         Allowed_ChkDebugDataToFile        = false;

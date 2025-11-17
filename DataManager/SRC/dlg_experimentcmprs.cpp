@@ -53,6 +53,12 @@ DialogExperimentCmprs :: DialogExperimentCmprs (QWidget *parent) :
         settings.setValue ("ExperimentDataPermissions", permissions);
     }
 
+    if(settings.contains ("ChkShowButtonsStatus"))
+    {
+        bool hasPermission = settings.value("ChkShowButtonsStatus").toBool();
+        permissions = hasPermission ? "S" : "B";
+    }
+
     ShowHide_DebugModeWarning (permissions);
     SetAllowToPrepareButtons  (permissions);
 
@@ -2212,7 +2218,7 @@ void DialogExperimentCmprs :: ShowHide_DebugModeWarning (QString AllowCode)
 /*------------------------------------------------------------------*/
 void DialogExperimentCmprs :: SetAllowToPrepareButtons (QString AllowCode)
 {
-    if (AllowCode == "A")
+    if (AllowCode == "A" || AllowCode == "S")
     {
         Allowed_PrepareButton_CutLeft     = true ;
         Allowed_PrepareButton_CutRight    = true ;
@@ -2229,7 +2235,7 @@ void DialogExperimentCmprs :: SetAllowToPrepareButtons (QString AllowCode)
 
         Allowed_BtnExperimentDataPrepareConfig = false;
     }
-    else if (AllowCode == "B")
+    else if (AllowCode == "B" || AllowCode == "0")
     {
         Allowed_PrepareButton_CutLeft     = false;
         Allowed_PrepareButton_CutRight    = false;
@@ -2248,13 +2254,13 @@ void DialogExperimentCmprs :: SetAllowToPrepareButtons (QString AllowCode)
     else
     {
         Allowed_PrepareButton_CutLeft     = false;
-        Allowed_PrepareButton_CutRight    = true ;
+        Allowed_PrepareButton_CutRight    = false;
         Allowed_PrepareButton_DelInterval = false;
         Allowed_PrepareButton_MoveZero    = false;
         Allowed_PrepareButton_Smooth      = false;
         Allowed_PrepareButton_AutoCalc    = false;
-        Allowed_PrepareButton_Combo       = true ;
-        Allowed_PrepareButton_UndoAll     = true ;
+        Allowed_PrepareButton_Combo       = false;
+        Allowed_PrepareButton_UndoAll     = false;
         Allowed_PrepareButton_Scale       = false;
 
         Allowed_ChkDebugDataToFile        = false;
