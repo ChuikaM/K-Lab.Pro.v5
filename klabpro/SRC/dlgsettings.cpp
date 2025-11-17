@@ -1,7 +1,7 @@
 #include "dlgsettings.h"
 #include "ui_dlgsettings.h"
+#include "dlguseragreement.h"
 #include <QFileDialog>
-#include <QInputDialog>
 #include <QMessageBox>
 //#include "treportwidget.h"
 
@@ -109,19 +109,13 @@ void DlgSettings::on_chkShowButtons_clicked()
     if(AgreeWithUserAgreement) return;
 
     ui->chkShowButtons->setChecked(false);
-    bool ok = false;
-    QString password = QInputDialog::getText(this,  tr("Разблокировка доступа на показ кнопок"),
-                                             tr("Введите полученный пароль:"), QLineEdit::Password,
-                                             tr(""), &ok);
-    if (ok)
-    {
-        if (password == "eXkKVNndYTQyNz6t") ok = true;
-        else ok = false;
 
-        settings.setValue(UserAgreementKeyname, ok);
-        settings.setValue(ChkShowButtonsStatusKeyname, ok);
-        ui->chkShowButtons->setChecked(ok);
-        if (!ok) QMessageBox::warning(this, "Неверный пароль", "Вы ввели неверный пароль!");
-    }
+    DlgUserAgreement* dlgUserAgreement = new DlgUserAgreement(this);
+    int code = dlgUserAgreement->exec();
+    bool acceptedStatus = code == QDialog::Accepted;
+
+    settings.setValue(UserAgreementKeyname, acceptedStatus);
+    settings.setValue(ChkShowButtonsStatusKeyname, acceptedStatus);
+    ui->chkShowButtons->setChecked(acceptedStatus);
 }
 

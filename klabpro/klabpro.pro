@@ -62,6 +62,7 @@ SOURCES += \
     ./SRC/mainwindow.cpp \
     ./SRC/toolbarwidget.cpp \
     ./SRC/dlgsettings.cpp \
+    ./SRC/dlguseragreement.cpp \
     $${PWD}/../EXTLIB/qnumpadspinbox/qnumpadspinbox.cpp \
     $${PWD}/../EXTLIB/LogHelper/log_helper.cpp
 
@@ -69,6 +70,7 @@ HEADERS  += \
     ./SRC/mainwindow.h \
     ./SRC/toolbarwidget.h \
     ./SRC/dlgsettings.h \
+    ./SRC/dlguseragreement.h \
     $${PWD}/../EXTLIB/qnumpadspinbox/qnumpadspinbox.h \
     ./SoftwareRegistration/softwareregistration.h \
     $${PWD}/../EXTLIB/LogHelper/log_helper.h \
@@ -78,7 +80,8 @@ FORMS    += \
     ./SRC/mainwindow.ui \
     ./SRC/tempdialog.ui \
     ./SRC/toolbarwidget.ui \
-    ./SRC/dlgsettings.ui
+    ./SRC/dlgsettings.ui \
+    ./SRC/dlguseragreement.ui
 
 RESOURCES += \
     ./SRC/pics.qrc \
