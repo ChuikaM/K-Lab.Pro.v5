@@ -2207,7 +2207,7 @@ void DialogExperimentSlump :: SetAllowToPrepareButtons (QString AllowCode)
     else if (AllowCode == "B" || AllowCode == "0")
     {
         Allowed_PrepareButton_CutLeft     = false;
-        Allowed_PrepareButton_CutRight    = false;
+        Allowed_PrepareButton_CutRight    = true ; // Решено оставить по умолчанию
         Allowed_PrepareButton_DelInterval = false;
         Allowed_PrepareButton_MoveZero    = false;
         Allowed_PrepareButton_Smooth      = false;

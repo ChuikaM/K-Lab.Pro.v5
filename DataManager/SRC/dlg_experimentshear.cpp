@@ -433,7 +433,7 @@ void DialogExperimentShear :: SetModeEdit ()
 
     ui->lblPrepareToolsTitle ->setVisible (true );
 
-    ui->chkDebugDataToFile->setVisible (true);
+    ui->chkDebugDataToFile->setVisible (true && Allowed_ChkDebugDataToFile          );
 
     ui->btnCancel->setVisible (true );
     ui->btnOk    ->setVisible (true );
@@ -1900,7 +1900,7 @@ void DialogExperimentShear :: SetAllowToPrepareButtons (QString AllowCode)
     else if (AllowCode == "B" || AllowCode == "0")
     {
         Allowed_PrepareButton_CutLeft     = false;
-        Allowed_PrepareButton_CutRight    = false;
+        Allowed_PrepareButton_CutRight    = true ; // Решено оставить по умолчанию
         Allowed_PrepareButton_DelInterval = false;
         Allowed_PrepareButton_MoveZero    = false;
         Allowed_PrepareButton_Smooth      = false;
