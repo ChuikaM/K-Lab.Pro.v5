@@ -695,7 +695,6 @@ bool TDataBase :: CreateDB ()
     // если такой файл есть, то создание БД невозможно
     QFileInfo check_file (DBFileName);
     if (check_file.exists ()) {result = false; LastErrCode = 4; goto END;}    // case    4: return "Невозможно создать базу данных: \nфайл с таким именем уже существует";
-
     // открытие базы данных
     DB.setDatabaseName (DBFileName);
     result = DB.open ();
@@ -709,7 +708,7 @@ bool TDataBase :: CreateDB ()
         LastAdditionalSQLError = DB.lastError().text();
         goto END;
     }
-
+    qDebug() << "End";
     result = CreateDBStruct ();
 
     // формируем сигнал о том, что база данных открыта (произведено подсоединение от БД)

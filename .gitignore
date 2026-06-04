@@ -16,3 +16,4 @@ TESTS/ProbaSelectCall/ProbaSelectCall.pro.user*
 *.pro.user*
 *.bak
 .qmake.stash
+build
